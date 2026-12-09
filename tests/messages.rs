@@ -22,6 +22,7 @@ async fn visitors_see_the_landing_page(app: Application) -> laravel::Result<()> 
         .assert_inertia()
         .component("Landing");
     app.get("/").acting_as(&user).await.assert_inertia().component("Home");
+    app.get("/privacy").await.assert_inertia().component("Privacy");
 
     Ok(())
 }

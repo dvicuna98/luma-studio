@@ -35,3 +35,8 @@ pub async fn show(auth: Auth<User>) -> laravel::Result<Page> {
 pub async fn about() -> Page {
     inertia::render("Landing", props! {})
 }
+
+/// What the launcher and the studio read, keep and send. Open to everyone; the store links to it.
+pub async fn privacy() -> Page {
+    inertia::render("Privacy", props! {})
+}

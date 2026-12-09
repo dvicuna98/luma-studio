@@ -531,6 +531,9 @@ export default function Landing() {
                             <Link href={studio} className="hover:text-ink">
                                 Studio
                             </Link>
+                            <Link href="/privacy" className="hover:text-ink">
+                                Privacy
+                            </Link>
                         </nav>
                         <div className="flex items-end gap-2 [--px:2]">
                             <Sprite name="catSleeping" />

@@ -21,6 +21,7 @@ pub fn routes(route: &mut Router) {
 
     route.get("/", home::show);
     route.get("/about", home::about);
+    route.get("/privacy", home::privacy);
     // Anyone may write, so the door is narrow: a few a minute from one address, and a ceiling for everyone
     // together. The handler counts accepted messages on top of this.
     route

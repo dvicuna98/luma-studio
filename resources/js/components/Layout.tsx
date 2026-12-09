@@ -185,6 +185,9 @@ export default function Layout({ title, children, wide = false }: Props) {
                 <Link href="/about#feedback" className="hover:text-ink">
                     Feedback and bugs
                 </Link>
+                <Link href="/privacy" className="hover:text-ink">
+                    Privacy
+                </Link>
             </footer>
         </div>
     );

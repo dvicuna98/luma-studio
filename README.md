@@ -24,6 +24,28 @@ docker compose exec app npm run check
 docker compose exec app cargo clippy --all-targets
 ```
 
+## Deploying
+
+The production image holds the release binary and the built frontend; the database is a SQLite file in a
+Docker volume. On a server with Docker:
+
+```sh
+git clone git@github.com:dvicuna98/luma-studio.git && cd luma-studio
+cp .env.production.example .env.production   # set STUDIO_DOMAIN, APP_URL, the owners and the sign-in settings
+docker compose -f docker-compose.prod.yml --env-file .env.production build
+docker compose -f docker-compose.prod.yml --env-file .env.production run --rm --no-deps app studio key:generate --show
+# paste that key into APP_KEY in .env.production, then:
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d
+```
+
+Caddy serves HTTPS for `STUDIO_DOMAIN` and renews its certificate by itself; the domain must already point
+at the server and ports 80 and 443 must be free. On a server that already runs a reverse proxy, start only
+`app` (add `app` at the end of the `up` command) and point that proxy at `127.0.0.1:8000`, or at
+another port set with `STUDIO_PORT`.
+
+The server only answers for the host in `APP_URL`; any other host gets a 400. To update, `git pull` and run
+the `up -d --build` form of the last command: migrations run on start. To back up, copy the `data` volume.
+
 ## Signing in
 
 People sign in with Google through Firebase Authentication. Create a Firebase project, enable Google as a

@@ -1,0 +1,45 @@
+# Production: the studio behind Caddy, which serves HTTPS for STUDIO_DOMAIN.
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# On a server that already has a reverse proxy, leave Caddy out and point that proxy at the
+# port the studio is published on, on this machine only:
+#
+#   STUDIO_PORT=8010 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build app
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+            args:
+                VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+                VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+                VITE_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+                VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID:-}
+        image: luma-studio
+        restart: unless-stopped
+        env_file: .env.production
+        ports:
+            - '127.0.0.1:${STUDIO_PORT:-8000}:8000'
+        volumes:
+            - data:/data
+            - uploads:/app/storage/app
+
+    caddy:
+        image: caddy:2
+        restart: unless-stopped
+        depends_on:
+            - app
+        environment:
+            STUDIO_DOMAIN: ${STUDIO_DOMAIN:?set STUDIO_DOMAIN in .env.production}
+        ports:
+            - '80:80'
+            - '443:443'
+        volumes:
+            - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy:/data
+
+volumes:
+    data:
+    uploads:
+    caddy:
