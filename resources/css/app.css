@@ -1,0 +1,499 @@
+/*
+ * The LUMA design system on the web.
+ *
+ * The tokens, the two-shadow relief of soft surfaces, the lit rim of glass panes and the motion curves
+ * mirror the launcher's `core/designsystem` (StyleColor, NeumorphicDrawable, GlassDrawable, LumaMotion).
+ */
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+    --luma-ceramic: #f1f2f6;
+    --luma-surface: #e4e7f3;
+    --luma-card: #e4e7f3;
+    --luma-groove: #dadded;
+    --luma-frost: #dfe5ef;
+    --luma-ice: #aec5df;
+    --luma-accent-soft: #c5b8df;
+    --luma-accent: #7b6bc4;
+    --luma-on-accent: #ffffff;
+    --luma-ink: #303648;
+    --luma-ink-soft: #5b6278;
+    --luma-glass: 255 255 255;
+    --luma-glass-body: 0.42;
+    --luma-relief-light: rgb(255 255 255 / 0.9);
+    --luma-relief-dark: rgb(48 54 72 / 0.24);
+    --luma-edge: rgb(255 255 255 / 0.35);
+    --luma-rim: rgb(255 255 255 / 0.9);
+    --luma-backdrop-upper: #d4d8ee;
+    --luma-backdrop-middle: #cbd0e9;
+    --luma-backdrop-lower: #bfc6e3;
+    --luma-pool-top: rgb(255 255 255 / 0.4);
+    --luma-pool-side: rgb(197 184 223 / 0.4);
+    --luma-pool-foot: rgb(174 197 223 / 0.35);
+    --luma-good: #3f9d6b;
+    --luma-warn: #b9822a;
+    --luma-bad: #c9506a;
+    --luma-canvas: #cfd3e6;
+    --luma-canvas-check: #dfe2f0;
+
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --time-short: 130ms;
+    --time-medium: 260ms;
+    --time-long: 380ms;
+
+    color-scheme: light;
+}
+
+[data-theme='dark'] {
+    --luma-ceramic: #3d4359;
+    --luma-surface: #2a2e3d;
+    --luma-card: #2a2e3d;
+    --luma-groove: #20232f;
+    --luma-frost: #2d3244;
+    --luma-ice: #6f8fb8;
+    --luma-accent-soft: #8f7fc0;
+    --luma-accent: #a596ec;
+    --luma-on-accent: #1b1830;
+    --luma-ink: #e9ebf5;
+    --luma-ink-soft: #a5abc2;
+    --luma-glass: 124 132 166;
+    --luma-glass-body: 0.22;
+    --luma-relief-light: rgb(255 255 255 / 0.07);
+    --luma-relief-dark: rgb(0 0 0 / 0.45);
+    --luma-edge: rgb(255 255 255 / 0.07);
+    --luma-rim: rgb(255 255 255 / 0.28);
+    --luma-backdrop-upper: #272b3b;
+    --luma-backdrop-middle: #1f2332;
+    --luma-backdrop-lower: #1a1d2b;
+    --luma-pool-top: rgb(142 152 200 / 0.18);
+    --luma-pool-side: rgb(106 92 168 / 0.28);
+    --luma-pool-foot: rgb(79 111 160 / 0.24);
+    --luma-good: #6fd19c;
+    --luma-warn: #e9b65c;
+    --luma-bad: #f08aa0;
+    --luma-canvas: #1c1f2a;
+    --luma-canvas-check: #262a38;
+
+    color-scheme: dark;
+}
+
+@theme inline {
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+    --color-ceramic: var(--luma-ceramic);
+    --color-surface: var(--luma-surface);
+    --color-card: var(--luma-card);
+    --color-groove: var(--luma-groove);
+    --color-frost: var(--luma-frost);
+    --color-ice: var(--luma-ice);
+    --color-accent-soft: var(--luma-accent-soft);
+    --color-accent: var(--luma-accent);
+    --color-on-accent: var(--luma-on-accent);
+    --color-ink: var(--luma-ink);
+    --color-ink-soft: var(--luma-ink-soft);
+    --color-good: var(--luma-good);
+    --color-warn: var(--luma-warn);
+    --color-bad: var(--luma-bad);
+
+    --radius-pane: 28px;
+    --radius-card: 22px;
+    --radius-control: 14px;
+
+    --animate-page: page-in var(--time-long) var(--ease-emphasized) backwards;
+    --animate-pop: pop-in var(--time-medium) var(--ease-emphasized) backwards;
+    --animate-fade: fade-in var(--time-medium) var(--ease-standard) backwards;
+    --animate-toast: toast-in var(--time-long) var(--ease-emphasized) backwards;
+    --animate-rise: rise-in var(--time-long) var(--ease-emphasized) backwards;
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.96);
+    }
+}
+
+@keyframes drift {
+    from {
+        transform: translate3d(-4%, -2%, 0) scale(1);
+    }
+    to {
+        transform: translate3d(5%, 4%, 0) scale(1.12);
+    }
+}
+
+@keyframes cloud {
+    from {
+        transform: translateX(-30%);
+    }
+    to {
+        transform: translateX(130%);
+    }
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@layer base {
+    html {
+        background: var(--luma-backdrop-middle);
+    }
+
+    body {
+        min-height: 100vh;
+        color: var(--luma-ink);
+        font-weight: 400;
+        letter-spacing: 0.005em;
+        /* The launcher's big panel: a vertical fall of colour with pools washed over it. */
+        background:
+            radial-gradient(60rem 34rem at 50% -8rem, var(--luma-pool-top), transparent 70%),
+            radial-gradient(44rem 40rem at 104% 38%, var(--luma-pool-side), transparent 70%),
+            radial-gradient(52rem 38rem at -6% 96%, var(--luma-pool-foot), transparent 70%),
+            linear-gradient(
+                180deg,
+                var(--luma-backdrop-upper),
+                var(--luma-backdrop-middle) 48%,
+                var(--luma-backdrop-lower)
+            );
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--luma-accent) 35%, transparent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--luma-accent);
+        outline-offset: 2px;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+}
+
+@layer components {
+    /* A surface moulded out of its background by two opposing shadows. */
+    .soft {
+        background: var(--luma-card);
+        border-radius: var(--radius-card);
+        box-shadow:
+            -7px -7px 16px var(--luma-relief-light),
+            7px 7px 16px var(--luma-relief-dark),
+            inset 0 0 0 1.5px var(--luma-edge);
+    }
+
+    .soft-sm {
+        background: var(--luma-card);
+        border-radius: var(--radius-control);
+        box-shadow:
+            -3px -3px 8px var(--luma-relief-light),
+            3px 3px 8px var(--luma-relief-dark),
+            inset 0 0 0 1.5px var(--luma-edge);
+    }
+
+    /* A groove cut into the surface: tracks, wells and pressed controls. */
+    .groove {
+        background: var(--luma-groove);
+        border-radius: var(--radius-control);
+        box-shadow:
+            inset 3px 3px 7px var(--luma-relief-dark),
+            inset -3px -3px 7px var(--luma-relief-light);
+    }
+
+    /* A pane of glass: a tinted, blurred body with a specular top and a lit rim. */
+    .glass {
+        position: relative;
+        border-radius: var(--radius-pane);
+        background:
+            linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 45%),
+            rgb(var(--luma-glass) / var(--luma-glass-body));
+        backdrop-filter: blur(22px) saturate(1.5);
+        box-shadow:
+            inset 0 1.5px 0 var(--luma-rim),
+            inset 0 0 0 1.5px var(--luma-edge),
+            0 18px 42px -12px var(--luma-relief-dark);
+    }
+
+    /* Glass over busy content — menus and dialogs — is thicker, so what is written on it stays readable. */
+    .glass-thick {
+        background:
+            linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 45%),
+            color-mix(in srgb, var(--luma-card) 86%, transparent);
+        backdrop-filter: blur(28px) saturate(1.6);
+    }
+
+    .control {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: var(--radius-control);
+        font-weight: 500;
+        color: var(--luma-ink);
+        background: var(--luma-card);
+        box-shadow:
+            -3px -3px 8px var(--luma-relief-light),
+            3px 3px 8px var(--luma-relief-dark),
+            inset 0 0 0 1.5px var(--luma-edge);
+        transition:
+            box-shadow var(--time-short) var(--ease-standard),
+            transform var(--time-short) var(--ease-standard),
+            color var(--time-short) var(--ease-standard),
+            background-color var(--time-short) var(--ease-standard),
+            opacity var(--time-short) var(--ease-standard);
+    }
+
+    .control:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow:
+            -4px -4px 11px var(--luma-relief-light),
+            5px 5px 12px var(--luma-relief-dark),
+            inset 0 0 0 1.5px var(--luma-edge);
+    }
+
+    .control:active:not(:disabled),
+    .control[aria-pressed='true'] {
+        transform: none;
+        background: var(--luma-groove);
+        box-shadow:
+            inset 3px 3px 7px var(--luma-relief-dark),
+            inset -3px -3px 7px var(--luma-relief-light);
+    }
+
+    .control[aria-pressed='true'] {
+        color: var(--luma-accent);
+    }
+
+    .control:disabled {
+        opacity: 0.45;
+    }
+
+    .control-accent {
+        color: var(--luma-on-accent);
+        background: linear-gradient(160deg, color-mix(in srgb, var(--luma-accent) 82%, white), var(--luma-accent));
+        box-shadow:
+            -3px -3px 8px var(--luma-relief-light),
+            4px 6px 14px color-mix(in srgb, var(--luma-accent) 45%, transparent),
+            inset 0 1.5px 0 rgb(255 255 255 / 0.4);
+    }
+
+    .control-accent:hover:not(:disabled) {
+        box-shadow:
+            -4px -4px 11px var(--luma-relief-light),
+            6px 9px 20px color-mix(in srgb, var(--luma-accent) 55%, transparent),
+            inset 0 1.5px 0 rgb(255 255 255 / 0.4);
+    }
+
+    .control-accent:active:not(:disabled) {
+        background: var(--luma-accent);
+        box-shadow: inset 2px 3px 8px rgb(0 0 0 / 0.3);
+    }
+
+    .control-flat {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .control-flat:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--luma-ink) 7%, transparent);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .field {
+        width: 100%;
+        border-radius: var(--radius-control);
+        padding: 0.55rem 0.85rem;
+        font-size: 0.875rem;
+        color: var(--luma-ink);
+        background: var(--luma-groove);
+        box-shadow:
+            inset 3px 3px 7px var(--luma-relief-dark),
+            inset -3px -3px 7px var(--luma-relief-light);
+        transition: box-shadow var(--time-short) var(--ease-standard);
+    }
+
+    .field::placeholder {
+        color: color-mix(in srgb, var(--luma-ink-soft) 70%, transparent);
+    }
+
+    .field:focus {
+        outline: none;
+        box-shadow:
+            inset 3px 3px 7px var(--luma-relief-dark),
+            inset -3px -3px 7px var(--luma-relief-light),
+            0 0 0 2px color-mix(in srgb, var(--luma-accent) 60%, transparent);
+    }
+
+    /* A slider: a groove with a raised knob, as in the launcher's settings. */
+    .slider {
+        appearance: none;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--luma-groove);
+        box-shadow:
+            inset 2px 2px 5px var(--luma-relief-dark),
+            inset -2px -2px 5px var(--luma-relief-light);
+    }
+
+    .slider::-webkit-slider-thumb {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--luma-card);
+        box-shadow:
+            -2px -2px 5px var(--luma-relief-light),
+            2px 3px 6px var(--luma-relief-dark),
+            inset 0 0 0 5px var(--luma-card),
+            inset 0 0 0 10px var(--luma-accent);
+        cursor: grab;
+    }
+
+    .slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--luma-accent);
+        box-shadow:
+            2px 3px 6px var(--luma-relief-dark),
+            inset 0 0 0 5px var(--luma-card);
+        cursor: grab;
+    }
+
+    .lift {
+        transition:
+            transform var(--time-medium) var(--ease-emphasized),
+            box-shadow var(--time-medium) var(--ease-emphasized);
+    }
+
+    .lift:hover {
+        transform: translateY(-4px);
+        box-shadow:
+            -9px -9px 20px var(--luma-relief-light),
+            11px 14px 26px var(--luma-relief-dark),
+            inset 0 0 0 1.5px var(--luma-edge);
+    }
+
+    .pixelated {
+        image-rendering: pixelated;
+    }
+
+    /* What shows through the transparent cells of a drawing. */
+    .checkerboard {
+        background-color: var(--luma-canvas);
+        background-image:
+            linear-gradient(
+                45deg,
+                var(--luma-canvas-check) 25%,
+                transparent 25%,
+                transparent 75%,
+                var(--luma-canvas-check) 75%
+            ),
+            linear-gradient(
+                45deg,
+                var(--luma-canvas-check) 25%,
+                transparent 25%,
+                transparent 75%,
+                var(--luma-canvas-check) 75%
+            );
+        background-position:
+            0 0,
+            8px 8px;
+        background-size: 16px 16px;
+    }
+
+    .scroll-soft {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--luma-ink-soft) 45%, transparent) transparent;
+    }
+}
+
+/* Children of a list arrive one after another. */
+.stagger > * {
+    animation: rise-in var(--time-long) var(--ease-emphasized) backwards;
+}
+
+.stagger > *:nth-child(1) {
+    animation-delay: 0ms;
+}
+.stagger > *:nth-child(2) {
+    animation-delay: 35ms;
+}
+.stagger > *:nth-child(3) {
+    animation-delay: 70ms;
+}
+.stagger > *:nth-child(4) {
+    animation-delay: 105ms;
+}
+.stagger > *:nth-child(5) {
+    animation-delay: 140ms;
+}
+.stagger > *:nth-child(6) {
+    animation-delay: 175ms;
+}
+.stagger > *:nth-child(7) {
+    animation-delay: 210ms;
+}
+.stagger > *:nth-child(8) {
+    animation-delay: 245ms;
+}
+.stagger > *:nth-child(n + 9) {
+    animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+    }
+}

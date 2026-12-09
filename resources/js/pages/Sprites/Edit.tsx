@@ -1,0 +1,512 @@
+import { Head, Link, router } from '@inertiajs/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import ImportDialog from '@/components/editor/ImportDialog';
+import MenuBar, { type Menu } from '@/components/editor/MenuBar';
+import OptionsBar from '@/components/editor/OptionsBar';
+import { ColourPanel, HistoryPanel, PreviewPanel, SwatchesPanel, ViewPanel } from '@/components/editor/panels';
+import ShortcutsDialog from '@/components/editor/ShortcutsDialog';
+import Stage, { type StageHandle } from '@/components/editor/Stage';
+import Toolbar from '@/components/editor/Toolbar';
+import { MAX_BRUSH, TOOLS } from '@/components/editor/tools';
+import { useEditor } from '@/components/editor/useEditor';
+import Icon from '@/components/Icon';
+import { ThemeToggle, Toasts } from '@/components/Layout';
+import { Button, Chip, IconButton } from '@/components/ui';
+import {
+    coloursOf,
+    contentBounds,
+    decode,
+    encode,
+    flip,
+    mapCells,
+    maskBounds,
+    MAX_COLOURS,
+    outline,
+    replaceColour,
+    rotateHalf,
+    rotateQuarter,
+    shift,
+    toRgba,
+    type Artwork,
+    type Point,
+} from '@/lib/artwork';
+import { artworkOf, categoryLabel, slotOf } from '@/lib/catalog';
+import { clamp, shade } from '@/lib/colour';
+import type { PackSummary, Sprite } from '@/types';
+
+interface Props {
+    pack: PackSummary;
+    sprite: Sprite;
+    /** Every sprite of the pack, this one included, by name. */
+    siblings: { id: number; name: string }[];
+    editable: boolean;
+}
+
+function downloadPng(art: Artwork, scale: number, name: string) {
+    const source = document.createElement('canvas');
+    source.width = art.width;
+    source.height = art.height;
+    source.getContext('2d')?.putImageData(new ImageData(toRgba(art), art.width, art.height), 0, 0);
+
+    const target = document.createElement('canvas');
+    target.width = art.width * scale;
+    target.height = art.height * scale;
+
+    const context = target.getContext('2d');
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(source, 0, 0, target.width, target.height);
+
+    target.toBlob((blob) => {
+        if (!blob) return;
+
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${name}${scale > 1 ? `@${scale}x` : ''}.png`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    });
+}
+
+export default function Edit(props: Props) {
+    // Each sprite gets an editor of its own, so nothing of one drawing carries over to the next.
+    return <Editor key={props.sprite.id} {...props} />;
+}
+
+function Editor({ pack, sprite, siblings, editable }: Props) {
+    const initial = useMemo(() => decode(sprite.width, sprite.height, sprite.palette, sprite.pixels), [sprite]);
+    const slot = slotOf(sprite.slot);
+    const original = useMemo(() => (slot ? artworkOf(slot) : null), [slot]);
+    const editor = useEditor(initial);
+    const stage = useRef<StageHandle>(null);
+    const [grid, setGrid] = useState(true);
+    const [tile, setTile] = useState(false);
+    const [reference, setReference] = useState(0);
+    const [zoom, setZoom] = useState(1);
+    const [hover, setHover] = useState<Point | null>(null);
+    const [saving, setSaving] = useState(false);
+    const [problem, setProblem] = useState<string | null>(null);
+    const [dialog, setDialog] = useState<'import' | 'shortcuts' | null>(null);
+
+    const readOnly = !editable;
+    const url = `/packs/${pack.id}/sprites/${sprite.id}`;
+    const position = siblings.findIndex((sibling) => sibling.id === sprite.id);
+    const previous = siblings[position - 1];
+    const next = siblings[position + 1];
+    const colourCount = useMemo(() => coloursOf(editor.settled).length, [editor.settled]);
+    const selectionBounds = editor.mask && maskBounds(editor.mask, sprite.width);
+
+    const save = () => {
+        if (readOnly || saving) return;
+        if (colourCount > MAX_COLOURS)
+            return setProblem(`A sprite holds at most ${MAX_COLOURS} colours; this one has ${colourCount}.`);
+
+        const { art } = editor.settle();
+
+        router.put(url, encode(art), {
+            preserveScroll: true,
+            preserveState: true,
+            onStart: () => setSaving(true),
+            onFinish: () => setSaving(false),
+            onSuccess: () => {
+                editor.markSaved(art);
+                setProblem(null);
+            },
+            onError: (errors) => setProblem(errors.pixels ?? errors.palette ?? 'The drawing could not be saved.'),
+        });
+    };
+
+    const centre = (art: Artwork) => {
+        const bounds = contentBounds(art);
+        if (!bounds) return art;
+
+        return shift(
+            art,
+            Math.floor((art.width - bounds.width) / 2) - bounds.x,
+            Math.floor((art.height - bounds.height) / 2) - bounds.y,
+            false,
+        );
+    };
+    const shadeAll = (steps: number) =>
+        editor.apply(steps > 0 ? 'Lighten' : 'Darken', (art, mask) =>
+            mapCells(art, (cell, index) =>
+                cell !== null && (mask === null || mask[index] === 1) ? shade(cell, steps) : cell,
+            ),
+        );
+
+    const menus: Menu[] = [
+        {
+            label: 'File',
+            items: [
+                { label: 'Save', shortcut: 'Ctrl+S', disabled: readOnly || !editor.isDirty, run: save },
+                { label: 'Import a picture…', disabled: readOnly, run: () => setDialog('import') },
+                null,
+                { label: 'Download PNG', run: () => downloadPng(editor.settled, 1, sprite.name) },
+                { label: 'Download PNG, 8× larger', run: () => downloadPng(editor.settled, 8, sprite.name) },
+                null,
+                {
+                    label: "Start over from the launcher's drawing",
+                    disabled: readOnly || original === null,
+                    run: () => original && editor.apply("Launcher's drawing", () => original),
+                },
+                { label: 'Back to the pack', run: () => router.visit(`/packs/${pack.id}`) },
+            ],
+        },
+        {
+            label: 'Edit',
+            items: [
+                {
+                    label: 'Undo',
+                    shortcut: 'Ctrl+Z',
+                    disabled: readOnly || (!editor.history.canUndo && !editor.floating),
+                    run: editor.undo,
+                },
+                {
+                    label: 'Redo',
+                    shortcut: 'Ctrl+Shift+Z',
+                    disabled: readOnly || !editor.history.canRedo,
+                    run: editor.redo,
+                },
+                null,
+                { label: 'Cut', shortcut: 'Ctrl+X', disabled: readOnly || !editor.mask, run: editor.cut },
+                { label: 'Copy', shortcut: 'Ctrl+C', disabled: !editor.mask, run: editor.copy },
+                { label: 'Paste', shortcut: 'Ctrl+V', disabled: readOnly || !editor.hasClipboard, run: editor.paste },
+                { label: 'Clear', shortcut: 'Del', disabled: readOnly, run: editor.clear },
+            ],
+        },
+        {
+            label: 'Image',
+            items: [
+                {
+                    label: 'Flip left to right',
+                    disabled: readOnly,
+                    run: () => editor.apply('Flip', (art) => flip(art, 'horizontal')),
+                },
+                {
+                    label: 'Flip top to bottom',
+                    disabled: readOnly,
+                    run: () => editor.apply('Flip', (art) => flip(art, 'vertical')),
+                },
+                { label: 'Turn 180°', disabled: readOnly, run: () => editor.apply('Turn', rotateHalf) },
+                {
+                    label: 'Turn 90° (square sprites)',
+                    disabled: readOnly || sprite.width !== sprite.height,
+                    run: () => editor.apply('Turn', rotateQuarter),
+                },
+                { label: 'Centre the drawing', disabled: readOnly, run: () => editor.apply('Centre', centre) },
+                null,
+                {
+                    label: 'Outline with the colour',
+                    disabled: readOnly,
+                    run: () => editor.apply('Outline', (art) => outline(art, editor.primary)),
+                },
+                {
+                    label: 'Replace the second colour with the first',
+                    disabled: readOnly,
+                    run: () =>
+                        editor.apply('Replace colour', (art, mask) =>
+                            replaceColour(art, editor.secondary, editor.primary, mask),
+                        ),
+                },
+                { label: 'Lighten', disabled: readOnly, run: () => shadeAll(1) },
+                { label: 'Darken', disabled: readOnly, run: () => shadeAll(-1) },
+            ],
+        },
+        {
+            label: 'Select',
+            items: [
+                { label: 'All', shortcut: 'Ctrl+A', disabled: readOnly, run: editor.selectAll },
+                { label: 'Deselect', shortcut: 'Ctrl+D', disabled: !editor.mask, run: editor.deselect },
+                { label: 'Invert', shortcut: 'Ctrl+Shift+I', disabled: !editor.mask, run: editor.invertSelection },
+            ],
+        },
+        {
+            label: 'View',
+            items: [
+                { label: 'Zoom in', shortcut: '+', run: () => stage.current?.zoomBy(1.5) },
+                { label: 'Zoom out', shortcut: '−', run: () => stage.current?.zoomBy(0.67) },
+                { label: 'Fit the drawing', shortcut: '0', run: () => stage.current?.fit() },
+                { label: 'Real size', shortcut: '1', run: () => stage.current?.actualSize() },
+                null,
+                { label: 'Pixel grid', shortcut: 'Shift+G', checked: grid, run: () => setGrid(!grid) },
+                { label: 'Repeat around (tiling)', checked: tile, run: () => setTile(!tile) },
+                null,
+                { label: 'Keyboard shortcuts', shortcut: '?', run: () => setDialog('shortcuts') },
+            ],
+        },
+    ];
+
+    const onKey = (event: KeyboardEvent) => {
+        const target = event.target;
+        const typing = target instanceof HTMLInputElement && target.type !== 'range' && target.type !== 'checkbox';
+        const key = event.key.toLowerCase();
+        const command = event.ctrlKey || event.metaKey;
+
+        if (command && key === 's') {
+            event.preventDefault();
+            save();
+
+            return;
+        }
+        if (typing || dialog !== null) return;
+
+        if (command) {
+            const actions: Record<string, () => void> = {
+                z: event.shiftKey ? editor.redo : editor.undo,
+                y: editor.redo,
+                a: editor.selectAll,
+                d: editor.deselect,
+                i: event.shiftKey ? editor.invertSelection : () => {},
+                c: editor.copy,
+                x: editor.cut,
+                v: editor.paste,
+            };
+            const action = actions[key];
+            if (!action || (readOnly && key !== 'c')) return;
+
+            event.preventDefault();
+            action();
+
+            return;
+        }
+
+        const arrows: Record<string, Point> = {
+            arrowleft: [-1, 0],
+            arrowright: [1, 0],
+            arrowup: [0, -1],
+            arrowdown: [0, 1],
+        };
+        const tool = TOOLS.find((candidate) => candidate.key === key);
+
+        if (key === '?') setDialog('shortcuts');
+        else if (key === '+' || key === '=') stage.current?.zoomBy(1.5);
+        else if (key === '-') stage.current?.zoomBy(0.67);
+        else if (key === '0') stage.current?.fit();
+        else if (key === '1') stage.current?.actualSize();
+        else if (key === 'g' && event.shiftKey) setGrid(!grid);
+        else if (key === 'x') editor.swapColours();
+        else if (key === '[') editor.setOption('size', clamp(editor.options.size - 1, 1, MAX_BRUSH));
+        else if (key === ']') editor.setOption('size', clamp(editor.options.size + 1, 1, MAX_BRUSH));
+        else if (key === 'enter') editor.settle();
+        else if (key === 'escape') {
+            if (editor.floating) editor.cancelFloating();
+            else editor.deselect();
+        } else if (readOnly) {
+            if (tool && (tool.id === 'hand' || tool.id === 'zoom' || tool.id === 'picker')) editor.setTool(tool.id);
+        } else if ((key === 'delete' || key === 'backspace') && editor.mask) editor.clear();
+        else if (arrows[key] && (editor.tool === 'move' || editor.mask)) {
+            event.preventDefault();
+            editor.nudge(arrows[key][0] * (event.shiftKey ? 8 : 1), arrows[key][1] * (event.shiftKey ? 8 : 1));
+        } else if (tool) editor.setTool(tool.id);
+    };
+
+    // The listeners below are attached once and always call the latest handler.
+    const latest = useRef({ onKey, dirty: editor.isDirty });
+    latest.current = { onKey, dirty: editor.isDirty };
+
+    useEffect(() => {
+        const handleKey = (event: KeyboardEvent) => latest.current.onKey(event);
+        const warn = (event: BeforeUnloadEvent) => {
+            if (latest.current.dirty) event.preventDefault();
+        };
+        const stopLeaving = router.on('before', (event) => {
+            const leaving = event.detail.visit.method === 'get' && latest.current.dirty;
+            if (leaving && !window.confirm('This drawing has changes that are not saved. Leave anyway?'))
+                event.preventDefault();
+        });
+
+        window.addEventListener('keydown', handleKey);
+        window.addEventListener('beforeunload', warn);
+
+        return () => {
+            window.removeEventListener('keydown', handleKey);
+            window.removeEventListener('beforeunload', warn);
+            stopLeaving();
+        };
+    }, []);
+
+    return (
+        <div className="flex h-screen animate-fade flex-col gap-2.5 p-2.5">
+            <Head title={`${sprite.name} · ${pack.name}`} />
+            <Toasts />
+
+            <header className="glass relative z-30 flex h-14 shrink-0 items-center gap-3 rounded-[18px]! px-3">
+                <Link
+                    href={`/packs/${pack.id}`}
+                    title={`Back to ${pack.name}`}
+                    className="control size-9 shrink-0 rounded-[12px]!"
+                >
+                    <Icon name="back" size={17} />
+                </Link>
+                <div className="min-w-0 leading-tight">
+                    <div className="truncate text-sm font-semibold">{sprite.name}</div>
+                    <div className="truncate text-[11px] text-ink-soft">
+                        {pack.name} · {categoryLabel(sprite.category)}
+                    </div>
+                </div>
+                <Chip>
+                    {sprite.width}×{sprite.height}
+                </Chip>
+
+                <span className="mx-1 hidden h-6 w-px bg-ink/15 md:block" />
+                <div className="hidden md:block">
+                    <MenuBar menus={menus} />
+                </div>
+
+                <div className="ml-auto flex items-center gap-2">
+                    {siblings.length > 1 && (
+                        <div className="hidden items-center gap-1 lg:flex">
+                            {previous ? (
+                                <Link
+                                    href={`/packs/${pack.id}/sprites/${previous.id}`}
+                                    title={`Previous: ${previous.name}`}
+                                    className="control control-flat size-8 rounded-[10px]!"
+                                >
+                                    <Icon name="back" size={15} />
+                                </Link>
+                            ) : (
+                                <span className="size-8" />
+                            )}
+                            <span className="font-mono text-[11px] text-ink-soft">
+                                {position + 1}/{siblings.length}
+                            </span>
+                            {next ? (
+                                <Link
+                                    href={`/packs/${pack.id}/sprites/${next.id}`}
+                                    title={`Next: ${next.name}`}
+                                    className="control control-flat size-8 rounded-[10px]!"
+                                >
+                                    <Icon name="forward" size={15} />
+                                </Link>
+                            ) : (
+                                <span className="size-8" />
+                            )}
+                        </div>
+                    )}
+                    {!readOnly && (
+                        <>
+                            <IconButton
+                                icon="undo"
+                                label="Undo (Ctrl+Z)"
+                                disabled={!editor.history.canUndo && !editor.floating}
+                                onClick={editor.undo}
+                            />
+                            <IconButton
+                                icon="redo"
+                                label="Redo (Ctrl+Shift+Z)"
+                                disabled={!editor.history.canRedo}
+                                onClick={editor.redo}
+                            />
+                            <IconButton icon="image" label="Import a picture" onClick={() => setDialog('import')} />
+                        </>
+                    )}
+                    <IconButton icon="keyboard" label="Keyboard shortcuts (?)" onClick={() => setDialog('shortcuts')} />
+                    <ThemeToggle />
+                    {readOnly ? (
+                        <Chip>Read only</Chip>
+                    ) : (
+                        <Button
+                            variant="accent"
+                            icon={editor.isDirty ? 'save' : 'check'}
+                            disabled={!editor.isDirty || saving}
+                            onClick={save}
+                        >
+                            {saving ? 'Saving…' : editor.isDirty ? 'Save' : 'Saved'}
+                        </Button>
+                    )}
+                </div>
+            </header>
+
+            {!readOnly && <OptionsBar editor={editor} />}
+
+            <div className="flex min-h-0 flex-1 gap-2.5">
+                <Toolbar editor={editor} readOnly={readOnly} />
+
+                <div className="groove relative min-w-0 flex-1 overflow-hidden rounded-[20px]!">
+                    <Stage
+                        ref={stage}
+                        editor={editor}
+                        view={{ grid, tile, reference }}
+                        reference={original}
+                        readOnly={readOnly}
+                        onHover={setHover}
+                        onZoom={setZoom}
+                    />
+
+                    {problem && (
+                        <div className="glass absolute top-3 left-1/2 flex max-w-[90%] -translate-x-1/2 animate-toast items-center gap-2 rounded-full! px-4 py-2 text-sm text-bad">
+                            <Icon name="alert" size={16} />
+                            {problem}
+                        </div>
+                    )}
+
+                    <div className="glass pointer-events-none absolute bottom-3 left-3 flex items-center gap-3 rounded-full! px-3.5 py-1.5 font-mono text-[11px] text-ink-soft">
+                        <span className="w-14">{hover ? `${hover[0]}, ${hover[1]}` : '–, –'}</span>
+                        {selectionBounds && (
+                            <span className="text-accent">
+                                {selectionBounds.width}×{selectionBounds.height} selected
+                            </span>
+                        )}
+                        <span className={colourCount > MAX_COLOURS ? 'text-bad' : ''}>{colourCount} colours</span>
+                    </div>
+
+                    <div className="glass absolute right-3 bottom-3 flex items-center gap-1 rounded-full! p-1">
+                        <button
+                            type="button"
+                            title="Zoom out (−)"
+                            className="control control-flat size-7 rounded-full!"
+                            onClick={() => stage.current?.zoomBy(0.67)}
+                        >
+                            <Icon name="zoomOut" size={14} />
+                        </button>
+                        <button
+                            type="button"
+                            title="Fit the drawing (0)"
+                            className="w-14 text-center font-mono text-[11px] text-ink-soft hover:text-ink"
+                            onClick={() => stage.current?.fit()}
+                        >
+                            {Math.round(zoom * 100)}%
+                        </button>
+                        <button
+                            type="button"
+                            title="Zoom in (+)"
+                            className="control control-flat size-7 rounded-full!"
+                            onClick={() => stage.current?.zoomBy(1.5)}
+                        >
+                            <Icon name="zoomIn" size={14} />
+                        </button>
+                    </div>
+                </div>
+
+                <aside className="hidden w-72 shrink-0 space-y-2.5 overflow-y-auto pb-1 scroll-soft lg:block">
+                    {!readOnly && <ColourPanel editor={editor} />}
+                    {!readOnly && <SwatchesPanel editor={editor} />}
+                    <PreviewPanel art={editor.art} original={original} />
+                    <ViewPanel
+                        grid={grid}
+                        tile={tile}
+                        reference={reference}
+                        hasReference={original !== null}
+                        onGrid={setGrid}
+                        onTile={setTile}
+                        onReference={setReference}
+                    />
+                    {!readOnly && <HistoryPanel editor={editor} />}
+                </aside>
+            </div>
+
+            {dialog === 'shortcuts' && <ShortcutsDialog onClose={() => setDialog(null)} />}
+            {dialog === 'import' && (
+                <ImportDialog
+                    width={sprite.width}
+                    height={sprite.height}
+                    onClose={() => setDialog(null)}
+                    onApply={(art) => {
+                        editor.apply('Import picture', () => art);
+                        setDialog(null);
+                    }}
+                />
+            )}
+        </div>
+    );
+}

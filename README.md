@@ -1,0 +1,84 @@
+# LUMA Studio
+
+A small web portal for drawing the pixel art of the LUMA launcher: redesign the sprites the launcher ships
+with, add new items, and send the result to the owner for review.
+
+Built with [Laravel for Rust](https://laravel.com/rust/docs), Inertia, React, TypeScript and Tailwind, on SQLite.
+
+## Running it
+
+Everything runs in Docker; nothing is installed on the host.
+
+```sh
+docker compose up
+```
+
+The first start compiles the app, which takes a few minutes. Then open <http://localhost:8000>.
+
+Run the checks inside the container:
+
+```sh
+docker compose exec app cargo test
+docker compose exec app npm run test
+docker compose exec app npm run check
+docker compose exec app cargo clippy --all-targets
+```
+
+## Signing in
+
+People sign in with Google through Firebase Authentication. Create a Firebase project, enable Google as a
+sign-in provider, register a web app, and copy its settings into `.env` (see the `FIREBASE_*` and
+`VITE_FIREBASE_*` entries of `.env.example`). The server verifies every ID token against Google's public keys.
+
+For local development without Firebase, set `STUDIO_DEV_LOGIN=true`: the login page then accepts any email
+address. It only works while `APP_ENV=local`.
+
+## Who can do what
+
+| Role | How you get it | Can |
+| --- | --- | --- |
+| Owner | Your email is in `STUDIO_ADMIN_EMAILS` | Invite creators, review packs, export anything |
+| Creator | The owner invited your email | Draw, export, send packs for review |
+| Guest | You signed in without an invitation | Draw in a single pack |
+
+Set `STUDIO_OPEN_SIGNUP=true` to treat everyone who signs in as a creator.
+
+## How drawings are stored
+
+A sprite is data, not an image file: a list of colours and one colour index per cell (`src/support/artwork.rs`).
+The largest sprite, 128 by 128 pixels, takes about 32 KB. Pictures uploaded in the editor are scaled and reduced
+to the sprite's size in the browser and never reach the server.
+
+## The launcher's catalog
+
+`resources/catalog/luma.json` lists every sprite of the launcher with its size, and is shared by the server and
+the editor. Regenerate it from a raw export of the launcher's sprites:
+
+```sh
+node scripts/build-catalog.mjs <raw-export.json>
+```
+
+## The editor
+
+Drawing happens in a desktop-style editor: a toolbar (move, marquee, magic wand, pencil, eraser, lighten/darken,
+fill, eyedropper, line, rectangle, ellipse, hand, zoom), an options bar for the tool in use, menus, and panels for
+colour, swatches, preview, canvas and history. It has selections that can be moved, copied and pasted, mirrored
+drawing, pixel-perfect strokes, undo history, and a picture importer that frames a picture and reduces its
+colours in the browser. Press `?` in the editor for the shortcuts.
+
+## Design system
+
+The interface follows the launcher's design system: soft surfaces moulded by two shadows, glass panes with a lit
+rim, and the same colour tokens and motion curves, in light and dark. The tokens and component classes live in
+`resources/css/app.css`; the React building blocks in `resources/js/components/ui.tsx`.
+
+## Layout
+
+- `src/support/` — domain rules with no framework in them: artwork, safe names, the catalog.
+- `src/actions/` — operations: signing in, checking, submitting, reviewing and exporting packs.
+- `src/services/` — the identity provider contract and its Firebase implementation.
+- `src/models/` — models, their policies and factories.
+- `src/http/handlers/` — one module per resource.
+- `resources/js/lib/` — drawing, colour and picture-import logic, free of React.
+- `resources/js/components/editor/` — the editor: tools, gestures, canvas and panels.
+- `tests/` — HTTP tests per resource.

@@ -1,0 +1,32 @@
+# Development environment: Rust, Node and the Laravel CLI live in the container, nothing is installed on the host.
+services:
+    app:
+        build:
+            context: docker
+            dockerfile: dev.Dockerfile
+        image: luma-studio-dev
+        working_dir: /app
+        command: sh docker/dev.sh
+        ports:
+            - '8000:8000'
+            - '5173:5173'
+        environment:
+            SERVER_HOST: 0.0.0.0
+            VITE_DEV_HOST: 0.0.0.0
+            # The project folder is a Windows bind mount, where file change events do not reach the container.
+            CHOKIDAR_USEPOLLING: 'true'
+            DATABASE_URL: sqlite:///var/lib/luma-studio/database.sqlite?mode=rwc
+        volumes:
+            - .:/app
+            - node_modules:/app/node_modules
+            - cargo:/usr/local/cargo/registry
+            - target:/var/cache/luma-studio
+            - data:/var/lib/luma-studio
+
+volumes:
+    node_modules:
+    cargo:
+        name: luma-studio-cargo
+    target:
+        name: luma-studio-target
+    data:

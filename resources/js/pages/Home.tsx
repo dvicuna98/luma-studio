@@ -1,0 +1,133 @@
+import { Link, usePage } from '@inertiajs/react';
+import { useState } from 'react';
+import Icon, { type IconName } from '@/components/Icon';
+import Layout from '@/components/Layout';
+import NewPackDialog from '@/components/NewPackDialog';
+import PackCard from '@/components/PackCard';
+import { Banner, Button, ButtonLink, EmptyState, PageHeader, Stat } from '@/components/ui';
+import { slots } from '@/lib/catalog';
+import type { PackSummary, SharedProps } from '@/types';
+
+interface Props {
+    packs: PackSummary[];
+    stats: { packs: number; sprites: number; in_review: number; approved: number; changes_requested: number };
+    limit: number;
+}
+
+function Shortcut({ href, icon, title, children }: { href: string; icon: IconName; title: string; children: string }) {
+    return (
+        <Link href={href} className="group soft lift flex items-start gap-4 p-5">
+            <span className="groove flex size-11 shrink-0 items-center justify-center rounded-full text-accent transition-transform duration-300 group-hover:rotate-6">
+                <Icon name={icon} size={20} />
+            </span>
+            <span className="min-w-0">
+                <span className="flex items-center gap-1 text-sm font-medium">
+                    {title}
+                    <Icon
+                        name="forward"
+                        size={14}
+                        className="opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100"
+                    />
+                </span>
+                <span className="mt-0.5 block text-xs text-ink-soft">{children}</span>
+            </span>
+        </Link>
+    );
+}
+
+export default function Home({ packs, stats, limit }: Props) {
+    const user = usePage<SharedProps>().props.auth.user;
+    const [creating, setCreating] = useState(false);
+    const sentBack = packs.filter((pack) => pack.status === 'rejected');
+    const full = stats.packs >= limit;
+
+    return (
+        <Layout title="Home">
+            <PageHeader
+                eyebrow="Studio"
+                title={
+                    <>
+                        Hello, <span className="text-accent">{user?.name.split(' ')[0]}</span>
+                    </>
+                }
+                subtitle={`The launcher has ${slots.length} sprites waiting for your take on them.`}
+                actions={
+                    <Button variant="accent" icon="plus" disabled={full} onClick={() => setCreating(true)}>
+                        New pack
+                    </Button>
+                }
+            />
+
+            <div className="space-y-4">
+                {user?.role === 'guest' && (
+                    <Banner tone="info" title="You are trying the studio as a guest">
+                        You can draw in one pack. Exporting and sending packs for review open up once the owner invites
+                        your address.
+                    </Banner>
+                )}
+                {sentBack.map((pack) => (
+                    <Banner key={pack.id} tone="warn" title={`"${pack.name}" came back with changes requested`}>
+                        {pack.review_note}{' '}
+                        <Link href={`/packs/${pack.id}`} className="font-medium text-accent hover:underline">
+                            Open it
+                        </Link>
+                    </Banner>
+                ))}
+            </div>
+
+            <section className="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Stat label={`of ${limit} packs`} value={stats.packs} icon="packs" tone="accent" />
+                <Stat label="sprites drawn" value={stats.sprites} icon="edit" />
+                <Stat label="in review" value={stats.in_review} icon="inbox" tone="warn" />
+                <Stat label="approved" value={stats.approved} icon="check" tone="good" />
+            </section>
+
+            <section className="mt-12">
+                <div className="mb-4 flex items-end justify-between">
+                    <h2 className="text-xl font-light">Pick up where you left off</h2>
+                    {packs.length > 0 && (
+                        <ButtonLink href="/packs" variant="flat" size="sm">
+                            All packs
+                        </ButtonLink>
+                    )}
+                </div>
+                {packs.length === 0 ? (
+                    <EmptyState
+                        icon="packs"
+                        title="No packs yet"
+                        action={
+                            <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
+                                Create your first pack
+                            </Button>
+                        }
+                    >
+                        A pack holds your redesigns and new items. Start one and choose a sprite to draw.
+                    </EmptyState>
+                ) : (
+                    <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {packs.map((pack) => (
+                            <PackCard key={pack.id} pack={pack} />
+                        ))}
+                    </div>
+                )}
+            </section>
+
+            <section className="mt-12">
+                <h2 className="mb-4 text-xl font-light">Around the studio</h2>
+                <div className="stagger grid gap-4 md:grid-cols-3">
+                    <Shortcut href="/catalog" icon="catalog" title="Browse the catalog">
+                        Every sprite of the launcher with the size it must keep.
+                    </Shortcut>
+                    <Shortcut href="/guide" icon="guide" title="Read the guide">
+                        Sizes, colours, sets that go together and the editor's shortcuts.
+                    </Shortcut>
+                    <Shortcut href="/packs" icon="send" title="Send for review">
+                        Finished packs go to the owner, who approves them for the launcher.
+                    </Shortcut>
+                </div>
+            </section>
+
+            {creating && <NewPackDialog onClose={() => setCreating(false)} />}
+        </Layout>
+    );
+}

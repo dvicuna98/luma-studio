@@ -1,0 +1,187 @@
+use laravel::inertia::{self, Page, props};
+use laravel::model::{create, update};
+use laravel::prelude::*;
+use laravel::time::Timestamp;
+use laravel::validation::invalid;
+use serde::Serialize;
+use serde_json::json;
+
+use crate::actions;
+use crate::models::{Pack, PackPolicy, PackStatus, Sprite, User};
+use crate::support::item_name;
+
+const NAME_RULES: &str =
+    "Use 2 to 32 letters, numbers, spaces, hyphens or underscores, starting with a letter or number.";
+
+#[laravel::input]
+#[validate(authenticated)]
+pub struct PackDetails {
+    #[validate(required, max_length(32))]
+    pub name: String,
+    #[validate(max_length(200), not_regex(r"[<>]"))]
+    pub description: Option<String>,
+}
+
+/// A pack as lists show it, without its drawings.
+#[derive(Serialize)]
+pub struct PackSummary {
+    pub id: u64,
+    pub name: String,
+    pub description: Option<String>,
+    pub status: PackStatus,
+    pub review_note: Option<String>,
+    pub sprites: u64,
+    pub author: Option<String>,
+    pub updated_at: Timestamp,
+    pub submitted_at: Option<Timestamp>,
+    /// A few of the pack's drawings, to recognise it by.
+    pub covers: Vec<Cover>,
+}
+
+/// A drawing shown as a picture of its pack.
+#[derive(Serialize)]
+pub struct Cover {
+    pub width: u32,
+    pub height: u32,
+    pub palette: String,
+    pub pixels: String,
+}
+
+impl PackSummary {
+    const COVERS: u64 = 4;
+
+    pub fn of(pack: &Pack, sprites: u64, author: Option<&User>) -> Self {
+        Self {
+            id: pack.id,
+            name: pack.name.clone(),
+            description: pack.description.clone(),
+            status: pack.status,
+            review_note: pack.review_note.clone(),
+            sprites,
+            author: author.map(|author| author.name.clone()),
+            updated_at: pack.updated_at,
+            submitted_at: pack.submitted_at,
+            covers: Vec::new(),
+        }
+    }
+
+    /// The user's packs, newest first, each with its covers.
+    pub async fn all_of(user: &User) -> laravel::Result<Vec<Self>> {
+        let packs = user
+            .packs()
+            .with_count(Pack::sprites)
+            .order_by(Pack::updated_at.desc())
+            .order_by(Pack::id.desc())
+            .get()
+            .await?;
+        let mut summaries = Vec::with_capacity(packs.len());
+
+        // One small query per pack keeps whole packs of drawings out of memory; accounts hold few packs...
+        for pack in &packs {
+            let sprites = pack
+                .sprites()
+                .order_by(Sprite::id.asc())
+                .limit(Self::COVERS)
+                .get()
+                .await?;
+            let mut summary = Self::of(pack, pack.sprites.count(), None);
+            summary.covers = sprites.into_iter().map(Cover::of).collect();
+            summaries.push(summary);
+        }
+
+        Ok(summaries)
+    }
+}
+
+impl Cover {
+    fn of(sprite: Sprite) -> Self {
+        Self {
+            width: sprite.width,
+            height: sprite.height,
+            palette: sprite.palette,
+            pixels: sprite.pixels,
+        }
+    }
+}
+
+pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+    let packs = PackSummary::all_of(&user).await?;
+
+    Ok(inertia::render(
+        "Packs/Index",
+        props! { packs, limit => user.pack_limit() },
+    ))
+}
+
+pub async fn store(
+    Authenticated(user): Authenticated<User>,
+    Valid(details): Valid<PackDetails>,
+) -> laravel::Result<Redirect> {
+    ensure_safe_name(&details.name)?;
+
+    if user.packs().count().await? >= user.pack_limit() {
+        invalid!(name => "You have reached the number of packs your account can hold.");
+    }
+
+    let pack = create!(Pack {
+        user: &user,
+        name: details.name,
+        description: details.description
+    })
+    .await?;
+
+    Ok(redirect!(show, &pack))
+}
+
+pub async fn show(Authenticated(user): Authenticated<User>, pack: Pack) -> laravel::Result<Page> {
+    user.authorize(PackPolicy::view, &pack).await?;
+
+    let sprites = pack.sprites().order_by(Sprite::name.asc()).get().await?;
+    let problems = actions::packs::problems(&sprites);
+    let can = json!({
+        "update": user.can(PackPolicy::update, &pack).await?,
+        "delete": user.can(PackPolicy::delete, &pack).await?,
+        "export": user.can(PackPolicy::export, &pack).await?,
+        "submit": user.can(PackPolicy::submit, &pack).await?,
+        "withdraw": user.can(PackPolicy::withdraw, &pack).await?,
+    });
+    let summary = PackSummary::of(&pack, sprites.len() as u64, None);
+
+    Ok(inertia::render(
+        "Packs/Show",
+        props! { pack => summary, sprites, problems, can },
+    ))
+}
+
+pub async fn update(
+    Authenticated(user): Authenticated<User>,
+    mut pack: Pack,
+    Valid(details): Valid<PackDetails>,
+) -> laravel::Result<Redirect> {
+    user.authorize(PackPolicy::update, &pack).await?;
+    ensure_safe_name(&details.name)?;
+
+    update!(pack {
+        name: details.name,
+        description: details.description
+    })
+    .await?;
+
+    Ok(redirect!(show, &pack))
+}
+
+pub async fn destroy(Authenticated(user): Authenticated<User>, pack: Pack) -> laravel::Result<Redirect> {
+    user.authorize(PackPolicy::delete, &pack).await?;
+
+    pack.delete().await?;
+
+    Ok(redirect!(index))
+}
+
+fn ensure_safe_name(name: &str) -> laravel::Result<()> {
+    if !item_name::is_safe(name) {
+        invalid!(name => NAME_RULES);
+    }
+
+    Ok(())
+}
