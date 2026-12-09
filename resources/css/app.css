@@ -510,6 +510,226 @@
     animation-delay: 280ms;
 }
 
+/*
+ * The landing page: a sky that follows the theme, the launcher's wave at the foot of the hero, and the
+ * liquid panel the rest of the page sits on.
+ */
+:root {
+    --sky-top: #b4cfec;
+    --sky-middle: #d5e1f4;
+    --wave-far: color-mix(in srgb, var(--luma-ice) 62%, var(--luma-backdrop-upper));
+    --wave-mid: color-mix(in srgb, var(--luma-accent-soft) 58%, var(--luma-backdrop-upper));
+    --wave-near: var(--luma-backdrop-upper);
+}
+
+[data-theme='dark'] {
+    --sky-top: #0f1120;
+    --sky-middle: #1b1f33;
+}
+
+html:has(.landing) {
+    scroll-behavior: smooth;
+}
+
+@keyframes wave-slide {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes cloud-pass {
+    from {
+        transform: translate3d(-30vw, 0, 0);
+    }
+    to {
+        transform: translate3d(110vw, 0, 0);
+    }
+}
+
+@keyframes twinkle {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes island-bob {
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes shadow-breathe {
+    50% {
+        transform: scaleX(0.86);
+        opacity: 0.6;
+    }
+}
+
+@keyframes ribbon-drift {
+    50% {
+        transform: translate3d(0, 2.5%, 0);
+    }
+}
+
+@layer components {
+    .sky {
+        background: linear-gradient(180deg, var(--sky-top), var(--sky-middle));
+        transition: background var(--time-long) var(--ease-standard);
+    }
+
+    .sky-day,
+    .sky-night {
+        transition: opacity 600ms var(--ease-standard);
+    }
+
+    .sky-night,
+    [data-theme='dark'] .sky-day {
+        opacity: 0;
+    }
+
+    [data-theme='dark'] .sky-night {
+        opacity: 1;
+    }
+
+    .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #f6fafd;
+        animation: twinkle 4s steps(2, jump-none) infinite;
+    }
+
+    .cloud {
+        position: absolute;
+        left: 0;
+        opacity: 0.92;
+        animation: cloud-pass 120s linear infinite;
+    }
+
+    [data-theme='dark'] .cloud {
+        opacity: 0.16;
+    }
+
+    /* The hero's island is as large as the screen allows while the waves below it stay in view. */
+    .hero-island {
+        --px: 1.5;
+    }
+
+    @media (min-width: 640px) {
+        .hero-island {
+            --px: 2;
+        }
+    }
+
+    @media (min-width: 1024px) and (min-height: 740px) {
+        .hero-island {
+            --px: 2.5;
+        }
+    }
+
+    @media (min-width: 1440px) and (min-height: 900px) {
+        .hero-island {
+            --px: 3;
+        }
+    }
+
+    .island-float {
+        animation: island-bob 7s ease-in-out infinite;
+    }
+
+    .island-shadow {
+        width: 56%;
+        height: 22px;
+        margin: -6px auto 0;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgb(48 54 72 / 0.28), transparent);
+        animation: shadow-breathe 7s ease-in-out infinite;
+    }
+
+    .wave-layer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        display: block;
+        max-width: none;
+        animation: wave-slide 30s linear infinite;
+        will-change: transform;
+    }
+
+    .wave-crest {
+        fill: none;
+        stroke: var(--luma-rim);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .ribbon {
+        animation: ribbon-drift 22s ease-in-out infinite;
+    }
+
+    [data-theme='dark'] .ribbons {
+        opacity: 0.22;
+    }
+
+    /* The launcher's big panel, here as the ground the page stands on below the hero. */
+    .liquid {
+        overflow: hidden;
+        background:
+            radial-gradient(60rem 40rem at 12% 4%, var(--luma-pool-top), transparent 70%),
+            radial-gradient(50rem 46rem at 100% 40%, var(--luma-pool-side), transparent 70%),
+            radial-gradient(56rem 42rem at 0% 96%, var(--luma-pool-foot), transparent 70%),
+            linear-gradient(
+                180deg,
+                var(--luma-backdrop-upper),
+                var(--luma-backdrop-middle) 45%,
+                var(--luma-backdrop-lower)
+            );
+    }
+
+    .phone-panel {
+        border-radius: 30px 30px 0 0;
+        border-top: 1.5px solid var(--luma-rim);
+        background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--luma-backdrop-upper) 62%, transparent),
+            var(--luma-backdrop-upper) 16%,
+            var(--luma-backdrop-lower)
+        );
+        backdrop-filter: blur(10px);
+    }
+
+    .parade {
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .parade-row {
+        display: flex;
+        gap: 1rem;
+        width: max-content;
+        padding: 0.75rem 1rem 0.75rem 0;
+        animation: wave-slide 90s linear infinite;
+    }
+
+    .parade-back {
+        animation-direction: reverse;
+        animation-duration: 110s;
+    }
+
+    .reveals [data-reveal] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+            opacity 700ms var(--ease-standard),
+            transform 700ms var(--ease-emphasized);
+    }
+
+    .reveals [data-reveal].is-shown {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

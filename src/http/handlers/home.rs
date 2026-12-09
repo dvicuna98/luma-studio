@@ -1,5 +1,5 @@
+use laravel::auth::Auth;
 use laravel::inertia::{self, Page, props};
-use laravel::prelude::*;
 use serde_json::json;
 
 use crate::http::handlers::packs::PackSummary;
@@ -7,8 +7,13 @@ use crate::models::{PackStatus, User};
 
 const RECENT: usize = 6;
 
+/// The front door: the landing page for visitors, and their own work for people who are signed in.
 #[laravel::auth::page(home)]
-pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+pub async fn show(auth: Auth<User>) -> laravel::Result<Page> {
+    let Some(user) = auth.user().await? else {
+        return Ok(about().await);
+    };
+
     let mut packs = PackSummary::all_of(&user).await?;
     let count = |status: PackStatus| packs.iter().filter(|pack| pack.status == status).count();
     let stats = json!({
@@ -24,4 +29,9 @@ pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<P
         "Home",
         props! { packs, stats, limit => user.pack_limit() },
     ))
+}
+
+/// What LUMA is, how artists join and where to leave feedback. Open to everyone.
+pub async fn about() -> Page {
+    inertia::render("Landing", props! {})
 }

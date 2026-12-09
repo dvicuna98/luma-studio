@@ -2,8 +2,10 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::admin::{invites, overview, reviews};
-use crate::http::handlers::{catalog, dev_sessions, home, pack_exports, pack_submissions, packs, sessions, sprites};
+use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews};
+use crate::http::handlers::{
+    catalog, dev_sessions, home, messages, pack_exports, pack_submissions, packs, sessions, sprites,
+};
 use crate::http::middleware::ensure_admin;
 
 pub fn routes(route: &mut Router) {
@@ -17,8 +19,16 @@ pub fn routes(route: &mut Router) {
             .middleware(Throttle::per_minute(10));
     });
 
+    route.get("/", home::show);
+    route.get("/about", home::about);
+    // Anyone may write, so the door is narrow: a few a minute from one address, and a ceiling for everyone
+    // together. The handler counts accepted messages on top of this.
+    route
+        .post("/messages", messages::store)
+        .middleware(Throttle::per_minute(8).bucket("messages"))
+        .middleware(Throttle::per_hour(400).bucket("messages-everyone").global());
+
     route.middleware(Authenticate).group(|route| {
-        route.get("/", home::show);
         route.get("/catalog", catalog::index);
         route.inertia("/guide", "Guide");
         route.post("/logout", sessions::destroy);
@@ -43,6 +53,10 @@ pub fn routes(route: &mut Router) {
             route.get("/invites", invites::index);
             route.post("/invites", invites::store);
             route.delete("/invites/{invite}", invites::destroy);
+
+            route.get("/messages", inbox::index);
+            route.put("/messages/{message}", inbox::update);
+            route.delete("/messages/{message}", inbox::destroy);
 
             route.get("/reviews", reviews::index);
             route.get("/reviews/{pack}", reviews::show);

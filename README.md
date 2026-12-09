@@ -66,6 +66,26 @@ colour, swatches, preview, canvas and history. It has selections that can be mov
 drawing, pixel-perfect strokes, undo history, and a picture importer that frames a picture and reduces its
 colours in the browser. Press `?` in the editor for the shortcuts.
 
+## The landing page and messages
+
+Visitors who are not signed in get the landing page at `/` (signed-in users find it at `/about`). It explains
+the launcher and the studio, and carries two forms that post to `/messages`: artists asking to join, and
+feedback (a suggestion, or a bug with the steps to reproduce it).
+
+Messages are stored in the studio's own database and read by the owner under **Messages**, where a bug can be
+copied as a ready-made issue for a private tracker and an artist can be invited in one click. Nothing is sent
+to an outside service.
+
+The form is open to the public, so it is guarded:
+
+- 8 posts a minute per address and 400 an hour overall on the route; 5 accepted messages an hour and 15 a day
+  per address.
+- Every field has a length limit; markup and control characters are refused; links must be `http(s)`.
+- A hidden field catches bots, which are thanked and not stored.
+- Text is stored as written and always shown escaped; links open with `noopener noreferrer nofollow`.
+
+Behind a reverse proxy, configure the trusted proxies so the limits see the visitor's address and not the proxy's.
+
 ## Guided tours
 
 A first visit offers a one-minute tour of the essentials, and each tour ends by offering the rest: the studio, a

@@ -78,7 +78,7 @@ async fn the_editor_lists_the_other_sprites_of_the_pack(app: Application) -> lar
 
 #[laravel::test]
 async fn signed_out_visitors_see_none_of_it(app: Application) {
-    for path in ["/", "/catalog", "/guide", "/admin"] {
+    for path in ["/packs", "/catalog", "/guide", "/admin"] {
         app.get(path).await.assert_redirect_to("/login");
     }
 }

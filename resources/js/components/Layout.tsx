@@ -24,6 +24,7 @@ const NAV: NavItem[] = [
 const ADMIN_NAV: NavItem[] = [
     { href: '/admin', label: 'Overview', icon: 'chart', matches: (path) => path === '/admin' },
     { href: '/admin/reviews', label: 'Reviews', icon: 'inbox', matches: (path) => path.startsWith('/admin/reviews') },
+    { href: '/admin/messages', label: 'Messages', icon: 'mail', matches: (path) => path.startsWith('/admin/messages') },
     { href: '/admin/invites', label: 'Creators', icon: 'people', matches: (path) => path.startsWith('/admin/invites') },
 ];
 
@@ -119,7 +120,8 @@ interface Props {
 
 export default function Layout({ title, children, wide = false }: Props) {
     const page = usePage<SharedProps>();
-    const { auth, name, review_queue: waiting } = page.props;
+    const { auth, name, review_queue: waiting, message_queue: unread } = page.props;
+    const badges: Record<string, number | null | undefined> = { '/admin/reviews': waiting, '/admin/messages': unread };
     const path = page.url.split('?')[0];
     const user = auth.user;
 
@@ -144,12 +146,7 @@ export default function Layout({ title, children, wide = false }: Props) {
                             <>
                                 <span className="mx-1.5 h-5 w-px shrink-0 bg-ink/15" />
                                 {ADMIN_NAV.map((item) => (
-                                    <NavLink
-                                        key={item.href}
-                                        item={item}
-                                        path={path}
-                                        badge={item.href === '/admin/reviews' ? waiting : null}
-                                    />
+                                    <NavLink key={item.href} item={item} path={path} badge={badges[item.href]} />
                                 ))}
                             </>
                         )}
@@ -177,6 +174,18 @@ export default function Layout({ title, children, wide = false }: Props) {
             <main className={`mx-auto animate-page px-4 pt-8 pb-20 sm:px-6 ${wide ? 'max-w-[1500px]' : 'max-w-6xl'}`}>
                 {children}
             </main>
+
+            <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 pb-8 text-xs text-ink-soft">
+                <Link href="/about" className="hover:text-ink">
+                    About LUMA
+                </Link>
+                <Link href="/about#artists" className="hover:text-ink">
+                    For artists
+                </Link>
+                <Link href="/about#feedback" className="hover:text-ink">
+                    Feedback and bugs
+                </Link>
+            </footer>
         </div>
     );
 }

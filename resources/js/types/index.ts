@@ -14,6 +14,8 @@ export interface SharedProps {
     auth: { user: AuthUser | null };
     /** Packs waiting for the owner's review; only owners receive it. */
     review_queue?: number | null;
+    /** Messages from the landing page still open; only owners receive it. */
+    message_queue?: number | null;
     [key: string]: unknown;
 }
 
