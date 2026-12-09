@@ -17,7 +17,10 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
     const current = toolOf(tool);
 
     return (
-        <div className="glass flex h-12 shrink-0 items-center gap-4 overflow-x-auto rounded-[16px]! px-4 scroll-soft">
+        <div
+            data-tour="editor-options"
+            className="glass flex h-12 shrink-0 items-center gap-4 overflow-x-auto rounded-[16px]! px-4 scroll-soft"
+        >
             <div className="flex shrink-0 items-center gap-2 text-sm font-medium text-accent">
                 <Icon name={current.icon} size={17} />
                 {current.label}

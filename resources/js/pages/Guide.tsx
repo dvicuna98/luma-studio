@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { SHORTCUTS } from '@/components/editor/ShortcutsDialog';
 import Icon, { type IconName } from '@/components/Icon';
+import { tours } from '@/hooks/useTours';
+import { TOURS } from '@/lib/tours';
 import Layout from '@/components/Layout';
-import { ButtonLink, Card, PageHeader } from '@/components/ui';
+import { Button, ButtonLink, Card, PageHeader } from '@/components/ui';
 import { MAX_COLOURS } from '@/lib/artwork';
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
@@ -70,6 +72,21 @@ export default function Guide() {
                     </div>
                 ))}
             </section>
+
+            <div className="soft mt-8 flex animate-rise flex-wrap items-center gap-4 p-5">
+                <span className="groove flex size-11 shrink-0 items-center justify-center rounded-full text-accent">
+                    <Icon name="help" size={20} />
+                </span>
+                <div className="min-w-0 flex-1">
+                    <h2 className="text-base font-medium">Rather be shown?</h2>
+                    <p className="mt-0.5 text-sm text-ink-soft">
+                        {TOURS.length} guided tours walk you through the studio and the editor, a minute each.
+                    </p>
+                </div>
+                <Button variant="accent" icon="sparkle" onClick={tours.openMenu}>
+                    Guided tours
+                </Button>
+            </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 <Card className="animate-rise space-y-6">

@@ -66,6 +66,13 @@ colour, swatches, preview, canvas and history. It has selections that can be mov
 drawing, pixel-perfect strokes, undo history, and a picture importer that frames a picture and reduces its
 colours in the browser. Press `?` in the editor for the shortcuts.
 
+## Guided tours
+
+A first visit offers a one-minute tour of the essentials, and each tour ends by offering the rest: the studio, a
+pack, and five tours of the editor. They are always under the help button, and what a person has taken is kept
+in their browser. Tours are plain data in `resources/js/lib/tours.ts`; a step points at an element by its
+`data-tour` name, and `resources/js/components/tour/TourHost.tsx` draws them.
+
 ## Design system
 
 The interface follows the launcher's design system: soft surfaces moulded by two shadows, glass panes with a lit

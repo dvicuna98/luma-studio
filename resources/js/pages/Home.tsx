@@ -52,7 +52,13 @@ export default function Home({ packs, stats, limit }: Props) {
                 }
                 subtitle={`The launcher has ${slots.length} sprites waiting for your take on them.`}
                 actions={
-                    <Button variant="accent" icon="plus" disabled={full} onClick={() => setCreating(true)}>
+                    <Button
+                        variant="accent"
+                        icon="plus"
+                        disabled={full}
+                        data-tour="new-pack"
+                        onClick={() => setCreating(true)}
+                    >
                         New pack
                     </Button>
                 }

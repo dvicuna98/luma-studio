@@ -248,7 +248,7 @@ export default function Show({ pack, sprites, problems, can }: Props) {
                 }
             />
 
-            <div className="mb-8 space-y-4">
+            <div className="mb-8 space-y-4" data-tour="pack-checks">
                 {pack.status === 'submitted' && (
                     <Banner tone="info" title="Waiting for review">
                         This pack cannot change until the owner reviews it or you take it back.
@@ -282,16 +282,18 @@ export default function Show({ pack, sprites, problems, can }: Props) {
 
             {can.update && (
                 <div className="mb-6">
-                    <Segmented<Tab>
-                        label="Section"
-                        value={tab}
-                        onChange={setTab}
-                        options={[
-                            { value: 'pack', label: 'In this pack', count: sprites.length },
-                            { value: 'launcher', label: 'Launcher sprites', count: slots.length },
-                            { value: 'new', label: 'New item' },
-                        ]}
-                    />
+                    <div className="inline-block max-w-full" data-tour="pack-sections">
+                        <Segmented<Tab>
+                            label="Section"
+                            value={tab}
+                            onChange={setTab}
+                            options={[
+                                { value: 'pack', label: 'In this pack', count: sprites.length },
+                                { value: 'launcher', label: 'Launcher sprites', count: slots.length },
+                                { value: 'new', label: 'New item' },
+                            ]}
+                        />
+                    </div>
                 </div>
             )}
 

@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import type { Role, SharedProps } from '@/types';
 import Icon, { type IconName } from './Icon';
+import TourHost, { TourButton } from './tour/TourHost';
 import { IconButton } from './ui';
 
 interface NavItem {
@@ -47,6 +48,7 @@ export function ThemeToggle() {
         <IconButton
             icon={theme === 'dark' ? 'sun' : 'moon'}
             label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            data-tour="theme"
             onClick={toggle}
         />
     );
@@ -59,6 +61,7 @@ function NavLink({ item, path, badge }: { item: NavItem; path: string; badge?: n
         <Link
             href={item.href}
             aria-current={active ? 'page' : undefined}
+            data-tour={`nav-${item.label.toLowerCase()}`}
             className={`relative flex shrink-0 items-center gap-2 rounded-[12px] px-3 py-2 text-sm font-medium transition-all duration-200 ${
                 active ? 'groove text-accent' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'
             }`}
@@ -152,6 +155,7 @@ export default function Layout({ title, children, wide = false }: Props) {
                         )}
                     </div>
 
+                    {user && <TourButton />}
                     <ThemeToggle />
                     {user && (
                         <>
@@ -168,6 +172,7 @@ export default function Layout({ title, children, wide = false }: Props) {
             </header>
 
             <Toasts />
+            {user && <TourHost />}
 
             <main className={`mx-auto animate-page px-4 pt-8 pb-20 sm:px-6 ${wide ? 'max-w-[1500px]' : 'max-w-6xl'}`}>
                 {children}

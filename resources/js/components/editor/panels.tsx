@@ -13,16 +13,19 @@ export function Panel({
     icon,
     children,
     startOpen = true,
+    tour,
 }: {
     title: string;
     icon: IconName;
     children: ReactNode;
     startOpen?: boolean;
+    /** The name guided tours know this panel by. */
+    tour?: string;
 }) {
     const [open, setOpen] = useState(startOpen);
 
     return (
-        <section className="glass rounded-[18px]!">
+        <section className="glass rounded-[18px]!" data-tour={tour}>
             <button
                 type="button"
                 aria-expanded={open}
@@ -103,7 +106,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
     };
 
     return (
-        <Panel title="Colour" icon="picker">
+        <Panel title="Colour" icon="picker" tour="editor-colour">
             <div
                 ref={square}
                 className="relative h-32 cursor-crosshair touch-none rounded-[12px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.15)]"
@@ -187,7 +190,7 @@ export function SwatchesPanel({ editor }: { editor: Editor }) {
         secondary ? editor.setSecondary(colour) : editor.setPrimary(colour);
 
     return (
-        <Panel title="Swatches" icon="grid">
+        <Panel title="Swatches" icon="grid" tour="editor-swatches">
             <Segmented
                 label="Swatch set"
                 size="sm"
@@ -239,7 +242,7 @@ export function PreviewPanel({ art, original }: { art: Artwork; original: Artwor
     const colour = BACKDROPS.find((option) => option.value === backdrop)?.style;
 
     return (
-        <Panel title="Preview" icon="eye">
+        <Panel title="Preview" icon="eye" tour="editor-preview">
             <div
                 className={`flex items-end justify-center gap-4 rounded-[12px] p-4 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] ${colour ? '' : 'checkerboard'}`}
                 style={{ background: colour }}
@@ -280,7 +283,7 @@ export function HistoryPanel({ editor }: { editor: Editor }) {
     }, [index, entries.length]);
 
     return (
-        <Panel title="History" icon="history" startOpen={false}>
+        <Panel title="History" icon="history" tour="editor-history" startOpen={false}>
             <ol ref={list} className="max-h-48 space-y-0.5 overflow-y-auto scroll-soft">
                 {entries.map((entry, position) => (
                     <li key={position}>
@@ -325,7 +328,7 @@ export function ViewPanel({
     onReference: (value: number) => void;
 }) {
     return (
-        <Panel title="Canvas" icon="layers" startOpen={false}>
+        <Panel title="Canvas" icon="layers" startOpen={false} tour="editor-view">
             <div className="space-y-3">
                 <label className="flex items-center justify-between text-xs font-medium text-ink-soft">
                     Pixel grid

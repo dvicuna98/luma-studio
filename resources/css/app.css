@@ -267,6 +267,28 @@
         backdrop-filter: blur(28px) saturate(1.6);
     }
 
+    /* The lit frame a guided tour puts around what it is talking about; everything else dims. */
+    .tour-halo {
+        position: absolute;
+        border-radius: 16px;
+        box-shadow:
+            0 0 0 2px var(--luma-accent),
+            0 0 0 6px color-mix(in srgb, var(--luma-accent) 28%, transparent),
+            0 0 0 200vmax rgb(16 18 30 / 0.5);
+        transition:
+            left var(--time-long) var(--ease-emphasized),
+            top var(--time-long) var(--ease-emphasized),
+            width var(--time-long) var(--ease-emphasized),
+            height var(--time-long) var(--ease-emphasized);
+    }
+
+    .tour-card {
+        animation: pop-in var(--time-medium) var(--ease-emphasized) backwards;
+        transition:
+            left var(--time-long) var(--ease-emphasized),
+            top var(--time-long) var(--ease-emphasized);
+    }
+
     .control {
         display: inline-flex;
         align-items: center;

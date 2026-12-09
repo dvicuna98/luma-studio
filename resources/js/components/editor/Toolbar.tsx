@@ -10,7 +10,10 @@ export default function Toolbar({ editor, readOnly }: { editor: Editor; readOnly
         : TOOLS;
 
     return (
-        <aside className="glass flex w-[58px] shrink-0 flex-col items-center gap-1.5 overflow-y-auto rounded-[20px]! p-2 scroll-soft">
+        <aside
+            data-tour="editor-tools"
+            className="glass flex w-[58px] shrink-0 flex-col items-center gap-1.5 overflow-y-auto rounded-[20px]! p-2 scroll-soft"
+        >
             {tools.map((tool) => (
                 <Fragment key={tool.id}>
                     <button

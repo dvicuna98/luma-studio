@@ -11,6 +11,7 @@ import { MAX_BRUSH, TOOLS } from '@/components/editor/tools';
 import { useEditor } from '@/components/editor/useEditor';
 import Icon from '@/components/Icon';
 import { ThemeToggle, Toasts } from '@/components/Layout';
+import TourHost, { TourButton } from '@/components/tour/TourHost';
 import { Button, Chip, IconButton } from '@/components/ui';
 import {
     coloursOf,
@@ -329,6 +330,7 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
         <div className="flex h-screen animate-fade flex-col gap-2.5 p-2.5">
             <Head title={`${sprite.name} · ${pack.name}`} />
             <Toasts />
+            <TourHost />
 
             <header className="glass relative z-30 flex h-14 shrink-0 items-center gap-3 rounded-[18px]! px-3">
                 <Link
@@ -349,7 +351,7 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                 </Chip>
 
                 <span className="mx-1 hidden h-6 w-px bg-ink/15 md:block" />
-                <div className="hidden md:block">
+                <div className="hidden md:block" data-tour="editor-menus">
                     <MenuBar menus={menus} />
                 </div>
 
@@ -388,6 +390,7 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                             <IconButton
                                 icon="undo"
                                 label="Undo (Ctrl+Z)"
+                                data-tour="editor-undo"
                                 disabled={!editor.history.canUndo && !editor.floating}
                                 onClick={editor.undo}
                             />
@@ -397,16 +400,23 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                                 disabled={!editor.history.canRedo}
                                 onClick={editor.redo}
                             />
-                            <IconButton icon="image" label="Import a picture" onClick={() => setDialog('import')} />
+                            <IconButton
+                                icon="image"
+                                label="Import a picture"
+                                data-tour="editor-import"
+                                onClick={() => setDialog('import')}
+                            />
                         </>
                     )}
                     <IconButton icon="keyboard" label="Keyboard shortcuts (?)" onClick={() => setDialog('shortcuts')} />
+                    <TourButton />
                     <ThemeToggle />
                     {readOnly ? (
                         <Chip>Read only</Chip>
                     ) : (
                         <Button
                             variant="accent"
+                            data-tour="editor-save"
                             icon={editor.isDirty ? 'save' : 'check'}
                             disabled={!editor.isDirty || saving}
                             onClick={save}
@@ -422,7 +432,10 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
             <div className="flex min-h-0 flex-1 gap-2.5">
                 <Toolbar editor={editor} readOnly={readOnly} />
 
-                <div className="groove relative min-w-0 flex-1 overflow-hidden rounded-[20px]!">
+                <div
+                    data-tour="editor-stage"
+                    className="groove relative min-w-0 flex-1 overflow-hidden rounded-[20px]!"
+                >
                     <Stage
                         ref={stage}
                         editor={editor}

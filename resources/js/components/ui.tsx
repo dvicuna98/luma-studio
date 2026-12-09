@@ -289,7 +289,11 @@ export function PageHeader({ eyebrow, title, subtitle, actions }: PageHeaderProp
                 <h1 className="text-3xl font-light tracking-tight sm:text-4xl">{title}</h1>
                 {subtitle && <p className="mt-2 max-w-2xl text-sm text-ink-soft">{subtitle}</p>}
             </div>
-            {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+            {actions && (
+                <div data-tour="page-actions" className="flex flex-wrap items-center gap-3">
+                    {actions}
+                </div>
+            )}
         </header>
     );
 }
