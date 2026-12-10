@@ -13,6 +13,7 @@ import {
     type Piece,
     type Rect,
 } from '@/lib/artwork';
+import { canAddFrame, insertFrame, moveFrame, removeFrame, replaceFrame, withPace, type Film } from '@/lib/film';
 import { DEFAULT_OPTIONS, type ToolId, type ToolOptions } from './tools';
 
 export interface Selection {
@@ -29,12 +30,25 @@ export interface Floating {
     y: number;
 }
 
+/** The film at one point of the history, and the frame that was being worked on. */
+interface Snapshot extends Film {
+    at: number;
+}
+
 const RECENT_COLOURS = 12;
 
-/** The state of the editor that is not about the screen: the drawing, its history, the selection and the tools. */
-export function useEditor(initial: Artwork) {
-    const history = useHistory(initial, 'Open');
-    const [saved, setSaved] = useState(initial);
+/**
+ * The state of the editor that is not about the screen: the film, its history, the frame being drawn, the
+ * selection and the tools. Tools work on one frame at a time, which the rest of the editor sees as the drawing.
+ */
+export function useEditor(initial: Film) {
+    const opened = useMemo<Snapshot>(() => ({ ...initial, at: 0 }), [initial]);
+    const history = useHistory(opened, 'Open');
+    const [saved, setSaved] = useState<Film>(opened);
+    const [chosenFrame, setFrame] = useState(0);
+    const film = history.present;
+    const frame = Math.min(chosenFrame, film.frames.length - 1);
+    const present = film.frames[frame];
     const [tool, pickTool] = useState<ToolId>('pencil');
     const [options, setOptions] = useState<ToolOptions>(DEFAULT_OPTIONS);
     const [primary, setPrimaryColour] = useState('#303648');
@@ -46,29 +60,58 @@ export function useEditor(initial: Artwork) {
     const [clipboard, setClipboard] = useState<Piece | null>(null);
 
     const settled = useMemo(
-        () => (floating ? stamp(floating.base, floating.piece.art, floating.x, floating.y) : history.present),
-        [floating, history.present],
+        () => (floating ? stamp(floating.base, floating.piece.art, floating.x, floating.y) : present),
+        [floating, present],
+    );
+    /** The film as it would be saved right now. */
+    const settledFilm = useMemo<Snapshot>(
+        () => (floating ? { ...replaceFrame(film, frame, settled), at: frame } : film),
+        [floating, film, frame, settled],
     );
     const mask = useMemo(
-        () =>
-            floating ? shapeMask(history.present, floating.piece, floating.x, floating.y) : (selection?.mask ?? null),
-        [floating, selection, history.present],
+        () => (floating ? shapeMask(present, floating.piece, floating.x, floating.y) : (selection?.mask ?? null)),
+        [floating, selection, present],
     );
 
     const selectMask = (next: Mask | null) => {
-        const bounds = next && maskBounds(next, history.present.width);
+        const bounds = next && maskBounds(next, present.width);
         setSelection(next && bounds ? { mask: next, bounds } : null);
     };
 
-    /** Lays the floating piece down, if there is one, and returns the drawing and selection to work on. */
-    const settle = (): { art: Artwork; mask: Mask | null } => {
+    /** Records a new state of the frame being drawn. */
+    const commit = (label: string, art: Artwork) => {
+        history.commit(label, { ...replaceFrame(film, frame, art), at: frame });
+    };
+
+    /**
+     * Lays the floating piece down, if there is one, and returns the drawing and selection to work on,
+     * with the whole film as it then stands.
+     */
+    const settle = (): { art: Artwork; mask: Mask | null; film: Film } => {
         if (floating) {
-            history.commit('Move', settled);
+            history.commit('Move', settledFilm);
             selectMask(mask);
             setFloating(null);
         }
 
-        return { art: settled, mask };
+        return { art: settled, mask, film: settledFilm };
+    };
+
+    /** Records a change to the frames themselves and moves to frame `at`. */
+    const reel = (label: string, change: (film: Film) => Film, at: number) => {
+        const next = change(settle().film);
+
+        history.commit(label, { ...next, at });
+        setFrame(at);
+    };
+
+    /** Steps to another point of the history, showing the frame that changed there. */
+    const visit = (index: number, shown: number) => {
+        const entry = history.entries[index];
+        if (!entry) return;
+
+        setFrame(history.entries[shown]?.state.at ?? entry.state.at);
+        history.jump(index);
     };
 
     /** Records a change to the drawing; `change` receives the drawing and the selection. */
@@ -77,12 +120,12 @@ export function useEditor(initial: Artwork) {
             selectMask(mask);
             setFloating(null);
         }
-        history.commit(label, change(settled, mask));
+        commit(label, change(settled, mask));
     };
 
     /** Lifts the selection, or everything when nothing is selected, off the drawing. */
     const lift = (): Floating => {
-        const art = history.present;
+        const art = present;
         const whole: Rect = { x: 0, y: 0, width: art.width, height: art.height };
         const lifted = selection ?? { mask: rectMask(art, whole), bounds: whole };
 
@@ -104,6 +147,11 @@ export function useEditor(initial: Artwork) {
         art: draft ?? settled,
         /** The drawing as it would be saved right now. */
         settled,
+        /** Every frame as it would be saved right now, and how long each is held. */
+        film: settledFilm as Film,
+        /** Which frame is being drawn. */
+        frame,
+        canAddFrame: canAddFrame(film),
         mask,
         selection,
         floating,
@@ -114,7 +162,7 @@ export function useEditor(initial: Artwork) {
         secondary,
         recent,
         hasClipboard: clipboard !== null,
-        isDirty: floating !== null || history.present !== saved,
+        isDirty: floating !== null || film !== saved,
 
         setDraft,
         setFloating,
@@ -123,7 +171,32 @@ export function useEditor(initial: Artwork) {
         settle,
         apply,
         lift,
-        commit: history.commit,
+        commit,
+
+        selectFrame: (index: number) => {
+            if (index < 0 || index >= film.frames.length || index === frame) return;
+
+            settle();
+            setFrame(index);
+        },
+        /** Adds a copy of the frame being drawn right after it, to change into the next pose. */
+        addFrame: () => {
+            if (canAddFrame(film))
+                reel('New frame', (current) => insertFrame(current, frame, current.frames[frame]), frame + 1);
+        },
+        removeFrame: () => {
+            if (film.frames.length > 1)
+                reel('Delete frame', (current) => removeFrame(current, frame), Math.max(0, frame - 1));
+        },
+        /** Swaps the frame being drawn with its neighbour, one step earlier or later. */
+        moveFrame: (step: -1 | 1) => {
+            const to = frame + step;
+            if (to >= 0 && to < film.frames.length) reel('Move frame', (current) => moveFrame(current, frame, to), to);
+        },
+        /** Holds every frame for `millis`. */
+        setPace: (millis: number) => {
+            reel('Speed', (current) => withPace(current, millis), frame);
+        },
 
         setTool: (next: ToolId) => {
             if (next !== 'move' && next !== 'hand' && next !== 'zoom') settle();
@@ -188,22 +261,22 @@ export function useEditor(initial: Artwork) {
 
         undo: () => {
             if (floating) setFloating(null);
-            else history.undo();
+            else visit(history.index - 1, history.index);
             setSelection(null);
         },
         redo: () => {
             if (floating) return;
-            history.redo();
+            visit(history.index + 1, history.index + 1);
             setSelection(null);
         },
         jump: (index: number) => {
             setFloating(null);
             setSelection(null);
-            history.jump(index);
+            visit(index, index);
         },
-        /** Remembers `art` as what the server holds, so the editor knows when there is something to save. */
-        markSaved: (art: Artwork) => {
-            setSaved(art);
+        /** Remembers `film` as what the server holds, so the editor knows when there is something to save. */
+        markSaved: (film: Film) => {
+            setSaved(film);
         },
     };
 }

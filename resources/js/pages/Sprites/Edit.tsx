@@ -1,5 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import FramesBar from '@/components/editor/FramesBar';
 import ImportDialog from '@/components/editor/ImportDialog';
 import MenuBar, { type Menu } from '@/components/editor/MenuBar';
 import OptionsBar from '@/components/editor/OptionsBar';
@@ -14,10 +15,7 @@ import { ThemeToggle, Toasts } from '@/components/Layout';
 import TourHost, { TourButton } from '@/components/tour/TourHost';
 import { Button, Chip, IconButton } from '@/components/ui';
 import {
-    coloursOf,
     contentBounds,
-    decode,
-    encode,
     flip,
     mapCells,
     maskBounds,
@@ -31,8 +29,9 @@ import {
     type Artwork,
     type Point,
 } from '@/lib/artwork';
-import { artworkOf, categoryLabel, slotOf } from '@/lib/catalog';
+import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
 import { clamp, shade } from '@/lib/colour';
+import { coloursIn, decodeFilm, encodeFilm, replaceFrame, strip } from '@/lib/film';
 import type { PackSummary, Sprite } from '@/types';
 
 interface Props {
@@ -75,14 +74,16 @@ export default function Edit(props: Props) {
 }
 
 function Editor({ pack, sprite, siblings, editable }: Props) {
-    const initial = useMemo(() => decode(sprite.width, sprite.height, sprite.palette, sprite.pixels), [sprite]);
+    const initial = useMemo(() => decodeFilm(sprite), [sprite]);
     const slot = slotOf(sprite.slot);
-    const original = useMemo(() => (slot ? artworkOf(slot) : null), [slot]);
+    const original = useMemo(() => (slot ? filmOf(slot) : null), [slot]);
     const editor = useEditor(initial);
     const stage = useRef<StageHandle>(null);
     const [grid, setGrid] = useState(true);
     const [tile, setTile] = useState(false);
     const [reference, setReference] = useState(0);
+    const [playing, setPlaying] = useState(true);
+    const [onion, setOnion] = useState(false);
     const [zoom, setZoom] = useState(1);
     const [hover, setHover] = useState<Point | null>(null);
     const [saving, setSaving] = useState(false);
@@ -94,7 +95,18 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
     const position = siblings.findIndex((sibling) => sibling.id === sprite.id);
     const previous = siblings[position - 1];
     const next = siblings[position + 1];
-    const colourCount = useMemo(() => coloursOf(editor.settled).length, [editor.settled]);
+    const colourCount = useMemo(() => coloursIn(editor.film).length, [editor.film]);
+    const frameCount = editor.film.frames.length;
+    // A launcher sprite keeps the frames the launcher shows it in; an item of one's own takes what it is given.
+    const fixedFrames = slot !== undefined;
+    const originalFrame = original?.frames[editor.frame] ?? null;
+    const onionFrame =
+        onion && frameCount > 1 ? editor.film.frames[(editor.frame + frameCount - 1) % frameCount] : null;
+    // What the preview plays: the film with the stroke in progress on the frame being drawn.
+    const preview = useMemo(
+        () => replaceFrame(editor.film, editor.frame, editor.art),
+        [editor.film, editor.frame, editor.art],
+    );
     const selectionBounds = editor.mask && maskBounds(editor.mask, sprite.width);
 
     const save = () => {
@@ -102,18 +114,25 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
         if (colourCount > MAX_COLOURS)
             return setProblem(`A sprite holds at most ${MAX_COLOURS} colours; this one has ${colourCount}.`);
 
-        const { art } = editor.settle();
+        const { film } = editor.settle();
 
-        router.put(url, encode(art), {
+        router.put(url, encodeFilm(film), {
             preserveScroll: true,
             preserveState: true,
             onStart: () => setSaving(true),
             onFinish: () => setSaving(false),
             onSuccess: () => {
-                editor.markSaved(art);
+                editor.markSaved(film);
                 setProblem(null);
             },
-            onError: (errors) => setProblem(errors.pixels ?? errors.palette ?? 'The drawing could not be saved.'),
+            onError: (errors) =>
+                setProblem(
+                    errors.pixels ??
+                        errors.palette ??
+                        errors.frames ??
+                        errors.holds ??
+                        'The drawing could not be saved.',
+                ),
         });
     };
 
@@ -144,11 +163,19 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                 null,
                 { label: 'Download PNG', run: () => downloadPng(editor.settled, 1, sprite.name) },
                 { label: 'Download PNG, 8× larger', run: () => downloadPng(editor.settled, 8, sprite.name) },
+                {
+                    label: 'Download every frame side by side',
+                    disabled: frameCount === 1,
+                    run: () => downloadPng(strip(editor.film), 1, `${sprite.name}-frames`),
+                },
                 null,
                 {
-                    label: "Start over from the launcher's drawing",
-                    disabled: readOnly || original === null,
-                    run: () => original && editor.apply("Launcher's drawing", () => original),
+                    label:
+                        frameCount > 1
+                            ? "Start this frame over from the launcher's"
+                            : "Start over from the launcher's drawing",
+                    disabled: readOnly || originalFrame === null,
+                    run: () => originalFrame && editor.apply("Launcher's drawing", () => originalFrame),
                 },
                 { label: 'Back to the pack', run: () => router.visit(`/packs/${pack.id}`) },
             ],
@@ -211,6 +238,59 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                 },
                 { label: 'Lighten', disabled: readOnly, run: () => shadeAll(1) },
                 { label: 'Darken', disabled: readOnly, run: () => shadeAll(-1) },
+            ],
+        },
+        {
+            label: 'Frame',
+            items: [
+                {
+                    label: 'Frame before',
+                    shortcut: ',',
+                    disabled: frameCount === 1,
+                    run: () => editor.selectFrame((editor.frame + frameCount - 1) % frameCount),
+                },
+                {
+                    label: 'Frame after',
+                    shortcut: '.',
+                    disabled: frameCount === 1,
+                    run: () => editor.selectFrame((editor.frame + 1) % frameCount),
+                },
+                null,
+                {
+                    label: 'Play the preview',
+                    shortcut: 'P',
+                    checked: playing,
+                    disabled: frameCount === 1,
+                    run: () => setPlaying(!playing),
+                },
+                {
+                    label: 'Onion skin',
+                    shortcut: 'Shift+O',
+                    checked: onion,
+                    disabled: frameCount === 1,
+                    run: () => setOnion(!onion),
+                },
+                null,
+                {
+                    label: 'New frame from this one',
+                    disabled: readOnly || fixedFrames || !editor.canAddFrame,
+                    run: editor.addFrame,
+                },
+                {
+                    label: 'Move earlier',
+                    disabled: readOnly || fixedFrames || editor.frame === 0,
+                    run: () => editor.moveFrame(-1),
+                },
+                {
+                    label: 'Move later',
+                    disabled: readOnly || fixedFrames || editor.frame === frameCount - 1,
+                    run: () => editor.moveFrame(1),
+                },
+                {
+                    label: 'Delete frame',
+                    disabled: readOnly || fixedFrames || frameCount === 1,
+                    run: editor.removeFrame,
+                },
             ],
         },
         {
@@ -285,6 +365,10 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
         else if (key === '0') stage.current?.fit();
         else if (key === '1') stage.current?.actualSize();
         else if (key === 'g' && event.shiftKey) setGrid(!grid);
+        else if (key === 'o' && event.shiftKey) setOnion(!onion);
+        else if (key === 'p') setPlaying(!playing);
+        else if (key === ',') editor.selectFrame((editor.frame + frameCount - 1) % frameCount);
+        else if (key === '.') editor.selectFrame((editor.frame + 1) % frameCount);
         else if (key === 'x') editor.swapColours();
         else if (key === '[') editor.setOption('size', clamp(editor.options.size - 1, 1, MAX_BRUSH));
         else if (key === ']') editor.setOption('size', clamp(editor.options.size + 1, 1, MAX_BRUSH));
@@ -348,6 +432,7 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                 </div>
                 <Chip>
                     {sprite.width}×{sprite.height}
+                    {frameCount > 1 && ` · ${frameCount} frames`}
                 </Chip>
 
                 <span className="mx-1 hidden h-6 w-px bg-ink/15 md:block" />
@@ -432,74 +517,89 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
             <div className="flex min-h-0 flex-1 gap-2.5">
                 <Toolbar editor={editor} readOnly={readOnly} />
 
-                <div
-                    data-tour="editor-stage"
-                    className="groove relative min-w-0 flex-1 overflow-hidden rounded-[20px]!"
-                >
-                    <Stage
-                        ref={stage}
-                        editor={editor}
-                        view={{ grid, tile, reference }}
-                        reference={original}
-                        readOnly={readOnly}
-                        onHover={setHover}
-                        onZoom={setZoom}
-                    />
+                <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+                    <div
+                        data-tour="editor-stage"
+                        className="groove relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-[20px]!"
+                    >
+                        <Stage
+                            ref={stage}
+                            editor={editor}
+                            view={{ grid, tile, reference }}
+                            reference={originalFrame}
+                            onion={onionFrame}
+                            readOnly={readOnly}
+                            onHover={setHover}
+                            onZoom={setZoom}
+                        />
 
-                    {problem && (
-                        <div className="glass absolute top-3 left-1/2 flex max-w-[90%] -translate-x-1/2 animate-toast items-center gap-2 rounded-full! px-4 py-2 text-sm text-bad">
-                            <Icon name="alert" size={16} />
-                            {problem}
-                        </div>
-                    )}
-
-                    <div className="glass pointer-events-none absolute bottom-3 left-3 flex items-center gap-3 rounded-full! px-3.5 py-1.5 font-mono text-[11px] text-ink-soft">
-                        <span className="w-14">{hover ? `${hover[0]}, ${hover[1]}` : '–, –'}</span>
-                        {selectionBounds && (
-                            <span className="text-accent">
-                                {selectionBounds.width}×{selectionBounds.height} selected
-                            </span>
+                        {problem && (
+                            <div className="glass absolute top-3 left-1/2 flex max-w-[90%] -translate-x-1/2 animate-toast items-center gap-2 rounded-full! px-4 py-2 text-sm text-bad">
+                                <Icon name="alert" size={16} />
+                                {problem}
+                            </div>
                         )}
-                        <span className={colourCount > MAX_COLOURS ? 'text-bad' : ''}>{colourCount} colours</span>
+
+                        <div className="glass pointer-events-none absolute bottom-3 left-3 flex items-center gap-3 rounded-full! px-3.5 py-1.5 font-mono text-[11px] text-ink-soft">
+                            <span className="w-14">{hover ? `${hover[0]}, ${hover[1]}` : '–, –'}</span>
+                            {selectionBounds && (
+                                <span className="text-accent">
+                                    {selectionBounds.width}×{selectionBounds.height} selected
+                                </span>
+                            )}
+                            <span className={colourCount > MAX_COLOURS ? 'text-bad' : ''}>{colourCount} colours</span>
+                        </div>
+
+                        <div className="glass absolute right-3 bottom-3 flex items-center gap-1 rounded-full! p-1">
+                            <button
+                                type="button"
+                                title="Zoom out (−)"
+                                className="control control-flat size-7 rounded-full!"
+                                onClick={() => stage.current?.zoomBy(0.67)}
+                            >
+                                <Icon name="zoomOut" size={14} />
+                            </button>
+                            <button
+                                type="button"
+                                title="Fit the drawing (0)"
+                                className="w-14 text-center font-mono text-[11px] text-ink-soft hover:text-ink"
+                                onClick={() => stage.current?.fit()}
+                            >
+                                {Math.round(zoom * 100)}%
+                            </button>
+                            <button
+                                type="button"
+                                title="Zoom in (+)"
+                                className="control control-flat size-7 rounded-full!"
+                                onClick={() => stage.current?.zoomBy(1.5)}
+                            >
+                                <Icon name="zoomIn" size={14} />
+                            </button>
+                        </div>
                     </div>
 
-                    <div className="glass absolute right-3 bottom-3 flex items-center gap-1 rounded-full! p-1">
-                        <button
-                            type="button"
-                            title="Zoom out (−)"
-                            className="control control-flat size-7 rounded-full!"
-                            onClick={() => stage.current?.zoomBy(0.67)}
-                        >
-                            <Icon name="zoomOut" size={14} />
-                        </button>
-                        <button
-                            type="button"
-                            title="Fit the drawing (0)"
-                            className="w-14 text-center font-mono text-[11px] text-ink-soft hover:text-ink"
-                            onClick={() => stage.current?.fit()}
-                        >
-                            {Math.round(zoom * 100)}%
-                        </button>
-                        <button
-                            type="button"
-                            title="Zoom in (+)"
-                            className="control control-flat size-7 rounded-full!"
-                            onClick={() => stage.current?.zoomBy(1.5)}
-                        >
-                            <Icon name="zoomIn" size={14} />
-                        </button>
-                    </div>
+                    {(frameCount > 1 || (!fixedFrames && !readOnly)) && (
+                        <FramesBar
+                            editor={editor}
+                            readOnly={readOnly}
+                            fixed={fixedFrames}
+                            playing={playing}
+                            onion={onion}
+                            onPlaying={setPlaying}
+                            onOnion={setOnion}
+                        />
+                    )}
                 </div>
 
                 <aside className="hidden w-72 shrink-0 space-y-2.5 overflow-y-auto pb-1 scroll-soft lg:block">
                     {!readOnly && <ColourPanel editor={editor} />}
                     {!readOnly && <SwatchesPanel editor={editor} />}
-                    <PreviewPanel art={editor.art} original={original} />
+                    <PreviewPanel art={preview} original={original} frame={playing ? undefined : editor.frame} />
                     <ViewPanel
                         grid={grid}
                         tile={tile}
                         reference={reference}
-                        hasReference={original !== null}
+                        hasReference={originalFrame !== null}
                         onGrid={setGrid}
                         onTile={setTile}
                         onReference={setReference}

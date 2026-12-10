@@ -56,6 +56,41 @@ async fn an_empty_sprite_keeps_the_pack_a_draft(app: Application) -> laravel::Re
 }
 
 #[laravel::test]
+async fn a_sprite_missing_frames_keeps_the_pack_a_draft(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = create!(Pack::factory() { user: &user }).await?;
+    let url = format!("/packs/{}/submission", pack.id);
+    let still = support::redesign(&pack, "campfire", 28, 28).await?;
+
+    app.post(&url).acting_as(&user).await.assert_redirect();
+    assert_eq!(status_of(&pack).await?, PackStatus::Draft);
+
+    still.delete().await?;
+    support::animation(&pack, "campfire", 28, 28, 2).await?;
+
+    app.post(&url).acting_as(&user).await.assert_redirect();
+    assert_eq!(status_of(&pack).await?, PackStatus::Submitted);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_sprite_the_launcher_dropped_keeps_the_pack_a_draft(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = create!(Pack::factory() { user: &user }).await?;
+    support::redesign(&pack, "campfire0", 28, 28).await?;
+
+    app.post(format!("/packs/{}/submission", pack.id))
+        .acting_as(&user)
+        .await
+        .assert_redirect();
+
+    assert_eq!(status_of(&pack).await?, PackStatus::Draft);
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn a_sprite_of_the_wrong_size_keeps_the_pack_a_draft(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let pack = create!(Pack::factory() { user: &user }).await?;
@@ -76,12 +111,12 @@ async fn sprites_that_go_together_must_all_be_there(app: Application) -> laravel
     let user = User::factory().create().await?;
     let pack = create!(Pack::factory() { user: &user }).await?;
     let url = format!("/packs/{}/submission", pack.id);
-    support::redesign(&pack, "campfire0", 28, 28).await?;
+    support::animation(&pack, "tree", 50, 60, 2).await?;
 
     app.post(&url).acting_as(&user).await.assert_redirect();
     assert_eq!(status_of(&pack).await?, PackStatus::Draft);
 
-    support::redesign(&pack, "campfire1", 28, 28).await?;
+    support::animation(&pack, "treeWithFruit", 50, 60, 2).await?;
 
     app.post(&url).acting_as(&user).await.assert_redirect();
     assert_eq!(status_of(&pack).await?, PackStatus::Submitted);

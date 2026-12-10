@@ -30,6 +30,14 @@ export const SHORTCUTS: { title: string; keys: [string, string][] }[] = [
         ],
     },
     {
+        title: 'Frames',
+        keys: [
+            [', and .', 'The frame before and the one after'],
+            ['P', 'Play or pause the preview'],
+            ['Shift + O', 'Onion skin'],
+        ],
+    },
+    {
         title: 'View',
         keys: [
             ['Wheel, + and −', 'Zoom'],

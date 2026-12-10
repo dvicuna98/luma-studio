@@ -45,6 +45,8 @@ pub struct Cover {
     pub height: u32,
     pub palette: String,
     pub pixels: String,
+    pub frames: u32,
+    pub holds: String,
 }
 
 impl PackSummary {
@@ -100,6 +102,8 @@ impl Cover {
             height: sprite.height,
             palette: sprite.palette,
             pixels: sprite.pixels,
+            frames: sprite.frames,
+            holds: sprite.holds,
         }
     }
 }

@@ -1,5 +1,7 @@
 // Builds resources/catalog/luma.json from a raw sprite export of the LUMA launcher.
 // Usage: node scripts/build-catalog.mjs <raw-export.json>
+// The launcher writes that file: run its SpriteCatalogExportTest and take
+// engine/scene/build/sprite-catalog/raw-export.json.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const CATEGORIES = {
@@ -17,8 +19,7 @@ const CATEGORIES = {
     ],
     decor: [
         'bench',
-        'campfire0',
-        'campfire1',
+        'campfire',
         'fence',
         'hedge',
         'stoneWall',
@@ -34,7 +35,7 @@ const CATEGORIES = {
         'cloud',
     ],
     animals: ['cow', 'sheep', 'pig', 'chicken'],
-    hud: ['bag', 'coin', 'hand', 'heart', 'hoe', 'move', 'ready', 'shovel', 'star'],
+    hud: ['bag', 'coin', 'hand', 'heart', 'hoe', 'move', 'ready', 'shovel', 'star', 'turn'],
 };
 
 const LABELS = {
@@ -48,19 +49,18 @@ const LABELS = {
     hud: 'Interface',
 };
 
-// Sprites that only make sense together: redesigning one of them requires the rest.
+// Sprites that only make sense together: redesigning one of them requires the rest. The frames of an
+// animation are not listed here: they are one sprite.
 const GROUPS = {
-    campfire: ['campfire0', 'campfire1'],
     tree: ['tree', 'treeWithFruit'],
     orangeTree: ['orangeTree', 'orangeTreeWithFruit'],
     berry: ['berryGrowing', 'berryRipe'],
     carrot: ['carrotGrowing', 'carrotRipe', 'carrotIcon'],
     pumpkin: ['pumpkinGrowing', 'pumpkinRipe', 'pumpkinIcon'],
     wheat: ['wheatGrowing', 'wheatRipe', 'wheatIcon'],
-    catWalking: ['catWalking0', 'catWalking1', 'catWalkingLeft0', 'catWalkingLeft1'],
+    catWalking: ['catWalking', 'catWalkingLeft'],
     catSitting: ['catSitting', 'catSittingLeft'],
     headphones: ['headphones', 'headphonesLeft'],
-    desk: ['desk0', 'desk1'],
 };
 
 const PET = /^(cat|headphones|desk|mug|wineGlass)/;
@@ -96,7 +96,11 @@ const slots = raw.sprites
         group: groupOf(sprite.name),
         width: sprite.width,
         height: sprite.height,
-        pixels: sprite.pixels.toLowerCase(),
+        frames: sprite.frames.length,
+        // How long the launcher holds each frame, in milliseconds.
+        holds: sprite.holds,
+        // Every frame, one after the other.
+        pixels: sprite.frames.join('').toLowerCase(),
     }))
     .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.key.localeCompare(b.key));
 
@@ -108,4 +112,5 @@ const catalog = {
 };
 
 writeFileSync('resources/catalog/luma.json', `${JSON.stringify(catalog)}\n`);
-console.log(`${slots.length} slots, ${catalog.palette.length} colours`);
+const moving = slots.filter((slot) => slot.frames > 1).length;
+console.log(`${slots.length} slots (${moving} that move), ${catalog.palette.length} colours`);

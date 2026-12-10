@@ -6,6 +6,7 @@ import { TOURS } from '@/lib/tours';
 import Layout from '@/components/Layout';
 import { Button, ButtonLink, Card, PageHeader } from '@/components/ui';
 import { MAX_COLOURS } from '@/lib/artwork';
+import { MAX_FRAMES } from '@/lib/film';
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
     {
@@ -101,6 +102,11 @@ export default function Guide() {
                     </Rule>
                     <Rule icon="sparkle" title="Nothing is left empty">
                         A sprite with no pixels cannot be exported or sent. Draw it or remove it from the pack.
+                    </Rule>
+                    <Rule icon="play" title="What moves is drawn frame by frame">
+                        The windmill turns, the fire burns, trees lean in the wind and animals lower their heads: a few
+                        frames each. A redesign draws every frame the launcher shows, at the launcher's pace. An item of
+                        your own can have up to {MAX_FRAMES} frames, at the speed you choose.
                     </Rule>
                     <Rule icon="picker" title={`Up to ${MAX_COLOURS} colours a sprite`}>
                         Far more than pixel art needs. The launcher's own palette is one click away in the editor, and

@@ -68,16 +68,20 @@ Set `STUDIO_OPEN_SIGNUP=true` to treat everyone who signs in as a creator.
 ## How drawings are stored
 
 A sprite is data, not an image file: a list of colours and one colour index per cell (`src/support/artwork.rs`).
-The largest sprite, 128 by 128 pixels, takes about 32 KB. Pictures uploaded in the editor are scaled and reduced
+The largest sprite, 128 by 128 pixels, takes about 32 KB. A sprite that moves keeps up to 8 frames of one
+size, one after the other in the same field, with how long each is shown; together they hold at most 65,536
+pixels. Pictures uploaded in the editor are scaled and reduced
 to the sprite's size in the browser and never reach the server.
 
 ## The launcher's catalog
 
 `resources/catalog/luma.json` lists every sprite of the launcher with its size, and is shared by the server and
-the editor. Regenerate it from a raw export of the launcher's sprites:
+the editor. Sprites that move list their frames and how long the launcher holds each. Regenerate it from the
+launcher's export, which its `SpriteCatalogExportTest` writes:
 
 ```sh
-node scripts/build-catalog.mjs <raw-export.json>
+# in the launcher: ./gradlew :engine:scene:testDebugUnitTest --tests '*SpriteCatalogExportTest*'
+node scripts/build-catalog.mjs <launcher>/engine/scene/build/sprite-catalog/raw-export.json
 ```
 
 ## The editor
@@ -85,7 +89,8 @@ node scripts/build-catalog.mjs <raw-export.json>
 Drawing happens in a desktop-style editor: a toolbar (move, marquee, magic wand, pencil, eraser, lighten/darken,
 fill, eyedropper, line, rectangle, ellipse, hand, zoom), an options bar for the tool in use, menus, and panels for
 colour, swatches, preview, canvas and history. It has selections that can be moved, copied and pasted, mirrored
-drawing, pixel-perfect strokes, undo history, and a picture importer that frames a picture and reduces its
+drawing, pixel-perfect strokes, undo history, a strip of frames with playback and onion skin for sprites that
+move, and a picture importer that frames a picture and reduces its
 colours in the browser. Press `?` in the editor for the shortcuts.
 
 ## The landing page and messages

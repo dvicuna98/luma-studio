@@ -271,8 +271,14 @@ export const TOURS: readonly Tour[] = [
             {
                 target: 'editor-preview',
                 title: 'Preview',
-                text: "Your sprite at its real size next to the launcher's, on grass, light or dark.",
+                text: "Your sprite at its real size next to the launcher's, on grass, light or dark. One that moves plays here while you draw.",
                 side: 'left',
+            },
+            {
+                target: 'editor-frames',
+                title: 'Frames',
+                text: 'A sprite that moves is a few frames. Pick the one to draw, play them, and turn on the onion skin to see the frame before through this one. An item of your own starts with one frame: add more with the plus.',
+                side: 'top',
             },
             {
                 target: 'editor-view',

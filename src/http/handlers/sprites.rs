@@ -6,7 +6,7 @@ use serde_json::json;
 
 use crate::http::handlers::packs::{self, PackSummary};
 use crate::models::{Pack, PackPolicy, Sprite, User};
-use crate::support::artwork::{Artwork, MAX_SIDE, MIN_CUSTOM_SIDE};
+use crate::support::artwork::{self, Artwork, DEFAULT_HOLD, MAX_SIDE, MIN_CUSTOM_SIDE};
 use crate::support::catalog::Catalog;
 use crate::support::item_name;
 
@@ -29,8 +29,13 @@ pub struct NewSprite {
 pub struct Drawing {
     #[validate(max_length(2048))]
     pub palette: Option<String>,
-    #[validate(required, max_length(32768))]
+    #[validate(required, max_length(131072))]
     pub pixels: String,
+    /// How many frames `pixels` holds, one after the other; left out, the sprite keeps the frames it has.
+    pub frames: Option<u32>,
+    /// How long each frame is shown, in milliseconds separated by commas.
+    #[validate(max_length(64))]
+    pub holds: Option<String>,
 }
 
 pub async fn store(
@@ -73,6 +78,8 @@ async fn redesign(pack: &Pack, key: &str) -> laravel::Result<Sprite> {
         height: slot.height,
         palette: artwork.palette(),
         pixels: artwork.pixels(),
+        frames: slot.frames,
+        holds: slot.holds(),
     })
     .await
 }
@@ -109,6 +116,8 @@ async fn new_item(pack: &Pack, new: NewSprite) -> laravel::Result<Sprite> {
         height,
         palette: artwork.palette(),
         pixels: artwork.pixels(),
+        frames: artwork.frames(),
+        holds: "0",
     })
     .await
 }
@@ -147,15 +156,38 @@ pub async fn update(
     user.authorize(PackPolicy::update, &pack).await?;
     laravel::abort_unless(sprite.pack_id == pack.id, 404)?;
 
+    // The launcher decides how many frames its own sprites have and how long each is held.
+    let slot = sprite.slot.as_deref().and_then(|key| Catalog::luma().slot(key));
+    let frames = drawing.frames.unwrap_or(sprite.frames);
+    if let Some(slot) = slot.filter(|slot| slot.frames != frames) {
+        invalid!(frames => format!("The launcher shows this sprite in {} frames.", slot.frames));
+    }
+
     let palette = drawing.palette.unwrap_or_default();
-    let artwork = match Artwork::parse(sprite.width, sprite.height, &palette, &drawing.pixels) {
+    let artwork = match Artwork::parse(sprite.width, sprite.height, frames, &palette, &drawing.pixels) {
         Ok(artwork) => artwork,
         Err(error) => invalid!(pixels => error.to_string()),
+    };
+    let holds = match (slot, drawing.holds) {
+        (Some(slot), _) => slot.holds.clone(),
+        (None, Some(holds)) => match artwork::parse_holds(frames, &holds) {
+            Ok(holds) => holds,
+            Err(error) => invalid!(holds => error.to_string()),
+        },
+        (None, None) if frames == sprite.frames => artwork::parse_holds(frames, &sprite.holds).unwrap_or_default(),
+        (None, None) => Vec::new(),
+    };
+    let holds = if holds.len() == frames as usize {
+        holds
+    } else {
+        vec![DEFAULT_HOLD; frames as usize]
     };
 
     update!(sprite {
         palette: artwork.palette(),
-        pixels: artwork.pixels()
+        pixels: artwork.pixels(),
+        frames: artwork.frames(),
+        holds: artwork::write_holds(&holds)
     })
     .await?;
     inertia::flash("toast", "Saved.")?;

@@ -31,8 +31,13 @@ pub fn trust(app: &Application, token: &'static str, email: &str) {
     app.swap_as(Arc::new(FakeIdentities { token, identity }) as Arc<dyn IdentityProvider>);
 }
 
-/// Adds a drawn redesign of a launcher sprite to a pack.
+/// Adds a drawn redesign of a launcher sprite that stands still to a pack.
 pub async fn redesign(pack: &Pack, slot: &str, width: u32, height: u32) -> laravel::Result<Sprite> {
+    animation(pack, slot, width, height, 1).await
+}
+
+/// Adds a drawn redesign of a launcher sprite to a pack, in as many frames as given.
+pub async fn animation(pack: &Pack, slot: &str, width: u32, height: u32, frames: u32) -> laravel::Result<Sprite> {
     create!(Sprite {
         pack,
         name: slot,
@@ -41,7 +46,9 @@ pub async fn redesign(pack: &Pack, slot: &str, width: u32, height: u32) -> larav
         width,
         height,
         palette: "#ffcc00",
-        pixels: "01".repeat((width * height) as usize),
+        pixels: "01".repeat((width * height * frames) as usize),
+        frames,
+        holds: vec!["300"; frames as usize].join(","),
     })
     .await
 }

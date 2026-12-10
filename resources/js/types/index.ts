@@ -19,12 +19,15 @@ export interface SharedProps {
     [key: string]: unknown;
 }
 
-/** A drawing as the server stores it. */
+/** A drawing as the server stores it. One that moves keeps its frames one after the other in `pixels`. */
 export interface StoredArtwork {
     width: number;
     height: number;
     palette: string;
     pixels: string;
+    frames: number;
+    /** How long each frame is shown, in milliseconds separated by commas. */
+    holds: string;
 }
 
 export interface PackSummary {

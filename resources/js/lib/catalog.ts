@@ -1,5 +1,6 @@
 import raw from '../../catalog/luma.json';
 import { decode, type Artwork } from './artwork';
+import { decodeFilm, type Film } from './film';
 
 export interface Category {
     key: string;
@@ -14,6 +15,11 @@ export interface Slot {
     group: string | null;
     width: number;
     height: number;
+    /** How many frames the launcher shows the sprite in; a redesign draws them all. */
+    frames: number;
+    /** How long the launcher holds each frame, in milliseconds. */
+    holds: number[];
+    /** Every frame, one after the other. */
     pixels: string;
 }
 
@@ -33,9 +39,21 @@ export function categoryLabel(key: string): string {
     return categories.find((category) => category.key === key)?.label ?? key;
 }
 
-/** The launcher's own drawing of a slot. */
+/** The launcher's own drawing of a slot: the first frame of those that move. */
 export function artworkOf(slot: Slot): Artwork {
     return decode(slot.width, slot.height, catalog.palette.join(','), slot.pixels);
+}
+
+/** The launcher's own drawing of a slot, in every frame. */
+export function filmOf(slot: Slot): Film {
+    return decodeFilm({
+        width: slot.width,
+        height: slot.height,
+        palette: catalog.palette.join(','),
+        pixels: slot.pixels,
+        frames: slot.frames,
+        holds: slot.holds.join(','),
+    });
 }
 
 function usedColours(): string[] {

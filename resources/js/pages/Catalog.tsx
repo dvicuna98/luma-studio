@@ -4,8 +4,8 @@ import Layout from '@/components/Layout';
 import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Button, ButtonLink, Chip, EmptyState, Field, Modal, PageHeader, Segmented } from '@/components/ui';
-import { coloursOf } from '@/lib/artwork';
-import { artworkOf, categories, categoryLabel, groupOf, slots, type Slot } from '@/lib/catalog';
+import { artworkOf, categories, categoryLabel, filmOf, groupOf, slots, type Slot } from '@/lib/catalog';
+import { coloursIn } from '@/lib/film';
 
 interface Props {
     /** The packs a redesign can be started in. */
@@ -15,8 +15,8 @@ interface Props {
 type Order = 'name' | 'size';
 
 function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs']; onClose: () => void }) {
-    const art = useMemo(() => artworkOf(slot), [slot]);
-    const colours = useMemo(() => coloursOf(art), [art]);
+    const art = useMemo(() => filmOf(slot), [slot]);
+    const colours = useMemo(() => coloursIn(art), [art]);
     const companions = groupOf(slot).filter((other) => other.key !== slot.key);
     const [pack, setPack] = useState(packs[0]?.id ?? 0);
     const [busy, setBusy] = useState(false);
@@ -33,6 +33,7 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                         <Chip>
                             {slot.width}×{slot.height}px
                         </Chip>
+                        {slot.frames > 1 && <Chip>{slot.frames} frames</Chip>}
                         <Chip>{categoryLabel(slot.category)}</Chip>
                         <Chip>{colours.length} colours</Chip>
                         <Chip>{slot.key}</Chip>
@@ -51,6 +52,12 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                             ))}
                         </div>
                     </div>
+
+                    {slot.frames > 1 && (
+                        <p className="text-xs text-ink-soft">
+                            It moves: the launcher shows it in {slot.frames} frames, and a redesign draws each of them.
+                        </p>
+                    )}
 
                     {companions.length > 0 && (
                         <div>

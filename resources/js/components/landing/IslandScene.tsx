@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
-import { artworkOf, slotOf } from '@/lib/catalog';
-import type { Artwork } from '@/lib/artwork';
+import { filmOf, slotOf } from '@/lib/catalog';
 import { islandArt, type Standing } from '@/lib/scenery';
 import Pixel, { PixelFrames } from './Pixel';
 
@@ -9,8 +8,8 @@ export const ISLAND_WIDTH = 200;
 const HEADROOM = 62;
 
 interface Resident extends Standing {
-    /** The launcher sprite, or the frames it flips through. */
-    sprite: string | string[];
+    /** The launcher sprite; one that the launcher keeps turning or burning does so here too. */
+    sprite: string;
 }
 
 /** What stands on the island and where its feet are, in the island's pixels. */
@@ -21,7 +20,7 @@ export const RESIDENTS: readonly Resident[] = [
     { sprite: 'flowers', x: 96, y: 46 },
     { sprite: 'treeWithFruit', x: 28, y: 53 },
     { sprite: 'cherryTree', x: 173, y: 55 },
-    { sprite: ['campfire0', 'campfire1'], x: 112, y: 62 },
+    { sprite: 'campfire', x: 112, y: 62 },
     { sprite: 'sheep', x: 46, y: 64 },
     { sprite: 'cow', x: 152, y: 66 },
     { sprite: 'well', x: 84, y: 68 },
@@ -32,11 +31,8 @@ export const RESIDENTS: readonly Resident[] = [
     { sprite: 'catSitting', x: 100, y: 97 },
 ];
 
-function drawingOf(key: string): Artwork | null {
-    const slot = slotOf(key);
-
-    return slot ? artworkOf(slot) : null;
-}
+/** The sprites that never rest; the others move too seldom for the landing page to show it well. */
+const RESTLESS = new Set(['campfire', 'windmill']);
 
 /**
  * The launcher's island, afloat: a diamond of grass with the launcher's own sprites standing on it.
@@ -47,10 +43,14 @@ export default function IslandScene({ className = '' }: { className?: string }) 
     const residents = useMemo(
         () =>
             RESIDENTS.map((resident) => {
-                const keys = Array.isArray(resident.sprite) ? resident.sprite : [resident.sprite];
-                const frames = keys.map(drawingOf).filter((art): art is Artwork => art !== null);
+                const slot = slotOf(resident.sprite);
+                const frames = slot ? [...filmOf(slot).frames] : [];
 
-                return { ...resident, key: keys[0], frames };
+                return {
+                    ...resident,
+                    key: resident.sprite,
+                    frames: RESTLESS.has(resident.sprite) ? frames : frames.slice(0, 1),
+                };
             }).filter((resident) => resident.frames.length > 0),
         [],
     );

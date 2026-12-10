@@ -147,6 +147,99 @@ async fn a_drawing_is_saved_when_it_fits_the_sprite(app: Application) -> laravel
 }
 
 #[laravel::test]
+async fn an_item_can_be_drawn_in_a_few_frames(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = pack_of(&user).await?;
+    let sprite = create!(Sprite::factory() { pack: &pack }).await?;
+    let url = format!("/packs/{}/sprites/{}", pack.id, sprite.id);
+
+    app.put(&url)
+        .acting_as(&user)
+        .form([
+            ("palette", "#112233"),
+            ("pixels", "0101010100000001"),
+            ("frames", "2"),
+            ("holds", "200,400"),
+        ])
+        .await
+        .assert_redirect();
+
+    let saved = Sprite::find_or_fail(sprite.id).await?;
+    assert_eq!((saved.frames, saved.holds.as_str()), (2, "200,400"));
+    assert_eq!(saved.pixels, "0101010100000001");
+
+    // Saving without saying how long frames are held keeps what was set.
+    app.put(&url)
+        .acting_as(&user)
+        .form([("palette", "#112233"), ("pixels", "0101010101010101"), ("frames", "2")])
+        .await
+        .assert_redirect();
+    assert_eq!(Sprite::find_or_fail(sprite.id).await?.holds, "200,400");
+
+    for (pixels, frames, holds, field) in [
+        ("01010101", "2", "200,400", "pixels"),
+        ("0101010101010101", "2", "200", "holds"),
+        ("0101010101010101", "2", "200,1", "holds"),
+        ("01010101", "0", "0", "pixels"),
+    ] {
+        app.put(&url)
+            .acting_as(&user)
+            .form([
+                ("palette", "#112233"),
+                ("pixels", pixels),
+                ("frames", frames),
+                ("holds", holds),
+            ])
+            .await
+            .assert_invalid(&[field]);
+    }
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_launcher_sprite_keeps_its_frames_and_their_pace(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = pack_of(&user).await?;
+
+    app.post(format!("/packs/{}/sprites", pack.id))
+        .acting_as(&user)
+        .form([("slot", "campfire")])
+        .await
+        .assert_redirect();
+
+    let sprite = Sprite::first_where(Sprite::pack_id.eq(pack.id))
+        .await?
+        .expect("the sprite exists");
+    assert_eq!((sprite.frames, sprite.holds.as_str()), (2, "320,320"));
+    assert_eq!(sprite.artwork().expect("a valid drawing").blank_frame(), None);
+
+    let url = format!("/packs/{}/sprites/{}", pack.id, sprite.id);
+    let one_frame = "01".repeat(28 * 28);
+
+    app.put(&url)
+        .acting_as(&user)
+        .form([("palette", "#112233"), ("pixels", one_frame.as_str()), ("frames", "1")])
+        .await
+        .assert_invalid(&["frames"]);
+    app.put(&url)
+        .acting_as(&user)
+        .form([
+            ("palette", "#112233"),
+            ("pixels", one_frame.repeat(2).as_str()),
+            ("frames", "2"),
+            ("holds", "50,50"),
+        ])
+        .await
+        .assert_redirect();
+
+    let saved = Sprite::find_or_fail(sprite.id).await?;
+    assert_eq!((saved.frames, saved.holds.as_str()), (2, "320,320"));
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn a_drawing_of_the_wrong_size_or_shape_is_refused(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let pack = pack_of(&user).await?;

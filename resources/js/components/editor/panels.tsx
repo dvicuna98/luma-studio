@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode
 import Icon, { type IconName } from '@/components/Icon';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Segmented, Slider } from '@/components/ui';
-import { coloursOf, MAX_COLOURS, type Artwork } from '@/lib/artwork';
+import { MAX_COLOURS } from '@/lib/artwork';
 import { colours as launcherColours } from '@/lib/catalog';
+import { coloursIn, type Film } from '@/lib/film';
 import { clamp, fromHsv, isDark, normaliseHex, shade, toHsv, type Hsv } from '@/lib/colour';
 import type { Editor } from './useEditor';
 
@@ -182,7 +183,7 @@ type SwatchSet = 'launcher' | 'drawing' | 'recent';
 
 export function SwatchesPanel({ editor }: { editor: Editor }) {
     const [set, setSet] = useState<SwatchSet>('launcher');
-    const used = useMemo(() => coloursOf(editor.settled), [editor.settled]);
+    const used = useMemo(() => coloursIn(editor.film), [editor.film]);
     const launcher = useMemo(() => [...launcherColours].sort((a, b) => hueOrder(a) - hueOrder(b)), []);
     const colours =
         set === 'launcher' ? launcher : set === 'drawing' ? used.map(({ colour }) => colour) : editor.recent;
@@ -236,8 +237,12 @@ const BACKDROPS = [
     { value: 'dark', label: 'Dark', style: '#1c1f2a' },
 ] as const;
 
-/** The drawing at its real size and a little larger, on the backgrounds it will be seen against. */
-export function PreviewPanel({ art, original }: { art: Artwork; original: Artwork | null }) {
+/**
+ * The drawing at its real size and a little larger, on the backgrounds it will be seen against. One that
+ * moves plays, or stays on `frame` when a frame is given.
+ */
+export function PreviewPanel({ art, original, frame }: { art: Film; original: Film | null; frame?: number }) {
+    const { width, height } = art.frames[0];
     const [backdrop, setBackdrop] = useState<(typeof BACKDROPS)[number]['value']>('grass');
     const colour = BACKDROPS.find((option) => option.value === backdrop)?.style;
 
@@ -248,13 +253,13 @@ export function PreviewPanel({ art, original }: { art: Artwork; original: Artwor
                 style={{ background: colour }}
             >
                 <div className="text-center">
-                    <SpriteThumb art={art} box={Math.max(art.width, art.height)} />
+                    <SpriteThumb art={art} frame={frame} box={Math.max(width, height)} />
                     <div className="mt-1 font-mono text-[9px] text-black/50 mix-blend-difference invert">1×</div>
                 </div>
-                <SpriteThumb art={art} box={96} />
+                <SpriteThumb art={art} frame={frame} box={96} />
                 {original && (
                     <div className="opacity-90" title="The launcher's own drawing">
-                        <SpriteThumb art={original} box={96} />
+                        <SpriteThumb art={original} frame={frame} box={96} />
                     </div>
                 )}
             </div>

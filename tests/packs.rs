@@ -80,7 +80,7 @@ async fn guests_can_hold_a_single_pack(app: Application) -> laravel::Result<()> 
 async fn a_pack_page_lists_what_is_missing(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let pack = create!(Pack::factory() { user: &user }).await?;
-    support::redesign(&pack, "campfire0", 28, 28).await?;
+    support::animation(&pack, "tree", 50, 60, 2).await?;
 
     app.get(format!("/packs/{}", pack.id))
         .acting_as(&user)

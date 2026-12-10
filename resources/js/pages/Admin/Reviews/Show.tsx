@@ -4,7 +4,7 @@ import Icon from '@/components/Icon';
 import Layout from '@/components/Layout';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, Card, Chip, PageHeader, Segmented, StatusBadge } from '@/components/ui';
-import { artworkOf, categoryLabel, slotOf } from '@/lib/catalog';
+import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
 import { plural, timeAgo } from '@/lib/format';
 import type { PackSummary, Sprite } from '@/types';
 
@@ -25,7 +25,7 @@ type Backdrop = (typeof BACKDROPS)[number]['value'];
 
 function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | undefined }) {
     const slot = slotOf(sprite.slot);
-    const original = useMemo(() => (slot ? artworkOf(slot) : null), [slot]);
+    const original = useMemo(() => (slot ? filmOf(slot) : null), [slot]);
     const frame = `flex h-36 flex-1 items-center justify-center rounded-[14px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] ${backdrop ? '' : 'checkerboard'}`;
 
     return (

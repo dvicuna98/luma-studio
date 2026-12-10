@@ -5,6 +5,7 @@ use laravel::time::Timestamp;
 use serde_json::{Value, json};
 
 use crate::models::{Pack, PackStatus, Sprite, User};
+use crate::support::artwork;
 use crate::support::catalog::Catalog;
 
 /// What still keeps a pack from being exported or sent for review, in words for its creator.
@@ -27,14 +28,24 @@ fn drawing_problem(sprite: &Sprite) -> Option<String> {
     if artwork.is_blank() {
         return Some(format!("\"{name}\" is empty."));
     }
+    if let Some(frame) = artwork.blank_frame() {
+        return Some(format!("Frame {frame} of \"{name}\" is empty."));
+    }
 
-    let slot = Catalog::luma().slot(sprite.slot.as_deref()?)?;
-    let fits = slot.width == sprite.width && slot.height == sprite.height;
+    let key = sprite.slot.as_deref()?;
+    let Some(slot) = Catalog::luma().slot(key) else {
+        return Some(format!(
+            "\"{name}\" is no longer a sprite of the launcher. Remove it and redesign the one that took its place."
+        ));
+    };
+    if slot.width != sprite.width || slot.height != sprite.height {
+        return Some(format!("\"{name}\" must be {}x{} pixels.", slot.width, slot.height));
+    }
 
-    (!fits).then(|| format!("\"{name}\" must be {}x{} pixels.", slot.width, slot.height))
+    (slot.frames != sprite.frames).then(|| format!("\"{name}\" must have {} frames.", slot.frames))
 }
 
-/// Redesigning one sprite of a group, such as one frame of an animation, calls for the others.
+/// Redesigning one sprite of a group, such as a tree with and without fruit, calls for the others.
 fn missing_companions(sprites: &[Sprite]) -> Vec<String> {
     let catalog = Catalog::luma();
     let drawn: BTreeSet<&str> = sprites.iter().filter_map(|sprite| sprite.slot.as_deref()).collect();
@@ -99,19 +110,25 @@ pub async fn review(mut pack: Pack, approved: bool, note: Option<String>) -> lar
 pub fn export(pack: &Pack, author: &User, sprites: &[Sprite]) -> Value {
     json!({
         "format": "luma-studio-pack",
-        "version": 1,
+        "version": 2,
         "name": pack.name,
         "description": pack.description,
         "author": author.name,
         "status": pack.status,
-        "sprites": sprites.iter().map(|sprite| json!({
+        "sprites": sprites.iter().map(|sprite| {
+            let frames = sprite.artwork().map(|artwork| artwork.frame_pixels()).unwrap_or_default();
+            let holds = artwork::parse_holds(sprite.frames, &sprite.holds).unwrap_or_default();
+
+            json!({
             "name": sprite.name,
             "slot": sprite.slot,
             "category": sprite.category,
             "width": sprite.width,
             "height": sprite.height,
             "palette": sprite.palette.split(',').filter(|colour| !colour.is_empty()).collect::<Vec<_>>(),
-            "pixels": sprite.pixels,
-        })).collect::<Vec<_>>(),
+            // One drawing per frame, and how many milliseconds each is shown; a still has one frame.
+            "frames": frames,
+            "holds": holds,
+        })}).collect::<Vec<_>>(),
     })
 }

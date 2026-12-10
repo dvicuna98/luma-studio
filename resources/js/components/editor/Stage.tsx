@@ -36,6 +36,8 @@ interface Props {
     view: StageView;
     /** The launcher's drawing of this sprite, when it has one. */
     reference: Artwork | null;
+    /** The frame before the one being drawn, shown faintly under it; null when there is nothing to show. */
+    onion: Artwork | null;
     readOnly: boolean;
     onHover: (point: Point | null) => void;
     onZoom: (zoom: number) => void;
@@ -65,6 +67,9 @@ const GRID_FROM_ZOOM = 6;
 const bitmaps = new WeakMap<Artwork, HTMLCanvasElement>();
 
 /** The drawing as a canvas of its own size, made once per drawing. */
+/** How strongly the frame before shows through the see-through cells of the one being drawn. */
+const ONION_ALPHA = 0.35;
+
 function bitmapOf(art: Artwork): HTMLCanvasElement {
     let bitmap = bitmaps.get(art);
 
@@ -131,7 +136,7 @@ function chequers(canvasColour: string, checkColour: string): HTMLCanvasElement 
 const CURSORS: Partial<Record<ToolId, string>> = { move: 'move', hand: 'grab', zoom: 'zoom-in', picker: 'copy' };
 
 /** The canvas the drawing is edited on: it shows the drawing and turns the pointer into gestures. */
-export default function Stage({ editor, view, reference, readOnly, onHover, onZoom, ref }: Props) {
+export default function Stage({ editor, view, reference, onion, readOnly, onHover, onZoom, ref }: Props) {
     const frame = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
     const drag = useRef<Drag | null>(null);
@@ -304,6 +309,12 @@ export default function Stage({ editor, view, reference, readOnly, onHover, onZo
             context.restore();
         }
 
+        if (onion) {
+            context.globalAlpha = ONION_ALPHA;
+            context.drawImage(bitmapOf(onion), left, top, width, height);
+            context.globalAlpha = 1;
+        }
+
         context.drawImage(bitmap, left, top, width, height);
 
         if (reference && view.reference > 0) {
@@ -411,7 +422,7 @@ export default function Stage({ editor, view, reference, readOnly, onHover, onZo
                 brush * zoom + 1,
             );
         }
-    }, [art, mask, marquee, camera, size, view, reference, hover, ants, options, tool, readOnly, theme]);
+    }, [art, mask, marquee, camera, size, view, reference, onion, hover, ants, options, tool, readOnly, theme]);
 
     const cellAt = (event: PointerEvent): Point => {
         const bounds = (frame.current as HTMLDivElement).getBoundingClientRect();

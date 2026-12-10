@@ -4,7 +4,8 @@ use laravel::time::Timestamp;
 use crate::models::Pack;
 use crate::support::artwork::{Artwork, ArtworkError};
 
-/// One drawing of a pack: either a redesign of a launcher sprite (`slot`) or a new item.
+/// One drawing of a pack: either a redesign of a launcher sprite (`slot`) or a new item. One that moves
+/// keeps its `frames` one after the other in `pixels`, and how long each is shown in `holds`.
 #[model]
 pub struct Sprite {
     pub id: u64,
@@ -16,6 +17,8 @@ pub struct Sprite {
     pub height: u32,
     pub palette: String,
     pub pixels: String,
+    pub frames: u32,
+    pub holds: String,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
@@ -25,7 +28,7 @@ pub struct Sprite {
 
 impl Sprite {
     pub fn artwork(&self) -> Result<Artwork, ArtworkError> {
-        Artwork::parse(self.width, self.height, &self.palette, &self.pixels)
+        Artwork::parse(self.width, self.height, self.frames, &self.palette, &self.pixels)
     }
 }
 
@@ -42,6 +45,8 @@ impl SpriteFactory {
             height: 2,
             palette: "#ffcc00",
             pixels: "01010101",
+            frames: 1u32,
+            holds: "0",
         })
     }
 

@@ -4,7 +4,7 @@ use std::sync::OnceLock;
 
 use serde::Deserialize;
 
-use crate::support::artwork::Artwork;
+use crate::support::artwork::{self, Artwork};
 
 #[derive(Debug, Deserialize)]
 pub struct Catalog {
@@ -28,7 +28,17 @@ pub struct Slot {
     pub group: Option<String>,
     pub width: u32,
     pub height: u32,
+    /// How many frames the launcher shows this sprite in; a redesign draws them all.
+    pub frames: u32,
+    /// How long the launcher holds each frame, in milliseconds.
+    pub holds: Vec<u32>,
     pixels: String,
+}
+
+impl Slot {
+    pub fn holds(&self) -> String {
+        artwork::write_holds(&self.holds)
+    }
 }
 
 impl Catalog {
@@ -58,8 +68,14 @@ impl Catalog {
 
     /// The launcher's own drawing for a slot, which a redesign starts from.
     pub fn artwork(&self, slot: &Slot) -> Artwork {
-        Artwork::parse(slot.width, slot.height, &self.palette.join(","), &slot.pixels)
-            .expect("catalog drawings are valid")
+        Artwork::parse(
+            slot.width,
+            slot.height,
+            slot.frames,
+            &self.palette.join(","),
+            &slot.pixels,
+        )
+        .expect("catalog drawings are valid")
     }
 }
 
@@ -73,17 +89,29 @@ mod tests {
 
         for slot in &catalog.slots {
             assert!(catalog.has_category(&slot.category), "{} has no category", slot.key);
-            assert!(!catalog.artwork(slot).is_blank(), "{} is blank", slot.key);
+            assert_eq!(
+                catalog.artwork(slot).blank_frame(),
+                None,
+                "{} has a blank frame",
+                slot.key
+            );
+            assert_eq!(slot.holds.len(), slot.frames as usize, "{} holds", slot.key);
         }
     }
 
     #[test]
     fn groups_list_their_members() {
-        let frames: Vec<_> = Catalog::luma()
-            .group("campfire")
-            .map(|slot| slot.key.as_str())
-            .collect();
+        let members: Vec<_> = Catalog::luma().group("tree").map(|slot| slot.key.as_str()).collect();
 
-        assert_eq!(frames, ["campfire0", "campfire1"]);
+        assert_eq!(members, ["tree", "treeWithFruit"]);
+    }
+
+    #[test]
+    fn sprites_that_move_list_their_frames() {
+        let campfire = Catalog::luma().slot("campfire").expect("the campfire");
+
+        assert_eq!(campfire.frames, 2);
+        assert_eq!(campfire.holds(), "320,320");
+        assert_eq!(Catalog::luma().slot("house").map(|slot| slot.frames), Some(1));
     }
 }
