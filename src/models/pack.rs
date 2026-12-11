@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
-use crate::models::{Sprite, User};
+use crate::models::{PackItem, PackLook, PackPicture, PackScene, Sprite, User};
 
 /// A set of sprites one creator draws to be shipped together.
 #[model]
@@ -18,6 +18,18 @@ pub struct Pack {
     pub review_note: Option<String>,
     pub submitted_at: Option<Timestamp>,
     pub reviewed_at: Option<Timestamp>,
+    /// The launcher's sprite catalog version the pack is drawn for.
+    #[default]
+    pub catalog_version: u32,
+    /// The pack's colours that stay bright at night, as `#rrggbb` separated by commas.
+    #[default]
+    pub glow_colours: String,
+    /// The pack's theme file, when it brings one.
+    pub theme: Option<String>,
+    /// Who made what, one line each.
+    pub credits: Option<String>,
+    pub release_notes: Option<String>,
+    pub published_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
@@ -25,6 +37,14 @@ pub struct Pack {
     pub user: BelongsTo<User>,
     #[has_many]
     pub sprites: HasMany<Sprite>,
+    #[has_many]
+    pub looks: HasMany<PackLook>,
+    #[has_many]
+    pub items: HasMany<PackItem>,
+    #[has_many]
+    pub scenes: HasMany<PackScene>,
+    #[has_many]
+    pub pictures: HasMany<PackPicture>,
 }
 
 impl Pack {
@@ -44,6 +64,8 @@ pub enum PackStatus {
     Submitted,
     Approved,
     Rejected,
+    /// Approved and handed to players as a content pack app.
+    Published,
 }
 
 pub struct PackPolicy;
@@ -72,6 +94,11 @@ impl PackPolicy {
 
     pub fn withdraw(user: &User, pack: &Pack) -> bool {
         user.id == pack.user_id && pack.status == PackStatus::Submitted
+    }
+
+    /// Only the owner publishes, and only what was approved.
+    pub fn publish(user: &User, pack: &Pack) -> bool {
+        user.is_admin() && matches!(pack.status, PackStatus::Approved | PackStatus::Published)
     }
 }
 

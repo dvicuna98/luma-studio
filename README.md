@@ -84,6 +84,30 @@ launcher's export, which its `SpriteCatalogExportTest` writes:
 node scripts/build-catalog.mjs <launcher>/engine/scene/build/sprite-catalog/raw-export.json
 ```
 
+## Content packs
+
+A pack leaves the studio as a LUMA content pack: one `<name>.lumapack.json` holding the pack as LUMA's
+`docs/content-packs.md` lays it down, with its pictures and theme inside. In the launcher's repository,
+`tools/content-pack/build-pack.sh <file> [--preview]` builds it into an app players install, and with
+`--preview` first draws it with the launcher's own engine. Besides redesigns, a pack may hold:
+
+- **Looks** for the island: ground colours, a wallpaper for the immersive theme, and drawings for that look
+  only. A drawing for `snow` replaces the snow the launcher lays on its own sprites in winter.
+- **Things**: crops, trees, animals and decorations for the island's store, with their prices and times,
+  each with blank drawings for its icon and stages.
+- **Scenes**: whole places for the living scene, composed on their backdrop: the window that shows the
+  sky, lights that come on at night, and small animated drawings set for moments of the day.
+- **A theme**, edited with a preview of the home screen in light and dark.
+- **Colours that glow at night**, picked in the editor, which also shows the drawing on an island tile
+  by day, at dusk and at night.
+
+Colours the launcher has keep its palette places; a pack may bring 48 of its own. The catalog carries the
+launcher release's version, packs remember the one they were drawn for, and an export brings a pack up
+to date once nothing in it is out of date.
+
+Sending a pack for review asks for the contributor terms (`/terms`) first. The owner publishes approved
+packs with notes on what they bring; the credits a creator writes are shown with the pack in the launcher.
+
 ## The editor
 
 Drawing happens in a desktop-style editor: a toolbar (move, marquee, magic wand, pencil, eraser, lighten/darken,

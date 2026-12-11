@@ -19,6 +19,8 @@ pub struct Sprite {
     pub pixels: String,
     pub frames: u32,
     pub holds: String,
+    /// The look this drawing is for (`snow`, or one of the pack's looks); none for every look.
+    pub look: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

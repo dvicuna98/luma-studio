@@ -379,6 +379,7 @@ const STATUSES: Record<PackStatus, { label: string; tone: string }> = {
     submitted: { label: 'In review', tone: 'text-warn' },
     approved: { label: 'Approved', tone: 'text-good' },
     rejected: { label: 'Changes requested', tone: 'text-bad' },
+    published: { label: 'Published', tone: 'text-accent' },
 };
 
 export function StatusBadge({ status }: { status: PackStatus }) {

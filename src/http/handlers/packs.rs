@@ -20,6 +20,9 @@ pub struct PackDetails {
     pub name: String,
     #[validate(max_length(200), not_regex(r"[<>]"))]
     pub description: Option<String>,
+    /// Who made what, one line each, shown with the pack in the launcher.
+    #[validate(max_length(1200), not_regex(r"[<>]"))]
+    pub credits: Option<String>,
 }
 
 /// A pack as lists show it, without its drawings.
@@ -95,6 +98,41 @@ impl PackSummary {
     }
 }
 
+/// What a pack holds besides its drawings, as its pages show it.
+#[derive(Serialize)]
+pub struct PackContent {
+    pub looks: Vec<crate::models::PackLook>,
+    pub items: Vec<crate::models::PackItem>,
+    pub scenes: Vec<crate::models::PackScene>,
+    pub pictures: Vec<crate::models::PackPicture>,
+    pub theme: Option<String>,
+    pub glow_colours: String,
+    pub credits: Option<String>,
+    pub release_notes: Option<String>,
+    pub published_at: Option<Timestamp>,
+    /// The catalog version the pack is drawn for, and the launcher's of today.
+    pub catalog_version: u32,
+    pub current_catalog: u32,
+}
+
+impl PackContent {
+    pub fn of(pack: &Pack, parts: &actions::packs::PackParts) -> Self {
+        Self {
+            looks: parts.looks.clone(),
+            items: parts.items.clone(),
+            scenes: parts.scenes.clone(),
+            pictures: parts.pictures.clone(),
+            theme: pack.theme.clone(),
+            glow_colours: pack.glow_colours.clone(),
+            credits: pack.credits.clone(),
+            release_notes: pack.release_notes.clone(),
+            published_at: pack.published_at,
+            catalog_version: pack.catalog_version,
+            current_catalog: crate::support::catalog::Catalog::luma().version(),
+        }
+    }
+}
+
 impl Cover {
     fn of(sprite: Sprite) -> Self {
         Self {
@@ -140,20 +178,24 @@ pub async fn store(
 pub async fn show(Authenticated(user): Authenticated<User>, pack: Pack) -> laravel::Result<Page> {
     user.authorize(PackPolicy::view, &pack).await?;
 
-    let sprites = pack.sprites().order_by(Sprite::name.asc()).get().await?;
-    let problems = actions::packs::problems(&sprites);
+    let parts = actions::packs::PackParts::of(&pack).await?;
+    let problems = actions::packs::problems(&pack, &parts);
     let can = json!({
         "update": user.can(PackPolicy::update, &pack).await?,
         "delete": user.can(PackPolicy::delete, &pack).await?,
         "export": user.can(PackPolicy::export, &pack).await?,
         "submit": user.can(PackPolicy::submit, &pack).await?,
         "withdraw": user.can(PackPolicy::withdraw, &pack).await?,
+        "publish": user.can(PackPolicy::publish, &pack).await?,
     });
-    let summary = PackSummary::of(&pack, sprites.len() as u64, None);
+    let summary = PackSummary::of(&pack, parts.sprites.len() as u64, None);
+    let content = PackContent::of(&pack, &parts);
+    let sprites = parts.sprites;
+    let terms_accepted = user.terms_version == Some(crate::http::handlers::terms::CURRENT_VERSION);
 
     Ok(inertia::render(
         "Packs/Show",
-        props! { pack => summary, sprites, problems, can },
+        props! { pack => summary, sprites, problems, can, content, terms_accepted },
     ))
 }
 
@@ -167,7 +209,8 @@ pub async fn update(
 
     update!(pack {
         name: details.name,
-        description: details.description
+        description: details.description,
+        credits: details.credits
     })
     .await?;
 

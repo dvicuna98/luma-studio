@@ -3,8 +3,8 @@ use laravel::prelude::*;
 use laravel::validation::invalid;
 
 use crate::actions;
-use crate::http::handlers::packs::PackSummary;
-use crate::models::{Pack, PackStatus, Sprite, User};
+use crate::http::handlers::packs::{PackContent, PackSummary};
+use crate::models::{Pack, PackStatus, User};
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -45,13 +45,15 @@ async fn summaries(status: PackStatus) -> laravel::Result<Vec<PackSummary>> {
 
 pub async fn show(pack: Pack) -> laravel::Result<Page> {
     let author = User::find_or_fail(pack.user_id).await?;
-    let sprites = pack.sprites().order_by(Sprite::name.asc()).get().await?;
-    let problems = actions::packs::problems(&sprites);
-    let summary = PackSummary::of(&pack, sprites.len() as u64, Some(&author));
+    let parts = actions::packs::PackParts::of(&pack).await?;
+    let problems = actions::packs::problems(&pack, &parts);
+    let summary = PackSummary::of(&pack, parts.sprites.len() as u64, Some(&author));
+    let content = PackContent::of(&pack, &parts);
+    let sprites = parts.sprites;
 
     Ok(inertia::render(
         "Admin/Reviews/Show",
-        props! { pack => summary, sprites, problems },
+        props! { pack => summary, sprites, problems, content },
     ))
 }
 

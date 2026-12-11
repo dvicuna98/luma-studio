@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import FramesBar from '@/components/editor/FramesBar';
+import { GlowPanel, IslandPreviewPanel } from '@/components/editor/LauncherPanels';
 import ImportDialog from '@/components/editor/ImportDialog';
 import MenuBar, { type Menu } from '@/components/editor/MenuBar';
 import OptionsBar from '@/components/editor/OptionsBar';
@@ -40,6 +41,8 @@ interface Props {
     /** Every sprite of the pack, this one included, by name. */
     siblings: { id: number; name: string }[];
     editable: boolean;
+    /** The pack's colours that stay bright at night. */
+    glow_colours: string;
 }
 
 function downloadPng(art: Artwork, scale: number, name: string) {
@@ -73,7 +76,7 @@ export default function Edit(props: Props) {
     return <Editor key={props.sprite.id} {...props} />;
 }
 
-function Editor({ pack, sprite, siblings, editable }: Props) {
+function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
     const initial = useMemo(() => decodeFilm(sprite), [sprite]);
     const slot = slotOf(sprite.slot);
     const original = useMemo(() => (slot ? filmOf(slot) : null), [slot]);
@@ -595,6 +598,17 @@ function Editor({ pack, sprite, siblings, editable }: Props) {
                     {!readOnly && <ColourPanel editor={editor} />}
                     {!readOnly && <SwatchesPanel editor={editor} />}
                     <PreviewPanel art={preview} original={original} frame={playing ? undefined : editor.frame} />
+                    <IslandPreviewPanel
+                        art={editor.art}
+                        glow={glow_colours.split(',').filter(Boolean)}
+                        startOn={sprite.look === 'snow' ? 'snow' : 'meadow'}
+                    />
+                    <GlowPanel
+                        packId={pack.id}
+                        colours={coloursIn(editor.film).map(({ colour }) => colour)}
+                        glow={glow_colours.split(',').filter(Boolean)}
+                        editable={editable}
+                    />
                     <ViewPanel
                         grid={grid}
                         tile={tile}

@@ -18,6 +18,9 @@ pub struct User {
     #[default]
     pub role: Role,
     pub email_verified_at: Option<Timestamp>,
+    /// The version of the contributor terms the user accepted, and when.
+    pub terms_version: Option<u32>,
+    pub terms_accepted_at: Option<Timestamp>,
     #[serde(skip)]
     pub password: PasswordHash,
     #[serde(skip)]
@@ -68,7 +71,14 @@ impl UserFactory {
             role: Role::Creator,
             email_verified_at: laravel::now(),
             password: "password",
+            terms_version: 1u32,
+            terms_accepted_at: laravel::now(),
         })
+    }
+
+    /// Someone who has not accepted the contributor terms yet.
+    pub fn without_terms(self) -> Self {
+        self.state(|user, _| user.terms_version(None::<u32>).terms_accepted_at(None::<laravel::time::Timestamp>))
     }
 
     pub fn guest(self) -> Self {

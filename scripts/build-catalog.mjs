@@ -105,6 +105,8 @@ const slots = raw.sprites
     .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.key.localeCompare(b.key));
 
 const catalog = {
+    // The launcher bumps this whenever a sprite changes size or frames; packs remember the one they were drawn for.
+    version: raw.version ?? 1,
     // Pixel value 0 is transparent, so the palette starts at pixel value 1.
     palette: raw.palette.slice(1).map((colour) => `#${colour.toLowerCase()}`),
     categories: order.map((key) => ({ key, label: LABELS[key] })),

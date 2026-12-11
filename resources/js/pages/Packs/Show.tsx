@@ -2,12 +2,17 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import Layout from '@/components/Layout';
+import Looks from '@/components/pack/Looks';
+import Publish from '@/components/pack/Publish';
+import Scenes from '@/components/pack/Scenes';
+import ThemeSection from '@/components/pack/Theme';
+import Things from '@/components/pack/Things';
 import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
-import { Banner, Button, Card, EmptyState, Field, Modal, PageHeader, Segmented, StatusBadge } from '@/components/ui';
+import { Banner, Button, EmptyState, Field, Modal, PageHeader, Segmented, StatusBadge } from '@/components/ui';
 import { categories, categoryLabel, groupOf, slotOf, slots } from '@/lib/catalog';
 import { plural } from '@/lib/format';
-import type { PackAbilities, PackSummary, Sprite } from '@/types';
+import type { PackAbilities, PackContent, PackSummary, Sprite } from '@/types';
 
 interface Props {
     pack: PackSummary;
@@ -15,9 +20,12 @@ interface Props {
     /** What keeps the pack from being exported or sent, in words. */
     problems: string[];
     can: PackAbilities;
+    content: PackContent;
+    /** Whether the creator accepted the contributor terms in force. */
+    terms_accepted: boolean;
 }
 
-type Tab = 'pack' | 'launcher' | 'new';
+type Tab = 'pack' | 'launcher' | 'looks' | 'things' | 'scenes' | 'theme' | 'publish';
 
 const GRID = 'stagger grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5';
 
@@ -59,72 +67,13 @@ function DetailsDialog({ pack, onClose }: { pack: PackSummary; onClose: () => vo
     );
 }
 
-function NewItemForm({ pack }: { pack: PackSummary }) {
-    const form = useForm({ name: '', category: categories[0].key, width: 16, height: 16 });
-
-    return (
-        <Card className="max-w-2xl animate-rise">
-            <h3 className="text-lg font-medium">An item of your own</h3>
-            <p className="mt-1 text-sm text-ink-soft">
-                Something the launcher does not have yet. You choose its size, from 4 to 128 pixels on each side.
-            </p>
-
-            <form
-                className="mt-6 grid gap-4 sm:grid-cols-2"
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    form.post(`/packs/${pack.id}/sprites`);
-                }}
-            >
-                <Field
-                    label="Name"
-                    className="sm:col-span-2"
-                    maxLength={32}
-                    placeholder="lantern"
-                    value={form.data.name}
-                    onChange={(event) => form.setData('name', event.target.value)}
-                    error={form.errors.name}
-                    hint="Letters, numbers, spaces, hyphens and underscores."
-                />
-                <div className="sm:col-span-2">
-                    <span className="mb-1.5 block text-xs font-medium text-ink-soft">Category</span>
-                    <Segmented
-                        label="Category"
-                        size="sm"
-                        value={form.data.category}
-                        onChange={(category) => form.setData('category', category)}
-                        options={categories.map(({ key, label }) => ({ value: key, label }))}
-                    />
-                    {form.errors.category && (
-                        <span className="mt-1.5 block text-xs text-bad">{form.errors.category}</span>
-                    )}
-                </div>
-                <Field
-                    label="Width (px)"
-                    type="number"
-                    min={4}
-                    max={128}
-                    value={form.data.width}
-                    onChange={(event) => form.setData('width', Number(event.target.value))}
-                    error={form.errors.width}
-                />
-                <Field
-                    label="Height (px)"
-                    type="number"
-                    min={4}
-                    max={128}
-                    value={form.data.height}
-                    onChange={(event) => form.setData('height', Number(event.target.value))}
-                    error={form.errors.height}
-                />
-                <div className="sm:col-span-2">
-                    <Button type="submit" variant="accent" icon="plus" disabled={form.processing}>
-                        Add and draw
-                    </Button>
-                </div>
-            </form>
-        </Card>
-    );
+/** What a drawing of the pack is: a redesign, for which look, or a drawing of one of its things or scenes. */
+function kindOf(sprite: Sprite): string {
+    const slot = sprite.slot ?? '';
+    if (slot.startsWith('item:')) return `thing · ${slot.split(':')[1]}`;
+    if (slot.startsWith('scene:')) return `scene · ${slot.split(':')[1]}`;
+    if (!sprite.slot) return `own · ${categoryLabel(sprite.category)}`;
+    return sprite.look ? `redesign · ${sprite.look}` : 'redesign';
 }
 
 function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Sprite; editable: boolean }) {
@@ -141,7 +90,7 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
                 </span>
                 <span className="mt-3 block truncate px-1 text-sm font-medium">{slot?.label ?? sprite.name}</span>
                 <span className="block truncate px-1 font-mono text-[11px] text-ink-soft">
-                    {sprite.width}×{sprite.height}px · {slot ? 'redesign' : `new · ${categoryLabel(sprite.category)}`}
+                    {sprite.width}×{sprite.height}px · {kindOf(sprite)}
                 </span>
             </Link>
             {editable && (
@@ -165,13 +114,16 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
     );
 }
 
-export default function Show({ pack, sprites, problems, can }: Props) {
+export default function Show({ pack, sprites, problems, can, content, terms_accepted }: Props) {
     const [tab, setTab] = useState<Tab>(sprites.length === 0 && can.update ? 'launcher' : 'pack');
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
     const [dialog, setDialog] = useState<'details' | 'delete' | null>(null);
     const [adding, setAdding] = useState<string | null>(null);
-    const taken = useMemo(() => new Map(sprites.map((sprite) => [sprite.slot ?? '', sprite])), [sprites]);
+    const taken = useMemo(
+        () => new Map(sprites.filter((sprite) => sprite.look === null).map((sprite) => [sprite.slot ?? '', sprite])),
+        [sprites],
+    );
     const shownSlots = useMemo(
         () =>
             slots.filter(
@@ -259,6 +211,11 @@ export default function Show({ pack, sprites, problems, can }: Props) {
                         The owner approved this pack for the launcher.
                     </Banner>
                 )}
+                {pack.status === 'published' && (
+                    <Banner tone="good" title="Published">
+                        Players can install this pack.
+                    </Banner>
+                )}
                 {pack.status === 'rejected' && pack.review_note && (
                     <Banner tone="warn" title="The owner asked for changes">
                         {pack.review_note}
@@ -275,7 +232,7 @@ export default function Show({ pack, sprites, problems, can }: Props) {
                 )}
                 {can.update && ready && (
                     <Banner tone="good" title="Ready">
-                        Every sprite is drawn at its size and no set is missing a piece.
+                        Everything is drawn at its size, no set is missing a piece and the colours fit the launcher.
                     </Banner>
                 )}
             </div>
@@ -290,7 +247,11 @@ export default function Show({ pack, sprites, problems, can }: Props) {
                             options={[
                                 { value: 'pack', label: 'In this pack', count: sprites.length },
                                 { value: 'launcher', label: 'Launcher sprites', count: slots.length },
-                                { value: 'new', label: 'New item' },
+                                { value: 'looks', label: 'Looks', count: content.looks.length },
+                                { value: 'things', label: 'Things', count: content.items.length },
+                                { value: 'scenes', label: 'Scenes', count: content.scenes.length },
+                                { value: 'theme', label: 'Theme' },
+                                { value: 'publish', label: 'Publish' },
                             ]}
                         />
                     </div>
@@ -380,7 +341,11 @@ export default function Show({ pack, sprites, problems, can }: Props) {
                 </div>
             )}
 
-            {tab === 'new' && <NewItemForm pack={pack} />}
+            {tab === 'looks' && <Looks pack={pack} content={content} sprites={sprites} editable={can.update} />}
+            {tab === 'things' && <Things pack={pack} content={content} sprites={sprites} editable={can.update} />}
+            {tab === 'scenes' && <Scenes pack={pack} content={content} sprites={sprites} editable={can.update} />}
+            {tab === 'theme' && <ThemeSection pack={pack} content={content} editable={can.update} />}
+            {tab === 'publish' && <Publish pack={pack} content={content} can={can} termsAccepted={terms_accepted} />}
 
             {dialog === 'details' && <DetailsDialog pack={pack} onClose={() => setDialog(null)} />}
             {dialog === 'delete' && (

@@ -4,7 +4,8 @@ use laravel::prelude::*;
 
 use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews};
 use crate::http::handlers::{
-    catalog, dev_sessions, home, messages, pack_exports, pack_submissions, packs, sessions, sprites,
+    catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_looks, pack_pictures,
+    pack_publications, pack_scenes, pack_submissions, pack_themes, packs, sessions, sprites, terms,
 };
 use crate::http::middleware::ensure_admin;
 
@@ -48,6 +49,26 @@ pub fn routes(route: &mut Router) {
         route.post("/packs/{pack}/submission", pack_submissions::store);
         route.delete("/packs/{pack}/submission", pack_submissions::destroy);
         route.get("/packs/{pack}/export", pack_exports::show);
+
+        route.put("/packs/{pack}/colours", pack_colours::update);
+        route.put("/packs/{pack}/theme", pack_themes::update);
+        route.post("/packs/{pack}/looks", pack_looks::store);
+        route.put("/packs/{pack}/looks/{pack_look}", pack_looks::update);
+        route.delete("/packs/{pack}/looks/{pack_look}", pack_looks::destroy);
+        route.post("/packs/{pack}/items", pack_items::store);
+        route.put("/packs/{pack}/items/{pack_item}", pack_items::update);
+        route.delete("/packs/{pack}/items/{pack_item}", pack_items::destroy);
+        route.post("/packs/{pack}/scenes", pack_scenes::store);
+        route.put("/packs/{pack}/scenes/{pack_scene}", pack_scenes::update);
+        route.delete("/packs/{pack}/scenes/{pack_scene}", pack_scenes::destroy);
+        route.post("/packs/{pack}/pictures", pack_pictures::store);
+        route.get("/packs/{pack}/pictures/{pack_picture}", pack_pictures::show);
+        route.delete("/packs/{pack}/pictures/{pack_picture}", pack_pictures::destroy);
+        route.post("/packs/{pack}/publication", pack_publications::store);
+        route.delete("/packs/{pack}/publication", pack_publications::destroy);
+
+        route.get("/terms", terms::show);
+        route.post("/terms", terms::store);
 
         route.prefix("/admin").middleware(ensure_admin).group(|route| {
             route.get("/", overview::show);

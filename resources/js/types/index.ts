@@ -1,6 +1,6 @@
 export type Role = 'guest' | 'creator' | 'admin';
 
-export type PackStatus = 'draft' | 'submitted' | 'approved' | 'rejected';
+export type PackStatus = 'draft' | 'submitted' | 'approved' | 'rejected' | 'published';
 
 export interface AuthUser {
     id: number;
@@ -49,6 +49,99 @@ export interface Sprite extends StoredArtwork {
     name: string;
     slot: string | null;
     category: string;
+    /** The look this drawing is for; none for every look. */
+    look: string | null;
+}
+
+/** Names by language code; `en` is always there. */
+export type Names = Record<string, string>;
+
+export interface PackLook {
+    id: number;
+    key: string;
+    names: Names;
+    base: 'meadow' | 'snow';
+    ground: Record<string, string>;
+    wallpaper: string | null;
+}
+
+export type ItemKind = 'crop' | 'tree' | 'decor' | 'animal';
+
+export interface PackItem {
+    id: number;
+    key: string;
+    names: Names;
+    kind: ItemKind;
+    price: number;
+    sell: number;
+    xp: number;
+    level: number;
+    grow_minutes: number;
+    regrow_minutes: number;
+    turns: boolean;
+}
+
+export interface SceneLight {
+    x: number;
+    y: number;
+    radius: number;
+    rgb: string;
+    upward: number;
+    night: boolean;
+}
+
+export type SceneCue = 'always' | 'day' | 'night' | 'rain' | 'music' | 'charging' | 'lowBattery';
+
+export interface SceneActor {
+    sprite: string;
+    x: number;
+    y: number;
+    when: SceneCue;
+}
+
+export interface SceneWindow {
+    colours: string[];
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+
+export interface PackScene {
+    id: number;
+    key: string;
+    names: Names;
+    backdrop: string | null;
+    art_top: number;
+    art_height: number | null;
+    glow: string;
+    window: SceneWindow | null;
+    lights: SceneLight[];
+    actors: SceneActor[];
+    rain: boolean;
+}
+
+export interface PackPicture {
+    id: number;
+    path: string;
+    content_type: string;
+    width: number;
+    height: number;
+}
+
+/** What a pack holds besides its drawings. */
+export interface PackContent {
+    looks: PackLook[];
+    items: PackItem[];
+    scenes: PackScene[];
+    pictures: PackPicture[];
+    theme: string | null;
+    glow_colours: string;
+    credits: string | null;
+    release_notes: string | null;
+    published_at: string | null;
+    catalog_version: number;
+    current_catalog: number;
 }
 
 export interface PackAbilities {
@@ -57,4 +150,5 @@ export interface PackAbilities {
     export: boolean;
     submit: boolean;
     withdraw: boolean;
+    publish: boolean;
 }

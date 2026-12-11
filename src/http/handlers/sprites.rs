@@ -5,7 +5,7 @@ use laravel::validation::invalid;
 use serde_json::json;
 
 use crate::http::handlers::packs::{self, PackSummary};
-use crate::models::{Pack, PackPolicy, Sprite, User};
+use crate::models::{Pack, PackLook, PackPolicy, PackScene, Sprite, User};
 use crate::support::artwork::{self, Artwork, DEFAULT_HOLD, MAX_SIDE, MIN_CUSTOM_SIDE};
 use crate::support::catalog::Catalog;
 use crate::support::item_name;
@@ -22,6 +22,12 @@ pub struct NewSprite {
     pub category: Option<String>,
     pub width: Option<u32>,
     pub height: Option<u32>,
+    /// With `slot`, a redesign for one look only: `snow`, or one of the pack's looks.
+    #[validate(max_length(24))]
+    pub look: Option<String>,
+    /// A drawing of one of the pack's scenes: the scene, and the drawing's name in it.
+    #[validate(max_length(24))]
+    pub scene: Option<String>,
 }
 
 #[laravel::input]
@@ -49,21 +55,32 @@ pub async fn store(
         invalid!(name => "This pack is full.");
     }
 
-    let sprite = match new.slot.as_deref() {
-        Some(slot) => redesign(&pack, slot).await?,
-        None => new_item(&pack, new).await?,
+    let sprite = match (new.slot.as_deref(), new.scene.as_deref()) {
+        (_, Some(_)) => scene_drawing(&pack, new).await?,
+        (Some(slot), None) => redesign(&pack, slot, new.look.as_deref().filter(|look| !look.is_empty())).await?,
+        (None, None) => new_item(&pack, new).await?,
     };
 
     Ok(redirect!(edit, &pack, &sprite))
 }
 
-/// Adds a launcher sprite to the pack, starting from the launcher's own drawing.
-async fn redesign(pack: &Pack, key: &str) -> laravel::Result<Sprite> {
+/// Adds a launcher sprite to the pack, starting from the launcher's own drawing, for every look or for one.
+async fn redesign(pack: &Pack, key: &str, look: Option<&str>) -> laravel::Result<Sprite> {
     let catalog = Catalog::luma();
     let Some(slot) = catalog.slot(key) else {
         invalid!(slot => "The launcher has no such sprite.");
     };
-    if is_taken(pack, &slot.key).await? {
+    if let Some(look) = look
+        && look != "snow"
+        && !pack.looks().filter(PackLook::key.eq(look)).exists().await?
+    {
+        invalid!(look => "The pack has no such look.");
+    }
+    let name = match look {
+        Some(look) => format!("{} {look}", slot.key),
+        None => slot.key.clone(),
+    };
+    if is_taken(pack, &name).await? {
         invalid!(slot => "This sprite is already in the pack.");
     }
 
@@ -71,7 +88,8 @@ async fn redesign(pack: &Pack, key: &str) -> laravel::Result<Sprite> {
 
     create!(Sprite {
         pack,
-        name: slot.key.as_str(),
+        name: name.as_str(),
+        look: look.map(str::to_string),
         slot: slot.key.as_str(),
         category: slot.category.as_str(),
         width: slot.width,
@@ -122,6 +140,43 @@ async fn new_item(pack: &Pack, new: NewSprite) -> laravel::Result<Sprite> {
     .await
 }
 
+/// Adds a blank drawing to one of the pack's scenes, to be placed on it as an actor.
+async fn scene_drawing(pack: &Pack, new: NewSprite) -> laravel::Result<Sprite> {
+    let scene = new.scene.unwrap_or_default();
+    let name = new.name.unwrap_or_default();
+    if !pack.scenes().filter(PackScene::key.eq(scene.as_str())).exists().await? {
+        invalid!(scene => "The pack has no such scene.");
+    }
+    if !(1..=24).contains(&name.len()) || !name.chars().all(|letter| letter.is_ascii_alphanumeric() || letter == '-') || !name.starts_with(|first: char| first.is_ascii_alphabetic()) {
+        invalid!(name => "Use letters, numbers and hyphens, starting with a letter.");
+    }
+    let (Some(width), Some(height)) = (new.width, new.height) else {
+        invalid!(width => "Give the drawing a width and a height.");
+    };
+    if !(MIN_CUSTOM_SIDE..=64).contains(&width) || !(MIN_CUSTOM_SIDE..=64).contains(&height) {
+        invalid!(width => format!("Each side must be between {MIN_CUSTOM_SIDE} and 64 pixels."));
+    }
+    let full_name = format!("{scene} {name}");
+    if is_taken(pack, &full_name).await? {
+        invalid!(name => "The scene already has a drawing of this name.");
+    }
+
+    let artwork = Artwork::blank(width, height);
+    create!(Sprite {
+        pack,
+        name: full_name,
+        slot: crate::actions::packs::scene_slot(&scene, &name),
+        category: "scene",
+        width,
+        height,
+        palette: artwork.palette(),
+        pixels: artwork.pixels(),
+        frames: artwork.frames(),
+        holds: "0",
+    })
+    .await
+}
+
 async fn is_taken(pack: &Pack, name: &str) -> laravel::Result<bool> {
     pack.sprites().filter(Sprite::name.eq(name)).exists().await
 }
@@ -131,6 +186,7 @@ pub async fn edit(Authenticated(user): Authenticated<User>, pack: Pack, sprite: 
     laravel::abort_unless(sprite.pack_id == pack.id, 404)?;
 
     let editable = user.can(PackPolicy::update, &pack).await?;
+    let glow_colours = pack.glow_colours.clone();
     let siblings: Vec<_> = pack
         .sprites()
         .order_by(Sprite::name.asc())
@@ -143,7 +199,7 @@ pub async fn edit(Authenticated(user): Authenticated<User>, pack: Pack, sprite: 
 
     Ok(inertia::render(
         "Sprites/Edit",
-        props! { pack, sprite, siblings, editable },
+        props! { pack, sprite, siblings, editable, glow_colours },
     ))
 }
 

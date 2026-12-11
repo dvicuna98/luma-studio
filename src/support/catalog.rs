@@ -8,6 +8,9 @@ use crate::support::artwork::{self, Artwork};
 
 #[derive(Debug, Deserialize)]
 pub struct Catalog {
+    /// Goes up whenever a launcher release changes the size or the frames of a sprite.
+    #[serde(default = "first_version")]
+    version: u32,
     palette: Vec<String>,
     categories: Vec<Category>,
     slots: Vec<Slot>,
@@ -50,6 +53,15 @@ impl Catalog {
             serde_json::from_str(include_str!("../../resources/catalog/luma.json"))
                 .expect("resources/catalog/luma.json is a valid catalog")
         })
+    }
+
+    pub fn version(&self) -> u32 {
+        self.version
+    }
+
+    /// The launcher's palette from its place 1; a drawing's pixel value `n` is colour `n - 1`.
+    pub fn palette(&self) -> &[String] {
+        &self.palette
     }
 
     pub fn slot(&self, key: &str) -> Option<&Slot> {
@@ -114,4 +126,8 @@ mod tests {
         assert_eq!(campfire.holds(), "320,320");
         assert_eq!(Catalog::luma().slot("house").map(|slot| slot.frames), Some(1));
     }
+}
+
+fn first_version() -> u32 {
+    1
 }

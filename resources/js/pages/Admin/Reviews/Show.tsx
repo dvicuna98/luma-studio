@@ -6,12 +6,51 @@ import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, Card, Chip, PageHeader, Segmented, StatusBadge } from '@/components/ui';
 import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
 import { plural, timeAgo } from '@/lib/format';
-import type { PackSummary, Sprite } from '@/types';
+import type { PackContent, PackSummary, Sprite } from '@/types';
 
 interface Props {
     pack: PackSummary;
     sprites: Sprite[];
     problems: string[];
+    content: PackContent;
+}
+
+/** What the pack brings besides redesigns: its looks, things, scenes and theme, at a glance. */
+function ContentSummary({ content }: { content: PackContent }) {
+    const rows: [string, string[]][] = [
+        ['Looks', content.looks.map((look) => `${look.names.en} (${look.base})`)],
+        [
+            'Things',
+            content.items.map((item) => `${item.names.en}: ${item.kind}, ${item.price} coins, level ${item.level}`),
+        ],
+        [
+            'Scenes',
+            content.scenes.map(
+                (scene) => `${scene.names.en}: ${scene.lights.length} lights, ${scene.actors.length} actors`,
+            ),
+        ],
+        ['Theme', content.theme ? [JSON.parse(content.theme).name ?? 'Unnamed'] : []],
+        ['Credits', (content.credits ?? '').split('\n').filter(Boolean)],
+    ];
+    const shown = rows.filter(([, values]) => values.length > 0);
+    if (shown.length === 0) return null;
+
+    return (
+        <Card className="mb-6">
+            <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                {shown.map(([label, values]) => (
+                    <div key={label}>
+                        <dt className="text-xs font-medium tracking-wide text-ink-soft uppercase">{label}</dt>
+                        <dd className="mt-1 space-y-0.5">
+                            {values.map((value) => (
+                                <div key={value}>{value}</div>
+                            ))}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </Card>
+    );
 }
 
 const BACKDROPS = [
@@ -58,7 +97,7 @@ function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | u
     );
 }
 
-export default function Show({ pack, sprites, problems }: Props) {
+export default function Show({ pack, sprites, problems, content }: Props) {
     const form = useForm({ decision: 'approve', note: '' });
     const [backdrop, setBackdrop] = useState<Backdrop>('grass');
     const colour = BACKDROPS.find((option) => option.value === backdrop)?.colour;
@@ -100,6 +139,7 @@ export default function Show({ pack, sprites, problems }: Props) {
 
             <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
                 <div>
+                    <ContentSummary content={content} />
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                         <Chip>{plural(sprites.filter((sprite) => sprite.slot !== null).length, 'redesign')}</Chip>
                         <Segmented<Backdrop>

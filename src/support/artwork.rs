@@ -128,6 +128,16 @@ impl Artwork {
         self.palette.join(",")
     }
 
+    /// The drawing's colours as `#rrggbb`; cell value `n` is colour `n - 1`.
+    pub fn colours(&self) -> &[String] {
+        &self.palette
+    }
+
+    /// Each frame's cells.
+    pub fn frames_cells(&self) -> Vec<&[u8]> {
+        self.frame_cells().collect()
+    }
+
     pub fn pixels(&self) -> String {
         hex(&self.cells)
     }
