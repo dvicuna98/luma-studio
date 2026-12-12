@@ -10,7 +10,16 @@ use crate::models::{Pack, PackLook, PackPicture, PackPolicy, Sprite, User};
 use crate::support::content_pack::glow_colours;
 
 /// The colours of the ground a look may set, as the launcher names them.
-pub const GROUND_ROLES: [&str; 8] = ["grass", "grassDark", "grassLight", "grassEdge", "soil", "soilDark", "path", "pathDark"];
+pub const GROUND_ROLES: [&str; 8] = [
+    "grass",
+    "grassDark",
+    "grassLight",
+    "grassEdge",
+    "soil",
+    "soilDark",
+    "path",
+    "pathDark",
+];
 
 const KEY_RULES: &str = "Use 2 to 24 lower-case letters, numbers or hyphens, starting with a letter or number.";
 
@@ -36,7 +45,9 @@ pub struct LookForm {
 pub fn is_thing_key(key: &str) -> bool {
     (2..=24).contains(&key.len())
         && key.starts_with(|first: char| first.is_ascii_lowercase() || first.is_ascii_digit())
-        && key.chars().all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit() || letter == '-')
+        && key
+            .chars()
+            .all(|letter| letter.is_ascii_lowercase() || letter.is_ascii_digit() || letter == '-')
 }
 
 /// Names by language from an English name and an optional Spanish one.
@@ -51,7 +62,12 @@ pub fn names(english: &str, spanish: Option<&str>) -> Value {
 
 fn ground(list: Option<&str>) -> laravel::Result<Value> {
     let mut ground = Map::new();
-    for pair in list.unwrap_or_default().split(',').map(str::trim).filter(|pair| !pair.is_empty()) {
+    for pair in list
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|pair| !pair.is_empty())
+    {
         let Some((role, colour)) = pair.split_once('=') else {
             invalid!(ground => "Give each colour as role=#rrggbb.");
         };
@@ -82,7 +98,12 @@ pub async fn store(
     if !is_thing_key(&form.key) || matches!(form.key.as_str(), "meadow" | "snow") {
         invalid!(key => KEY_RULES);
     }
-    if pack.looks().filter(PackLook::key.eq(form.key.as_str())).exists().await? {
+    if pack
+        .looks()
+        .filter(PackLook::key.eq(form.key.as_str()))
+        .exists()
+        .await?
+    {
         invalid!(key => "The pack already has a look of this name.");
     }
     let ground = ground(form.ground.as_deref())?;
@@ -117,13 +138,23 @@ pub async fn update(
     ensure_picture(&pack, wallpaper.as_deref()).await?;
     let names = names(&form.name, form.name_es.as_deref());
 
-    update!(look { names, base: form.base, ground, wallpaper }).await?;
+    update!(look {
+        names,
+        base: form.base,
+        ground,
+        wallpaper
+    })
+    .await?;
 
     Ok(Redirect::back())
 }
 
 /// The look goes, and with it the drawings made for it.
-pub async fn destroy(Authenticated(user): Authenticated<User>, pack: Pack, look: PackLook) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    Authenticated(user): Authenticated<User>,
+    pack: Pack,
+    look: PackLook,
+) -> laravel::Result<Redirect> {
     user.authorize(PackPolicy::update, &pack).await?;
     laravel::abort_unless(look.pack_id == pack.id, 404)?;
 

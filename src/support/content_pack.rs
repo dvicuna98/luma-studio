@@ -82,7 +82,10 @@ impl ColourBook {
 
     /// The pack's own colours in the order they were first met, each with whether it glows.
     pub fn own(&self) -> Vec<(String, bool)> {
-        self.own.iter().map(|colour| (colour.clone(), self.glow.contains(colour))).collect()
+        self.own
+            .iter()
+            .map(|colour| (colour.clone(), self.glow.contains(colour)))
+            .collect()
     }
 
     /// Whether the drawings use more colours of their own than a pack may bring.
@@ -95,7 +98,9 @@ impl ColourBook {
 pub fn glow_colours(list: &str) -> BTreeSet<String> {
     list.split(',')
         .map(|colour| colour.trim().to_ascii_lowercase())
-        .filter(|colour| colour.len() == 7 && colour.starts_with('#') && colour[1..].chars().all(|c| c.is_ascii_hexdigit()))
+        .filter(|colour| {
+            colour.len() == 7 && colour.starts_with('#') && colour[1..].chars().all(|c| c.is_ascii_hexdigit())
+        })
         .collect()
 }
 
@@ -112,7 +117,10 @@ mod tests {
         assert_eq!(book.value_of("#123456"), 0x80);
         assert_eq!(book.value_of("#ABCDEF"), 0x81);
         assert_eq!(book.value_of("#123456"), 0x80);
-        assert_eq!(book.own(), vec![("#123456".to_string(), false), ("#abcdef".to_string(), false)]);
+        assert_eq!(
+            book.own(),
+            vec![("#123456".to_string(), false), ("#abcdef".to_string(), false)]
+        );
     }
 
     #[test]

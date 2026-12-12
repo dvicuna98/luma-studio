@@ -54,7 +54,11 @@ pub fn problems(pack: &Pack, parts: &PackParts) -> Vec<String> {
         return vec!["The pack has nothing in it yet.".to_string()];
     }
 
-    let mut problems: Vec<String> = parts.sprites.iter().filter_map(|sprite| drawing_problem(sprite, parts)).collect();
+    let mut problems: Vec<String> = parts
+        .sprites
+        .iter()
+        .filter_map(|sprite| drawing_problem(sprite, parts))
+        .collect();
     problems.extend(missing_companions(&parts.sprites));
     problems.extend(item_problems(parts));
     problems.extend(scene_problems(parts));
@@ -148,15 +152,19 @@ fn scene_problems(parts: &PackParts) -> Vec<String> {
     for scene in &parts.scenes {
         match scene.backdrop.as_deref() {
             None => problems.push(format!("Scene \"{}\" has no backdrop yet.", scene.key)),
-            Some(path) if !parts.has_picture(path) => {
-                problems.push(format!("Scene \"{}\" names a backdrop the pack no longer has.", scene.key))
-            }
+            Some(path) if !parts.has_picture(path) => problems.push(format!(
+                "Scene \"{}\" names a backdrop the pack no longer has.",
+                scene.key
+            )),
             Some(_) => {}
         }
         for actor in scene.actors.as_array().into_iter().flatten() {
             let sprite = actor["sprite"].as_str().unwrap_or_default();
             if parts.sprite(&scene_slot(&scene.key, sprite)).is_none() {
-                problems.push(format!("Scene \"{}\" places \"{sprite}\", which is not drawn yet.", scene.key));
+                problems.push(format!(
+                    "Scene \"{}\" places \"{sprite}\", which is not drawn yet.",
+                    scene.key
+                ));
             }
         }
     }
@@ -192,7 +200,10 @@ fn colour_problem(pack: &Pack, parts: &PackParts) -> Option<String> {
 pub async fn bring_up_to_date(mut pack: Pack) -> laravel::Result<Pack> {
     let current = Catalog::luma().version();
     if pack.catalog_version != current {
-        update!(pack { catalog_version: current }).await?;
+        update!(pack {
+            catalog_version: current
+        })
+        .await?;
     }
 
     Ok(pack)
@@ -356,11 +367,18 @@ pub fn export(pack: &Pack, author: &User, parts: &PackParts) -> Value {
         .chain(parts.scenes.iter().filter_map(|scene| scene.backdrop.clone()))
         .chain(pack.theme.iter().flat_map(|theme| theme_pictures(theme)))
         .collect();
-    for picture in parts.pictures.iter().filter(|picture| used.contains(picture.path.as_str())) {
+    for picture in parts
+        .pictures
+        .iter()
+        .filter(|picture| used.contains(picture.path.as_str()))
+    {
         files.insert(picture.path.clone(), json!(picture.data));
     }
     if let Some(theme) = &pack.theme {
-        files.insert("theme.json".into(), json!(crate::support::picture::base64_encode(theme.as_bytes())));
+        files.insert(
+            "theme.json".into(),
+            json!(crate::support::picture::base64_encode(theme.as_bytes())),
+        );
     }
 
     json!({

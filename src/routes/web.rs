@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews};
 use crate::http::handlers::{
     catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_looks, pack_pictures,
-    pack_publications, pack_scenes, pack_submissions, pack_themes, packs, sessions, sprites, terms,
+    pack_playground, pack_publications, pack_scenes, pack_submissions, pack_themes, packs, sessions, sprites, terms,
 };
 use crate::http::middleware::ensure_admin;
 
@@ -49,6 +49,7 @@ pub fn routes(route: &mut Router) {
         route.post("/packs/{pack}/submission", pack_submissions::store);
         route.delete("/packs/{pack}/submission", pack_submissions::destroy);
         route.get("/packs/{pack}/export", pack_exports::show);
+        route.get("/packs/{pack}/playground", pack_playground::show);
 
         route.put("/packs/{pack}/colours", pack_colours::update);
         route.put("/packs/{pack}/theme", pack_themes::update);

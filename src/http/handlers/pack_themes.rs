@@ -24,7 +24,10 @@ pub async fn update(
 ) -> laravel::Result<Redirect> {
     user.authorize(PackPolicy::update, &pack).await?;
 
-    let theme = file.theme.map(|text| text.trim().to_string()).filter(|text| !text.is_empty());
+    let theme = file
+        .theme
+        .map(|text| text.trim().to_string())
+        .filter(|text| !text.is_empty());
     if let Some(text) = &theme {
         let Ok(json) = serde_json::from_str::<Value>(text) else {
             invalid!(theme => "The theme is not valid JSON.");
@@ -32,11 +35,19 @@ pub async fn update(
         if !json.is_object() || json["format"].as_i64().is_some_and(|format| format > 1) {
             invalid!(theme => "This is not a theme file the launcher reads.");
         }
-        if json["name"].as_str().is_none_or(|name| name.trim().is_empty() || name.chars().count() > 40 || name.contains(['<', '>'])) {
+        if json["name"]
+            .as_str()
+            .is_none_or(|name| name.trim().is_empty() || name.chars().count() > 40 || name.contains(['<', '>']))
+        {
             invalid!(theme => "Give the theme a name of up to 40 characters.");
         }
         for path in theme_pictures(text) {
-            if !pack.pictures().filter(PackPicture::path.eq(path.as_str())).exists().await? {
+            if !pack
+                .pictures()
+                .filter(PackPicture::path.eq(path.as_str()))
+                .exists()
+                .await?
+            {
                 invalid!(theme => format!("The theme names {path}, which the pack does not carry."));
             }
         }

@@ -8,6 +8,7 @@ pub mod pack_exports;
 pub mod pack_items;
 pub mod pack_looks;
 pub mod pack_pictures;
+pub mod pack_playground;
 pub mod pack_publications;
 pub mod pack_scenes;
 pub mod pack_submissions;

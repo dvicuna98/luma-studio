@@ -4,3 +4,6 @@
 *.html diff=html
 *.md diff=markdown
 *.rs diff=rust
+
+# Built by the launcher: scripts/sync-playground.mjs copies it in.
+resources/js/vendor/** linguist-generated=true

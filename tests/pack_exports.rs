@@ -41,7 +41,9 @@ async fn an_export_lists_every_frame_and_how_long_it_is_held(_app: Application) 
 }
 
 #[laravel::test]
-async fn colours_the_launcher_has_keep_its_places_and_the_rest_become_the_packs_own(_app: Application) -> laravel::Result<()> {
+async fn colours_the_launcher_has_keep_its_places_and_the_rest_become_the_packs_own(
+    _app: Application,
+) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let pack = create!(Pack::factory() { user: &user, glow_colours: "#ffd27a" }).await?;
     let launcher = Catalog::luma().palette()[5].clone();
@@ -60,7 +62,10 @@ async fn colours_the_launcher_has_keep_its_places_and_the_rest_become_the_packs_
     .await?;
 
     let file = app::actions::packs::export(&pack, &user, &PackParts::of(&pack).await?);
-    let frame = file["pack"]["sprites"][0]["frames"][0].as_str().unwrap_or_default().to_string();
+    let frame = file["pack"]["sprites"][0]["frames"][0]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
 
     assert!(frame.starts_with("0606"));
     assert!(frame.ends_with("8081"));
@@ -94,7 +99,10 @@ async fn an_export_stamps_the_catalog_of_today(app: Application) -> laravel::Res
         .await
         .assert_ok();
 
-    assert_eq!(Pack::find_or_fail(pack.id).await?.catalog_version, Catalog::luma().version());
+    assert_eq!(
+        Pack::find_or_fail(pack.id).await?.catalog_version,
+        Catalog::luma().version()
+    );
 
     Ok(())
 }

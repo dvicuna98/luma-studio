@@ -78,7 +78,10 @@ impl UserFactory {
 
     /// Someone who has not accepted the contributor terms yet.
     pub fn without_terms(self) -> Self {
-        self.state(|user, _| user.terms_version(None::<u32>).terms_accepted_at(None::<laravel::time::Timestamp>))
+        self.state(|user, _| {
+            user.terms_version(None::<u32>)
+                .terms_accepted_at(None::<laravel::time::Timestamp>)
+        })
     }
 
     pub fn guest(self) -> Self {

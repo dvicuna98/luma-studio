@@ -59,12 +59,22 @@ pub async fn store(
     if !is_thing_key(&form.key) {
         invalid!(key => "Use 2 to 24 lower-case letters, numbers or hyphens, starting with a letter or number.");
     }
-    if pack.scenes().filter(PackScene::key.eq(form.key.as_str())).exists().await? {
+    if pack
+        .scenes()
+        .filter(PackScene::key.eq(form.key.as_str()))
+        .exists()
+        .await?
+    {
         invalid!(key => "The pack already has a scene of this name.");
     }
 
     let names = names(&form.name, form.name_es.as_deref());
-    create!(PackScene { pack: &pack, key: form.key, names }).await?;
+    create!(PackScene {
+        pack: &pack,
+        key: form.key,
+        names
+    })
+    .await?;
 
     Ok(redirect!(packs::show, &pack))
 }
@@ -101,18 +111,26 @@ fn window_of(value: Option<Value>) -> laravel::Result<Option<Value>> {
     if colours.is_empty() {
         invalid!(window => "Pick the colours of the backdrop that show the sky.");
     }
-    Ok(Some(json!({ "colours": colours, "x": x, "y": y, "width": width, "height": height })))
+    Ok(Some(
+        json!({ "colours": colours, "x": x, "y": y, "width": width, "height": height }),
+    ))
 }
 
 fn lights_of(value: Option<Value>) -> laravel::Result<Value> {
     let lights = value.unwrap_or_else(|| json!([]));
-    let Some(list) = lights.as_array() else { invalid!(lights => "Lights are a list.") };
+    let Some(list) = lights.as_array() else {
+        invalid!(lights => "Lights are a list.")
+    };
     if list.len() > MAX_LIGHTS {
         invalid!(lights => format!("A scene has at most {MAX_LIGHTS} lights."));
     }
     let mut clean = Vec::new();
     for light in list {
-        let (Some(x), Some(y), Some(radius)) = (number(light, "x", 0..=320), number(light, "y", 0..=400), number(light, "radius", 4..=160)) else {
+        let (Some(x), Some(y), Some(radius)) = (
+            number(light, "x", 0..=320),
+            number(light, "y", 0..=400),
+            number(light, "radius", 4..=160),
+        ) else {
             invalid!(lights => "Each light needs a place and a reach from 4 to 160 pixels.");
         };
         let rgb = light["rgb"].as_str().unwrap_or("#ffffff");
@@ -127,14 +145,20 @@ fn lights_of(value: Option<Value>) -> laravel::Result<Value> {
 
 fn actors_of(value: Option<Value>) -> laravel::Result<Value> {
     let actors = value.unwrap_or_else(|| json!([]));
-    let Some(list) = actors.as_array() else { invalid!(actors => "Actors are a list.") };
+    let Some(list) = actors.as_array() else {
+        invalid!(actors => "Actors are a list.")
+    };
     if list.len() > MAX_ACTORS {
         invalid!(actors => format!("A scene has at most {MAX_ACTORS} actors."));
     }
     let mut clean = Vec::new();
     for actor in list {
         let sprite = actor["sprite"].as_str().unwrap_or_default();
-        if !(1..=24).contains(&sprite.len()) || !sprite.chars().all(|letter| letter.is_ascii_alphanumeric() || letter == '-') {
+        if !(1..=24).contains(&sprite.len())
+            || !sprite
+                .chars()
+                .all(|letter| letter.is_ascii_alphanumeric() || letter == '-')
+        {
             invalid!(actors => "Each actor names one of the scene's drawings.");
         }
         let (Some(x), Some(y)) = (number(actor, "x", -64..=320), number(actor, "y", -64..=400)) else {
@@ -163,17 +187,29 @@ pub async fn update(
         let Some(picture) = pack.pictures().filter(PackPicture::path.eq(path)).first().await? else {
             invalid!(backdrop => "Upload the backdrop first.");
         };
-        if picture.content_type != "image/png" || !(160..=320).contains(&picture.width) || !(100..=400).contains(&picture.height) {
+        if picture.content_type != "image/png"
+            || !(160..=320).contains(&picture.width)
+            || !(100..=400).contains(&picture.height)
+        {
             invalid!(backdrop => "A backdrop is a PNG from 160 to 320 pixels wide and 100 to 400 tall.");
         }
     }
-    let Some(window) = parsed(form.window.as_deref()) else { invalid!(window => "This is not valid JSON.") };
-    let Some(lights) = parsed(form.lights.as_deref()) else { invalid!(lights => "This is not valid JSON.") };
-    let Some(actors) = parsed(form.actors.as_deref()) else { invalid!(actors => "This is not valid JSON.") };
+    let Some(window) = parsed(form.window.as_deref()) else {
+        invalid!(window => "This is not valid JSON.")
+    };
+    let Some(lights) = parsed(form.lights.as_deref()) else {
+        invalid!(lights => "This is not valid JSON.")
+    };
+    let Some(actors) = parsed(form.actors.as_deref()) else {
+        invalid!(actors => "This is not valid JSON.")
+    };
     let window = window_of(window)?;
     let lights = lights_of(lights)?;
     let actors = actors_of(actors)?;
-    let glow = glow_colours(form.glow.as_deref().unwrap_or_default()).into_iter().collect::<Vec<_>>().join(",");
+    let glow = glow_colours(form.glow.as_deref().unwrap_or_default())
+        .into_iter()
+        .collect::<Vec<_>>()
+        .join(",");
     let names = names(&form.name, form.name_es.as_deref());
     let art_height = form.art_height.filter(|height| *height > 0);
 
@@ -194,7 +230,11 @@ pub async fn update(
 }
 
 /// The scene goes, and with it its drawings.
-pub async fn destroy(Authenticated(user): Authenticated<User>, pack: Pack, scene: PackScene) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    Authenticated(user): Authenticated<User>,
+    pack: Pack,
+    scene: PackScene,
+) -> laravel::Result<Redirect> {
     user.authorize(PackPolicy::update, &pack).await?;
     laravel::abort_unless(scene.pack_id == pack.id, 404)?;
 

@@ -1,7 +1,7 @@
 // Builds resources/catalog/luma.json from a raw sprite export of the LUMA launcher.
 // Usage: node scripts/build-catalog.mjs <raw-export.json>
 // The launcher writes that file: run its SpriteCatalogExportTest and take
-// engine/scene/build/sprite-catalog/raw-export.json.
+// engine/core/build/sprite-catalog/raw-export.json.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const CATEGORIES = {

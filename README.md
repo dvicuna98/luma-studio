@@ -80,8 +80,8 @@ the editor. Sprites that move list their frames and how long the launcher holds 
 launcher's export, which its `SpriteCatalogExportTest` writes:
 
 ```sh
-# in the launcher: ./gradlew :engine:scene:testDebugUnitTest --tests '*SpriteCatalogExportTest*'
-node scripts/build-catalog.mjs <launcher>/engine/scene/build/sprite-catalog/raw-export.json
+# in the launcher: ./gradlew :engine:core:jvmTest --tests '*SpriteCatalogExportTest*'
+node scripts/build-catalog.mjs <launcher>/engine/core/build/sprite-catalog/raw-export.json
 ```
 
 ## Content packs
@@ -107,6 +107,23 @@ to date once nothing in it is out of date.
 
 Sending a pack for review asks for the contributor terms (`/terms`) first. The owner publishes approved
 packs with notes on what they bring; the credits a creator writes are shown with the pack in the launcher.
+
+## The playground
+
+"Try it" on a pack runs the launcher itself in the page: its scene engine, its island rules and its reader of
+content packs, compiled to JavaScript from the launcher's own Kotlin. The island and the pack's scenes show at
+their size on a 1080 × 2400 phone, across the top of the home screen or on their own page, at any hour and in
+any weather. The island can be played with the pack's things in its shop, with coins to spare and a clock that
+can be moved on. The pack comes from `GET /packs/{pack}/playground`, which gives it as an export would even
+while it still has problems; a pack the launcher would refuse is shown refused, with the launcher's reason.
+
+The module lives in `resources/js/vendor/luma-playground`, loaded only by the playground. It is built in the
+launcher's repository and copied in:
+
+```sh
+# in the launcher: ./gradlew :web:playground:playgroundBundle
+node scripts/sync-playground.mjs <launcher>/web/playground/build/playground
+```
 
 ## The editor
 

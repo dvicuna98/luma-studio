@@ -64,7 +64,12 @@ pub async fn store(
     if !is_thing_key(&form.key) {
         invalid!(key => "Use 2 to 24 lower-case letters, numbers or hyphens, starting with a letter or number.");
     }
-    if pack.items().filter(PackItem::key.eq(form.key.as_str())).exists().await? {
+    if pack
+        .items()
+        .filter(PackItem::key.eq(form.key.as_str()))
+        .exists()
+        .await?
+    {
         invalid!(key => "The pack already has a thing of this name.");
     }
     check(&form)?;
@@ -143,7 +148,11 @@ pub async fn update(
 }
 
 /// The thing goes, and with it its drawings.
-pub async fn destroy(Authenticated(user): Authenticated<User>, pack: Pack, item: PackItem) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    Authenticated(user): Authenticated<User>,
+    pack: Pack,
+    item: PackItem,
+) -> laravel::Result<Redirect> {
     user.authorize(PackPolicy::update, &pack).await?;
     laravel::abort_unless(item.pack_id == pack.id, 404)?;
 

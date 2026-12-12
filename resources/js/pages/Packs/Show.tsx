@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import Layout from '@/components/Layout';
 import Looks from '@/components/pack/Looks';
+import Playground from '@/components/pack/Playground';
 import Publish from '@/components/pack/Publish';
 import Scenes from '@/components/pack/Scenes';
 import ThemeSection from '@/components/pack/Theme';
@@ -25,7 +26,7 @@ interface Props {
     terms_accepted: boolean;
 }
 
-type Tab = 'pack' | 'launcher' | 'looks' | 'things' | 'scenes' | 'theme' | 'publish';
+type Tab = 'pack' | 'launcher' | 'looks' | 'things' | 'scenes' | 'theme' | 'try' | 'publish';
 
 const GRID = 'stagger grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5';
 
@@ -251,6 +252,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 { value: 'things', label: 'Things', count: content.items.length },
                                 { value: 'scenes', label: 'Scenes', count: content.scenes.length },
                                 { value: 'theme', label: 'Theme' },
+                                { value: 'try', label: 'Try it' },
                                 { value: 'publish', label: 'Publish' },
                             ]}
                         />
@@ -345,6 +347,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
             {tab === 'things' && <Things pack={pack} content={content} sprites={sprites} editable={can.update} />}
             {tab === 'scenes' && <Scenes pack={pack} content={content} sprites={sprites} editable={can.update} />}
             {tab === 'theme' && <ThemeSection pack={pack} content={content} editable={can.update} />}
+            {tab === 'try' && <Playground pack={pack} />}
             {tab === 'publish' && <Publish pack={pack} content={content} can={can} termsAccepted={terms_accepted} />}
 
             {dialog === 'details' && <DetailsDialog pack={pack} onClose={() => setDialog(null)} />}

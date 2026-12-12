@@ -50,7 +50,12 @@ pub async fn store(
     if !picture::is_safe_path(&path) || bytes.len() > picture::MAX_BYTES {
         invalid!(name => "Name the picture with letters and numbers.");
     }
-    if pack.pictures().filter(PackPicture::path.eq(path.as_str())).exists().await? {
+    if pack
+        .pictures()
+        .filter(PackPicture::path.eq(path.as_str()))
+        .exists()
+        .await?
+    {
         invalid!(name => "The pack already has a picture of this name.");
     }
 
@@ -67,7 +72,11 @@ pub async fn store(
     Ok(Redirect::back())
 }
 
-pub async fn show(Authenticated(user): Authenticated<User>, pack: Pack, picture: PackPicture) -> laravel::Result<Streamed> {
+pub async fn show(
+    Authenticated(user): Authenticated<User>,
+    pack: Pack,
+    picture: PackPicture,
+) -> laravel::Result<Streamed> {
     user.authorize(PackPolicy::view, &pack).await?;
     laravel::abort_unless(picture.pack_id == pack.id, 404)?;
 
@@ -81,7 +90,11 @@ pub async fn show(Authenticated(user): Authenticated<User>, pack: Pack, picture:
     .content_type(content_type))
 }
 
-pub async fn destroy(Authenticated(user): Authenticated<User>, pack: Pack, picture: PackPicture) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    Authenticated(user): Authenticated<User>,
+    pack: Pack,
+    picture: PackPicture,
+) -> laravel::Result<Redirect> {
     user.authorize(PackPolicy::update, &pack).await?;
     laravel::abort_unless(picture.pack_id == pack.id, 404)?;
 

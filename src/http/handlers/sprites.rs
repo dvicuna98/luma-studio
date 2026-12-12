@@ -147,7 +147,12 @@ async fn scene_drawing(pack: &Pack, new: NewSprite) -> laravel::Result<Sprite> {
     if !pack.scenes().filter(PackScene::key.eq(scene.as_str())).exists().await? {
         invalid!(scene => "The pack has no such scene.");
     }
-    if !(1..=24).contains(&name.len()) || !name.chars().all(|letter| letter.is_ascii_alphanumeric() || letter == '-') || !name.starts_with(|first: char| first.is_ascii_alphabetic()) {
+    if !(1..=24).contains(&name.len())
+        || !name
+            .chars()
+            .all(|letter| letter.is_ascii_alphanumeric() || letter == '-')
+        || !name.starts_with(|first: char| first.is_ascii_alphabetic())
+    {
         invalid!(name => "Use letters, numbers and hyphens, starting with a letter.");
     }
     let (Some(width), Some(height)) = (new.width, new.height) else {
