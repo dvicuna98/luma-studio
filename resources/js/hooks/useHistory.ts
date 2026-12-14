@@ -2,7 +2,7 @@ import { useCallback, useReducer } from 'react';
 
 export interface HistoryEntry<T> {
     state: T;
-    /** What was done to reach this state, shown in the history panel. */
+    /** What was done to reach this state, in English: the history panel shows it translated. */
     label: string;
 }
 

@@ -11,47 +11,64 @@ import {
     type PresetKey,
     type Theme,
 } from '@/lib/theme';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 import type { PackContent, PackSummary } from '@/types';
 
 /** What each colour paints, in the words of LUMA's theme guide. */
 const TOKEN_LABELS: Record<ColourToken, string> = {
-    surface: 'Settings background',
-    card: 'Cards and knobs',
-    groove: 'Tracks of switches',
-    ceramic: 'Raised tiles',
-    frost: 'Secondary fill',
-    ice: 'Cool highlight',
-    accent: 'Accent',
-    accentSoft: 'Soft accent',
-    ink: 'Text',
-    inkSoft: 'Secondary text',
-    glass: 'Glass tint',
-    reliefLight: 'Light relief',
-    reliefDark: 'Dark relief',
-    backdropLens: 'Panel lip',
-    backdropUpper: 'Panel top',
-    backdropSolid: 'Panel body',
-    backdropMiddle: 'Panel middle',
-    backdropLower: 'Panel foot',
-    poolTop: 'Wash, top',
-    poolSide: 'Wash, side',
-    poolFoot: 'Wash, foot',
+    surface: msg('Settings background'),
+    card: msg('Cards and knobs'),
+    groove: msg('Tracks of switches'),
+    ceramic: msg('Raised tiles'),
+    frost: msg('Secondary fill'),
+    ice: msg('Cool highlight'),
+    accent: msg('Accent'),
+    accentSoft: msg('Soft accent'),
+    ink: msg('Text'),
+    inkSoft: msg('Secondary text'),
+    glass: msg('Glass tint'),
+    reliefLight: msg('Light relief'),
+    reliefDark: msg('Dark relief'),
+    backdropLens: msg('Panel lip'),
+    backdropUpper: msg('Panel top'),
+    backdropSolid: msg('Panel body'),
+    backdropMiddle: msg('Panel middle'),
+    backdropLower: msg('Panel foot'),
+    poolTop: msg('Wash, top'),
+    poolSide: msg('Wash, side'),
+    poolFoot: msg('Wash, foot'),
 };
 
 const PRESET_LABELS: Record<PresetKey, string> = {
-    scene: 'Living scene',
-    immersiveScene: 'Scene on a page of its own',
-    appDrawer: 'App list',
-    dock: 'Dock',
-    spacesPage: 'Spaces page',
-    glassPanel: 'Glass panel behind the pages',
-    searchBar: 'Search bar',
-    themedIcons: 'Themed icons',
-    labels: 'Labels under icons',
-    columns: 'Columns',
-    rows: 'Rows',
-    pageEffect: 'Page effect',
+    scene: msg('Living scene'),
+    immersiveScene: msg('Scene on a page of its own'),
+    appDrawer: msg('App list'),
+    dock: msg('Dock'),
+    spacesPage: msg('Spaces page'),
+    glassPanel: msg('Glass panel behind the pages'),
+    searchBar: msg('Search bar'),
+    themedIcons: msg('Themed icons'),
+    labels: msg('Labels under icons'),
+    columns: msg('Columns'),
+    rows: msg('Rows'),
+    pageEffect: msg('Page effect'),
 };
+
+/** How the editor names the values of a setting; the numbers are written as they are. */
+const VALUE_LABELS: Record<string, string> = {
+    true: msg('On'),
+    false: msg('Off'),
+    island: msg('island'),
+    room: msg('room'),
+    slide: msg('slide'),
+    fade: msg('fade'),
+    depth: msg('depth'),
+    cube: msg('cube'),
+};
+
+/** The launcher's own winter look, by its key. */
+const SNOW = msg('snow');
 
 /** What LUMA paints a colour with when the theme leaves it out, roughly: enough for the preview. */
 const FALLBACK: Record<'light' | 'dark', Partial<Record<ColourToken, string>>> = {
@@ -76,6 +93,7 @@ const FALLBACK: Record<'light' | 'dark', Partial<Record<ColourToken, string>>> =
 };
 
 function Phone({ theme, mode }: { theme: Theme; mode: 'light' | 'dark' }) {
+    const { t } = useLanguage();
     const colour = (token: ColourToken) => theme[mode][token] ?? FALLBACK[mode][token] ?? '#888888';
     const radius = 18 * theme.cornerScale;
     const tile = 36;
@@ -90,7 +108,7 @@ function Phone({ theme, mode }: { theme: Theme; mode: 'light' | 'dark' }) {
                 className="mb-3 h-6 rounded-full px-2 py-1"
                 style={{ background: colour('card'), color: colour('inkSoft'), borderRadius: radius }}
             >
-                Search
+                {t('Search')}
             </div>
             <div className="grid grid-cols-4 gap-1.5">
                 {Array.from({ length: 12 }, (_, index) => (
@@ -127,6 +145,7 @@ export default function ThemeSection({
     content: PackContent;
     editable: boolean;
 }) {
+    const { t } = useLanguage();
     const [theme, setTheme] = useState<Theme>(() => readTheme(content.theme));
     const [mode, setMode] = useState<'light' | 'dark'>('light');
     const form = useForm({ theme: content.theme ?? '' });
@@ -147,15 +166,16 @@ export default function ThemeSection({
     return (
         <div className="max-w-5xl animate-fade space-y-6">
             <Card>
-                <h3 className="text-lg font-medium">Theme</h3>
+                <h3 className="text-lg font-medium">{t('Theme')}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
-                    The colours and shapes of the whole launcher, and the settings it asks for. A pack with a theme
-                    shows it in Look &amp; feel → Theme once the pack is installed.
+                    {t(
+                        'The colours and shapes of the whole launcher, and the settings it asks for. A pack with a theme shows it in Look & feel → Theme once the pack is installed.',
+                    )}
                 </p>
                 <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_auto]">
                     <div className="space-y-4">
                         <Field
-                            label="Name"
+                            label={t('Name')}
                             maxLength={40}
                             value={theme.name}
                             onChange={(event) => change({ name: event.target.value })}
@@ -163,39 +183,39 @@ export default function ThemeSection({
                         />
                         <div className="flex flex-wrap gap-6">
                             <div>
-                                <span className="mb-1.5 block text-xs font-medium text-ink-soft">Surfaces</span>
+                                <span className="mb-1.5 block text-xs font-medium text-ink-soft">{t('Surfaces')}</span>
                                 <Segmented
-                                    label="Surfaces"
+                                    label={t('Surfaces')}
                                     size="sm"
                                     value={theme.surface}
                                     onChange={(surface) => change({ surface })}
                                     options={[
-                                        { value: 'soft', label: 'Soft' },
-                                        { value: 'glass', label: 'Glass' },
+                                        { value: 'soft', label: t('Soft') },
+                                        { value: 'glass', label: t('Glass') },
                                     ]}
                                 />
                             </div>
                             <div>
-                                <span className="mb-1.5 block text-xs font-medium text-ink-soft">Icons</span>
+                                <span className="mb-1.5 block text-xs font-medium text-ink-soft">{t('Icons')}</span>
                                 <Segmented
-                                    label="Icons"
+                                    label={t('Icons')}
                                     size="sm"
                                     value={theme.icons}
                                     onChange={(icons) => change({ icons })}
                                     options={[
-                                        { value: 'duotone', label: 'In the palette' },
-                                        { value: 'original', label: 'Their own colours' },
+                                        { value: 'duotone', label: t('In the palette') },
+                                        { value: 'original', label: t('Their own colours') },
                                     ]}
                                 />
                             </div>
                             <Switch
                                 checked={theme.ribbons}
                                 onChange={(ribbons) => change({ ribbons })}
-                                label="Bands of light"
+                                label={t('Bands of light')}
                             />
                         </div>
                         <Slider
-                            label="Icon corners"
+                            label={t('Icon corners')}
                             value={theme.iconCorner}
                             min={0}
                             max={0.5}
@@ -204,7 +224,7 @@ export default function ThemeSection({
                             format={(value) => `${Math.round(value * 200)}%`}
                         />
                         <Slider
-                            label="Pane corners"
+                            label={t('Pane corners')}
                             value={theme.cornerScale}
                             min={0.25}
                             max={2}
@@ -215,16 +235,16 @@ export default function ThemeSection({
                         <div>
                             <div className="mb-2 flex items-center justify-between">
                                 <span className="text-xs font-medium text-ink-soft">
-                                    Colours (leave any as LUMA has it)
+                                    {t('Colours (leave any as LUMA has it)')}
                                 </span>
                                 <Segmented
-                                    label="Mode"
+                                    label={t('Mode')}
                                     size="sm"
                                     value={mode}
                                     onChange={setMode}
                                     options={[
-                                        { value: 'light', label: 'Light' },
-                                        { value: 'dark', label: 'Dark' },
+                                        { value: 'light', label: t('Light') },
+                                        { value: 'dark', label: t('Dark') },
                                     ]}
                                 />
                             </div>
@@ -235,11 +255,11 @@ export default function ThemeSection({
                                         <label key={token} className="soft flex items-center gap-2 p-2 text-xs">
                                             <input
                                                 type="color"
-                                                aria-label={TOKEN_LABELS[token]}
+                                                aria-label={t(TOKEN_LABELS[token])}
                                                 value={(value ?? FALLBACK[mode][token] ?? '#888888').slice(0, 7)}
                                                 onChange={(event) => setColour(token, event.target.value)}
                                             />
-                                            <span className="flex-1">{TOKEN_LABELS[token]}</span>
+                                            <span className="flex-1">{t(TOKEN_LABELS[token])}</span>
                                             {value && (
                                                 <button
                                                     type="button"
@@ -256,21 +276,21 @@ export default function ThemeSection({
                         </div>
                         <div>
                             <span className="mb-2 block text-xs font-medium text-ink-soft">
-                                Settings the theme asks for
+                                {t('Settings the theme asks for')}
                             </span>
                             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                                 {(Object.keys(PRESETS) as PresetKey[]).map((key) => (
                                     <label key={key} className="block text-xs font-medium text-ink-soft">
-                                        {PRESET_LABELS[key]}
+                                        {t(PRESET_LABELS[key])}
                                         <select
                                             className="field mt-1"
                                             value={theme.settings[key] ?? ''}
                                             onChange={(event) => setPreset(key, event.target.value)}
                                         >
-                                            <option value="">As the person has it</option>
+                                            <option value="">{t('As the person has it')}</option>
                                             {PRESETS[key].map((value) => (
                                                 <option key={value} value={value}>
-                                                    {value === 'true' ? 'On' : value === 'false' ? 'Off' : value}
+                                                    {VALUE_LABELS[value] ? t(VALUE_LABELS[value]) : value}
                                                 </option>
                                             ))}
                                         </select>
@@ -280,7 +300,7 @@ export default function ThemeSection({
                         </div>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <PictureSelect
-                                label="Wallpaper (optional)"
+                                label={t('Wallpaper (optional)')}
                                 pictures={content.pictures}
                                 value={theme.wallpaper}
                                 onChange={(wallpaper) => change({ wallpaper })}
@@ -288,7 +308,9 @@ export default function ThemeSection({
                             {['snow', ...content.looks.map((look) => look.key)].map((look) => (
                                 <PictureSelect
                                     key={look}
-                                    label={`Wallpaper while the island wears ${look}`}
+                                    label={t('Wallpaper while the island wears {look}', {
+                                        look: look === 'snow' ? t(SNOW) : look,
+                                    })}
                                     pictures={content.pictures}
                                     value={theme.lookWallpapers[look] ?? null}
                                     onChange={(path) => {
@@ -308,7 +330,7 @@ export default function ThemeSection({
                     <div className="mt-6 flex justify-end gap-3">
                         {content.theme && (
                             <Button variant="danger" onClick={() => save('')}>
-                                No theme
+                                {t('No theme')}
                             </Button>
                         )}
                         <Button
@@ -316,7 +338,7 @@ export default function ThemeSection({
                             disabled={form.processing || !theme.name.trim()}
                             onClick={() => save(writeTheme(theme))}
                         >
-                            Save theme
+                            {t('Save theme')}
                         </Button>
                     </div>
                 )}

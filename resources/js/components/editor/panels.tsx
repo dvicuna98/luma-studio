@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode
 import Icon, { type IconName } from '@/components/Icon';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Segmented, Slider } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { MAX_COLOURS } from '@/lib/artwork';
 import { colours as launcherColours } from '@/lib/catalog';
 import { coloursIn, type Film } from '@/lib/film';
+import { msg } from '@/lib/i18n';
 import { clamp, fromHsv, isDark, normaliseHex, shade, toHsv, type Hsv } from '@/lib/colour';
 import type { Editor } from './useEditor';
 
@@ -79,6 +81,7 @@ function Swatch({
 
 /** A square of saturation and value, a strip of hues and a hex field, with a ramp of ready shades. */
 export function ColourPanel({ editor }: { editor: Editor }) {
+    const { t } = useLanguage();
     const { primary, setPrimary } = editor;
     const [hsv, setHsv] = useState<Hsv>(() => toHsv(primary));
     const [text, setText] = useState(primary);
@@ -107,7 +110,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
     };
 
     return (
-        <Panel title="Colour" icon="picker" tour="editor-colour">
+        <Panel title={t('Colour')} icon="picker" tour="editor-colour">
             <div
                 ref={square}
                 className="relative h-32 cursor-crosshair touch-none rounded-[12px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.15)]"
@@ -132,7 +135,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
                 max={359}
                 value={Math.round(hsv.h)}
                 onChange={(event) => choose({ ...hsv, h: Number(event.target.value) })}
-                aria-label="Hue"
+                aria-label={t('Hue')}
                 className="slider mt-3 w-full"
                 style={{ background: 'linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)' }}
             />
@@ -147,7 +150,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
                     value={text}
                     maxLength={7}
                     spellCheck={false}
-                    aria-label="Hex colour"
+                    aria-label={t('Hex colour')}
                     onChange={(event) => {
                         setText(event.target.value);
                         const colour = normaliseHex(event.target.value);
@@ -157,7 +160,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
                 />
             </div>
 
-            <div className="mt-3 grid grid-cols-7 gap-1" aria-label="Shades">
+            <div className="mt-3 grid grid-cols-7 gap-1" aria-label={t('Shades')}>
                 {[-3, -2, -1, 0, 1, 2, 3].map((step) => {
                     const colour = shade(primary, step);
 
@@ -165,7 +168,13 @@ export function ColourPanel({ editor }: { editor: Editor }) {
                         <button
                             key={step}
                             type="button"
-                            title={step === 0 ? primary : `${step > 0 ? 'Lighter' : 'Darker'} ${colour}`}
+                            title={
+                                step === 0
+                                    ? primary
+                                    : step > 0
+                                      ? t('Lighter {colour}', { colour })
+                                      : t('Darker {colour}', { colour })
+                            }
                             onClick={() => setPrimary(colour)}
                             className={`h-6 rounded-[6px] text-[9px] font-semibold ${isDark(colour) ? 'text-white/70' : 'text-black/60'}`}
                             style={{ background: colour }}
@@ -182,6 +191,7 @@ export function ColourPanel({ editor }: { editor: Editor }) {
 type SwatchSet = 'launcher' | 'drawing' | 'recent';
 
 export function SwatchesPanel({ editor }: { editor: Editor }) {
+    const { t } = useLanguage();
     const [set, setSet] = useState<SwatchSet>('launcher');
     const used = useMemo(() => coloursIn(editor.film), [editor.film]);
     const launcher = useMemo(() => [...launcherColours].sort((a, b) => hueOrder(a) - hueOrder(b)), []);
@@ -191,22 +201,22 @@ export function SwatchesPanel({ editor }: { editor: Editor }) {
         secondary ? editor.setSecondary(colour) : editor.setPrimary(colour);
 
     return (
-        <Panel title="Swatches" icon="grid" tour="editor-swatches">
+        <Panel title={t('Swatches')} icon="grid" tour="editor-swatches">
             <Segmented
-                label="Swatch set"
+                label={t('Swatch set')}
                 size="sm"
                 value={set}
                 onChange={setSet}
                 options={[
                     { value: 'launcher', label: 'LUMA' },
-                    { value: 'drawing', label: 'Drawing', count: used.length },
-                    { value: 'recent', label: 'Recent' },
+                    { value: 'drawing', label: t('Drawing'), count: used.length },
+                    { value: 'recent', label: t('Recent') },
                 ]}
             />
 
             {colours.length === 0 ? (
                 <p className="mt-3 text-xs text-ink-soft">
-                    {set === 'recent' ? 'The colours you pick show up here.' : 'Nothing is drawn yet.'}
+                    {set === 'recent' ? t('The colours you pick show up here.') : t('Nothing is drawn yet.')}
                 </p>
             ) : (
                 <div className="mt-3 grid max-h-44 grid-cols-10 gap-1 overflow-y-auto p-1 scroll-soft">
@@ -217,7 +227,10 @@ export function SwatchesPanel({ editor }: { editor: Editor }) {
             )}
 
             <p className={`mt-3 text-[11px] ${used.length > MAX_COLOURS ? 'text-bad' : 'text-ink-soft'}`}>
-                {used.length} of {MAX_COLOURS} colours used · right-click sets the second colour
+                {t('{used} of {max} colours used · right-click sets the second colour', {
+                    used: used.length,
+                    max: MAX_COLOURS,
+                })}
             </p>
         </Panel>
     );
@@ -231,10 +244,10 @@ function hueOrder(colour: string): number {
 }
 
 const BACKDROPS = [
-    { value: 'check', label: 'None', style: undefined },
-    { value: 'grass', label: 'Grass', style: '#7fae42' },
-    { value: 'light', label: 'Light', style: '#f1f2f6' },
-    { value: 'dark', label: 'Dark', style: '#1c1f2a' },
+    { value: 'check', label: msg('None'), style: undefined },
+    { value: 'grass', label: msg('Grass'), style: '#7fae42' },
+    { value: 'light', label: msg('Light'), style: '#f1f2f6' },
+    { value: 'dark', label: msg('Dark'), style: '#1c1f2a' },
 ] as const;
 
 /**
@@ -242,12 +255,13 @@ const BACKDROPS = [
  * moves plays, or stays on `frame` when a frame is given.
  */
 export function PreviewPanel({ art, original, frame }: { art: Film; original: Film | null; frame?: number }) {
+    const { t } = useLanguage();
     const { width, height } = art.frames[0];
     const [backdrop, setBackdrop] = useState<(typeof BACKDROPS)[number]['value']>('grass');
     const colour = BACKDROPS.find((option) => option.value === backdrop)?.style;
 
     return (
-        <Panel title="Preview" icon="eye" tour="editor-preview">
+        <Panel title={t('Preview')} icon="eye" tour="editor-preview">
             <div
                 className={`flex items-end justify-center gap-4 rounded-[12px] p-4 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] ${colour ? '' : 'checkerboard'}`}
                 style={{ background: colour }}
@@ -258,28 +272,29 @@ export function PreviewPanel({ art, original, frame }: { art: Film; original: Fi
                 </div>
                 <SpriteThumb art={art} frame={frame} box={96} />
                 {original && (
-                    <div className="opacity-90" title="The launcher's own drawing">
+                    <div className="opacity-90" title={t("The launcher's own drawing")}>
                         <SpriteThumb art={original} frame={frame} box={96} />
                     </div>
                 )}
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
                 <Segmented
-                    label="Background"
+                    label={t('Background')}
                     size="sm"
                     value={backdrop}
                     onChange={setBackdrop}
-                    options={BACKDROPS.map(({ value, label }) => ({ value, label }))}
+                    options={BACKDROPS.map(({ value, label }) => ({ value, label: t(label) }))}
                 />
             </div>
             {original && (
-                <p className="mt-2 text-[11px] text-ink-soft">Yours on the left, the launcher's on the right.</p>
+                <p className="mt-2 text-[11px] text-ink-soft">{t("Yours on the left, the launcher's on the right.")}</p>
             )}
         </Panel>
     );
 }
 
 export function HistoryPanel({ editor }: { editor: Editor }) {
+    const { t } = useLanguage();
     const { entries, index } = editor.history;
     const list = useRef<HTMLOListElement>(null);
 
@@ -288,7 +303,7 @@ export function HistoryPanel({ editor }: { editor: Editor }) {
     }, [index, entries.length]);
 
     return (
-        <Panel title="History" icon="history" tour="editor-history" startOpen={false}>
+        <Panel title={t('History')} icon="history" tour="editor-history" startOpen={false}>
             <ol ref={list} className="max-h-48 space-y-0.5 overflow-y-auto scroll-soft">
                 {entries.map((entry, position) => (
                     <li key={position}>
@@ -305,7 +320,7 @@ export function HistoryPanel({ editor }: { editor: Editor }) {
                             }`}
                         >
                             <span className="w-5 font-mono text-[10px] text-ink-soft">{position}</span>
-                            {entry.label}
+                            {t(entry.label)}
                         </button>
                     </li>
                 ))}
@@ -332,11 +347,13 @@ export function ViewPanel({
     onTile: (value: boolean) => void;
     onReference: (value: number) => void;
 }) {
+    const { t } = useLanguage();
+
     return (
-        <Panel title="Canvas" icon="layers" startOpen={false} tour="editor-view">
+        <Panel title={t('Canvas')} icon="layers" startOpen={false} tour="editor-view">
             <div className="space-y-3">
                 <label className="flex items-center justify-between text-xs font-medium text-ink-soft">
-                    Pixel grid
+                    {t('Pixel grid')}
                     <input
                         type="checkbox"
                         className="size-4 accent-[var(--luma-accent)]"
@@ -345,7 +362,7 @@ export function ViewPanel({
                     />
                 </label>
                 <label className="flex items-center justify-between text-xs font-medium text-ink-soft">
-                    Repeat around (tiling)
+                    {t('Repeat around (tiling)')}
                     <input
                         type="checkbox"
                         className="size-4 accent-[var(--luma-accent)]"
@@ -355,7 +372,7 @@ export function ViewPanel({
                 </label>
                 {hasReference && (
                     <Slider
-                        label="Launcher's drawing on top"
+                        label={t("Launcher's drawing on top")}
                         value={Math.round(reference * 100)}
                         min={0}
                         max={100}

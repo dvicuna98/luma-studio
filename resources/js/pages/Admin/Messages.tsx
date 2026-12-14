@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import Icon, { type IconName } from '@/components/Icon';
 import Layout from '@/components/Layout';
 import { Button, EmptyState, PageHeader, Segmented } from '@/components/ui';
-import { timeAgo } from '@/lib/format';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 
 type Kind = 'suggestion' | 'bug' | 'artist';
 type Status = 'open' | 'done';
@@ -24,9 +25,9 @@ interface Message {
 type Filter = 'open' | 'done' | 'all';
 
 const KINDS: Record<Kind, { label: string; icon: IconName; tone: string }> = {
-    suggestion: { label: 'Suggestion', icon: 'sparkle', tone: 'text-accent' },
-    bug: { label: 'Bug', icon: 'alert', tone: 'text-bad' },
-    artist: { label: 'Artist', icon: 'pencil', tone: 'text-good' },
+    suggestion: { label: msg('Suggestion'), icon: 'sparkle', tone: 'text-accent' },
+    bug: { label: msg('Bug'), icon: 'alert', tone: 'text-bad' },
+    artist: { label: msg('Artist'), icon: 'pencil', tone: 'text-good' },
 };
 
 /** A bug report laid out as an issue, ready to paste into a tracker. */
@@ -40,6 +41,7 @@ export function asIssue(message: Pick<Message, 'subject' | 'body' | 'steps' | 'c
 const isWebAddress = (link: string) => /^https?:\/\//i.test(link);
 
 function Card({ message, invited }: { message: Message; invited: boolean }) {
+    const { t, ago } = useLanguage();
     const [copied, setCopied] = useState(false);
     const kind = KINDS[message.kind];
     const open = message.status === 'open';
@@ -63,7 +65,7 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
                     <div className="min-w-0">
                         <h2 className="font-medium break-words">{message.subject}</h2>
                         <div className="text-xs text-ink-soft">
-                            <span className={kind.tone}>{kind.label}</span> · {message.name ?? 'Someone'}
+                            <span className={kind.tone}>{t(kind.label)}</span> · {message.name ?? t('Someone')}
                             {message.email && (
                                 <>
                                     {' · '}
@@ -72,14 +74,14 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
                                     </a>
                                 </>
                             )}{' '}
-                            · {timeAgo(message.created_at)}
+                            · {ago(message.created_at)}
                         </div>
                     </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                     {message.kind === 'bug' && (
                         <Button size="sm" icon={copied ? 'check' : 'copy'} onClick={() => void copy()}>
-                            {copied ? 'Copied' : 'Copy as issue'}
+                            {copied ? t('Copied') : t('Copy as issue')}
                         </Button>
                     )}
                     {message.kind === 'artist' && message.email && !invited && (
@@ -93,7 +95,7 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
                                 })
                             }
                         >
-                            Invite
+                            {t('Invite')}
                         </Button>
                     )}
                     <Button
@@ -102,16 +104,16 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
                         icon={open ? 'check' : 'undo'}
                         onClick={() => router.put(path, { status: open ? 'done' : 'open' }, { preserveScroll: true })}
                     >
-                        {open ? 'Done' : 'Reopen'}
+                        {open ? t('Done') : t('Reopen')}
                     </Button>
                     <Button
                         size="sm"
                         variant="danger"
                         icon="trash"
-                        aria-label="Delete message"
-                        title="Delete message"
+                        aria-label={t('Delete message')}
+                        title={t('Delete message')}
                         onClick={() => {
-                            if (window.confirm('Delete this message for good?'))
+                            if (window.confirm(t('Delete this message for good?')))
                                 router.delete(path, { preserveScroll: true });
                         }}
                     />
@@ -122,7 +124,7 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
             {message.steps && (
                 <div className="groove mt-4 rounded-card p-4">
                     <div className="mb-1.5 text-xs font-semibold tracking-[0.12em] text-ink-soft uppercase">
-                        To make it happen again
+                        {t('To make it happen again')}
                     </div>
                     <p className="font-mono text-xs leading-relaxed break-words whitespace-pre-wrap">{message.steps}</p>
                 </div>
@@ -146,6 +148,7 @@ function Card({ message, invited }: { message: Message; invited: boolean }) {
 }
 
 export default function Messages({ messages, invited }: { messages: Message[]; invited: string[] }) {
+    const { t } = useLanguage();
     const [filter, setFilter] = useState<Filter>('open');
     const [kind, setKind] = useState<Kind | 'any'>('any');
     const invitedSet = useMemo(() => new Set(invited), [invited]);
@@ -155,43 +158,45 @@ export default function Messages({ messages, invited }: { messages: Message[]; i
     );
 
     return (
-        <Layout title="Messages">
+        <Layout title={t('Messages')}>
             <PageHeader
-                eyebrow="Owner"
-                title="Messages"
-                subtitle="What visitors wrote from the landing page: ideas, bug reports and artists asking to join."
+                eyebrow={t('Owner')}
+                title={t('Messages')}
+                subtitle={t(
+                    'What visitors wrote from the landing page: ideas, bug reports and artists asking to join.',
+                )}
             />
 
             <div className="mb-6 flex flex-wrap items-center gap-3">
                 <Segmented<Filter>
-                    label="Status"
+                    label={t('Status')}
                     value={filter}
                     onChange={setFilter}
                     options={[
-                        { value: 'open', label: 'Open', count: count('open') },
-                        { value: 'done', label: 'Done', count: count('done') },
-                        { value: 'all', label: 'All', count: messages.length },
+                        { value: 'open', label: t('Pending'), count: count('open') },
+                        { value: 'done', label: t('Done'), count: count('done') },
+                        { value: 'all', label: t('All'), count: messages.length },
                     ]}
                 />
                 <Segmented<Kind | 'any'>
-                    label="Kind"
+                    label={t('Kind')}
                     size="sm"
                     value={kind}
                     onChange={setKind}
                     options={[
-                        { value: 'any', label: 'Everything' },
-                        { value: 'suggestion', label: 'Suggestions' },
-                        { value: 'bug', label: 'Bugs' },
-                        { value: 'artist', label: 'Artists' },
+                        { value: 'any', label: t('Everything') },
+                        { value: 'suggestion', label: t('Suggestions') },
+                        { value: 'bug', label: t('Bugs') },
+                        { value: 'artist', label: t('Artists') },
                     ]}
                 />
             </div>
 
             {shown.length === 0 ? (
-                <EmptyState icon="inbox" title={messages.length === 0 ? 'No messages yet' : 'Nothing here'}>
+                <EmptyState icon="inbox" title={messages.length === 0 ? t('No messages yet') : t('Nothing here')}>
                     {messages.length === 0
-                        ? 'When someone writes from the landing page, it shows up here.'
-                        : 'No message matches these filters.'}
+                        ? t('When someone writes from the landing page, it shows up here.')
+                        : t('No message matches these filters.')}
                 </EmptyState>
             ) : (
                 <ul className="stagger space-y-4">

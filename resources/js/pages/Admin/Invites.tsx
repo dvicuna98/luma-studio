@@ -2,7 +2,8 @@ import { router, useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import Layout from '@/components/Layout';
 import { Button, Card, EmptyState, Field, PageHeader, Segmented } from '@/components/ui';
-import { timeAgo } from '@/lib/format';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 import type { Role } from '@/types';
 
 interface Invite {
@@ -23,9 +24,9 @@ interface Person {
 type Tab = 'invites' | 'people';
 
 const ROLES: Record<Role, { label: string; tone: string }> = {
-    admin: { label: 'Owner', tone: 'text-accent' },
-    creator: { label: 'Creator', tone: 'text-good' },
-    guest: { label: 'Guest', tone: 'text-ink-soft' },
+    admin: { label: msg('Owner'), tone: 'text-accent' },
+    creator: { label: msg('Creator'), tone: 'text-good' },
+    guest: { label: msg('Guest'), tone: 'text-ink-soft' },
 };
 
 function Avatar({ name }: { name: string }) {
@@ -37,6 +38,7 @@ function Avatar({ name }: { name: string }) {
 }
 
 export default function Invites({ invites, users }: { invites: Invite[]; users: Person[] }) {
+    const { t, tm, ago } = useLanguage();
     const form = useForm({ email: '', note: '' });
     const [tab, setTab] = useState<Tab>('invites');
     const invited = useMemo(() => new Set(invites.map((invite) => invite.email)), [invites]);
@@ -45,18 +47,20 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
     const invite = (email: string) => router.post('/admin/invites', { email }, { preserveScroll: true });
 
     return (
-        <Layout title="Creators">
+        <Layout title={t('Creators')}>
             <PageHeader
-                eyebrow="Owner"
-                title="Creators"
-                subtitle="Only invited addresses can export packs or send them for review. Anyone else who signs in is a guest."
+                eyebrow={t('Owner')}
+                title={t('Creators')}
+                subtitle={t(
+                    'Only invited addresses can export packs or send them for review. Anyone else who signs in is a guest.',
+                )}
             />
 
             <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
                 <Card className="h-fit animate-rise">
-                    <h2 className="text-lg font-medium">Invite someone</h2>
+                    <h2 className="text-lg font-medium">{t('Invite someone')}</h2>
                     <p className="mt-1 text-sm text-ink-soft">
-                        They become a creator the moment they sign in with this address.
+                        {t('They become a creator the moment they sign in with this address.')}
                     </p>
                     <form
                         className="mt-5 space-y-4"
@@ -66,20 +70,20 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                         }}
                     >
                         <Field
-                            label="Email"
+                            label={t('Email')}
                             type="email"
                             placeholder="artist@example.com"
                             value={form.data.email}
                             onChange={(event) => form.setData('email', event.target.value)}
-                            error={form.errors.email}
+                            error={form.errors.email && tm(form.errors.email)}
                         />
                         <Field
-                            label="Note (optional)"
+                            label={t('Note (optional)')}
                             maxLength={120}
-                            placeholder="Who they are"
+                            placeholder={t('Who they are')}
                             value={form.data.note}
                             onChange={(event) => form.setData('note', event.target.value)}
-                            error={form.errors.note}
+                            error={form.errors.note && tm(form.errors.note)}
                         />
                         <Button
                             type="submit"
@@ -88,7 +92,7 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                             className="w-full"
                             disabled={form.processing}
                         >
-                            Add invitation
+                            {t('Add invitation')}
                         </Button>
                     </form>
                 </Card>
@@ -96,20 +100,20 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                 <div>
                     <div className="mb-4">
                         <Segmented<Tab>
-                            label="List"
+                            label={t('List')}
                             value={tab}
                             onChange={setTab}
                             options={[
-                                { value: 'invites', label: 'Invitations', count: invites.length },
-                                { value: 'people', label: 'Signed in', count: users.length },
+                                { value: 'invites', label: t('Invitations'), count: invites.length },
+                                { value: 'people', label: t('Signed in'), count: users.length },
                             ]}
                         />
                     </div>
 
                     {tab === 'invites' &&
                         (invites.length === 0 ? (
-                            <EmptyState icon="people" title="Nobody is invited yet">
-                                Add an address on the left to let someone publish.
+                            <EmptyState icon="people" title={t('Nobody is invited yet')}>
+                                {t('Add an address on the left to let someone publish.')}
                             </EmptyState>
                         ) : (
                             <ul className="stagger space-y-3">
@@ -119,14 +123,14 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                                         <div className="min-w-0 flex-1">
                                             <div className="truncate text-sm font-medium">{entry.email}</div>
                                             <div className="truncate text-xs text-ink-soft">
-                                                {entry.note ? `${entry.note} · ` : ''}invited{' '}
-                                                {timeAgo(entry.created_at)}
+                                                {entry.note ? `${entry.note} · ` : ''}
+                                                {t('invited {when}', { when: ago(entry.created_at) })}
                                             </div>
                                         </div>
                                         <span
                                             className={`text-xs font-medium ${joined.has(entry.email) ? 'text-good' : 'text-ink-soft'}`}
                                         >
-                                            {joined.has(entry.email) ? 'Signed in' : 'Not yet'}
+                                            {joined.has(entry.email) ? t('Signed in') : t('Not yet')}
                                         </span>
                                         <Button
                                             size="sm"
@@ -135,7 +139,12 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                                             onClick={() => {
                                                 if (
                                                     window.confirm(
-                                                        `Remove the invitation of ${entry.email}? They go back to being a guest.`,
+                                                        t(
+                                                            'Remove the invitation of {email}? They go back to being a guest.',
+                                                            {
+                                                                email: entry.email,
+                                                            },
+                                                        ),
                                                     )
                                                 ) {
                                                     router.delete(`/admin/invites/${entry.id}`, {
@@ -144,7 +153,7 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                                                 }
                                             }}
                                         >
-                                            Remove
+                                            {t('Remove')}
                                         </Button>
                                     </li>
                                 ))}
@@ -153,7 +162,7 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
 
                     {tab === 'people' &&
                         (users.length === 0 ? (
-                            <EmptyState icon="people" title="Nobody has signed in yet" />
+                            <EmptyState icon="people" title={t('Nobody has signed in yet')} />
                         ) : (
                             <ul className="stagger space-y-3">
                                 {users.map((user) => (
@@ -162,17 +171,17 @@ export default function Invites({ invites, users }: { invites: Invite[]; users: 
                                         <div className="min-w-0 flex-1">
                                             <div className="truncate text-sm font-medium">{user.name}</div>
                                             <div className="truncate text-xs text-ink-soft">
-                                                {user.email} · joined {timeAgo(user.created_at)}
+                                                {user.email} · {t('joined {when}', { when: ago(user.created_at) })}
                                             </div>
                                         </div>
                                         <span
                                             className={`groove rounded-full px-2.5 py-1 text-[11px] font-medium ${ROLES[user.role].tone}`}
                                         >
-                                            {ROLES[user.role].label}
+                                            {t(ROLES[user.role].label)}
                                         </span>
                                         {user.role === 'guest' && !invited.has(user.email) && (
                                             <Button size="sm" icon="plus" onClick={() => invite(user.email)}>
-                                                Invite
+                                                {t('Invite')}
                                             </Button>
                                         )}
                                     </li>

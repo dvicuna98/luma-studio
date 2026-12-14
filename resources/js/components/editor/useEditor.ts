@@ -14,6 +14,7 @@ import {
     type Rect,
 } from '@/lib/artwork';
 import { canAddFrame, insertFrame, moveFrame, removeFrame, replaceFrame, withPace, type Film } from '@/lib/film';
+import { msg } from '@/lib/i18n';
 import { DEFAULT_OPTIONS, type ToolId, type ToolOptions } from './tools';
 
 export interface Selection {
@@ -43,7 +44,7 @@ const RECENT_COLOURS = 12;
  */
 export function useEditor(initial: Film) {
     const opened = useMemo<Snapshot>(() => ({ ...initial, at: 0 }), [initial]);
-    const history = useHistory(opened, 'Open');
+    const history = useHistory(opened, msg('Open'));
     const [saved, setSaved] = useState<Film>(opened);
     const [chosenFrame, setFrame] = useState(0);
     const film = history.present;
@@ -89,7 +90,7 @@ export function useEditor(initial: Film) {
      */
     const settle = (): { art: Artwork; mask: Mask | null; film: Film } => {
         if (floating) {
-            history.commit('Move', settledFilm);
+            history.commit(msg('Move'), settledFilm);
             selectMask(mask);
             setFloating(null);
         }
@@ -182,20 +183,21 @@ export function useEditor(initial: Film) {
         /** Adds a copy of the frame being drawn right after it, to change into the next pose. */
         addFrame: () => {
             if (canAddFrame(film))
-                reel('New frame', (current) => insertFrame(current, frame, current.frames[frame]), frame + 1);
+                reel(msg('New frame'), (current) => insertFrame(current, frame, current.frames[frame]), frame + 1);
         },
         removeFrame: () => {
             if (film.frames.length > 1)
-                reel('Delete frame', (current) => removeFrame(current, frame), Math.max(0, frame - 1));
+                reel(msg('Delete frame'), (current) => removeFrame(current, frame), Math.max(0, frame - 1));
         },
         /** Swaps the frame being drawn with its neighbour, one step earlier or later. */
         moveFrame: (step: -1 | 1) => {
             const to = frame + step;
-            if (to >= 0 && to < film.frames.length) reel('Move frame', (current) => moveFrame(current, frame, to), to);
+            if (to >= 0 && to < film.frames.length)
+                reel(msg('Move frame'), (current) => moveFrame(current, frame, to), to);
         },
         /** Holds every frame for `millis`. */
         setPace: (millis: number) => {
-            reel('Speed', (current) => withPace(current, millis), frame);
+            reel(msg('Speed'), (current) => withPace(current, millis), frame);
         },
 
         setTool: (next: ToolId) => {
@@ -233,7 +235,7 @@ export function useEditor(initial: Film) {
             if (!mask || !bounds) return;
 
             setClipboard(copyPiece(settled, mask, bounds));
-            apply('Cut', (art, selected) => (selected ? fillMask(art, selected, null) : art));
+            apply(msg('Cut'), (art, selected) => (selected ? fillMask(art, selected, null) : art));
         },
         paste: () => {
             if (!clipboard) return;
@@ -245,7 +247,7 @@ export function useEditor(initial: Film) {
             pickTool('move');
         },
         clear: () => {
-            apply('Clear', (art, selected) =>
+            apply(msg('Clear'), (art, selected) =>
                 fillMask(art, selected ?? rectMask(art, { x: 0, y: 0, width: art.width, height: art.height }), null),
             );
         },

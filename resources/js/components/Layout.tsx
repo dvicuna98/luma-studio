@@ -1,6 +1,8 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { setLanguage, useLanguage } from '@/hooks/useLanguage';
 import { useTheme } from '@/hooks/useTheme';
+import { LANGUAGES, msg } from '@/lib/i18n';
 import type { Role, SharedProps } from '@/types';
 import Icon, { type IconName } from './Icon';
 import TourHost, { TourButton } from './tour/TourHost';
@@ -8,6 +10,7 @@ import { IconButton } from './ui';
 
 interface NavItem {
     href: string;
+    /** The English name, which also names the link for the tours. */
     label: string;
     icon: IconName;
     /** Whether the link is the current page for `path`. */
@@ -15,20 +18,35 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-    { href: '/', label: 'Home', icon: 'home', matches: (path) => path === '/' },
-    { href: '/packs', label: 'Packs', icon: 'packs', matches: (path) => path.startsWith('/packs') },
-    { href: '/catalog', label: 'Catalog', icon: 'catalog', matches: (path) => path.startsWith('/catalog') },
-    { href: '/guide', label: 'Guide', icon: 'guide', matches: (path) => path.startsWith('/guide') },
+    { href: '/', label: msg('Home'), icon: 'home', matches: (path) => path === '/' },
+    { href: '/packs', label: msg('Packs'), icon: 'packs', matches: (path) => path.startsWith('/packs') },
+    { href: '/catalog', label: msg('Catalog'), icon: 'catalog', matches: (path) => path.startsWith('/catalog') },
+    { href: '/guide', label: msg('Guide'), icon: 'guide', matches: (path) => path.startsWith('/guide') },
 ];
 
 const ADMIN_NAV: NavItem[] = [
-    { href: '/admin', label: 'Overview', icon: 'chart', matches: (path) => path === '/admin' },
-    { href: '/admin/reviews', label: 'Reviews', icon: 'inbox', matches: (path) => path.startsWith('/admin/reviews') },
-    { href: '/admin/messages', label: 'Messages', icon: 'mail', matches: (path) => path.startsWith('/admin/messages') },
-    { href: '/admin/invites', label: 'Creators', icon: 'people', matches: (path) => path.startsWith('/admin/invites') },
+    { href: '/admin', label: msg('Overview'), icon: 'chart', matches: (path) => path === '/admin' },
+    {
+        href: '/admin/reviews',
+        label: msg('Reviews'),
+        icon: 'inbox',
+        matches: (path) => path.startsWith('/admin/reviews'),
+    },
+    {
+        href: '/admin/messages',
+        label: msg('Messages'),
+        icon: 'mail',
+        matches: (path) => path.startsWith('/admin/messages'),
+    },
+    {
+        href: '/admin/invites',
+        label: msg('Creators'),
+        icon: 'people',
+        matches: (path) => path.startsWith('/admin/invites'),
+    },
 ];
 
-const ROLES: Record<Role, string> = { guest: 'Guest', creator: 'Creator', admin: 'Owner' };
+const ROLES: Record<Role, string> = { guest: msg('Guest'), creator: msg('Creator'), admin: msg('Owner') };
 
 /** The studio's mark: a little island of pixels. */
 export function Logo({ size = 28 }: { size?: number }) {
@@ -44,18 +62,42 @@ export function Logo({ size = 28 }: { size?: number }) {
 
 export function ThemeToggle() {
     const [theme, toggle] = useTheme();
+    const { t } = useLanguage();
 
     return (
         <IconButton
             icon={theme === 'dark' ? 'sun' : 'moon'}
-            label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            label={theme === 'dark' ? t('Switch to light mode') : t('Switch to dark mode')}
             data-tour="theme"
             onClick={toggle}
         />
     );
 }
 
+/** Switches between the studio's languages, showing the one in use. */
+export function LanguageToggle() {
+    const { language, t } = useLanguage();
+    const next = LANGUAGES[(LANGUAGES.findIndex((entry) => entry.code === language) + 1) % LANGUAGES.length];
+    const label = t('Show the studio in {language}', { language: next.name });
+
+    return (
+        <button
+            type="button"
+            title={label}
+            aria-label={label}
+            data-tour="language"
+            lang={next.code}
+            className="control shrink-0 text-[11px] font-semibold tracking-wider uppercase"
+            style={{ width: 36, height: 36 }}
+            onClick={() => setLanguage(next.code)}
+        >
+            {language}
+        </button>
+    );
+}
+
 function NavLink({ item, path, badge }: { item: NavItem; path: string; badge?: number | null }) {
+    const { t } = useLanguage();
     const active = item.matches(path);
 
     return (
@@ -68,7 +110,7 @@ function NavLink({ item, path, badge }: { item: NavItem; path: string; badge?: n
             }`}
         >
             <Icon name={item.icon} size={16} />
-            <span className="hidden md:inline">{item.label}</span>
+            <span className="hidden md:inline">{t(item.label)}</span>
             {badge ? (
                 <span className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
                     {badge}
@@ -80,6 +122,7 @@ function NavLink({ item, path, badge }: { item: NavItem; path: string; badge?: n
 
 /** Messages the server leaves for the next page: what was just done, or why it could not be. */
 function Toasts() {
+    const { tm } = useLanguage();
     const flash = usePage().flash as { toast?: string; error?: string } | undefined;
     const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
 
@@ -103,7 +146,7 @@ function Toasts() {
                     size={16}
                     className={message.bad ? 'text-bad' : 'text-good'}
                 />
-                {message.text}
+                {tm(message.text)}
             </div>
         </div>
     );
@@ -124,6 +167,7 @@ export default function Layout({ title, children, wide = false }: Props) {
     const badges: Record<string, number | null | undefined> = { '/admin/reviews': waiting, '/admin/messages': unread };
     const path = page.url.split('?')[0];
     const user = auth.user;
+    const { t } = useLanguage();
 
     return (
         <div className="min-h-screen">
@@ -153,16 +197,17 @@ export default function Layout({ title, children, wide = false }: Props) {
                     </div>
 
                     {user && <TourButton />}
+                    <LanguageToggle />
                     <ThemeToggle />
                     {user && (
                         <>
                             <div className="hidden min-w-0 px-2 text-right leading-tight lg:block">
                                 <div className="truncate text-xs font-medium">{user.name}</div>
                                 <div className="text-[10px] tracking-wider text-accent uppercase">
-                                    {ROLES[user.role]}
+                                    {t(ROLES[user.role])}
                                 </div>
                             </div>
-                            <IconButton icon="signOut" label="Sign out" onClick={() => router.post('/logout')} />
+                            <IconButton icon="signOut" label={t('Sign out')} onClick={() => router.post('/logout')} />
                         </>
                     )}
                 </nav>
@@ -177,16 +222,16 @@ export default function Layout({ title, children, wide = false }: Props) {
 
             <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 pb-8 text-xs text-ink-soft">
                 <Link href="/about" className="hover:text-ink">
-                    About LUMA
+                    {t('About LUMA')}
                 </Link>
                 <Link href="/about#artists" className="hover:text-ink">
-                    For artists
+                    {t('For artists')}
                 </Link>
                 <Link href="/about#feedback" className="hover:text-ink">
-                    Feedback and bugs
+                    {t('Feedback and bugs')}
                 </Link>
                 <Link href="/privacy" className="hover:text-ink">
-                    Privacy
+                    {t('Privacy')}
                 </Link>
             </footer>
         </div>

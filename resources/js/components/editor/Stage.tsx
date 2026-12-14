@@ -13,6 +13,7 @@ import {
 } from '@/lib/artwork';
 import { useTheme } from '@/hooks/useTheme';
 import { clamp } from '@/lib/colour';
+import { msg } from '@/lib/i18n';
 import { applyGesture, snapSquare } from './stroke';
 import { DRAWING_TOOLS, HISTORY_LABELS, type ToolId } from './tools';
 import type { Editor, Floating } from './useEditor';
@@ -519,7 +520,7 @@ export default function Stage({ editor, view, reference, onion, readOnly, onHove
         };
 
         if (tool === 'fill') {
-            editor.commit('Fill', paintWith(current, false));
+            editor.commit(msg('Fill'), paintWith(current, false));
 
             return;
         }
@@ -577,7 +578,7 @@ export default function Stage({ editor, view, reference, onion, readOnly, onHove
         if (!current) return;
 
         if (current.kind === 'paint') {
-            editor.commit(HISTORY_LABELS[current.tool] ?? 'Draw', paintWith(current, event.shiftKey));
+            editor.commit(HISTORY_LABELS[current.tool] ?? msg('Draw'), paintWith(current, event.shiftKey));
             editor.setDraft(null);
             lastPoint.current = current.path[current.path.length - 1];
         }

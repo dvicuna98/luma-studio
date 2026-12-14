@@ -1,6 +1,8 @@
 import { Link, type InertiaLinkProps } from '@inertiajs/react';
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 import type { PackStatus } from '@/types';
 import Icon, { type IconName } from './Icon';
 
@@ -109,12 +111,14 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Field({ label, error, hint, className = '', id, ...rest }: FieldProps) {
+    const { tm } = useLanguage();
+
     return (
         <label className={`block ${className}`} htmlFor={id}>
             {label && <span className="mb-1.5 block text-xs font-medium text-ink-soft">{label}</span>}
             <input id={id} className="field" aria-invalid={error ? true : undefined} {...rest} />
             {error ? (
-                <span className="mt-1.5 block animate-fade text-xs text-bad">{error}</span>
+                <span className="mt-1.5 block animate-fade text-xs text-bad">{tm(error)}</span>
             ) : (
                 hint && <span className="mt-1.5 block text-xs text-ink-soft">{hint}</span>
             )}
@@ -231,6 +235,7 @@ interface ModalProps {
 }
 
 export function Modal({ title, onClose, children, width = 'max-w-md' }: ModalProps) {
+    const { t } = useLanguage();
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
@@ -253,7 +258,7 @@ export function Modal({ title, onClose, children, width = 'max-w-md' }: ModalPro
         >
             <button
                 type="button"
-                aria-label="Close"
+                aria-label={t('Close')}
                 tabIndex={-1}
                 className="absolute inset-0 animate-fade cursor-default bg-[rgb(20_22_32/0.45)] backdrop-blur-sm"
                 onClick={onClose}
@@ -263,7 +268,7 @@ export function Modal({ title, onClose, children, width = 'max-w-md' }: ModalPro
             >
                 <div className="mb-5 flex items-center justify-between gap-4">
                     <h2 className="text-lg font-medium">{title}</h2>
-                    <IconButton icon="close" label="Close" size={32} className="control-flat" onClick={onClose} />
+                    <IconButton icon="close" label={t('Close')} size={32} className="control-flat" onClick={onClose} />
                 </div>
                 {children}
             </div>
@@ -375,22 +380,23 @@ export function Banner({ tone = 'info', title, children }: { tone?: Tone; title?
 }
 
 const STATUSES: Record<PackStatus, { label: string; tone: string }> = {
-    draft: { label: 'Draft', tone: 'text-ink-soft' },
-    submitted: { label: 'In review', tone: 'text-warn' },
-    approved: { label: 'Approved', tone: 'text-good' },
-    rejected: { label: 'Changes requested', tone: 'text-bad' },
-    published: { label: 'Published', tone: 'text-accent' },
+    draft: { label: msg('Draft'), tone: 'text-ink-soft' },
+    submitted: { label: msg('In review'), tone: 'text-warn' },
+    approved: { label: msg('Approved'), tone: 'text-good' },
+    rejected: { label: msg('Changes requested'), tone: 'text-bad' },
+    published: { label: msg('Published'), tone: 'text-accent' },
 };
 
 export function StatusBadge({ status }: { status: PackStatus }) {
     const { label, tone } = STATUSES[status];
+    const { t } = useLanguage();
 
     return (
         <span
             className={`groove inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap ${tone}`}
         >
             <span className="size-1.5 rounded-full bg-current" />
-            {label}
+            {t(label)}
         </span>
     );
 }

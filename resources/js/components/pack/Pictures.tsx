@@ -1,5 +1,6 @@
 import { router, useForm } from '@inertiajs/react';
 import { Button, Card, Field } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import type { PackPicture, PackSummary } from '@/types';
 
 /** The address a picture of the pack is shown from. */
@@ -17,14 +18,16 @@ export default function Pictures({
     pictures: PackPicture[];
     editable: boolean;
 }) {
+    const { t, tm } = useLanguage();
     const form = useForm<{ picture: File | null; name: string }>({ picture: null, name: '' });
 
     return (
         <Card>
-            <h3 className="text-lg font-medium">Pictures</h3>
+            <h3 className="text-lg font-medium">{t('Pictures')}</h3>
             <p className="mt-1 text-sm text-ink-soft">
-                Wallpapers for looks and themes, and backdrops for scenes. PNG or WebP, up to 4 MB. A backdrop is a PNG
-                from 160 to 320 pixels wide and 100 to 400 tall, drawn one pixel to a pixel.
+                {t(
+                    'Wallpapers for looks and themes, and backdrops for scenes. PNG or WebP, up to 4 MB. A backdrop is a PNG from 160 to 320 pixels wide and 100 to 400 tall, drawn one pixel to a pixel.',
+                )}
             </p>
             {pictures.length > 0 && (
                 <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -44,11 +47,11 @@ export default function Pictures({
                                     type="button"
                                     className="mt-1 text-ink-soft hover:text-bad"
                                     onClick={() => {
-                                        if (window.confirm(`Remove ${picture.path}?`))
+                                        if (window.confirm(t('Remove {name}?', { name: picture.path })))
                                             router.delete(pictureUrl(pack, picture), { preserveScroll: true });
                                     }}
                                 >
-                                    Remove
+                                    {t('Remove')}
                                 </button>
                             )}
                         </li>
@@ -68,17 +71,17 @@ export default function Pictures({
                     }}
                 >
                     <label className="block text-xs font-medium text-ink-soft">
-                        File
+                        {t('File')}
                         <input
                             type="file"
                             accept="image/png,image/webp"
                             className="mt-1.5 block w-full text-sm"
                             onChange={(event) => form.setData('picture', event.target.files?.[0] ?? null)}
                         />
-                        {form.errors.picture && <span className="mt-1 block text-bad">{form.errors.picture}</span>}
+                        {form.errors.picture && <span className="mt-1 block text-bad">{tm(form.errors.picture)}</span>}
                     </label>
                     <Field
-                        label="Name"
+                        label={t('Name')}
                         maxLength={40}
                         placeholder="autumn"
                         value={form.data.name}
@@ -86,7 +89,7 @@ export default function Pictures({
                         error={form.errors.name}
                     />
                     <Button type="submit" icon="image" disabled={form.processing || !form.data.picture}>
-                        Upload
+                        {t('Upload')}
                     </Button>
                 </form>
             )}
@@ -110,6 +113,8 @@ export function PictureSelect({
     error?: string;
     filter?: (picture: PackPicture) => boolean;
 }) {
+    const { t, tm } = useLanguage();
+
     return (
         <label className="block text-xs font-medium text-ink-soft">
             {label}
@@ -118,14 +123,14 @@ export function PictureSelect({
                 value={value ?? ''}
                 onChange={(event) => onChange(event.target.value || null)}
             >
-                <option value="">None</option>
+                <option value="">{t('None')}</option>
                 {pictures.filter(filter).map((picture) => (
                     <option key={picture.id} value={picture.path}>
                         {picture.path} ({picture.width}×{picture.height})
                     </option>
                 ))}
             </select>
-            {error && <span className="mt-1 block text-bad">{error}</span>}
+            {error && <span className="mt-1 block text-bad">{tm(error)}</span>}
         </label>
     );
 }

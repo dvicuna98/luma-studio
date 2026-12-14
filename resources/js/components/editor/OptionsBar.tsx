@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Icon from '@/components/Icon';
 import { Switch } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { MAX_BRUSH, toolOf, type ToolId } from './tools';
 import type { Editor } from './useEditor';
 
@@ -13,6 +14,7 @@ function Group({ children }: { children: ReactNode }) {
 
 /** The settings of the tool in use, in a strip above the canvas. */
 export default function OptionsBar({ editor }: { editor: Editor }) {
+    const { t } = useLanguage();
     const { tool, options, setOption } = editor;
     const current = toolOf(tool);
 
@@ -23,12 +25,12 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
         >
             <div className="flex shrink-0 items-center gap-2 text-sm font-medium text-accent">
                 <Icon name={current.icon} size={17} />
-                {current.label}
+                {t(current.label)}
             </div>
 
             {SIZED.includes(tool) && (
                 <Group>
-                    <span className="text-xs font-medium text-ink-soft">Size</span>
+                    <span className="text-xs font-medium text-ink-soft">{t('Size')}</span>
                     <input
                         type="range"
                         className="slider w-28"
@@ -36,7 +38,7 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
                         max={MAX_BRUSH}
                         value={options.size}
                         onChange={(event) => setOption('size', Number(event.target.value))}
-                        aria-label="Brush size"
+                        aria-label={t('Brush size')}
                     />
                     <span className="w-9 font-mono text-xs">{options.size} px</span>
                 </Group>
@@ -44,14 +46,18 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
 
             {(tool === 'rect' || tool === 'ellipse') && (
                 <Group>
-                    <Switch label="Filled" checked={options.filled} onChange={(value) => setOption('filled', value)} />
+                    <Switch
+                        label={t('Filled')}
+                        checked={options.filled}
+                        onChange={(value) => setOption('filled', value)}
+                    />
                 </Group>
             )}
 
             {(tool === 'fill' || tool === 'wand') && (
                 <Group>
                     <Switch
-                        label="Only touching pixels"
+                        label={t('Only touching pixels')}
                         checked={options.contiguous}
                         onChange={(value) => setOption('contiguous', value)}
                     />
@@ -61,7 +67,7 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
             {(tool === 'pencil' || tool === 'eraser') && (
                 <Group>
                     <Switch
-                        label="Pixel-perfect"
+                        label={t('Pixel-perfect')}
                         checked={options.pixelPerfect}
                         onChange={(value) => setOption('pixelPerfect', value)}
                     />
@@ -70,11 +76,11 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
 
             {MIRRORED.includes(tool) && (
                 <Group>
-                    <span className="text-xs font-medium text-ink-soft">Mirror</span>
+                    <span className="text-xs font-medium text-ink-soft">{t('Mirror')}</span>
                     <button
                         type="button"
                         aria-pressed={options.mirrorX}
-                        title="Mirror left and right"
+                        title={t('Mirror left and right')}
                         onClick={() => setOption('mirrorX', !options.mirrorX)}
                         className="control size-8 rounded-[10px]!"
                     >
@@ -83,7 +89,7 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
                     <button
                         type="button"
                         aria-pressed={options.mirrorY}
-                        title="Mirror top and bottom"
+                        title={t('Mirror top and bottom')}
                         onClick={() => setOption('mirrorY', !options.mirrorY)}
                         className="control size-8 rounded-[10px]!"
                     >
@@ -92,7 +98,7 @@ export default function OptionsBar({ editor }: { editor: Editor }) {
                 </Group>
             )}
 
-            <p className="ml-auto hidden shrink-0 pl-4 text-xs text-ink-soft xl:block">{current.hint}</p>
+            <p className="ml-auto hidden shrink-0 pl-4 text-xs text-ink-soft xl:block">{t(current.hint)}</p>
         </div>
     );
 }

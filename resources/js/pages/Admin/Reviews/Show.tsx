@@ -5,8 +5,9 @@ import Layout from '@/components/Layout';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, Card, Chip, PageHeader, Segmented, StatusBadge } from '@/components/ui';
 import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
-import { plural, timeAgo } from '@/lib/format';
-import type { PackContent, PackSummary, Sprite } from '@/types';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
+import type { ItemKind, Names, PackContent, PackLook, PackSummary, Sprite } from '@/types';
 
 interface Props {
     pack: PackSummary;
@@ -15,22 +16,48 @@ interface Props {
     content: PackContent;
 }
 
+const BASES: Record<PackLook['base'], string> = { meadow: msg('meadow'), snow: msg('snow') };
+
+const KINDS: Record<ItemKind, string> = {
+    crop: msg('crop'),
+    tree: msg('tree'),
+    decor: msg('decor'),
+    animal: msg('animal'),
+};
+
 /** What the pack brings besides redesigns: its looks, things, scenes and theme, at a glance. */
 function ContentSummary({ content }: { content: PackContent }) {
+    const { language, t, tn } = useLanguage();
+    const name = (names: Names) => names[language] ?? names.en;
     const rows: [string, string[]][] = [
-        ['Looks', content.looks.map((look) => `${look.names.en} (${look.base})`)],
+        [t('Looks'), content.looks.map((look) => `${name(look.names)} (${t(BASES[look.base])})`)],
         [
-            'Things',
-            content.items.map((item) => `${item.names.en}: ${item.kind}, ${item.price} coins, level ${item.level}`),
-        ],
-        [
-            'Scenes',
-            content.scenes.map(
-                (scene) => `${scene.names.en}: ${scene.lights.length} lights, ${scene.actors.length} actors`,
+            t('Things'),
+            content.items.map((item) =>
+                tn(
+                    item.price,
+                    '{name}: {kind}, {count} coin, level {level}',
+                    '{name}: {kind}, {count} coins, level {level}',
+                    {
+                        name: name(item.names),
+                        kind: t(KINDS[item.kind]),
+                        level: item.level,
+                    },
+                ),
             ),
         ],
-        ['Theme', content.theme ? [JSON.parse(content.theme).name ?? 'Unnamed'] : []],
-        ['Credits', (content.credits ?? '').split('\n').filter(Boolean)],
+        [
+            t('Scenes'),
+            content.scenes.map((scene) =>
+                t('{name}: {lights}, {actors}', {
+                    name: name(scene.names),
+                    lights: tn(scene.lights.length, '{count} light', '{count} lights'),
+                    actors: tn(scene.actors.length, '{count} actor', '{count} actors'),
+                }),
+            ),
+        ],
+        [t('Theme'), content.theme ? [JSON.parse(content.theme).name ?? t('Unnamed')] : []],
+        [t('Credits'), (content.credits ?? '').split('\n').filter(Boolean)],
     ];
     const shown = rows.filter(([, values]) => values.length > 0);
     if (shown.length === 0) return null;
@@ -54,15 +81,16 @@ function ContentSummary({ content }: { content: PackContent }) {
 }
 
 const BACKDROPS = [
-    { value: 'check', label: 'Chequered', colour: undefined },
-    { value: 'grass', label: 'Grass', colour: '#7fae42' },
-    { value: 'light', label: 'Light', colour: '#f1f2f6' },
-    { value: 'dark', label: 'Dark', colour: '#1c1f2a' },
+    { value: 'check', label: msg('Chequered'), colour: undefined },
+    { value: 'grass', label: msg('Grass'), colour: '#7fae42' },
+    { value: 'light', label: msg('Light'), colour: '#f1f2f6' },
+    { value: 'dark', label: msg('Dark'), colour: '#1c1f2a' },
 ] as const;
 
 type Backdrop = (typeof BACKDROPS)[number]['value'];
 
 function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | undefined }) {
+    const { t } = useLanguage();
     const slot = slotOf(sprite.slot);
     const original = useMemo(() => (slot ? filmOf(slot) : null), [slot]);
     const frame = `flex h-36 flex-1 items-center justify-center rounded-[14px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)] ${backdrop ? '' : 'checkerboard'}`;
@@ -75,7 +103,7 @@ function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | u
                         <div className={frame} style={{ background: backdrop }}>
                             <SpriteThumb art={original} box={112} />
                         </div>
-                        <figcaption className="mt-1.5 text-center text-[11px] text-ink-soft">Today</figcaption>
+                        <figcaption className="mt-1.5 text-center text-[11px] text-ink-soft">{t('Today')}</figcaption>
                     </figure>
                 )}
                 <figure className="min-w-0 flex-1">
@@ -83,14 +111,14 @@ function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | u
                         <SpriteThumb art={sprite} box={112} />
                     </div>
                     <figcaption className="mt-1.5 text-center text-[11px] font-medium text-accent">
-                        {original ? 'Proposed' : 'New item'}
+                        {original ? t('Proposed') : t('New item')}
                     </figcaption>
                 </figure>
             </div>
             <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
-                <span className="truncate text-sm font-medium">{slot?.label ?? sprite.name}</span>
+                <span className="truncate text-sm font-medium">{slot ? t(slot.label) : sprite.name}</span>
                 <span className="shrink-0 font-mono text-[11px] text-ink-soft">
-                    {sprite.width}×{sprite.height} · {categoryLabel(sprite.category)}
+                    {sprite.width}×{sprite.height} · {t(categoryLabel(sprite.category))}
                 </span>
             </div>
         </div>
@@ -98,6 +126,7 @@ function Comparison({ sprite, backdrop }: { sprite: Sprite; backdrop: string | u
 }
 
 export default function Show({ pack, sprites, problems, content }: Props) {
+    const { t, tn, tm, ago } = useLanguage();
     const form = useForm({ decision: 'approve', note: '' });
     const [backdrop, setBackdrop] = useState<Backdrop>('grass');
     const colour = BACKDROPS.find((option) => option.value === backdrop)?.colour;
@@ -109,11 +138,11 @@ export default function Show({ pack, sprites, problems, content }: Props) {
     };
 
     return (
-        <Layout title={`Review · ${pack.name}`}>
+        <Layout title={t('Review · {name}', { name: pack.name })}>
             <PageHeader
                 eyebrow={
                     <Link href="/admin/reviews" className="inline-flex items-center gap-1 hover:underline">
-                        <Icon name="back" size={12} /> Reviews
+                        <Icon name="back" size={12} /> {t('Reviews')}
                     </Link>
                 }
                 title={
@@ -124,15 +153,16 @@ export default function Show({ pack, sprites, problems, content }: Props) {
                 }
                 subtitle={
                     <>
-                        by {pack.author} · {plural(sprites.length, 'sprite')}
-                        {pack.submitted_at && ` · sent ${timeAgo(pack.submitted_at)}`}
+                        {t('by {author}', { author: pack.author ?? '' })} ·{' '}
+                        {tn(sprites.length, '{count} sprite', '{count} sprites')}
+                        {pack.submitted_at && ` · ${t('sent {when}', { when: ago(pack.submitted_at) })}`}
                         {pack.description && ` · ${pack.description}`}
                     </>
                 }
                 actions={
                     <a href={`/packs/${pack.id}/export`} className="control h-10 px-4 text-sm">
                         <Icon name="download" size={17} />
-                        Export
+                        {t('Export')}
                     </a>
                 }
             />
@@ -141,13 +171,19 @@ export default function Show({ pack, sprites, problems, content }: Props) {
                 <div>
                     <ContentSummary content={content} />
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                        <Chip>{plural(sprites.filter((sprite) => sprite.slot !== null).length, 'redesign')}</Chip>
+                        <Chip>
+                            {tn(
+                                sprites.filter((sprite) => sprite.slot !== null).length,
+                                '{count} redesign',
+                                '{count} redesigns',
+                            )}
+                        </Chip>
                         <Segmented<Backdrop>
-                            label="Background"
+                            label={t('Background')}
                             size="sm"
                             value={backdrop}
                             onChange={setBackdrop}
-                            options={BACKDROPS.map(({ value, label }) => ({ value, label }))}
+                            options={BACKDROPS.map(({ value, label }) => ({ value, label: t(label) }))}
                         />
                     </div>
                     <div className="stagger grid gap-4 sm:grid-cols-2">
@@ -159,10 +195,10 @@ export default function Show({ pack, sprites, problems, content }: Props) {
 
                 <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
                     {problems.length > 0 && (
-                        <Banner tone="warn" title="This pack is not complete">
+                        <Banner tone="warn" title={t('This pack is not complete')}>
                             <ul className="mt-1 list-disc space-y-0.5 pl-4">
                                 {problems.map((problem) => (
-                                    <li key={problem}>{problem}</li>
+                                    <li key={problem}>{tm(problem)}</li>
                                 ))}
                             </ul>
                         </Banner>
@@ -170,24 +206,24 @@ export default function Show({ pack, sprites, problems, content }: Props) {
 
                     {waiting ? (
                         <Card className="animate-rise">
-                            <h2 className="text-lg font-medium">Your decision</h2>
+                            <h2 className="text-lg font-medium">{t('Your decision')}</h2>
                             <p className="mt-1 text-sm text-ink-soft">
-                                Approving accepts the pack for the launcher. Sending it back needs a note.
+                                {t('Approving accepts the pack for the launcher. Sending it back needs a note.')}
                             </p>
                             <label className="mt-4 block">
                                 <span className="mb-1.5 block text-xs font-medium text-ink-soft">
-                                    Note for the creator
+                                    {t('Note for the creator')}
                                 </span>
                                 <textarea
                                     className="field min-h-24 resize-y"
                                     maxLength={250}
-                                    placeholder="What should change?"
+                                    placeholder={t('What should change?')}
                                     value={form.data.note}
                                     onChange={(event) => form.setData('note', event.target.value)}
                                 />
                                 {form.errors.note && (
                                     <span className="mt-1.5 block animate-fade text-xs text-bad">
-                                        {form.errors.note}
+                                        {tm(form.errors.note)}
                                     </span>
                                 )}
                             </label>
@@ -198,7 +234,7 @@ export default function Show({ pack, sprites, problems, content }: Props) {
                                     disabled={form.processing}
                                     onClick={() => decide('reject')}
                                 >
-                                    Send back
+                                    {t('Send back')}
                                 </Button>
                                 <Button
                                     variant="accent"
@@ -206,16 +242,16 @@ export default function Show({ pack, sprites, problems, content }: Props) {
                                     disabled={form.processing}
                                     onClick={() => decide('approve')}
                                 >
-                                    Approve
+                                    {t('Approve')}
                                 </Button>
                             </div>
                         </Card>
                     ) : (
                         <Banner
                             tone={pack.status === 'approved' ? 'good' : 'info'}
-                            title={pack.status === 'approved' ? 'Approved' : 'Not waiting for review'}
+                            title={pack.status === 'approved' ? t('Approved') : t('Not waiting for review')}
                         >
-                            {pack.review_note ?? 'There is nothing to decide on this pack right now.'}
+                            {pack.review_note ?? t('There is nothing to decide on this pack right now.')}
                         </Banner>
                     )}
                 </aside>

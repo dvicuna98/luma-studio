@@ -1,4 +1,5 @@
 import type { IconName } from '@/components/Icon';
+import { msg } from '@/lib/i18n';
 
 export type ToolId =
     | 'move'
@@ -17,6 +18,7 @@ export type ToolId =
 
 export interface Tool {
     id: ToolId;
+    /** The English name, translated where it is shown. */
     label: string;
     icon: IconName;
     /** The key that picks the tool. */
@@ -29,58 +31,64 @@ export interface Tool {
 export const TOOLS: Tool[] = [
     {
         id: 'move',
-        label: 'Move',
+        label: msg('Move'),
         icon: 'move',
         key: 'v',
-        hint: 'Drag to move the selection, or everything. Arrow keys nudge.',
+        hint: msg('Drag to move the selection, or everything. Arrow keys nudge.'),
     },
     {
         id: 'marquee',
-        label: 'Marquee',
+        label: msg('Marquee'),
         icon: 'marquee',
         key: 'm',
-        hint: 'Drag to select a rectangle. Click to deselect.',
+        hint: msg('Drag to select a rectangle. Click to deselect.'),
     },
-    { id: 'wand', label: 'Magic wand', icon: 'wand', key: 'w', hint: 'Click a colour to select the area it fills.' },
+    {
+        id: 'wand',
+        label: msg('Magic wand'),
+        icon: 'wand',
+        key: 'w',
+        hint: msg('Click a colour to select the area it fills.'),
+    },
     {
         id: 'pencil',
-        label: 'Pencil',
+        label: msg('Pencil'),
         icon: 'pencil',
         key: 'b',
-        hint: 'Shift+click joins the last point with a line. Right button paints the second colour.',
+        hint: msg('Shift+click joins the last point with a line. Right button paints the second colour.'),
     },
-    { id: 'eraser', label: 'Eraser', icon: 'eraser', key: 'e', hint: 'Makes pixels see-through.' },
+    { id: 'eraser', label: msg('Eraser'), icon: 'eraser', key: 'e', hint: msg('Makes pixels see-through.') },
     {
         id: 'shade',
-        label: 'Lighten / darken',
+        label: msg('Lighten / darken'),
         icon: 'shade',
         key: 'd',
-        hint: 'Shifts each pixel one shade. Right button does the opposite.',
+        hint: msg('Shifts each pixel one shade. Right button does the opposite.'),
     },
-    { id: 'fill', label: 'Fill', icon: 'fill', key: 'g', hint: 'Fills an area of one colour.' },
+    { id: 'fill', label: msg('Fill'), icon: 'fill', key: 'g', hint: msg('Fills an area of one colour.') },
     {
         id: 'picker',
-        label: 'Eyedropper',
+        label: msg('Eyedropper'),
         icon: 'picker',
         key: 'i',
-        hint: 'Picks a colour from the drawing. Hold Alt with any drawing tool for the same.',
+        hint: msg('Picks a colour from the drawing. Hold Alt with any drawing tool for the same.'),
     },
-    { id: 'line', label: 'Line', icon: 'line', key: 'l', hint: 'Shift keeps it at 45° steps.' },
-    { id: 'rect', label: 'Rectangle', icon: 'rect', key: 'u', hint: 'Shift makes a square.' },
-    { id: 'ellipse', label: 'Ellipse', icon: 'ellipse', key: 'o', hint: 'Shift makes a circle.' },
+    { id: 'line', label: msg('Line'), icon: 'line', key: 'l', hint: msg('Shift keeps it at 45° steps.') },
+    { id: 'rect', label: msg('Rectangle'), icon: 'rect', key: 'u', hint: msg('Shift makes a square.') },
+    { id: 'ellipse', label: msg('Ellipse'), icon: 'ellipse', key: 'o', hint: msg('Shift makes a circle.') },
     {
         id: 'hand',
-        label: 'Hand',
+        label: msg('Hand'),
         icon: 'hand',
         key: 'h',
-        hint: 'Drag to move around. Holding Space does the same with any tool.',
+        hint: msg('Drag to move around. Holding Space does the same with any tool.'),
     },
     {
         id: 'zoom',
-        label: 'Zoom',
+        label: msg('Zoom'),
         icon: 'search',
         key: 'z',
-        hint: 'Click to zoom in, Alt+click to zoom out. The wheel zooms too.',
+        hint: msg('Click to zoom in, Alt+click to zoom out. The wheel zooms too.'),
     },
 ];
 
@@ -119,13 +127,13 @@ export const MAX_BRUSH = 16;
 /** Tools that paint while the pointer is dragged. */
 export const DRAWING_TOOLS: ToolId[] = ['pencil', 'eraser', 'shade', 'line', 'rect', 'ellipse'];
 
-/** What a finished gesture is called in the history. */
+/** What a finished gesture is called in the history, in English, translated where the history is shown. */
 export const HISTORY_LABELS: Partial<Record<ToolId, string>> = {
-    pencil: 'Pencil',
-    eraser: 'Eraser',
-    shade: 'Shade',
-    fill: 'Fill',
-    line: 'Line',
-    rect: 'Rectangle',
-    ellipse: 'Ellipse',
+    pencil: msg('Pencil'),
+    eraser: msg('Eraser'),
+    shade: msg('Shade'),
+    fill: msg('Fill'),
+    line: msg('Line'),
+    rect: msg('Rectangle'),
+    ellipse: msg('Ellipse'),
 };

@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import NewPackDialog from '@/components/NewPackDialog';
 import PackCard from '@/components/PackCard';
 import { Banner, Button, ButtonLink, EmptyState, PageHeader, Stat } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { slots } from '@/lib/catalog';
 import type { PackSummary, SharedProps } from '@/types';
 
@@ -38,19 +39,25 @@ function Shortcut({ href, icon, title, children }: { href: string; icon: IconNam
 export default function Home({ packs, stats, limit }: Props) {
     const user = usePage<SharedProps>().props.auth.user;
     const [creating, setCreating] = useState(false);
+    const { t, tn } = useLanguage();
     const sentBack = packs.filter((pack) => pack.status === 'rejected');
     const full = stats.packs >= limit;
+    const [helloBefore, helloAfter] = t('Hello, {name}').split('{name}');
 
     return (
-        <Layout title="Home">
+        <Layout title={t('Home')}>
             <PageHeader
-                eyebrow="Studio"
+                eyebrow={t('Studio')}
                 title={
                     <>
-                        Hello, <span className="text-accent">{user?.name.split(' ')[0]}</span>
+                        {helloBefore}
+                        <span className="text-accent">{user?.name.split(' ')[0]}</span>
+                        {helloAfter}
                     </>
                 }
-                subtitle={`The launcher has ${slots.length} sprites waiting for your take on them.`}
+                subtitle={t('The launcher has {count} sprites waiting for your take on them.', {
+                    count: slots.length,
+                })}
                 actions={
                     <Button
                         variant="accent"
@@ -59,55 +66,65 @@ export default function Home({ packs, stats, limit }: Props) {
                         data-tour="new-pack"
                         onClick={() => setCreating(true)}
                     >
-                        New pack
+                        {t('New pack')}
                     </Button>
                 }
             />
 
             <div className="space-y-4">
                 {user?.role === 'guest' && (
-                    <Banner tone="info" title="You are trying the studio as a guest">
-                        You can draw in one pack. Exporting and sending packs for review open up once the owner invites
-                        your address.
+                    <Banner tone="info" title={t('You are trying the studio as a guest')}>
+                        {t(
+                            'You can draw in one pack. Exporting and sending packs for review open up once the owner invites your address.',
+                        )}
                     </Banner>
                 )}
                 {sentBack.map((pack) => (
-                    <Banner key={pack.id} tone="warn" title={`"${pack.name}" came back with changes requested`}>
+                    <Banner
+                        key={pack.id}
+                        tone="warn"
+                        title={t('"{name}" came back with changes requested', { name: pack.name })}
+                    >
                         {pack.review_note}{' '}
                         <Link href={`/packs/${pack.id}`} className="font-medium text-accent hover:underline">
-                            Open it
+                            {t('Open it')}
                         </Link>
                     </Banner>
                 ))}
             </div>
 
             <section className="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Stat label={`of ${limit} packs`} value={stats.packs} icon="packs" tone="accent" />
-                <Stat label="sprites drawn" value={stats.sprites} icon="edit" />
-                <Stat label="in review" value={stats.in_review} icon="inbox" tone="warn" />
-                <Stat label="approved" value={stats.approved} icon="check" tone="good" />
+                <Stat
+                    label={tn(limit, 'of {count} pack', 'of {count} packs')}
+                    value={stats.packs}
+                    icon="packs"
+                    tone="accent"
+                />
+                <Stat label={t('sprites drawn')} value={stats.sprites} icon="edit" />
+                <Stat label={t('in review')} value={stats.in_review} icon="inbox" tone="warn" />
+                <Stat label={t('approved')} value={stats.approved} icon="check" tone="good" />
             </section>
 
             <section className="mt-12">
                 <div className="mb-4 flex items-end justify-between">
-                    <h2 className="text-xl font-light">Pick up where you left off</h2>
+                    <h2 className="text-xl font-light">{t('Pick up where you left off')}</h2>
                     {packs.length > 0 && (
                         <ButtonLink href="/packs" variant="flat" size="sm">
-                            All packs
+                            {t('All packs')}
                         </ButtonLink>
                     )}
                 </div>
                 {packs.length === 0 ? (
                     <EmptyState
                         icon="packs"
-                        title="No packs yet"
+                        title={t('No packs yet')}
                         action={
                             <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
-                                Create your first pack
+                                {t('Create your first pack')}
                             </Button>
                         }
                     >
-                        A pack holds your redesigns and new items. Start one and choose a sprite to draw.
+                        {t('A pack holds your redesigns and new items. Start one and choose a sprite to draw.')}
                     </EmptyState>
                 ) : (
                     <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -119,16 +136,16 @@ export default function Home({ packs, stats, limit }: Props) {
             </section>
 
             <section className="mt-12">
-                <h2 className="mb-4 text-xl font-light">Around the studio</h2>
+                <h2 className="mb-4 text-xl font-light">{t('Around the studio')}</h2>
                 <div className="stagger grid gap-4 md:grid-cols-3">
-                    <Shortcut href="/catalog" icon="catalog" title="Browse the catalog">
-                        Every sprite of the launcher with the size it must keep.
+                    <Shortcut href="/catalog" icon="catalog" title={t('Browse the catalog')}>
+                        {t('Every sprite of the launcher with the size it must keep.')}
                     </Shortcut>
-                    <Shortcut href="/guide" icon="guide" title="Read the guide">
-                        Sizes, colours, sets that go together and the editor's shortcuts.
+                    <Shortcut href="/guide" icon="guide" title={t('Read the guide')}>
+                        {t("Sizes, colours, sets that go together and the editor's shortcuts.")}
                     </Shortcut>
-                    <Shortcut href="/packs" icon="send" title="Send for review">
-                        Finished packs go to the owner, who approves them for the launcher.
+                    <Shortcut href="/packs" icon="send" title={t('Send for review')}>
+                        {t('Finished packs go to the owner, who approves them for the launcher.')}
                     </Shortcut>
                 </div>
             </section>

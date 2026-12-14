@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from '@/components/Icon';
 import { Button, IconButton, Modal } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { tours, useTours } from '@/hooks/useTours';
+import { msg } from '@/lib/i18n';
 import {
     AREAS,
     areaOf,
@@ -23,9 +25,20 @@ const CARD_WIDTH = 330;
 /** How far the lit frame stands off the element it frames. */
 const HALO = 6;
 
+/** What the queued panel says of each area: where the tour runs and that it starts there by itself. */
+const ARRIVAL: Record<TourArea, string> = {
+    studio: msg('This tour runs on the home page. It starts by itself as soon as you get there.'),
+    pack: msg('This tour runs inside a pack. It starts by itself as soon as you get there.'),
+    editor: msg(
+        'This tour runs in the editor. It starts by itself as soon as you get there: open any sprite of a pack.',
+    ),
+};
+
 /** The button that opens the list of tours. */
 export function TourButton() {
-    return <IconButton icon="help" label="Guided tours" data-tour="tours" onClick={tours.openMenu} />;
+    const { t } = useLanguage();
+
+    return <IconButton icon="help" label={t('Guided tours')} data-tour="tours" onClick={tours.openMenu} />;
 }
 
 const sameBox = (a: Box | null, b: Box | null) =>
@@ -46,6 +59,7 @@ function boxOf(step: TourStep): Box | null {
 
 /** The running step: the page dims around the element and a card beside it says what it is. */
 function StepView({ tour, index }: { tour: Tour; index: number }) {
+    const { t } = useLanguage();
     const step = tour.steps[index];
     const last = index === tour.steps.length - 1;
     const card = useRef<HTMLDivElement>(null);
@@ -128,7 +142,7 @@ function StepView({ tour, index }: { tour: Tour; index: number }) {
         <div
             className="pointer-events-none fixed inset-0 z-[70]"
             role="dialog"
-            aria-label={`${tour.title}: ${step.title}`}
+            aria-label={`${t(tour.title)}: ${t(step.title)}`}
         >
             <div
                 className="tour-halo"
@@ -157,24 +171,27 @@ function StepView({ tour, index }: { tour: Tour; index: number }) {
             >
                 <div className="mb-3 flex items-center justify-between gap-3">
                     <span className="text-[11px] font-semibold tracking-[0.12em] text-accent uppercase">
-                        {tour.title}
+                        {t(tour.title)}
                     </span>
                     <button
                         type="button"
                         className="text-xs font-medium text-ink-soft hover:text-ink"
                         onClick={tours.stop}
                     >
-                        Skip
+                        {t('Skip')}
                     </button>
                 </div>
 
                 <div key={index} className="animate-fade">
-                    <h2 className="text-base font-medium">{step.title}</h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{step.text}</p>
+                    <h2 className="text-base font-medium">{t(step.title)}</h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(step.text)}</p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1.5" aria-label={`Step ${index + 1} of ${tour.steps.length}`}>
+                    <div
+                        className="flex items-center gap-1.5"
+                        aria-label={t('Step {step} of {count}', { step: index + 1, count: tour.steps.length })}
+                    >
                         {tour.steps.map((each, position) => (
                             <span
                                 key={each.title}
@@ -187,11 +204,11 @@ function StepView({ tour, index }: { tour: Tour; index: number }) {
                     <div className="flex gap-2">
                         {index > 0 && (
                             <Button size="sm" onClick={tours.back}>
-                                Back
+                                {t('Back')}
                             </Button>
                         )}
                         <Button size="sm" variant="accent" icon={last ? 'check' : undefined} onClick={tours.next}>
-                            {last ? 'Done' : 'Next'}
+                            {last ? t('Done') : t('Next')}
                         </Button>
                     </div>
                 </div>
@@ -203,6 +220,9 @@ function StepView({ tour, index }: { tour: Tour; index: number }) {
 
 /** A first-visit invitation to an area's essential tour, tucked in a corner so it interrupts nothing. */
 function Offer({ tour, area }: { tour: Tour; area: TourArea }) {
+    const { t } = useLanguage();
+    const summary = t(tour.summary);
+
     return createPortal(
         <aside className="glass glass-thick fixed right-4 bottom-4 z-[55] w-[min(340px,calc(100vw-32px))] animate-rise p-5">
             <div className="flex items-start gap-3.5">
@@ -210,18 +230,18 @@ function Offer({ tour, area }: { tour: Tour; area: TourArea }) {
                     <Icon name="sparkle" size={18} />
                 </span>
                 <div className="min-w-0">
-                    <h2 className="text-sm font-semibold">New here? Take the tour</h2>
+                    <h2 className="text-sm font-semibold">{t('New here? Take the tour')}</h2>
                     <p className="mt-1 text-sm text-ink-soft">
-                        {tour.title}: {tour.summary.charAt(0).toLowerCase() + tour.summary.slice(1)} About a minute.
+                        {t(tour.title)}: {summary.charAt(0).toLowerCase() + summary.slice(1)} {t('About a minute.')}
                     </p>
                 </div>
             </div>
             <div className="mt-4 flex justify-end gap-2">
                 <Button size="sm" onClick={() => tours.decline(tour.id)}>
-                    Not now
+                    {t('Not now')}
                 </Button>
                 <Button size="sm" variant="accent" onClick={() => tours.start(tour.id, area)}>
-                    Show me around
+                    {t('Show me around')}
                 </Button>
             </div>
         </aside>,
@@ -230,7 +250,9 @@ function Offer({ tour, area }: { tour: Tour; area: TourArea }) {
 }
 
 function TourRow({ tour, area, done }: { tour: Tour; area: TourArea | null; done: boolean }) {
+    const { t, tn } = useLanguage();
     const here = tour.area === area;
+    const count = tour.steps.length;
 
     return (
         <li className="soft-sm flex items-center gap-3.5 p-3.5">
@@ -240,13 +262,18 @@ function TourRow({ tour, area, done }: { tour: Tour; area: TourArea | null; done
                 <Icon name={done ? 'check' : tour.essential ? 'sparkle' : 'guide'} size={16} />
             </span>
             <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium">{tour.title}</div>
+                <div className="text-sm font-medium">{t(tour.title)}</div>
                 <div className="text-xs text-ink-soft">
-                    {tour.summary} {tour.steps.length} steps{here ? '' : `, ${AREAS[tour.area].where}`}.
+                    {t(tour.summary)}{' '}
+                    {here
+                        ? tn(count, '{count} step.', '{count} steps.')
+                        : tn(count, '{count} step, {where}.', '{count} steps, {where}.', {
+                              where: t(AREAS[tour.area].where),
+                          })}
                 </div>
             </div>
             <Button size="sm" variant={done ? 'soft' : 'accent'} onClick={() => tours.start(tour.id, area)}>
-                {done ? 'Again' : 'Start'}
+                {done ? t('Again') : t('Start')}
             </Button>
         </li>
     );
@@ -254,6 +281,7 @@ function TourRow({ tour, area, done }: { tour: Tour; area: TourArea | null; done
 
 /** The layer every page mounts once: it offers, runs and lists the guided tours. */
 export default function TourHost() {
+    const { t } = useLanguage();
     const { progress, active, panel } = useTours();
     const area = areaOf(usePage().url);
     const [mounted, setMounted] = useState(false);
@@ -275,13 +303,10 @@ export default function TourHost() {
         const place = AREAS[panel.tour.area];
 
         return (
-            <Modal title={panel.tour.title} onClose={tours.closePanel}>
-                <p className="text-sm text-ink-soft">
-                    This tour runs {place.where}. It starts by itself as soon as you get there
-                    {panel.tour.area === 'editor' ? ': open any sprite of a pack.' : '.'}
-                </p>
+            <Modal title={t(panel.tour.title)} onClose={tours.closePanel}>
+                <p className="text-sm text-ink-soft">{t(ARRIVAL[panel.tour.area])}</p>
                 <div className="mt-6 flex justify-end gap-2">
-                    <Button onClick={tours.forgetQueued}>Never mind</Button>
+                    <Button onClick={tours.forgetQueued}>{t('Never mind')}</Button>
                     <Button
                         variant="accent"
                         icon="forward"
@@ -290,7 +315,7 @@ export default function TourHost() {
                             router.visit(place.href);
                         }}
                     >
-                        {place.go}
+                        {t(place.go)}
                     </Button>
                 </div>
             </Modal>
@@ -301,13 +326,19 @@ export default function TourHost() {
         const next = suggestions(progress, area);
 
         return (
-            <Modal title={`${panel.finished.title}: done`} onClose={tours.closePanel} width="max-w-lg">
+            <Modal
+                title={t('{tour}: done', { tour: t(panel.finished.title) })}
+                onClose={tours.closePanel}
+                width="max-w-lg"
+            >
                 <p className="mb-5 text-sm text-ink-soft">
                     {next.length === 0
-                        ? 'You have taken every tour. They stay under the help button if you want one again.'
+                        ? t('You have taken every tour. They stay under the help button if you want one again.')
                         : panel.finished.essential
-                          ? 'Those are the essentials. Want to know more? Pick another tour, now or later from the help button.'
-                          : 'Want to keep going? Pick another tour, now or later from the help button.'}
+                          ? t(
+                                'Those are the essentials. Want to know more? Pick another tour, now or later from the help button.',
+                            )
+                          : t('Want to keep going? Pick another tour, now or later from the help button.')}
                 </p>
                 <ul className="stagger space-y-2.5">
                     {next.map((tour) => (
@@ -315,7 +346,9 @@ export default function TourHost() {
                     ))}
                 </ul>
                 <div className="mt-6 flex justify-end">
-                    <Button onClick={tours.closePanel}>{next.length > 0 ? "That's enough for now" : 'Close'}</Button>
+                    <Button onClick={tours.closePanel}>
+                        {next.length > 0 ? t("That's enough for now") : t('Close')}
+                    </Button>
                 </div>
             </Modal>
         );
@@ -323,15 +356,18 @@ export default function TourHost() {
 
     if (panel?.kind === 'menu') {
         return (
-            <Modal title="Guided tours" onClose={tours.closePanel} width="max-w-lg">
+            <Modal title={t('Guided tours')} onClose={tours.closePanel} width="max-w-lg">
                 <p className="mb-5 text-sm text-ink-soft">
-                    Short walks through the studio. {progress.done.length} of {TOURS.length} taken.
+                    {t('Short walks through the studio. {done} of {total} taken.', {
+                        done: progress.done.length,
+                        total: TOURS.length,
+                    })}
                 </p>
                 <div className="space-y-5">
                     {(Object.keys(AREAS) as TourArea[]).map((each) => (
                         <section key={each}>
                             <h3 className="mb-2.5 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-                                {AREAS[each].label}
+                                {t(AREAS[each].label)}
                             </h3>
                             <ul className="space-y-2.5">
                                 {TOURS.filter((tour) => tour.area === each).map((tour) => (

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import Layout from '@/components/Layout';
 import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
+import { useLanguage } from '@/hooks/useLanguage';
 import { Button, ButtonLink, Chip, EmptyState, Field, Modal, PageHeader, Segmented } from '@/components/ui';
 import { artworkOf, categories, categoryLabel, filmOf, groupOf, slots, type Slot } from '@/lib/catalog';
 import { coloursIn } from '@/lib/film';
@@ -15,6 +16,7 @@ interface Props {
 type Order = 'name' | 'size';
 
 function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs']; onClose: () => void }) {
+    const { t, tn } = useLanguage();
     const art = useMemo(() => filmOf(slot), [slot]);
     const colours = useMemo(() => coloursIn(art), [art]);
     const companions = groupOf(slot).filter((other) => other.key !== slot.key);
@@ -22,7 +24,7 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
     const [busy, setBusy] = useState(false);
 
     return (
-        <Modal title={slot.label} onClose={onClose} width="max-w-2xl">
+        <Modal title={t(slot.label)} onClose={onClose} width="max-w-2xl">
             <div className="grid gap-6 sm:grid-cols-[auto_1fr]">
                 <div className="checkerboard flex size-56 items-center justify-center rounded-[18px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]">
                     <SpriteThumb art={art} box={200} />
@@ -33,19 +35,19 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                         <Chip>
                             {slot.width}×{slot.height}px
                         </Chip>
-                        {slot.frames > 1 && <Chip>{slot.frames} frames</Chip>}
-                        <Chip>{categoryLabel(slot.category)}</Chip>
-                        <Chip>{colours.length} colours</Chip>
+                        {slot.frames > 1 && <Chip>{tn(slot.frames, '{count} frame', '{count} frames')}</Chip>}
+                        <Chip>{t(categoryLabel(slot.category))}</Chip>
+                        <Chip>{tn(colours.length, '{count} colour', '{count} colours')}</Chip>
                         <Chip>{slot.key}</Chip>
                     </div>
 
                     <div>
-                        <div className="mb-1.5 text-xs font-medium text-ink-soft">Colours it uses</div>
+                        <div className="mb-1.5 text-xs font-medium text-ink-soft">{t('Colours it uses')}</div>
                         <div className="flex flex-wrap gap-1">
                             {colours.map(({ colour, count }) => (
                                 <span
                                     key={colour}
-                                    title={`${colour} · ${count} pixels`}
+                                    title={`${colour} · ${tn(count, '{count} pixel', '{count} pixels')}`}
                                     className="size-5 rounded-[5px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.15)]"
                                     style={{ background: colour }}
                                 />
@@ -55,13 +57,18 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
 
                     {slot.frames > 1 && (
                         <p className="text-xs text-ink-soft">
-                            It moves: the launcher shows it in {slot.frames} frames, and a redesign draws each of them.
+                            {t(
+                                'It moves: the launcher shows it in {count} frames, and a redesign draws each of them.',
+                                { count: slot.frames },
+                            )}
                         </p>
                     )}
 
                     {companions.length > 0 && (
                         <div>
-                            <div className="mb-1.5 text-xs font-medium text-ink-soft">Redesigned together with</div>
+                            <div className="mb-1.5 text-xs font-medium text-ink-soft">
+                                {t('Redesigned together with')}
+                            </div>
                             <div className="flex flex-wrap gap-2">
                                 {companions.map((other) => (
                                     <span
@@ -69,7 +76,7 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                                         className="groove flex items-center gap-2 rounded-[10px] py-1 pr-2.5 pl-1 text-xs"
                                     >
                                         <SpriteThumb art={artworkOf(other)} box={28} />
-                                        {other.label}
+                                        {t(other.label)}
                                     </span>
                                 ))}
                             </div>
@@ -79,16 +86,16 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                     <div className="border-t border-ink/10 pt-4">
                         {packs.length === 0 ? (
                             <div className="flex flex-wrap items-center justify-between gap-3">
-                                <p className="text-sm text-ink-soft">Create a pack to redesign this sprite.</p>
+                                <p className="text-sm text-ink-soft">{t('Create a pack to redesign this sprite.')}</p>
                                 <ButtonLink href="/packs" variant="accent" icon="packs">
-                                    Go to packs
+                                    {t('Go to packs')}
                                 </ButtonLink>
                             </div>
                         ) : (
                             <div className="flex flex-wrap items-end gap-3">
                                 <label className="min-w-0 flex-1">
                                     <span className="mb-1.5 block text-xs font-medium text-ink-soft">
-                                        Redesign it in
+                                        {t('Redesign it in')}
                                     </span>
                                     <select
                                         className="field"
@@ -115,7 +122,7 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
                                         );
                                     }}
                                 >
-                                    Redesign
+                                    {t('Redesign')}
                                 </Button>
                             </div>
                         )}
@@ -127,58 +134,62 @@ function SlotDialog({ slot, packs, onClose }: { slot: Slot; packs: Props['packs'
 }
 
 export default function Catalog({ packs }: Props) {
+    const { t, tn } = useLanguage();
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
     const [order, setOrder] = useState<Order>('name');
     const [open, setOpen] = useState<Slot | null>(null);
     const shown = useMemo(() => {
+        const wanted = query.trim().toLowerCase();
         const matching = slots.filter(
             (slot) =>
                 (category === 'all' || slot.category === category) &&
-                slot.label.toLowerCase().includes(query.trim().toLowerCase()),
+                (t(slot.label).toLowerCase().includes(wanted) || slot.label.toLowerCase().includes(wanted)),
         );
 
         return order === 'size' ? [...matching].sort((a, b) => b.width * b.height - a.width * a.height) : matching;
-    }, [category, query, order]);
+    }, [category, query, order, t]);
 
     return (
-        <Layout title="Catalog">
+        <Layout title={t('Catalog')}>
             <PageHeader
-                eyebrow={`${slots.length} sprites`}
-                title="The launcher's catalog"
-                subtitle="Every sprite LUMA ships with. A redesign keeps the size shown under each one, so it drops straight into the launcher."
+                eyebrow={tn(slots.length, '{count} sprite', '{count} sprites')}
+                title={t("The launcher's catalog")}
+                subtitle={t(
+                    'Every sprite LUMA ships with. A redesign keeps the size shown under each one, so it drops straight into the launcher.',
+                )}
             />
 
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <Segmented
-                    label="Category"
+                    label={t('Category')}
                     value={category}
                     onChange={setCategory}
                     options={[
-                        { value: 'all', label: 'All', count: slots.length },
+                        { value: 'all', label: t('All'), count: slots.length },
                         ...categories.map(({ key, label }) => ({
                             value: key,
-                            label,
+                            label: t(label),
                             count: slots.filter((slot) => slot.category === key).length,
                         })),
                     ]}
                 />
                 <div className="flex w-full items-center gap-3 sm:w-auto">
                     <Segmented<Order>
-                        label="Order"
+                        label={t('Order')}
                         size="sm"
                         value={order}
                         onChange={setOrder}
                         options={[
-                            { value: 'name', label: 'By name' },
-                            { value: 'size', label: 'By size' },
+                            { value: 'name', label: t('By name') },
+                            { value: 'size', label: t('By size') },
                         ]}
                     />
                     <Field
                         className="min-w-0 flex-1 sm:w-56"
                         type="search"
-                        placeholder="Search sprites"
-                        aria-label="Search sprites"
+                        placeholder={t('Search sprites')}
+                        aria-label={t('Search sprites')}
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                     />
@@ -186,8 +197,8 @@ export default function Catalog({ packs }: Props) {
             </div>
 
             {shown.length === 0 ? (
-                <EmptyState icon="search" title="No sprite matches">
-                    Try another category or search.
+                <EmptyState icon="search" title={t('No sprite matches')}>
+                    {t('Try another category or search.')}
                 </EmptyState>
             ) : (
                 <div

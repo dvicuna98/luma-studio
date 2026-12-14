@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { Banner, Button, Card, Segmented, Slider } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import {
     argbOf,
     bytesOfBase64,
@@ -13,6 +14,7 @@ import {
     type PlaygroundModule,
     type PlaygroundPack,
 } from '@/lib/playground';
+import { msg, interpolate } from '@/lib/i18n';
 import type { PackSummary } from '@/types';
 
 type Engine = InstanceType<PlaygroundModule['LumaPlayground']>;
@@ -29,19 +31,63 @@ const FRAMES_PER_SECOND = 24;
 const TAP_SLOP = 6;
 
 const SHELVES: { value: string; label: string }[] = [
-    { value: 'seeds', label: 'Seeds' },
-    { value: 'trees', label: 'Trees' },
-    { value: 'animals', label: 'Animals' },
-    { value: 'decor', label: 'Decor' },
+    { value: 'seeds', label: msg('Seeds') },
+    { value: 'trees', label: msg('Trees') },
+    { value: 'animals', label: msg('Animals') },
+    { value: 'decor', label: msg('Decor') },
 ];
 
 const TOOLS: { value: Tool; label: string }[] = [
-    { value: 'hand', label: 'Hand' },
-    { value: 'hoe', label: 'Hoe' },
-    { value: 'shovel', label: 'Shovel' },
-    { value: 'move', label: 'Move' },
-    { value: 'store', label: 'Put away' },
+    { value: 'hand', label: msg('Hand') },
+    { value: 'hoe', label: msg('Hoe') },
+    { value: 'shovel', label: msg('Shovel') },
+    { value: 'move', label: msg('Move') },
+    { value: 'store', label: msg('Put away') },
 ];
+
+/** Why the pack did not reach the playground, when the server would not hand it over. */
+const UNREADABLE = msg('The pack could not be read ({status})');
+
+/** The names the engine gives LUMA's own looks, by their key. */
+const LOOKS: Record<string, string> = { meadow: msg('Meadow'), snow: msg('Snow') };
+
+/** The names the engine gives LUMA's own goods in the island's shop, by the item each is. */
+const GOODS: Record<string, string> = {
+    CARROT: msg('Carrot'),
+    BERRY: msg('Berry'),
+    PUMPKIN: msg('Pumpkin'),
+    WHEAT: msg('Wheat'),
+    TOMATO: msg('Tomato'),
+    CORN: msg('Corn'),
+    SUNFLOWER: msg('Sunflower'),
+    APPLE_TREE: msg('Apple tree'),
+    ORANGE_TREE: msg('Orange tree'),
+    CHICKEN: msg('Chicken'),
+    COW: msg('Cow'),
+    SHEEP: msg('Sheep'),
+    PIG: msg('Pig'),
+    COOP: msg('Coop'),
+    COW_SHED: msg('Cow shed'),
+    CHERRY_TREE: msg('Cherry tree'),
+    PATH: msg('Path'),
+    POND: msg('Pond'),
+    FLOWERS: msg('Flowers'),
+    STONES: msg('Stones'),
+    FENCE: msg('Fence'),
+    LANTERN: msg('Lantern'),
+    CAMPFIRE: msg('Campfire'),
+    PINE: msg('Pine'),
+    SHRUB: msg('Shrub'),
+    MUSHROOMS: msg('Mushrooms'),
+    STUMP: msg('Stump'),
+    HEDGE: msg('Hedge'),
+    HAY_BALE: msg('Hay bale'),
+    STONE_WALL: msg('Stone wall'),
+    SCARECROW: msg('Scarecrow'),
+    BENCH: msg('Bench'),
+    WELL: msg('Well'),
+    WINDMILL: msg('Windmill'),
+};
 
 /** Reads a picture of the pack into the engine's pixels. */
 async function decodePicture(base64: string): Promise<{ width: number; height: number; argb: Int32Array }> {
@@ -79,6 +125,7 @@ function pictureUrl(picture: { width: number; height: number; argb: Int32Array }
  * hour and in any weather, and the island can be played with the pack's things in its shop.
  */
 export default function Playground({ pack }: { pack: PackSummary }) {
+    const { t, tn, tm } = useLanguage();
     const [engine, setEngine] = useState<Engine | null>(null);
     const [failure, setFailure] = useState<string | null>(null);
     const [problems, setProblems] = useState<string[]>([]);
@@ -104,7 +151,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                     credentials: 'same-origin',
                 }),
             ]);
-            if (!response.ok) throw new Error(`The pack could not be read (${response.status})`);
+            if (!response.ok) throw new Error(interpolate(UNREADABLE, { status: response.status }));
             const data = (await response.json()) as PlaygroundPack;
             const playground = new module.LumaPlayground();
             setProblems(data.problems);
@@ -252,10 +299,10 @@ export default function Playground({ pack }: { pack: PackSummary }) {
 
     if (failure) {
         return (
-            <Banner tone="bad" title="The playground could not start">
-                {failure}{' '}
+            <Banner tone="bad" title={t('The playground could not start')}>
+                {tm(failure)}{' '}
                 <button type="button" className="underline" onClick={() => void load()}>
-                    Try again
+                    {t('Try again')}
                 </button>
             </Banner>
         );
@@ -264,7 +311,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
     if (!engine || !status) {
         return (
             <Card>
-                <p className="text-sm text-ink-soft">Loading the launcher's engine…</p>
+                <p className="text-sm text-ink-soft">{t("Loading the launcher's engine…")}</p>
             </Card>
         );
     }
@@ -282,7 +329,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                 >
                     <canvas
                         ref={canvas}
-                        aria-label="The scene as the launcher draws it"
+                        aria-label={t('The scene as the launcher draws it')}
                         className="block touch-none select-none"
                         style={{ width: frame.width, height: frame.height, imageRendering: 'pixelated' }}
                         onPointerDown={onPointerDown}
@@ -297,38 +344,40 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                                     <span key={i} className="aspect-square rounded-2xl bg-white/8" />
                                 ))}
                             </div>
-                            The home screen goes on here.
+                            {t('The home screen goes on here.')}
                         </div>
                     )}
                 </div>
                 <p className="mt-2 max-w-[423px] text-xs text-ink-soft">
-                    Drawn by the launcher's own engine, at its size on a 1080 × 2400 phone.{' '}
+                    {t("Drawn by the launcher's own engine, at its size on a 1080 × 2400 phone.")}{' '}
                     {shown === 'island'
                         ? where === 'page'
-                            ? 'Tap with the tool in hand; drag to look around.'
-                            : 'A tap gathers what is ripe; a tap on the house opens the island.'
+                            ? t('Tap with the tool in hand; drag to look around.')
+                            : t('A tap gathers what is ripe; a tap on the house opens the island.')
                         : ''}
                 </p>
             </div>
 
             <div className="min-w-0 space-y-5">
                 {refused && (
-                    <Banner tone="bad" title="LUMA on a phone would refuse this pack">
-                        {refused}. Until it is fixed, the playground shows the launcher without it.
+                    <Banner tone="bad" title={t('LUMA on a phone would refuse this pack')}>
+                        {t('{problem}. Until it is fixed, the playground shows the launcher without it.', {
+                            problem: tm(refused),
+                        })}
                     </Banner>
                 )}
                 {!refused && problems.length > 0 && (
-                    <Banner tone="warn" title="Before this pack can be exported">
+                    <Banner tone="warn" title={t('Before this pack can be exported')}>
                         <ul className="list-disc pl-5">
                             {problems.map((problem) => (
-                                <li key={problem}>{problem}</li>
+                                <li key={problem}>{tm(problem)}</li>
                             ))}
                         </ul>
                     </Banner>
                 )}
                 {sceneProblem && (
-                    <Banner tone="warn" title="This scene cannot be shown">
-                        {sceneProblem}.
+                    <Banner tone="warn" title={t('This scene cannot be shown')}>
+                        {tm(sceneProblem)}.
                     </Banner>
                 )}
 
@@ -336,26 +385,26 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                     <div className="space-y-4">
                         <div className="flex flex-wrap items-center gap-3">
                             <Segmented
-                                label="What to show"
+                                label={t('What to show')}
                                 value={shown}
                                 onChange={(next) => show(next, where)}
                                 options={[
-                                    { value: 'island', label: 'Island' },
+                                    { value: 'island', label: t('Island') },
                                     ...scenes.map((scene) => ({ value: scene.key, label: scene.name })),
                                 ]}
                             />
                             <Segmented<Where>
-                                label="Where"
+                                label={t('Where')}
                                 value={where}
                                 onChange={(next) => show(shown, next)}
                                 options={[
-                                    { value: 'strip', label: 'Top of the home screen' },
-                                    { value: 'page', label: 'Its own page' },
+                                    { value: 'strip', label: t('Top of the home screen') },
+                                    { value: 'page', label: t('Its own page') },
                                 ]}
                             />
                         </div>
                         <Slider
-                            label="Hour"
+                            label={t('Hour')}
                             value={hour}
                             min={0}
                             max={23.75}
@@ -367,29 +416,33 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                             }}
                         />
                         <Segmented<Weather>
-                            label="Weather"
+                            label={t('Weather')}
                             value={weather}
                             onChange={(value) => {
                                 setWeather(value);
                                 engine.weather = value;
                             }}
                             options={[
-                                { value: 'clear', label: 'Clear' },
-                                { value: 'cloudy', label: 'Cloudy' },
-                                { value: 'rain', label: 'Rain' },
-                                { value: 'snow', label: 'Snow' },
+                                { value: 'clear', label: t('Clear sky') },
+                                { value: 'cloudy', label: t('Cloudy') },
+                                { value: 'rain', label: t('Rain') },
+                                { value: 'snow', label: t('Snow') },
                             ]}
                         />
                         {shown === 'island' && (
                             <Segmented
-                                label="Look"
+                                label={t('Look')}
                                 value={look}
                                 onChange={(key) => {
                                     if (engine.wearLook(key)) setLook(key);
                                 }}
                                 options={looks.map((choice) => ({
                                     value: choice.key,
-                                    label: choice.fromPack ? `${choice.name} (this pack)` : choice.name,
+                                    label: choice.fromPack
+                                        ? t('{name} (this pack)', { name: choice.name })
+                                        : LOOKS[choice.key]
+                                          ? t(LOOKS[choice.key])
+                                          : choice.name,
                                 }))}
                             />
                         )}
@@ -401,34 +454,34 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                         <div className="space-y-4">
                             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                                 <span>
-                                    <span className="text-ink-soft">Coins</span> {status.coins}
+                                    <span className="text-ink-soft">{t('Coins')}</span> {status.coins}
                                 </span>
                                 <span>
-                                    <span className="text-ink-soft">Level</span> {status.level}
+                                    <span className="text-ink-soft">{t('Level')}</span> {status.level}
                                 </span>
                                 <span>
-                                    <span className="text-ink-soft">Barn</span> {status.stored} ({status.stockValue}{' '}
-                                    coins)
+                                    <span className="text-ink-soft">{t('Barn')}</span> {status.stored} (
+                                    {tn(status.stockValue, '{count} coin', '{count} coins')})
                                 </span>
                                 {status.minutesSkipped > 0 && (
                                     <span className="text-ink-soft">
-                                        Clock moved on {durationOf(status.minutesSkipped)}
+                                        {t('Clock moved on {time}', { time: durationOf(status.minutesSkipped) })}
                                     </span>
                                 )}
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <Button size="sm" onClick={() => act((e) => e.skipMinutes(10))}>
-                                    Skip 10 min
+                                    {t('Skip 10 min')}
                                 </Button>
                                 <Button size="sm" onClick={() => act((e) => e.skipMinutes(60))}>
-                                    Skip 1 h
+                                    {t('Skip 1 h')}
                                 </Button>
                                 <Button
                                     size="sm"
                                     disabled={status.stored === 0}
                                     onClick={() => act((e) => e.sell(null))}
                                 >
-                                    Sell the barn
+                                    {t('Sell the barn')}
                                 </Button>
                                 <Button
                                     size="sm"
@@ -436,33 +489,39 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                                     onClick={() => act((e) => e.expand())}
                                 >
                                     {status.expansionCost < 0
-                                        ? 'Island at its largest'
-                                        : `Grow the island (${status.expansionCost})`}
+                                        ? t('Island at its largest')
+                                        : t('Grow the island ({cost})', { cost: status.expansionCost })}
                                 </Button>
                                 <Button size="sm" variant="flat" onClick={() => act((e) => e.resetIsland())}>
-                                    Start over
+                                    {t('Start over')}
                                 </Button>
                             </div>
                             {!playing ? (
                                 <p className="text-sm text-ink-soft">
-                                    Open the island on its own page to plant, build and harvest with the pack's things.
+                                    {t(
+                                        "Open the island on its own page to plant, build and harvest with the pack's things.",
+                                    )}
                                 </p>
                             ) : (
                                 <>
                                     <Segmented<Tool>
-                                        label="Tool"
+                                        label={t('Tool')}
                                         value={(status.tool === 'place' ? '' : status.tool) as Tool}
                                         onChange={(tool) => act((e) => e.holdTool(tool))}
-                                        options={TOOLS}
+                                        options={TOOLS.map((option) => ({
+                                            value: option.value,
+                                            label: t(option.label),
+                                        }))}
                                     />
                                     <div>
                                         <Segmented
                                             size="sm"
-                                            label="Shelf"
+                                            label={t('Shelf')}
                                             value={shelf}
                                             onChange={setShelf}
                                             options={SHELVES.map((option) => ({
-                                                ...option,
+                                                value: option.value,
+                                                label: t(option.label),
                                                 count: shop.filter((thing) => thing.shelf === option.value).length,
                                             }))}
                                         />
@@ -483,7 +542,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                                     </div>
                                     {status.placing && (
                                         <p className="text-sm text-ink-soft">
-                                            Drag the thing about, then confirm it with the tick under it.
+                                            {t('Drag the thing about, then confirm it with the tick under it.')}
                                         </p>
                                     )}
                                 </>
@@ -509,6 +568,9 @@ function ShopThing({
     affordable: boolean;
     onPick: () => void;
 }) {
+    const { t, tn } = useLanguage();
+    const title = !thing.fromPack && GOODS[thing.name] ? t(GOODS[thing.name]) : thing.title;
+
     return (
         <button
             type="button"
@@ -521,12 +583,13 @@ function ShopThing({
             {icon && <img src={icon} alt="" className="size-8 shrink-0" style={{ imageRendering: 'pixelated' }} />}
             <span className="min-w-0">
                 <span className="block truncate font-medium text-ink">
-                    {thing.title}
+                    {title}
                     {thing.fromPack && <span className="ml-1 text-accent">●</span>}
                 </span>
                 <span className="block text-ink-soft">
-                    {thing.cost} coins
-                    {thing.growMinutes > 0 && ` · ${durationOf(thing.growMinutes)} · sells ${thing.sells}`}
+                    {tn(thing.cost, '{count} coin', '{count} coins')}
+                    {thing.growMinutes > 0 &&
+                        ` · ${durationOf(thing.growMinutes)} · ${t('sells for {coins}', { coins: thing.sells })}`}
                 </span>
             </span>
         </button>

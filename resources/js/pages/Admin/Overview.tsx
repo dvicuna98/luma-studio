@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import Icon, { type IconName } from '@/components/Icon';
 import Layout from '@/components/Layout';
 import { ButtonLink, Card, PageHeader, Stat } from '@/components/ui';
-import { plural } from '@/lib/format';
+import { useLanguage } from '@/hooks/useLanguage';
 
 interface Props {
     stats: {
@@ -54,56 +54,60 @@ function Door({ href, icon, title, text }: { href: string; icon: IconName; title
 }
 
 export default function Overview({ stats }: Props) {
+    const { t, tn } = useLanguage();
     const packs = stats.waiting + stats.approved + stats.sent_back + stats.drafts;
 
     return (
-        <Layout title="Overview">
+        <Layout title={t('Overview')}>
             <PageHeader
-                eyebrow="Owner"
-                title="Overview"
-                subtitle="What creators are making, and what is waiting for you."
+                eyebrow={t('Owner')}
+                title={t('Overview')}
+                subtitle={t('What creators are making, and what is waiting for you.')}
                 actions={
                     stats.waiting > 0 && (
                         <ButtonLink href="/admin/reviews" variant="accent" icon="inbox">
-                            Review {plural(stats.waiting, 'pack')}
+                            {tn(stats.waiting, 'Review {count} pack', 'Review {count} packs')}
                         </ButtonLink>
                     )
                 }
             />
 
             <section className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <Stat label="waiting for review" value={stats.waiting} icon="inbox" tone="warn" />
-                <Stat label="approved packs" value={stats.approved} icon="check" tone="good" />
-                <Stat label="creators" value={stats.creators} icon="people" tone="accent" />
-                <Stat label="sprites drawn" value={stats.sprites} icon="edit" />
+                <Stat label={t('waiting for review')} value={stats.waiting} icon="inbox" tone="warn" />
+                <Stat label={t('approved packs')} value={stats.approved} icon="check" tone="good" />
+                <Stat label={t('creators')} value={stats.creators} icon="people" tone="accent" />
+                <Stat label={t('sprites drawn')} value={stats.sprites} icon="edit" />
             </section>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <Card className="animate-rise space-y-4">
-                    <h2 className="text-lg font-medium">Packs by status</h2>
-                    <Bar label="Drafts" value={stats.drafts} total={packs} tone="bg-ink-soft/60" />
-                    <Bar label="In review" value={stats.waiting} total={packs} tone="bg-warn" />
-                    <Bar label="Approved" value={stats.approved} total={packs} tone="bg-good" />
-                    <Bar label="Sent back" value={stats.sent_back} total={packs} tone="bg-bad" />
+                    <h2 className="text-lg font-medium">{t('Packs by status')}</h2>
+                    <Bar label={t('Drafts')} value={stats.drafts} total={packs} tone="bg-ink-soft/60" />
+                    <Bar label={t('In review')} value={stats.waiting} total={packs} tone="bg-warn" />
+                    <Bar label={t('Approved')} value={stats.approved} total={packs} tone="bg-good" />
+                    <Bar label={t('Sent back')} value={stats.sent_back} total={packs} tone="bg-bad" />
                 </Card>
 
                 <Card className="animate-rise space-y-4">
-                    <h2 className="text-lg font-medium">People</h2>
+                    <h2 className="text-lg font-medium">{t('People')}</h2>
                     <Bar
-                        label="Creators"
+                        label={t('Creators')}
                         value={stats.creators}
                         total={stats.creators + stats.guests}
                         tone="bg-accent"
                     />
                     <Bar
-                        label="Guests (signed in, not invited)"
+                        label={t('Guests (signed in, not invited)')}
                         value={stats.guests}
                         total={stats.creators + stats.guests}
                         tone="bg-ice"
                     />
                     <p className="pt-1 text-sm text-ink-soft">
-                        {plural(stats.invites, 'invitation')} on the list. Guests can draw in one pack but cannot export
-                        or send anything until you invite them.
+                        {tn(
+                            stats.invites,
+                            '{count} invitation on the list. Guests can draw in one pack but cannot export or send anything until you invite them.',
+                            '{count} invitations on the list. Guests can draw in one pack but cannot export or send anything until you invite them.',
+                        )}
                     </p>
                 </Card>
             </div>
@@ -112,14 +116,14 @@ export default function Overview({ stats }: Props) {
                 <Door
                     href="/admin/reviews"
                     icon="inbox"
-                    title="Reviews"
-                    text="Approve packs or send them back with a note."
+                    title={t('Reviews')}
+                    text={t('Approve packs or send them back with a note.')}
                 />
                 <Door
                     href="/admin/invites"
                     icon="people"
-                    title="Creators"
-                    text="Invite people and see who has signed in."
+                    title={t('Creators')}
+                    text={t('Invite people and see who has signed in.')}
                 />
             </section>
         </Layout>

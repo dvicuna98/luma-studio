@@ -10,6 +10,16 @@
                 var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
                 document.documentElement.dataset.theme = dark ? 'dark' : 'light';
             })();
+            // Picks the language before the first paint, the same way `chooseLanguage` does.
+            (function () {
+                var known = ['en', 'es'];
+                var base = function (code) { return code ? code.toLowerCase().split('-')[0] : null; };
+                var saved = null;
+                try { saved = base(localStorage.getItem('luma-language')); } catch (e) {}
+                var asked = (navigator.languages || [navigator.language]).map(base);
+                var language = known.indexOf(saved) >= 0 ? saved : asked.filter(function (code) { return known.indexOf(code) >= 0; })[0];
+                document.documentElement.lang = language || 'en';
+            })();
         </script>
 
         {{ vite_react_refresh() }}

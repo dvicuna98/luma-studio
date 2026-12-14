@@ -1,11 +1,13 @@
 import { Head, useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
-import { Logo, ThemeToggle } from '@/components/Layout';
+import { LanguageToggle, Logo, ThemeToggle } from '@/components/Layout';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Button, Field } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { artworkOf, categories, slots } from '@/lib/catalog';
 import { isConfigured, signInWithGoogle } from '@/lib/firebase';
+import { msg } from '@/lib/i18n';
 
 /** A few of the launcher's sprites drifting about, two from each category. */
 function Showcase() {
@@ -38,7 +40,8 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
     const dev = useForm({ email: '' });
     const [failure, setFailure] = useState<string | null>(null);
     const [waiting, setWaiting] = useState(false);
-    const problem = failure ?? google.errors.id_token;
+    const { t, tm } = useLanguage();
+    const problem = failure ? t(failure) : google.errors.id_token && tm(google.errors.id_token);
 
     const signIn = async () => {
         setFailure(null);
@@ -50,14 +53,15 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
             google.post('/login', { onFinish: () => setWaiting(false) });
         } catch {
             setWaiting(false);
-            setFailure('The sign-in window was closed before finishing.');
+            setFailure(msg('The sign-in window was closed before finishing.'));
         }
     };
 
     return (
         <div className="relative flex min-h-screen items-center justify-center p-5">
-            <Head title="Sign in" />
-            <div className="absolute top-5 right-5">
+            <Head title={t('Sign in')} />
+            <div className="absolute top-5 right-5 flex items-center gap-2">
+                <LanguageToggle />
                 <ThemeToggle />
             </div>
 
@@ -68,13 +72,14 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
                         <span className="text-xl font-semibold tracking-wide">LUMA Studio</span>
                     </div>
                     <h1 className="text-5xl leading-[1.1] font-light tracking-tight">
-                        Draw the island,
+                        {t('Draw the island,')}
                         <br />
-                        <span className="text-accent">pixel by pixel.</span>
+                        <span className="text-accent">{t('pixel by pixel.')}</span>
                     </h1>
                     <p className="mt-5 max-w-md text-ink-soft">
-                        Redesign every sprite of the LUMA launcher at its exact size, add items of your own, and send
-                        the pack for review.
+                        {t(
+                            'Redesign every sprite of the LUMA launcher at its exact size, add items of your own, and send the pack for review.',
+                        )}
                     </p>
                     <div className="mt-10 max-w-md">
                         <Showcase />
@@ -86,9 +91,9 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
                         <Logo size={32} />
                         <span className="text-lg font-semibold tracking-wide">LUMA Studio</span>
                     </div>
-                    <h2 className="text-2xl font-light">Welcome</h2>
+                    <h2 className="text-2xl font-light">{t('Welcome')}</h2>
                     <p className="mt-1.5 text-sm text-ink-soft">
-                        Sign in to open your packs. Publishing is by invitation for now.
+                        {t('Sign in to open your packs. Publishing is by invitation for now.')}
                     </p>
 
                     <Button
@@ -99,13 +104,15 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
                         disabled={!isConfigured || waiting || google.processing}
                         onClick={() => void signIn()}
                     >
-                        {waiting ? 'Waiting for Google…' : 'Continue with Google'}
+                        {waiting ? t('Waiting for Google…') : t('Continue with Google')}
                     </Button>
 
                     {!isConfigured && (
                         <p className="mt-3 flex items-start gap-2 text-xs text-ink-soft">
                             <Icon name="info" size={14} className="mt-0.5 shrink-0" />
-                            Google sign-in is not set up yet: the Firebase settings are missing from the environment.
+                            {t(
+                                'Google sign-in is not set up yet: the Firebase settings are missing from the environment.',
+                            )}
                         </p>
                     )}
                     {problem && <p className="mt-3 animate-fade text-sm text-bad">{problem}</p>}
@@ -120,21 +127,21 @@ export default function Login({ devLogin }: { devLogin: boolean }) {
                         >
                             <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-warn uppercase">
                                 <Icon name="alert" size={14} />
-                                Developer sign-in
+                                {t('Developer sign-in')}
                             </div>
                             <div className="flex items-start gap-3">
                                 <Field
                                     className="flex-1"
                                     type="email"
                                     placeholder="you@example.com"
-                                    aria-label="Email"
+                                    aria-label={t('Email')}
                                     value={dev.data.email}
                                     onChange={(event) => dev.setData('email', event.target.value)}
-                                    error={dev.errors.email}
-                                    hint="Only on this machine, while developing."
+                                    error={dev.errors.email && tm(dev.errors.email)}
+                                    hint={t('Only on this machine, while developing.')}
                                 />
                                 <Button type="submit" disabled={dev.processing}>
-                                    Enter
+                                    {t('Enter')}
                                 </Button>
                             </div>
                         </form>

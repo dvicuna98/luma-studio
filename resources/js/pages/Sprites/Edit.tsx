@@ -12,9 +12,10 @@ import Toolbar from '@/components/editor/Toolbar';
 import { MAX_BRUSH, TOOLS } from '@/components/editor/tools';
 import { useEditor } from '@/components/editor/useEditor';
 import Icon from '@/components/Icon';
-import { ThemeToggle, Toasts } from '@/components/Layout';
+import { LanguageToggle, ThemeToggle, Toasts } from '@/components/Layout';
 import TourHost, { TourButton } from '@/components/tour/TourHost';
 import { Button, Chip, IconButton } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import {
     contentBounds,
     flip,
@@ -33,6 +34,7 @@ import {
 import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
 import { clamp, shade } from '@/lib/colour';
 import { coloursIn, decodeFilm, encodeFilm, replaceFrame, strip } from '@/lib/film';
+import { msg } from '@/lib/i18n';
 import type { PackSummary, Sprite } from '@/types';
 
 interface Props {
@@ -77,8 +79,11 @@ export default function Edit(props: Props) {
 }
 
 function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
+    const { t, tn, tm } = useLanguage();
     const initial = useMemo(() => decodeFilm(sprite), [sprite]);
     const slot = slotOf(sprite.slot);
+    // A launcher sprite goes by its slot's name, in the language in use; an item of one's own by the name it was given.
+    const name = slot ? t(slot.label) : sprite.name;
     const original = useMemo(() => (slot ? filmOf(slot) : null), [slot]);
     const editor = useEditor(initial);
     const stage = useRef<StageHandle>(null);
@@ -115,7 +120,12 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
     const save = () => {
         if (readOnly || saving) return;
         if (colourCount > MAX_COLOURS)
-            return setProblem(`A sprite holds at most ${MAX_COLOURS} colours; this one has ${colourCount}.`);
+            return setProblem(
+                t('A sprite holds at most {max} colours; this one has {count}.', {
+                    max: MAX_COLOURS,
+                    count: colourCount,
+                }),
+            );
 
         const { film } = editor.settle();
 
@@ -134,7 +144,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                         errors.palette ??
                         errors.frames ??
                         errors.holds ??
-                        'The drawing could not be saved.',
+                        t('The drawing could not be saved.'),
                 ),
         });
     };
@@ -151,7 +161,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
         );
     };
     const shadeAll = (steps: number) =>
-        editor.apply(steps > 0 ? 'Lighten' : 'Darken', (art, mask) =>
+        editor.apply(steps > 0 ? msg('Lighten') : msg('Darken'), (art, mask) =>
             mapCells(art, (cell, index) =>
                 cell !== null && (mask === null || mask[index] === 1) ? shade(cell, steps) : cell,
             ),
@@ -159,15 +169,15 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
 
     const menus: Menu[] = [
         {
-            label: 'File',
+            label: t('File'),
             items: [
-                { label: 'Save', shortcut: 'Ctrl+S', disabled: readOnly || !editor.isDirty, run: save },
-                { label: 'Import a picture…', disabled: readOnly, run: () => setDialog('import') },
+                { label: t('Save'), shortcut: 'Ctrl+S', disabled: readOnly || !editor.isDirty, run: save },
+                { label: t('Import a picture…'), disabled: readOnly, run: () => setDialog('import') },
                 null,
-                { label: 'Download PNG', run: () => downloadPng(editor.settled, 1, sprite.name) },
-                { label: 'Download PNG, 8× larger', run: () => downloadPng(editor.settled, 8, sprite.name) },
+                { label: t('Download PNG'), run: () => downloadPng(editor.settled, 1, sprite.name) },
+                { label: t('Download PNG, 8× larger'), run: () => downloadPng(editor.settled, 8, sprite.name) },
                 {
-                    label: 'Download every frame side by side',
+                    label: t('Download every frame side by side'),
                     disabled: frameCount === 1,
                     run: () => downloadPng(strip(editor.film), 1, `${sprite.name}-frames`),
                 },
@@ -175,99 +185,104 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                 {
                     label:
                         frameCount > 1
-                            ? "Start this frame over from the launcher's"
-                            : "Start over from the launcher's drawing",
+                            ? t("Start this frame over from the launcher's")
+                            : t("Start over from the launcher's drawing"),
                     disabled: readOnly || originalFrame === null,
-                    run: () => originalFrame && editor.apply("Launcher's drawing", () => originalFrame),
+                    run: () => originalFrame && editor.apply(msg("Launcher's drawing"), () => originalFrame),
                 },
-                { label: 'Back to the pack', run: () => router.visit(`/packs/${pack.id}`) },
+                { label: t('Back to the pack'), run: () => router.visit(`/packs/${pack.id}`) },
             ],
         },
         {
-            label: 'Edit',
+            label: t('Edit'),
             items: [
                 {
-                    label: 'Undo',
+                    label: t('Undo'),
                     shortcut: 'Ctrl+Z',
                     disabled: readOnly || (!editor.history.canUndo && !editor.floating),
                     run: editor.undo,
                 },
                 {
-                    label: 'Redo',
+                    label: t('Redo'),
                     shortcut: 'Ctrl+Shift+Z',
                     disabled: readOnly || !editor.history.canRedo,
                     run: editor.redo,
                 },
                 null,
-                { label: 'Cut', shortcut: 'Ctrl+X', disabled: readOnly || !editor.mask, run: editor.cut },
-                { label: 'Copy', shortcut: 'Ctrl+C', disabled: !editor.mask, run: editor.copy },
-                { label: 'Paste', shortcut: 'Ctrl+V', disabled: readOnly || !editor.hasClipboard, run: editor.paste },
-                { label: 'Clear', shortcut: 'Del', disabled: readOnly, run: editor.clear },
+                { label: t('Cut'), shortcut: 'Ctrl+X', disabled: readOnly || !editor.mask, run: editor.cut },
+                { label: t('Copy'), shortcut: 'Ctrl+C', disabled: !editor.mask, run: editor.copy },
+                {
+                    label: t('Paste'),
+                    shortcut: 'Ctrl+V',
+                    disabled: readOnly || !editor.hasClipboard,
+                    run: editor.paste,
+                },
+                { label: t('Clear'), shortcut: 'Del', disabled: readOnly, run: editor.clear },
             ],
         },
         {
-            label: 'Image',
+            label: t('Image'),
             items: [
                 {
-                    label: 'Flip left to right',
+                    label: t('Flip left to right'),
                     disabled: readOnly,
-                    run: () => editor.apply('Flip', (art) => flip(art, 'horizontal')),
+                    run: () => editor.apply(msg('Flip'), (art) => flip(art, 'horizontal')),
                 },
                 {
-                    label: 'Flip top to bottom',
+                    label: t('Flip top to bottom'),
                     disabled: readOnly,
-                    run: () => editor.apply('Flip', (art) => flip(art, 'vertical')),
+                    run: () => editor.apply(msg('Flip'), (art) => flip(art, 'vertical')),
                 },
-                { label: 'Turn 180°', disabled: readOnly, run: () => editor.apply('Turn', rotateHalf) },
+                { label: t('Turn 180°'), disabled: readOnly, run: () => editor.apply(msg('Turn'), rotateHalf) },
                 {
-                    label: 'Turn 90° (square sprites)',
+                    label: t('Turn 90° (square sprites)'),
                     disabled: readOnly || sprite.width !== sprite.height,
-                    run: () => editor.apply('Turn', rotateQuarter),
+                    run: () => editor.apply(msg('Turn'), rotateQuarter),
                 },
-                { label: 'Centre the drawing', disabled: readOnly, run: () => editor.apply('Centre', centre) },
+                { label: t('Centre the drawing'), disabled: readOnly, run: () => editor.apply(msg('Centre'), centre) },
                 null,
                 {
-                    label: 'Outline with the colour',
+                    label: t('Outline with the colour'),
                     disabled: readOnly,
-                    run: () => editor.apply('Outline', (art) => outline(art, editor.primary)),
+                    run: () => editor.apply(msg('Outline'), (art) => outline(art, editor.primary)),
                 },
                 {
-                    label: 'Replace the second colour with the first',
+                    label: t('Replace the second colour with the first'),
                     disabled: readOnly,
                     run: () =>
-                        editor.apply('Replace colour', (art, mask) =>
+                        editor.apply(msg('Replace colour'), (art, mask) =>
                             replaceColour(art, editor.secondary, editor.primary, mask),
                         ),
                 },
-                { label: 'Lighten', disabled: readOnly, run: () => shadeAll(1) },
-                { label: 'Darken', disabled: readOnly, run: () => shadeAll(-1) },
+                { label: t('Lighten'), disabled: readOnly, run: () => shadeAll(1) },
+                { label: t('Darken'), disabled: readOnly, run: () => shadeAll(-1) },
             ],
         },
         {
-            label: 'Frame',
+            label: t('Frame'),
             items: [
                 {
-                    label: 'Frame before',
+                    label: t('Frame before'),
                     shortcut: ',',
                     disabled: frameCount === 1,
                     run: () => editor.selectFrame((editor.frame + frameCount - 1) % frameCount),
                 },
                 {
-                    label: 'Frame after',
+                    label: t('Frame after'),
                     shortcut: '.',
                     disabled: frameCount === 1,
                     run: () => editor.selectFrame((editor.frame + 1) % frameCount),
                 },
                 null,
                 {
-                    label: 'Play the preview',
+                    label: t('Play the preview'),
                     shortcut: 'P',
                     checked: playing,
                     disabled: frameCount === 1,
                     run: () => setPlaying(!playing),
                 },
                 {
-                    label: 'Onion skin',
+                    label: t('Onion skin'),
                     shortcut: 'Shift+O',
                     checked: onion,
                     disabled: frameCount === 1,
@@ -275,47 +290,47 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                 },
                 null,
                 {
-                    label: 'New frame from this one',
+                    label: t('New frame from this one'),
                     disabled: readOnly || fixedFrames || !editor.canAddFrame,
                     run: editor.addFrame,
                 },
                 {
-                    label: 'Move earlier',
+                    label: t('Move earlier'),
                     disabled: readOnly || fixedFrames || editor.frame === 0,
                     run: () => editor.moveFrame(-1),
                 },
                 {
-                    label: 'Move later',
+                    label: t('Move later'),
                     disabled: readOnly || fixedFrames || editor.frame === frameCount - 1,
                     run: () => editor.moveFrame(1),
                 },
                 {
-                    label: 'Delete frame',
+                    label: t('Delete frame'),
                     disabled: readOnly || fixedFrames || frameCount === 1,
                     run: editor.removeFrame,
                 },
             ],
         },
         {
-            label: 'Select',
+            label: t('Select'),
             items: [
-                { label: 'All', shortcut: 'Ctrl+A', disabled: readOnly, run: editor.selectAll },
-                { label: 'Deselect', shortcut: 'Ctrl+D', disabled: !editor.mask, run: editor.deselect },
-                { label: 'Invert', shortcut: 'Ctrl+Shift+I', disabled: !editor.mask, run: editor.invertSelection },
+                { label: t('All'), shortcut: 'Ctrl+A', disabled: readOnly, run: editor.selectAll },
+                { label: t('Deselect'), shortcut: 'Ctrl+D', disabled: !editor.mask, run: editor.deselect },
+                { label: t('Invert'), shortcut: 'Ctrl+Shift+I', disabled: !editor.mask, run: editor.invertSelection },
             ],
         },
         {
-            label: 'View',
+            label: t('View'),
             items: [
-                { label: 'Zoom in', shortcut: '+', run: () => stage.current?.zoomBy(1.5) },
-                { label: 'Zoom out', shortcut: '−', run: () => stage.current?.zoomBy(0.67) },
-                { label: 'Fit the drawing', shortcut: '0', run: () => stage.current?.fit() },
-                { label: 'Real size', shortcut: '1', run: () => stage.current?.actualSize() },
+                { label: t('Zoom in'), shortcut: '+', run: () => stage.current?.zoomBy(1.5) },
+                { label: t('Zoom out'), shortcut: '−', run: () => stage.current?.zoomBy(0.67) },
+                { label: t('Fit the drawing'), shortcut: '0', run: () => stage.current?.fit() },
+                { label: t('Real size'), shortcut: '1', run: () => stage.current?.actualSize() },
                 null,
-                { label: 'Pixel grid', shortcut: 'Shift+G', checked: grid, run: () => setGrid(!grid) },
-                { label: 'Repeat around (tiling)', checked: tile, run: () => setTile(!tile) },
+                { label: t('Pixel grid'), shortcut: 'Shift+G', checked: grid, run: () => setGrid(!grid) },
+                { label: t('Repeat around (tiling)'), checked: tile, run: () => setTile(!tile) },
                 null,
-                { label: 'Keyboard shortcuts', shortcut: '?', run: () => setDialog('shortcuts') },
+                { label: t('Keyboard shortcuts'), shortcut: '?', run: () => setDialog('shortcuts') },
             ],
         },
     ];
@@ -389,8 +404,9 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
     };
 
     // The listeners below are attached once and always call the latest handler.
-    const latest = useRef({ onKey, dirty: editor.isDirty });
-    latest.current = { onKey, dirty: editor.isDirty };
+    const leaveWarning = t('This drawing has changes that are not saved. Leave anyway?');
+    const latest = useRef({ onKey, dirty: editor.isDirty, leaveWarning });
+    latest.current = { onKey, dirty: editor.isDirty, leaveWarning };
 
     useEffect(() => {
         const handleKey = (event: KeyboardEvent) => latest.current.onKey(event);
@@ -399,8 +415,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
         };
         const stopLeaving = router.on('before', (event) => {
             const leaving = event.detail.visit.method === 'get' && latest.current.dirty;
-            if (leaving && !window.confirm('This drawing has changes that are not saved. Leave anyway?'))
-                event.preventDefault();
+            if (leaving && !window.confirm(latest.current.leaveWarning)) event.preventDefault();
         });
 
         window.addEventListener('keydown', handleKey);
@@ -415,27 +430,27 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
 
     return (
         <div className="flex h-screen animate-fade flex-col gap-2.5 p-2.5">
-            <Head title={`${sprite.name} · ${pack.name}`} />
+            <Head title={`${name} · ${pack.name}`} />
             <Toasts />
             <TourHost />
 
             <header className="glass relative z-30 flex h-14 shrink-0 items-center gap-3 rounded-[18px]! px-3">
                 <Link
                     href={`/packs/${pack.id}`}
-                    title={`Back to ${pack.name}`}
+                    title={t('Back to {name}', { name: pack.name })}
                     className="control size-9 shrink-0 rounded-[12px]!"
                 >
                     <Icon name="back" size={17} />
                 </Link>
                 <div className="min-w-0 leading-tight">
-                    <div className="truncate text-sm font-semibold">{sprite.name}</div>
+                    <div className="truncate text-sm font-semibold">{name}</div>
                     <div className="truncate text-[11px] text-ink-soft">
-                        {pack.name} · {categoryLabel(sprite.category)}
+                        {pack.name} · {t(categoryLabel(sprite.category))}
                     </div>
                 </div>
                 <Chip>
                     {sprite.width}×{sprite.height}
-                    {frameCount > 1 && ` · ${frameCount} frames`}
+                    {frameCount > 1 && ` · ${tn(frameCount, '{count} frame', '{count} frames')}`}
                 </Chip>
 
                 <span className="mx-1 hidden h-6 w-px bg-ink/15 md:block" />
@@ -449,7 +464,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             {previous ? (
                                 <Link
                                     href={`/packs/${pack.id}/sprites/${previous.id}`}
-                                    title={`Previous: ${previous.name}`}
+                                    title={t('Previous: {name}', { name: previous.name })}
                                     className="control control-flat size-8 rounded-[10px]!"
                                 >
                                     <Icon name="back" size={15} />
@@ -463,7 +478,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             {next ? (
                                 <Link
                                     href={`/packs/${pack.id}/sprites/${next.id}`}
-                                    title={`Next: ${next.name}`}
+                                    title={t('Next: {name}', { name: next.name })}
                                     className="control control-flat size-8 rounded-[10px]!"
                                 >
                                     <Icon name="forward" size={15} />
@@ -477,30 +492,35 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                         <>
                             <IconButton
                                 icon="undo"
-                                label="Undo (Ctrl+Z)"
+                                label={t('Undo (Ctrl+Z)')}
                                 data-tour="editor-undo"
                                 disabled={!editor.history.canUndo && !editor.floating}
                                 onClick={editor.undo}
                             />
                             <IconButton
                                 icon="redo"
-                                label="Redo (Ctrl+Shift+Z)"
+                                label={t('Redo (Ctrl+Shift+Z)')}
                                 disabled={!editor.history.canRedo}
                                 onClick={editor.redo}
                             />
                             <IconButton
                                 icon="image"
-                                label="Import a picture"
+                                label={t('Import a picture')}
                                 data-tour="editor-import"
                                 onClick={() => setDialog('import')}
                             />
                         </>
                     )}
-                    <IconButton icon="keyboard" label="Keyboard shortcuts (?)" onClick={() => setDialog('shortcuts')} />
+                    <IconButton
+                        icon="keyboard"
+                        label={t('Keyboard shortcuts (?)')}
+                        onClick={() => setDialog('shortcuts')}
+                    />
                     <TourButton />
+                    <LanguageToggle />
                     <ThemeToggle />
                     {readOnly ? (
-                        <Chip>Read only</Chip>
+                        <Chip>{t('Read only')}</Chip>
                     ) : (
                         <Button
                             variant="accent"
@@ -509,7 +529,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             disabled={!editor.isDirty || saving}
                             onClick={save}
                         >
-                            {saving ? 'Saving…' : editor.isDirty ? 'Save' : 'Saved'}
+                            {saving ? t('Saving…') : editor.isDirty ? t('Save') : t('Saved')}
                         </Button>
                     )}
                 </div>
@@ -539,7 +559,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                         {problem && (
                             <div className="glass absolute top-3 left-1/2 flex max-w-[90%] -translate-x-1/2 animate-toast items-center gap-2 rounded-full! px-4 py-2 text-sm text-bad">
                                 <Icon name="alert" size={16} />
-                                {problem}
+                                {tm(problem)}
                             </div>
                         )}
 
@@ -547,16 +567,21 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             <span className="w-14">{hover ? `${hover[0]}, ${hover[1]}` : '–, –'}</span>
                             {selectionBounds && (
                                 <span className="text-accent">
-                                    {selectionBounds.width}×{selectionBounds.height} selected
+                                    {t('{width}×{height} selected', {
+                                        width: selectionBounds.width,
+                                        height: selectionBounds.height,
+                                    })}
                                 </span>
                             )}
-                            <span className={colourCount > MAX_COLOURS ? 'text-bad' : ''}>{colourCount} colours</span>
+                            <span className={colourCount > MAX_COLOURS ? 'text-bad' : ''}>
+                                {tn(colourCount, '{count} colour', '{count} colours')}
+                            </span>
                         </div>
 
                         <div className="glass absolute right-3 bottom-3 flex items-center gap-1 rounded-full! p-1">
                             <button
                                 type="button"
-                                title="Zoom out (−)"
+                                title={t('Zoom out (−)')}
                                 className="control control-flat size-7 rounded-full!"
                                 onClick={() => stage.current?.zoomBy(0.67)}
                             >
@@ -564,7 +589,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             </button>
                             <button
                                 type="button"
-                                title="Fit the drawing (0)"
+                                title={t('Fit the drawing (0)')}
                                 className="w-14 text-center font-mono text-[11px] text-ink-soft hover:text-ink"
                                 onClick={() => stage.current?.fit()}
                             >
@@ -572,7 +597,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                             </button>
                             <button
                                 type="button"
-                                title="Zoom in (+)"
+                                title={t('Zoom in (+)')}
                                 className="control control-flat size-7 rounded-full!"
                                 onClick={() => stage.current?.zoomBy(1.5)}
                             >
@@ -629,7 +654,7 @@ function Editor({ pack, sprite, siblings, editable, glow_colours }: Props) {
                     height={sprite.height}
                     onClose={() => setDialog(null)}
                     onApply={(art) => {
-                        editor.apply('Import picture', () => art);
+                        editor.apply(msg('Import picture'), () => art);
                         setDialog(null);
                     }}
                 />

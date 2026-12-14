@@ -11,8 +11,8 @@ import Things from '@/components/pack/Things';
 import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, EmptyState, Field, Modal, PageHeader, Segmented, StatusBadge } from '@/components/ui';
+import { useLanguage, type Translator } from '@/hooks/useLanguage';
 import { categories, categoryLabel, groupOf, slotOf, slots } from '@/lib/catalog';
-import { plural } from '@/lib/format';
 import type { PackAbilities, PackContent, PackSummary, Sprite } from '@/types';
 
 interface Props {
@@ -31,10 +31,11 @@ type Tab = 'pack' | 'launcher' | 'looks' | 'things' | 'scenes' | 'theme' | 'try'
 const GRID = 'stagger grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5';
 
 function DetailsDialog({ pack, onClose }: { pack: PackSummary; onClose: () => void }) {
+    const { t } = useLanguage();
     const form = useForm({ name: pack.name, description: pack.description ?? '' });
 
     return (
-        <Modal title="Pack details" onClose={onClose}>
+        <Modal title={t('Pack details')} onClose={onClose}>
             <form
                 className="space-y-4"
                 onSubmit={(event) => {
@@ -43,7 +44,7 @@ function DetailsDialog({ pack, onClose }: { pack: PackSummary; onClose: () => vo
                 }}
             >
                 <Field
-                    label="Name"
+                    label={t('Name')}
                     autoFocus
                     maxLength={32}
                     value={form.data.name}
@@ -51,16 +52,16 @@ function DetailsDialog({ pack, onClose }: { pack: PackSummary; onClose: () => vo
                     error={form.errors.name}
                 />
                 <Field
-                    label="What is it about? (optional)"
+                    label={t('What is it about? (optional)')}
                     maxLength={200}
                     value={form.data.description}
                     onChange={(event) => form.setData('description', event.target.value)}
                     error={form.errors.description}
                 />
                 <div className="flex justify-end gap-3 pt-2">
-                    <Button onClick={onClose}>Cancel</Button>
+                    <Button onClick={onClose}>{t('Cancel')}</Button>
                     <Button type="submit" variant="accent" disabled={form.processing}>
-                        Save
+                        {t('Save')}
                     </Button>
                 </div>
             </form>
@@ -69,15 +70,16 @@ function DetailsDialog({ pack, onClose }: { pack: PackSummary; onClose: () => vo
 }
 
 /** What a drawing of the pack is: a redesign, for which look, or a drawing of one of its things or scenes. */
-function kindOf(sprite: Sprite): string {
+function kindOf(sprite: Sprite, t: Translator['t']): string {
     const slot = sprite.slot ?? '';
-    if (slot.startsWith('item:')) return `thing · ${slot.split(':')[1]}`;
-    if (slot.startsWith('scene:')) return `scene · ${slot.split(':')[1]}`;
-    if (!sprite.slot) return `own · ${categoryLabel(sprite.category)}`;
-    return sprite.look ? `redesign · ${sprite.look}` : 'redesign';
+    if (slot.startsWith('item:')) return t('thing · {name}', { name: slot.split(':')[1] });
+    if (slot.startsWith('scene:')) return t('scene · {name}', { name: slot.split(':')[1] });
+    if (!sprite.slot) return t('own · {category}', { category: t(categoryLabel(sprite.category)) });
+    return sprite.look ? t('redesign · {look}', { look: sprite.look }) : t('redesign');
 }
 
 function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Sprite; editable: boolean }) {
+    const { t } = useLanguage();
     const slot = slotOf(sprite.slot);
     const href = `/packs/${pack.id}/sprites/${sprite.id}`;
 
@@ -89,25 +91,27 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
                         <SpriteThumb art={sprite} box={80} />
                     </span>
                 </span>
-                <span className="mt-3 block truncate px-1 text-sm font-medium">{slot?.label ?? sprite.name}</span>
+                <span className="mt-3 block truncate px-1 text-sm font-medium">
+                    {slot ? t(slot.label) : sprite.name}
+                </span>
                 <span className="block truncate px-1 font-mono text-[11px] text-ink-soft">
-                    {sprite.width}×{sprite.height}px · {kindOf(sprite)}
+                    {sprite.width}×{sprite.height}px · {kindOf(sprite, t)}
                 </span>
             </Link>
             {editable && (
                 <div className="mt-2 flex items-center justify-between px-1 pb-1 text-xs">
                     <Link href={href} className="font-medium text-accent hover:underline">
-                        Edit
+                        {t('Edit')}
                     </Link>
                     <button
                         type="button"
                         className="text-ink-soft transition-colors hover:text-bad"
                         onClick={() => {
-                            if (window.confirm(`Remove "${sprite.name}" from this pack?`))
+                            if (window.confirm(t('Remove "{name}" from this pack?', { name: sprite.name })))
                                 router.delete(href, { preserveScroll: true });
                         }}
                     >
-                        Remove
+                        {t('Remove')}
                     </button>
                 </div>
             )}
@@ -116,6 +120,7 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
 }
 
 export default function Show({ pack, sprites, problems, can, content, terms_accepted }: Props) {
+    const { t, tn, tm } = useLanguage();
     const [tab, setTab] = useState<Tab>(sprites.length === 0 && can.update ? 'launcher' : 'pack');
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
@@ -125,15 +130,15 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
         () => new Map(sprites.filter((sprite) => sprite.look === null).map((sprite) => [sprite.slot ?? '', sprite])),
         [sprites],
     );
-    const shownSlots = useMemo(
-        () =>
-            slots.filter(
-                (slot) =>
-                    (category === 'all' || slot.category === category) &&
-                    slot.label.toLowerCase().includes(query.trim().toLowerCase()),
-            ),
-        [category, query],
-    );
+    const shownSlots = useMemo(() => {
+        const wanted = query.trim().toLowerCase();
+
+        return slots.filter(
+            (slot) =>
+                (category === 'all' || slot.category === category) &&
+                (slot.label.toLowerCase().includes(wanted) || t(slot.label).toLowerCase().includes(wanted)),
+        );
+    }, [category, query, t]);
     const ready = problems.length === 0;
 
     const redesign = (slot: string) => {
@@ -146,7 +151,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
             <PageHeader
                 eyebrow={
                     <Link href="/packs" className="inline-flex items-center gap-1 hover:underline">
-                        <Icon name="back" size={12} /> Packs
+                        <Icon name="back" size={12} /> {t('Packs')}
                     </Link>
                 }
                 title={
@@ -155,12 +160,12 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                         <StatusBadge status={pack.status} />
                     </span>
                 }
-                subtitle={pack.description ?? plural(sprites.length, 'sprite')}
+                subtitle={pack.description ?? tn(sprites.length, '{count} sprite', '{count} sprites')}
                 actions={
                     <>
                         {can.update && (
                             <Button icon="edit" onClick={() => setDialog('details')}>
-                                Details
+                                {t('Details')}
                             </Button>
                         )}
                         {can.export && (
@@ -170,12 +175,12 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 className={`control h-10 px-4 text-sm ${ready ? '' : 'pointer-events-none opacity-45'}`}
                             >
                                 <Icon name="download" size={17} />
-                                Export
+                                {t('Export')}
                             </a>
                         )}
                         {can.withdraw && (
                             <Button icon="undo" onClick={() => router.delete(`/packs/${pack.id}/submission`)}>
-                                Take back
+                                {t('Take back')}
                             </Button>
                         )}
                         {can.submit && (
@@ -185,15 +190,15 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 disabled={!ready}
                                 onClick={() => router.post(`/packs/${pack.id}/submission`)}
                             >
-                                Send for review
+                                {t('Send for review')}
                             </Button>
                         )}
                         {can.delete && (
                             <Button
                                 variant="danger"
                                 icon="trash"
-                                aria-label="Delete pack"
-                                title="Delete pack"
+                                aria-label={t('Delete pack')}
+                                title={t('Delete pack')}
                                 onClick={() => setDialog('delete')}
                             />
                         )}
@@ -203,37 +208,39 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
 
             <div className="mb-8 space-y-4" data-tour="pack-checks">
                 {pack.status === 'submitted' && (
-                    <Banner tone="info" title="Waiting for review">
-                        This pack cannot change until the owner reviews it or you take it back.
+                    <Banner tone="info" title={t('Waiting for review')}>
+                        {t('This pack cannot change until the owner reviews it or you take it back.')}
                     </Banner>
                 )}
                 {pack.status === 'approved' && (
-                    <Banner tone="good" title="Approved">
-                        The owner approved this pack for the launcher.
+                    <Banner tone="good" title={t('Approved')}>
+                        {t('The owner approved this pack for the launcher.')}
                     </Banner>
                 )}
                 {pack.status === 'published' && (
-                    <Banner tone="good" title="Published">
-                        Players can install this pack.
+                    <Banner tone="good" title={t('Published')}>
+                        {t('Players can install this pack.')}
                     </Banner>
                 )}
                 {pack.status === 'rejected' && pack.review_note && (
-                    <Banner tone="warn" title="The owner asked for changes">
+                    <Banner tone="warn" title={t('The owner asked for changes')}>
                         {pack.review_note}
                     </Banner>
                 )}
                 {can.update && !ready && (
-                    <Banner tone="warn" title="Before this pack can be exported or sent">
+                    <Banner tone="warn" title={t('Before this pack can be exported or sent')}>
                         <ul className="mt-1 list-disc space-y-0.5 pl-4">
                             {problems.map((problem) => (
-                                <li key={problem}>{problem}</li>
+                                <li key={problem}>{tm(problem)}</li>
                             ))}
                         </ul>
                     </Banner>
                 )}
                 {can.update && ready && (
-                    <Banner tone="good" title="Ready">
-                        Everything is drawn at its size, no set is missing a piece and the colours fit the launcher.
+                    <Banner tone="good" title={t('Ready')}>
+                        {t(
+                            'Everything is drawn at its size, no set is missing a piece and the colours fit the launcher.',
+                        )}
                     </Banner>
                 )}
             </div>
@@ -242,18 +249,18 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                 <div className="mb-6">
                     <div className="inline-block max-w-full" data-tour="pack-sections">
                         <Segmented<Tab>
-                            label="Section"
+                            label={t('Section')}
                             value={tab}
                             onChange={setTab}
                             options={[
-                                { value: 'pack', label: 'In this pack', count: sprites.length },
-                                { value: 'launcher', label: 'Launcher sprites', count: slots.length },
-                                { value: 'looks', label: 'Looks', count: content.looks.length },
-                                { value: 'things', label: 'Things', count: content.items.length },
-                                { value: 'scenes', label: 'Scenes', count: content.scenes.length },
-                                { value: 'theme', label: 'Theme' },
-                                { value: 'try', label: 'Try it' },
-                                { value: 'publish', label: 'Publish' },
+                                { value: 'pack', label: t('In this pack'), count: sprites.length },
+                                { value: 'launcher', label: t('Launcher sprites'), count: slots.length },
+                                { value: 'looks', label: t('Looks'), count: content.looks.length },
+                                { value: 'things', label: t('Things'), count: content.items.length },
+                                { value: 'scenes', label: t('Scenes'), count: content.scenes.length },
+                                { value: 'theme', label: t('Theme') },
+                                { value: 'try', label: t('Try it') },
+                                { value: 'publish', label: t('Publish') },
                             ]}
                         />
                     </div>
@@ -262,10 +269,10 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
 
             {tab === 'pack' &&
                 (sprites.length === 0 ? (
-                    <EmptyState icon="sparkle" title="Nothing in this pack yet">
+                    <EmptyState icon="sparkle" title={t('Nothing in this pack yet')}>
                         {can.update
-                            ? 'Pick a launcher sprite to redesign, or add an item of your own.'
-                            : 'This pack has no sprites.'}
+                            ? t('Pick a launcher sprite to redesign, or add an item of your own.')
+                            : t('This pack has no sprites.')}
                     </EmptyState>
                 ) : (
                     <div className={GRID}>
@@ -279,20 +286,20 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                 <div className="animate-fade">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                         <Segmented
-                            label="Category"
+                            label={t('Category')}
                             size="sm"
                             value={category}
                             onChange={setCategory}
                             options={[
-                                { value: 'all', label: 'All' },
-                                ...categories.map(({ key, label }) => ({ value: key, label })),
+                                { value: 'all', label: t('All') },
+                                ...categories.map(({ key, label }) => ({ value: key, label: t(label) })),
                             ]}
                         />
                         <Field
                             className="w-full sm:w-56"
                             type="search"
-                            placeholder="Search sprites"
-                            aria-label="Search sprites"
+                            placeholder={t('Search sprites')}
+                            aria-label={t('Search sprites')}
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
                         />
@@ -310,7 +317,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                                 href={`/packs/${pack.id}/sprites/${sprite.id}`}
                                                 className="inline-flex items-center gap-1 font-medium text-good hover:underline"
                                             >
-                                                <Icon name="check" size={13} /> In the pack
+                                                <Icon name="check" size={13} /> {t('In the pack')}
                                             </Link>
                                         ) : (
                                             <button
@@ -319,15 +326,15 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                                 className="font-medium text-accent hover:underline disabled:opacity-50"
                                                 onClick={() => redesign(slot.key)}
                                             >
-                                                {adding === slot.key ? 'Adding…' : 'Redesign'}
+                                                {adding === slot.key ? t('Adding…') : t('Redesign')}
                                             </button>
                                         )}
                                         {companions > 1 && (
                                             <span
                                                 className="text-ink-soft"
-                                                title="Sprites of a set must be redesigned together"
+                                                title={t('Sprites of a set must be redesigned together')}
                                             >
-                                                set of {companions}
+                                                {t('set of {count}', { count: companions })}
                                             </span>
                                         )}
                                     </div>
@@ -336,8 +343,8 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                         })}
                     </div>
                     {shownSlots.length === 0 && (
-                        <EmptyState icon="search" title="No sprite matches">
-                            Try another category or search.
+                        <EmptyState icon="search" title={t('No sprite matches')}>
+                            {t('Try another category or search.')}
                         </EmptyState>
                     )}
                 </div>
@@ -352,15 +359,19 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
 
             {dialog === 'details' && <DetailsDialog pack={pack} onClose={() => setDialog(null)} />}
             {dialog === 'delete' && (
-                <Modal title="Delete this pack?" onClose={() => setDialog(null)}>
+                <Modal title={t('Delete this pack?')} onClose={() => setDialog(null)}>
                     <p className="text-sm text-ink-soft">
-                        "{pack.name}" and its {plural(sprites.length, 'sprite')} will be gone for good. This cannot be
-                        undone.
+                        {tn(
+                            sprites.length,
+                            '"{name}" and its {count} sprite will be gone for good. This cannot be undone.',
+                            '"{name}" and its {count} sprites will be gone for good. This cannot be undone.',
+                            { name: pack.name },
+                        )}
                     </p>
                     <div className="mt-6 flex justify-end gap-3">
-                        <Button onClick={() => setDialog(null)}>Keep it</Button>
+                        <Button onClick={() => setDialog(null)}>{t('Keep it')}</Button>
                         <Button variant="danger" icon="trash" onClick={() => router.delete(`/packs/${pack.id}`)}>
-                            Delete pack
+                            {t('Delete pack')}
                         </Button>
                     </div>
                 </Modal>

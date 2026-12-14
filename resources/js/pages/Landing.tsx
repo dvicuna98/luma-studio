@@ -5,18 +5,20 @@ import IslandScene from '@/components/landing/IslandScene';
 import { ArtistForm, FeedbackForm } from '@/components/landing/MessageForms';
 import Pixel from '@/components/landing/Pixel';
 import Waves, { Ribbons } from '@/components/landing/Waves';
-import { Logo, ThemeToggle, Toasts } from '@/components/Layout';
+import { LanguageToggle, Logo, ThemeToggle, Toasts } from '@/components/Layout';
 import { ButtonLink } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import type { Artwork } from '@/lib/artwork';
 import { artworkOf, slotOf, slots } from '@/lib/catalog';
+import { msg } from '@/lib/i18n';
 import { fromRows } from '@/lib/scenery';
 import type { SharedProps } from '@/types';
 
 const SECTIONS = [
-    { href: '#luma', label: 'The launcher' },
-    { href: '#studio', label: 'The studio' },
-    { href: '#artists', label: 'Artists' },
-    { href: '#feedback', label: 'Feedback' },
+    { href: '#luma', label: msg('The launcher') },
+    { href: '#studio', label: msg('The studio') },
+    { href: '#artists', label: msg('Artists') },
+    { href: '#feedback', label: msg('Feedback') },
 ];
 
 const SUN = fromRows(
@@ -181,18 +183,24 @@ function SectionTitle({ eyebrow, title, children }: { eyebrow: string; title: Re
 const FEATURES: { sprites: string[]; title: string; text: string }[] = [
     {
         sprites: ['sunflowerIcon', 'catSitting', 'chicken'],
-        title: 'An island that lives',
-        text: 'Plant crops and come back to harvest them. Keep animals. Share the place with a cat that naps, wanders and has routines of its own, under a sky that follows your day.',
+        title: msg('An island that lives'),
+        text: msg(
+            'Plant crops and come back to harvest them. Keep animals. Share the place with a cat that naps, wanders and has routines of its own, under a sky that follows your day.',
+        ),
     },
     {
         sprites: ['lantern', 'star', 'heart'],
-        title: 'Glass and soft relief',
-        text: 'Panels of liquid glass with a wave for an edge, and cards and keys moulded out of the surface. Light, dark or on a schedule, and themes that are one small file.',
+        title: msg('Glass and soft relief'),
+        text: msg(
+            'Panels of liquid glass with a wave for an edge, and cards and keys moulded out of the surface. Light, dark or on a schedule, and themes that are one small file.',
+        ),
     },
     {
         sprites: ['bag', 'coin', 'hand'],
-        title: 'A launcher first',
-        text: 'A drawer with tabs, folders, a dock with pages, search across apps and contacts, gestures, widgets, icon packs, hidden apps and backups. The island never gets in the way of your phone.',
+        title: msg('A launcher first'),
+        text: msg(
+            'A drawer with tabs, folders, a dock with pages, search across apps and contacts, gestures, widgets, icon packs, hidden apps and backups. The island never gets in the way of your phone.',
+        ),
     },
 ];
 
@@ -241,18 +249,18 @@ function Phone() {
 const STEPS: { icon: IconName; title: string; text: string }[] = [
     {
         icon: 'catalog',
-        title: 'Pick a sprite',
-        text: 'Every drawing the launcher ships with is in the catalog, with the size it must keep.',
+        title: msg('Pick a sprite'),
+        text: msg('Every drawing the launcher ships with is in the catalog, with the size it must keep.'),
     },
     {
         icon: 'pencil',
-        title: 'Redraw it',
-        text: 'A full pixel editor in the browser: selections, symmetry, shading, or start from a picture.',
+        title: msg('Redraw it'),
+        text: msg('A full pixel editor in the browser: selections, symmetry, shading, or start from a picture.'),
     },
     {
         icon: 'send',
-        title: 'Send the pack',
-        text: 'When nothing is missing, send it. A person reviews it and answers.',
+        title: msg('Send the pack'),
+        text: msg('When nothing is missing, send it. A person reviews it and answers.'),
     },
 ];
 
@@ -288,35 +296,39 @@ function Parade() {
 const PERKS: { icon: IconName; title: string; text: string }[] = [
     {
         icon: 'sparkle',
-        title: 'Your style on the island',
-        text: 'Redraw the house, the trees, the cat. A pack can change the whole look of the launcher.',
+        title: msg('Your style on the island'),
+        text: msg('Redraw the house, the trees, the cat. A pack can change the whole look of the launcher.'),
     },
     {
         icon: 'crop',
-        title: 'Real sizes, real tools',
-        text: 'The studio knows the size of every sprite, so what you draw drops straight into place.',
+        title: msg('Real sizes, real tools'),
+        text: msg('The studio knows the size of every sprite, so what you draw drops straight into place.'),
     },
     {
         icon: 'people',
-        title: 'Reviewed by a person',
-        text: 'Every pack is looked at before it ships. You get an answer, and notes when something needs a change.',
+        title: msg('Reviewed by a person'),
+        text: msg(
+            'Every pack is looked at before it ships. You get an answer, and notes when something needs a change.',
+        ),
     },
     {
         icon: 'check',
-        title: 'Start today',
-        text: 'Anyone can sign in and draw one pack as a guest. Joining opens exporting and sending for review.',
+        title: msg('Start today'),
+        text: msg('Anyone can sign in and draw one pack as a guest. Joining opens exporting and sending for review.'),
     },
 ];
 
 function Perk({ icon, title, text }: { icon: IconName; title: string; text: string }) {
+    const { t } = useLanguage();
+
     return (
         <li className="flex gap-4">
             <span className="groove flex size-11 shrink-0 items-center justify-center rounded-full text-accent">
                 <Icon name={icon} size={19} />
             </span>
             <div>
-                <h3 className="font-medium">{title}</h3>
-                <p className="mt-0.5 text-sm text-ink-soft">{text}</p>
+                <h3 className="font-medium">{t(title)}</h3>
+                <p className="mt-0.5 text-sm text-ink-soft">{t(text)}</p>
             </div>
         </li>
     );
@@ -326,12 +338,14 @@ export default function Landing() {
     const { auth } = usePage<SharedProps>().props;
     const signedIn = auth.user !== null;
     const studio = signedIn ? '/' : '/login';
+    const { t } = useLanguage();
+    const [joinBefore, joinAfter] = t('Join the {family}').split('{family}');
 
     useReveal();
 
     return (
         <div className="landing relative">
-            <Head title="LUMA, the launcher with an island" />
+            <Head title={t('LUMA, the launcher with an island')} />
             <Toasts />
 
             <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5">
@@ -347,14 +361,15 @@ export default function Landing() {
                                 href={section.href}
                                 className="rounded-[12px] px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:bg-ink/5 hover:text-ink"
                             >
-                                {section.label}
+                                {t(section.label)}
                             </a>
                         ))}
                     </div>
                     <div className="ml-auto flex items-center gap-2">
+                        <LanguageToggle />
                         <ThemeToggle />
                         <ButtonLink href={studio} variant="accent" size="sm" icon={signedIn ? 'forward' : undefined}>
-                            {signedIn ? 'Open the studio' : 'Sign in'}
+                            {signedIn ? t('Open the studio') : t('Sign in')}
                         </ButtonLink>
                     </div>
                 </nav>
@@ -365,23 +380,24 @@ export default function Landing() {
 
                 <div className="relative mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-5 pb-28 lg:grid-cols-[1.1fr_auto] lg:gap-8">
                     <div className="animate-page text-center lg:text-left">
-                        <Eyebrow>LUMA · Android launcher</Eyebrow>
+                        <Eyebrow>{t('LUMA · Android launcher')}</Eyebrow>
                         <h1 className="text-5xl leading-[1.04] font-light tracking-tight sm:text-6xl lg:text-[3.4rem] 2xl:text-7xl">
-                            Your home screen,
+                            {t('Your home screen,')}
                             <br />
-                            <span className="text-accent">with an island on it.</span>
+                            <span className="text-accent">{t('with an island on it.')}</span>
                         </h1>
                         <p className="mx-auto mt-6 max-w-xl text-ink-soft sm:text-lg lg:mx-0">
-                            LUMA is a calm launcher made of soft surfaces and liquid glass. Above your apps lives a
-                            small pixel island that grows crops, keeps animals and follows the hours of your day.
+                            {t(
+                                'LUMA is a calm launcher made of soft surfaces and liquid glass. Above your apps lives a small pixel island that grows crops, keeps animals and follows the hours of your day.',
+                            )}
                         </p>
                         <div className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
                             <a href="#luma" className="control control-accent h-12 px-6 text-base">
-                                Meet LUMA
+                                {t('Meet LUMA')}
                             </a>
                             <a href="#artists" className="control h-12 px-6 text-base">
                                 <Icon name="pencil" size={18} />
-                                Draw for LUMA
+                                {t('Draw for LUMA')}
                             </a>
                         </div>
                     </div>
@@ -401,9 +417,10 @@ export default function Landing() {
                 <Ribbons className="opacity-70" />
 
                 <section id="luma" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pt-16 pb-24">
-                    <SectionTitle eyebrow="The launcher" title="A quiet place to keep your apps">
-                        Most home screens ask for attention. LUMA gives a little back: something small and alive to look
-                        at each time you unlock your phone.
+                    <SectionTitle eyebrow={t('The launcher')} title={t('A quiet place to keep your apps')}>
+                        {t(
+                            'Most home screens ask for attention. LUMA gives a little back: something small and alive to look at each time you unlock your phone.',
+                        )}
                     </SectionTitle>
 
                     <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto]">
@@ -416,8 +433,8 @@ export default function Landing() {
                                         ))}
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-medium">{feature.title}</h3>
-                                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{feature.text}</p>
+                                        <h3 className="text-lg font-medium">{t(feature.title)}</h3>
+                                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t(feature.text)}</p>
                                     </div>
                                 </li>
                             ))}
@@ -430,9 +447,11 @@ export default function Landing() {
 
                 <section id="studio" className="relative scroll-mt-24 py-24">
                     <div className="mx-auto max-w-6xl px-5">
-                        <SectionTitle eyebrow="The studio" title="Every pixel of it can be redrawn">
-                            LUMA Studio is where the island's art is made. It runs in the browser and already holds
-                            every sprite the launcher uses, {slots.length} of them.
+                        <SectionTitle eyebrow={t('The studio')} title={t('Every pixel of it can be redrawn')}>
+                            {t(
+                                "LUMA Studio is where the island's art is made. It runs in the browser and already holds every sprite the launcher uses, {count} of them.",
+                                { count: slots.length },
+                            )}
                         </SectionTitle>
                     </div>
 
@@ -452,14 +471,14 @@ export default function Landing() {
                                             {index + 1}
                                         </span>
                                     </div>
-                                    <h3 className="font-medium">{step.title}</h3>
-                                    <p className="mt-1 text-sm text-ink-soft">{step.text}</p>
+                                    <h3 className="font-medium">{t(step.title)}</h3>
+                                    <p className="mt-1 text-sm text-ink-soft">{t(step.text)}</p>
                                 </li>
                             ))}
                         </ol>
                         <div className="mt-10 flex justify-center" data-reveal>
                             <ButtonLink href={studio} variant="accent" size="lg" icon="forward">
-                                Open the studio
+                                {t('Open the studio')}
                             </ButtonLink>
                         </div>
                     </div>
@@ -468,13 +487,16 @@ export default function Landing() {
                 <section id="artists" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
                     <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.05fr]">
                         <div data-reveal>
-                            <Eyebrow>For artists</Eyebrow>
+                            <Eyebrow>{t('For artists')}</Eyebrow>
                             <h2 className="text-3xl leading-tight font-light tracking-tight sm:text-5xl">
-                                Join the <span className="text-accent">LUMA family</span>
+                                {joinBefore}
+                                <span className="text-accent">{t('LUMA family')}</span>
+                                {joinAfter}
                             </h2>
                             <p className="mt-4 max-w-lg text-ink-soft sm:text-lg">
-                                The island is small, which is why every drawing on it matters. If you love pixel art, we
-                                would like to see the island the way you would draw it.
+                                {t(
+                                    'The island is small, which is why every drawing on it matters. If you love pixel art, we would like to see the island the way you would draw it.',
+                                )}
                             </p>
                             <div className="mt-8 flex items-end gap-4 [--px:3]">
                                 <Sprite name="catSitting" className="animate-[bob_3s_ease-in-out_infinite]" />
@@ -491,9 +513,11 @@ export default function Landing() {
                         </div>
 
                         <div className="glass p-6 sm:p-8" data-reveal>
-                            <h3 className="text-xl font-light">Ask to join</h3>
+                            <h3 className="text-xl font-light">{t('Ask to join')}</h3>
                             <p className="mt-1.5 mb-6 text-sm text-ink-soft">
-                                Tell us who you are. If it is a match, your address is invited and the studio opens up.
+                                {t(
+                                    'Tell us who you are. If it is a match, your address is invited and the studio opens up.',
+                                )}
                             </p>
                             <ArtistForm />
                         </div>
@@ -501,9 +525,10 @@ export default function Landing() {
                 </section>
 
                 <section id="feedback" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
-                    <SectionTitle eyebrow="Feedback" title="Help shape LUMA">
-                        An idea for the launcher, or something that does not work as it should? Write it here. For a
-                        bug, the steps that make it happen again are worth more than anything else.
+                    <SectionTitle eyebrow={t('Feedback')} title={t('Help shape LUMA')}>
+                        {t(
+                            'An idea for the launcher, or something that does not work as it should? Write it here. For a bug, the steps that make it happen again are worth more than anything else.',
+                        )}
                     </SectionTitle>
 
                     <div className="mx-auto max-w-2xl">
@@ -519,20 +544,20 @@ export default function Landing() {
                             <Logo size={30} />
                             <div className="leading-tight">
                                 <div className="text-sm font-semibold tracking-[0.2em]">LUMA</div>
-                                <div className="text-xs text-ink-soft">A launcher with an island on it.</div>
+                                <div className="text-xs text-ink-soft">{t('A launcher with an island on it.')}</div>
                             </div>
                         </div>
                         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-soft">
                             {SECTIONS.map((section) => (
                                 <a key={section.href} href={section.href} className="hover:text-ink">
-                                    {section.label}
+                                    {t(section.label)}
                                 </a>
                             ))}
                             <Link href={studio} className="hover:text-ink">
-                                Studio
+                                {t('Studio')}
                             </Link>
                             <Link href="/privacy" className="hover:text-ink">
-                                Privacy
+                                {t('Privacy')}
                             </Link>
                         </nav>
                         <div className="flex items-end gap-2 [--px:2]">

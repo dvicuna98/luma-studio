@@ -3,6 +3,8 @@ import { useState } from 'react';
 import Pictures, { PictureSelect, pictureUrl } from '@/components/pack/Pictures';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Button, Card, EmptyState, Field, Switch } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 import type {
     PackContent,
     PackScene,
@@ -15,14 +17,27 @@ import type {
 } from '@/types';
 
 const CUES: { value: SceneCue; label: string }[] = [
-    { value: 'always', label: 'Always' },
-    { value: 'day', label: 'By day' },
-    { value: 'night', label: 'At night' },
-    { value: 'rain', label: 'When it rains' },
-    { value: 'music', label: 'With music on' },
-    { value: 'charging', label: 'While charging' },
-    { value: 'lowBattery', label: 'On low battery' },
+    { value: 'always', label: msg('Always') },
+    { value: 'day', label: msg('By day') },
+    { value: 'night', label: msg('At night') },
+    { value: 'rain', label: msg('When it rains') },
+    { value: 'music', label: msg('With music on') },
+    { value: 'charging', label: msg('While charging') },
+    { value: 'lowBattery', label: msg('On low battery') },
 ];
+
+/** The English name of the moment `cue` stands for, to translate where it is shown. */
+function cueLabel(cue: SceneCue): string {
+    return CUES.find((entry) => entry.value === cue)?.label ?? cue;
+}
+
+/** What the window's place and size are called. */
+const WINDOW_LABELS: Record<keyof Omit<SceneWindow, 'colours'>, string> = {
+    x: 'x',
+    y: 'y',
+    width: msg('Width'),
+    height: msg('Height'),
+};
 
 type Placing = 'light' | 'actor' | 'window' | null;
 
@@ -60,8 +75,9 @@ function Composer({
     placing: Placing;
     onPlace: (x: number, y: number) => void;
 }) {
+    const { t } = useLanguage();
     const picture = content.pictures.find((candidate) => candidate.path === data.backdrop);
-    if (!picture) return <p className="text-sm text-ink-soft">Choose a backdrop to place things on it.</p>;
+    if (!picture) return <p className="text-sm text-ink-soft">{t('Choose a backdrop to place things on it.')}</p>;
     const scale = Math.max(1, Math.floor(480 / picture.width));
 
     return (
@@ -83,7 +99,7 @@ function Composer({
                 <div
                     className="pointer-events-none absolute inset-x-0 border-y-2 border-dashed border-accent/80"
                     style={{ top: data.art_top * scale, height: data.art_height * scale }}
-                    title="The place's own rows: what the strip over the pages shows"
+                    title={t("The place's own rows: what the strip over the pages shows")}
                 />
             )}
             {data.window && (
@@ -117,7 +133,7 @@ function Composer({
                         key={`actor-${index}`}
                         className="pointer-events-none absolute outline outline-1 outline-white/60"
                         style={{ left: actor.x * scale, top: (actor.y + data.art_top) * scale }}
-                        title={`${actor.sprite} · ${actor.when}`}
+                        title={`${actor.sprite} · ${t(cueLabel(actor.when))}`}
                     >
                         {sprite ? (
                             <SpriteThumb art={sprite} box={Math.max(sprite.width, sprite.height) * scale} />
@@ -140,13 +156,15 @@ function LightRow({
     onChange: (patch: Partial<SceneLight>) => void;
     onRemove: () => void;
 }) {
+    const { t } = useLanguage();
+
     return (
         <div className="soft flex flex-wrap items-end gap-3 p-2 text-xs">
             <span className="font-mono">
                 {light.x},{light.y}
             </span>
             <label>
-                Reach
+                {t('Reach')}
                 <input
                     type="number"
                     min={4}
@@ -157,7 +175,7 @@ function LightRow({
                 />
             </label>
             <label>
-                Colour
+                {t('Colour')}
                 <input
                     type="color"
                     className="mt-1 block"
@@ -166,7 +184,7 @@ function LightRow({
                 />
             </label>
             <label>
-                Upwards
+                {t('Upwards')}
                 <input
                     type="number"
                     min={0}
@@ -177,9 +195,9 @@ function LightRow({
                     onChange={(event) => onChange({ upward: Number(event.target.value) })}
                 />
             </label>
-            <Switch checked={light.night} onChange={(night) => onChange({ night })} label="Only at night" />
+            <Switch checked={light.night} onChange={(night) => onChange({ night })} label={t('Only at night')} />
             <button type="button" className="ml-auto text-ink-soft hover:text-bad" onClick={onRemove}>
-                Remove
+                {t('Remove')}
             </button>
         </div>
     );
@@ -196,6 +214,8 @@ function ActorRow({
     onChange: (patch: Partial<SceneActor>) => void;
     onRemove: () => void;
 }) {
+    const { t } = useLanguage();
+
     return (
         <div className="soft flex flex-wrap items-end gap-3 p-2 text-xs">
             <select
@@ -219,25 +239,28 @@ function ActorRow({
             >
                 {CUES.map((cue) => (
                     <option key={cue.value} value={cue.value}>
-                        {cue.label}
+                        {t(cue.label)}
                     </option>
                 ))}
             </select>
             <button type="button" className="ml-auto text-ink-soft hover:text-bad" onClick={onRemove}>
-                Remove
+                {t('Remove')}
             </button>
         </div>
     );
 }
 
 function SceneDrawings({ pack, scene, drawings }: { pack: PackSummary; scene: PackScene; drawings: Sprite[] }) {
+    const { t } = useLanguage();
     const drawing = useForm({ scene: scene.key, name: '', width: 16, height: 16 });
 
     return (
         <div className="border-t border-groove pt-4">
-            <h4 className="text-sm font-medium">The scene's drawings</h4>
+            <h4 className="text-sm font-medium">{t("The scene's drawings")}</h4>
             <p className="mt-1 text-xs text-ink-soft">
-                Small animated things to place on the backdrop: a fire, a cat, a blinking light. Up to 64 pixels a side.
+                {t(
+                    'Small animated things to place on the backdrop: a fire, a cat, a blinking light. Up to 64 pixels a side.',
+                )}
             </p>
             <div className="mt-3 flex flex-wrap gap-3">
                 {drawings.map((sprite) => (
@@ -259,7 +282,7 @@ function SceneDrawings({ pack, scene, drawings }: { pack: PackSummary; scene: Pa
                 }}
             >
                 <Field
-                    label="Name"
+                    label={t('Name')}
                     maxLength={24}
                     placeholder="fire"
                     value={drawing.data.name}
@@ -267,7 +290,7 @@ function SceneDrawings({ pack, scene, drawings }: { pack: PackSummary; scene: Pa
                     error={drawing.errors.name}
                 />
                 <Field
-                    label="Width"
+                    label={t('Width')}
                     type="number"
                     min={4}
                     max={64}
@@ -276,7 +299,7 @@ function SceneDrawings({ pack, scene, drawings }: { pack: PackSummary; scene: Pa
                     error={drawing.errors.width}
                 />
                 <Field
-                    label="Height"
+                    label={t('Height')}
                     type="number"
                     min={4}
                     max={64}
@@ -284,7 +307,7 @@ function SceneDrawings({ pack, scene, drawings }: { pack: PackSummary; scene: Pa
                     onChange={(event) => drawing.setData('height', Number(event.target.value))}
                 />
                 <Button type="submit" icon="plus" disabled={drawing.processing}>
-                    Add and draw
+                    {t('Add and draw')}
                 </Button>
             </form>
         </div>
@@ -302,6 +325,7 @@ function SceneEditor({
     scene: PackScene;
     sprites: Sprite[];
 }) {
+    const { t, tm } = useLanguage();
     const form = useForm<SceneData>({
         name: scene.names.en ?? '',
         name_es: scene.names.es ?? '',
@@ -358,21 +382,21 @@ function SceneEditor({
         <div className="mt-4 space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
                 <Field
-                    label="Name (English)"
+                    label={t('Name (English)')}
                     maxLength={24}
                     value={form.data.name}
                     onChange={(event) => form.setData('name', event.target.value)}
                     error={form.errors.name}
                 />
                 <Field
-                    label="Name (Spanish, optional)"
+                    label={t('Name (Spanish, optional)')}
                     maxLength={24}
                     value={form.data.name_es}
                     onChange={(event) => form.setData('name_es', event.target.value)}
                     error={form.errors.name_es}
                 />
                 <PictureSelect
-                    label="Backdrop"
+                    label={t('Backdrop')}
                     pictures={content.pictures}
                     filter={(picture) => picture.content_type === 'image/png'}
                     value={form.data.backdrop}
@@ -380,14 +404,14 @@ function SceneEditor({
                     error={form.errors.backdrop}
                 />
                 <Field
-                    label="Colours that glow at night"
+                    label={t('Colours that glow at night')}
                     placeholder="#ffd27a, #ff9a3c"
                     value={form.data.glow}
                     onChange={(event) => form.setData('glow', event.target.value)}
                     error={form.errors.glow}
                 />
                 <Field
-                    label="The place starts at row"
+                    label={t('The place starts at row')}
                     type="number"
                     min={0}
                     max={400}
@@ -396,14 +420,16 @@ function SceneEditor({
                     error={form.errors.art_top}
                 />
                 <Field
-                    label="and is this many rows tall (0 for all of it)"
+                    label={t('and is this many rows tall (0 for all of it)')}
                     type="number"
                     min={0}
                     max={400}
                     value={form.data.art_height}
                     onChange={(event) => form.setData('art_height', Number(event.target.value))}
                     error={form.errors.art_height}
-                    hint="Above and below may be more ceiling and floor: the scene's own page shows them, the strip only the place."
+                    hint={t(
+                        "Above and below may be more ceiling and floor: the scene's own page shows them, the strip only the place.",
+                    )}
                 />
             </div>
 
@@ -413,7 +439,7 @@ function SceneEditor({
                     variant={placing === 'light' ? 'accent' : undefined}
                     onClick={() => setPlacing('light')}
                 >
-                    Place a light
+                    {t('Place a light')}
                 </Button>
                 <Button
                     size="sm"
@@ -421,16 +447,16 @@ function SceneEditor({
                     disabled={!firstDrawing}
                     onClick={() => setPlacing('actor')}
                 >
-                    Place an actor
+                    {t('Place an actor')}
                 </Button>
                 <Button
                     size="sm"
                     variant={placing === 'window' ? 'accent' : undefined}
                     onClick={() => setPlacing('window')}
                 >
-                    Mark the window
+                    {t('Mark the window')}
                 </Button>
-                {placing && <span className="text-ink-soft">Click on the backdrop.</span>}
+                {placing && <span className="text-ink-soft">{t('Click on the backdrop.')}</span>}
             </div>
             <div className="scroll-soft overflow-auto">
                 <Composer
@@ -446,7 +472,7 @@ function SceneEditor({
             {sky && (
                 <div className="soft grid gap-3 p-3 sm:grid-cols-5">
                     <Field
-                        label="Window colours (they show the sky)"
+                        label={t('Window colours (they show the sky)')}
                         className="sm:col-span-5"
                         placeholder="#9fd4ff, #7fb8e8"
                         value={sky.colours.join(', ')}
@@ -464,7 +490,7 @@ function SceneEditor({
                     {(['x', 'y', 'width', 'height'] as const).map((field) => (
                         <Field
                             key={field}
-                            label={field}
+                            label={t(WINDOW_LABELS[field])}
                             type="number"
                             value={sky[field]}
                             onChange={(event) =>
@@ -478,7 +504,7 @@ function SceneEditor({
                             className="text-xs text-ink-soft hover:text-bad"
                             onClick={() => form.setData('window', null)}
                         >
-                            No window
+                            {t('No window')}
                         </button>
                     </div>
                 </div>
@@ -486,7 +512,7 @@ function SceneEditor({
 
             {form.data.lights.length > 0 && (
                 <div className="space-y-2">
-                    <h4 className="text-sm font-medium">Lights</h4>
+                    <h4 className="text-sm font-medium">{t('Lights')}</h4>
                     {form.data.lights.map((light, index) => (
                         <LightRow
                             key={index}
@@ -500,13 +526,13 @@ function SceneEditor({
                             }
                         />
                     ))}
-                    {form.errors.lights && <span className="block text-xs text-bad">{form.errors.lights}</span>}
+                    {form.errors.lights && <span className="block text-xs text-bad">{tm(form.errors.lights)}</span>}
                 </div>
             )}
 
             {form.data.actors.length > 0 && (
                 <div className="space-y-2">
-                    <h4 className="text-sm font-medium">Actors</h4>
+                    <h4 className="text-sm font-medium">{t('Actors')}</h4>
                     {form.data.actors.map((actor, index) => (
                         <ActorRow
                             key={index}
@@ -521,7 +547,7 @@ function SceneEditor({
                             }
                         />
                     ))}
-                    {form.errors.actors && <span className="block text-xs text-bad">{form.errors.actors}</span>}
+                    {form.errors.actors && <span className="block text-xs text-bad">{tm(form.errors.actors)}</span>}
                 </div>
             )}
 
@@ -529,10 +555,10 @@ function SceneEditor({
                 <Switch
                     checked={form.data.rain}
                     onChange={(rain) => form.setData('rain', rain)}
-                    label="Rain falls past the window when it rains"
+                    label={t('Rain falls past the window when it rains')}
                 />
                 <Button variant="accent" disabled={form.processing} onClick={save}>
-                    Save scene
+                    {t('Save scene')}
                 </Button>
             </div>
 
@@ -552,20 +578,22 @@ export default function Scenes({
     sprites: Sprite[];
     editable: boolean;
 }) {
+    const { t, tn } = useLanguage();
     const [open, setOpen] = useState<number | null>(content.scenes[0]?.id ?? null);
     const form = useForm({ key: '', name: '', name_es: '' });
 
     return (
         <div className="max-w-5xl animate-fade space-y-6">
             <Card>
-                <h3 className="text-lg font-medium">Scenes</h3>
+                <h3 className="text-lg font-medium">{t('Scenes')}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
-                    A whole place for the living scene, like the cosy room: a backdrop drawn pixel for pixel, a window
-                    that shows the sky of the hour, lights that come on at night, and small drawings that move on it.
+                    {t(
+                        'A whole place for the living scene, like the cosy room: a backdrop drawn pixel for pixel, a window that shows the sky of the hour, lights that come on at night, and small drawings that move on it.',
+                    )}
                 </p>
                 {content.scenes.length === 0 && (
-                    <EmptyState icon="sparkle" title="No scenes yet">
-                        Upload a backdrop below, then add a scene.
+                    <EmptyState icon="sparkle" title={t('No scenes yet')}>
+                        {t('Upload a backdrop below, then add a scene.')}
                     </EmptyState>
                 )}
                 <ul className="mt-4 space-y-3">
@@ -580,8 +608,9 @@ export default function Scenes({
                                     {scene.names.en}
                                 </button>
                                 <span className="font-mono text-xs text-ink-soft">
-                                    {scene.key} · {scene.backdrop ?? 'no backdrop'} · {scene.lights.length} lights ·{' '}
-                                    {scene.actors.length} actors
+                                    {scene.key} · {scene.backdrop ?? t('no backdrop')} ·{' '}
+                                    {tn(scene.lights.length, '{count} light', '{count} lights')} ·{' '}
+                                    {tn(scene.actors.length, '{count} actor', '{count} actors')}
                                 </span>
                                 {editable && (
                                     <button
@@ -589,14 +618,18 @@ export default function Scenes({
                                         className="ml-auto text-xs text-ink-soft hover:text-bad"
                                         onClick={() => {
                                             if (
-                                                window.confirm(`Remove the scene "${scene.names.en}" and its drawings?`)
+                                                window.confirm(
+                                                    t('Remove the scene "{name}" and its drawings?', {
+                                                        name: scene.names.en,
+                                                    }),
+                                                )
                                             )
                                                 router.delete(`/packs/${pack.id}/scenes/${scene.id}`, {
                                                     preserveScroll: true,
                                                 });
                                         }}
                                     >
-                                        Remove
+                                        {t('Remove')}
                                     </button>
                                 )}
                             </div>
@@ -618,7 +651,7 @@ export default function Scenes({
                         }}
                     >
                         <Field
-                            label="Key"
+                            label={t('Key')}
                             maxLength={24}
                             placeholder="cabin"
                             value={form.data.key}
@@ -626,20 +659,20 @@ export default function Scenes({
                             error={form.errors.key}
                         />
                         <Field
-                            label="Name (English)"
+                            label={t('Name (English)')}
                             maxLength={24}
                             value={form.data.name}
                             onChange={(event) => form.setData('name', event.target.value)}
                             error={form.errors.name}
                         />
                         <Field
-                            label="Name (Spanish, optional)"
+                            label={t('Name (Spanish, optional)')}
                             maxLength={24}
                             value={form.data.name_es}
                             onChange={(event) => form.setData('name_es', event.target.value)}
                         />
                         <Button type="submit" icon="plus" disabled={form.processing}>
-                            Add scene
+                            {t('Add scene')}
                         </Button>
                     </form>
                 )}

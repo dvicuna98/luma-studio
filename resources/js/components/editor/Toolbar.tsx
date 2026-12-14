@@ -1,10 +1,12 @@
 import { Fragment } from 'react';
 import Icon from '@/components/Icon';
+import { useLanguage } from '@/hooks/useLanguage';
 import { GROUP_ENDS, TOOLS } from './tools';
 import type { Editor } from './useEditor';
 
 /** The column of tools, with the two colours in use below it. */
 export default function Toolbar({ editor, readOnly }: { editor: Editor; readOnly: boolean }) {
+    const { t } = useLanguage();
     const tools = readOnly
         ? TOOLS.filter((tool) => tool.id === 'hand' || tool.id === 'zoom' || tool.id === 'picker')
         : TOOLS;
@@ -18,8 +20,8 @@ export default function Toolbar({ editor, readOnly }: { editor: Editor; readOnly
                 <Fragment key={tool.id}>
                     <button
                         type="button"
-                        title={`${tool.label} (${tool.key.toUpperCase()})`}
-                        aria-label={tool.label}
+                        title={`${t(tool.label)} (${tool.key.toUpperCase()})`}
+                        aria-label={t(tool.label)}
                         aria-pressed={editor.tool === tool.id}
                         onClick={() => editor.setTool(tool.id)}
                         className="control control-flat size-10 shrink-0 rounded-[12px]!"
@@ -34,20 +36,20 @@ export default function Toolbar({ editor, readOnly }: { editor: Editor; readOnly
 
             <div className="relative mt-1 size-11 shrink-0">
                 <span
-                    title={`Second colour ${editor.secondary}`}
+                    title={t('Second colour {colour}', { colour: editor.secondary })}
                     className="absolute right-0 bottom-0 size-7 rounded-[8px] shadow-[inset_0_0_0_2px_var(--luma-card),0_0_0_1px_rgb(0_0_0/0.2)]"
                     style={{ background: editor.secondary }}
                 />
                 <span
-                    title={`Colour ${editor.primary}`}
+                    title={t('Colour {colour}', { colour: editor.primary })}
                     className="absolute top-0 left-0 size-7 rounded-[8px] shadow-[inset_0_0_0_2px_var(--luma-card),0_0_0_1px_rgb(0_0_0/0.2)]"
                     style={{ background: editor.primary }}
                 />
             </div>
             <button
                 type="button"
-                title="Swap colours (X)"
-                aria-label="Swap colours"
+                title={t('Swap colours (X)')}
+                aria-label={t('Swap colours')}
                 onClick={editor.swapColours}
                 className="control control-flat size-8 shrink-0 rounded-[10px]!"
             >

@@ -2,14 +2,25 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Button, Card, EmptyState, Field, Segmented, Switch } from '@/components/ui';
+import { useLanguage, type Translator } from '@/hooks/useLanguage';
+import { msg } from '@/lib/i18n';
 import type { ItemKind, PackContent, PackItem, PackSummary, Sprite } from '@/types';
 
 const KINDS: { value: ItemKind; label: string; about: string }[] = [
-    { value: 'crop', label: 'Crop', about: 'Planted on a ploughed plot and picked once.' },
-    { value: 'tree', label: 'Tree', about: 'Gives again and again.' },
-    { value: 'animal', label: 'Animal', about: 'Gives again and again, and wanders a little.' },
-    { value: 'decor', label: 'Decoration', about: 'Stands where it is put.' },
+    { value: 'crop', label: msg('Crop'), about: msg('Planted on a ploughed plot and picked once.') },
+    { value: 'tree', label: msg('Tree'), about: msg('Gives again and again.') },
+    { value: 'animal', label: msg('Animal'), about: msg('Gives again and again, and wanders a little.') },
+    { value: 'decor', label: msg('Decoration'), about: msg('Stands where it is put.') },
 ];
+
+/** The drawings each thing comes with, by the last part of their slot. */
+const STAGES: Record<string, string> = { icon: msg('icon'), growing: msg('growing'), ripe: msg('ripe') };
+
+function stageOf(sprite: Sprite, t: Translator['t']): string {
+    const stage = sprite.slot?.split(':')[2] ?? '';
+
+    return STAGES[stage] ? t(STAGES[stage]) : stage;
+}
 
 interface ItemData {
     key: string;
@@ -46,6 +57,7 @@ function dataOf(item: PackItem | null): ItemData {
 }
 
 function ItemForm({ pack, item, onDone }: { pack: PackSummary; item: PackItem | null; onDone: () => void }) {
+    const { t } = useLanguage();
     const form = useForm(dataOf(item));
     const grows = form.data.kind !== 'decor';
     const gives = form.data.kind === 'tree' || form.data.kind === 'animal';
@@ -73,7 +85,7 @@ function ItemForm({ pack, item, onDone }: { pack: PackSummary; item: PackItem | 
             }}
         >
             <Field
-                label="Key"
+                label={t('Key')}
                 maxLength={24}
                 placeholder="lavender"
                 disabled={item !== null}
@@ -82,54 +94,54 @@ function ItemForm({ pack, item, onDone }: { pack: PackSummary; item: PackItem | 
                 error={form.errors.key}
             />
             <Field
-                label="Name (English)"
+                label={t('Name (English)')}
                 maxLength={24}
                 value={form.data.name}
                 onChange={(event) => form.setData('name', event.target.value)}
                 error={form.errors.name}
             />
             <Field
-                label="Name (Spanish, optional)"
+                label={t('Name (Spanish, optional)')}
                 maxLength={24}
                 value={form.data.name_es}
                 onChange={(event) => form.setData('name_es', event.target.value)}
                 error={form.errors.name_es}
             />
             <div className="sm:col-span-3">
-                <span className="mb-1.5 block text-xs font-medium text-ink-soft">Kind</span>
+                <span className="mb-1.5 block text-xs font-medium text-ink-soft">{t('Kind')}</span>
                 {item ? (
-                    <span className="text-sm">{KINDS.find((kind) => kind.value === item.kind)?.label}</span>
+                    <span className="text-sm">{t(KINDS.find((kind) => kind.value === item.kind)?.label ?? '')}</span>
                 ) : (
                     <Segmented
-                        label="Kind"
+                        label={t('Kind')}
                         size="sm"
                         value={form.data.kind}
                         onChange={(kind) => form.setData('kind', kind)}
-                        options={KINDS.map(({ value, label }) => ({ value, label }))}
+                        options={KINDS.map(({ value, label }) => ({ value, label: t(label) }))}
                     />
                 )}
                 <span className="mt-1 block text-xs text-ink-soft">
-                    {KINDS.find((kind) => kind.value === form.data.kind)?.about}
+                    {t(KINDS.find((kind) => kind.value === form.data.kind)?.about ?? '')}
                 </span>
             </div>
-            {number('price', 'Price (coins)', 0, 5000)}
-            {grows && number('sell', 'A harvest sells for', 0, 5000)}
-            {number('xp', 'Experience per harvest', 0, 100)}
-            {number('level', 'Sold from level', 1, 30)}
-            {grows && number('grow_minutes', 'Minutes to grow', 1, 1440)}
-            {gives && number('regrow_minutes', 'Minutes to give again', 1, 1440)}
-            {!item && number('size', 'Drawing size (px)', 16, 48, 'Icons are always 16×16.')}
+            {number('price', t('Price (coins)'), 0, 5000)}
+            {grows && number('sell', t('A harvest sells for'), 0, 5000)}
+            {number('xp', t('Experience per harvest'), 0, 100)}
+            {number('level', t('Sold from level'), 1, 30)}
+            {grows && number('grow_minutes', t('Minutes to grow'), 1, 1440)}
+            {gives && number('regrow_minutes', t('Minutes to give again'), 1, 1440)}
+            {!item && number('size', t('Drawing size (px)'), 16, 48, t('Icons are always 16×16.'))}
             <div className="flex items-end">
                 <Switch
                     checked={form.data.turns}
                     onChange={(turns) => form.setData('turns', turns)}
-                    label="Can be turned around"
+                    label={t('Can be turned around')}
                 />
             </div>
             <div className="flex items-end justify-end gap-3 sm:col-span-3">
-                <Button onClick={onDone}>Cancel</Button>
+                <Button onClick={onDone}>{t('Cancel')}</Button>
                 <Button type="submit" variant="accent" disabled={form.processing}>
-                    {item ? 'Save' : 'Add and draw'}
+                    {item ? t('Save') : t('Add and draw')}
                 </Button>
             </div>
         </form>
@@ -147,6 +159,7 @@ export default function Things({
     sprites: Sprite[];
     editable: boolean;
 }) {
+    const { t, tn } = useLanguage();
     const [editing, setEditing] = useState<PackItem | 'new' | null>(null);
     const drawingsOf = (item: PackItem) => sprites.filter((sprite) => sprite.slot?.startsWith(`item:${item.key}:`));
 
@@ -155,22 +168,23 @@ export default function Things({
             <Card>
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <h3 className="text-lg font-medium">New things for the island</h3>
+                        <h3 className="text-lg font-medium">{t('New things for the island')}</h3>
                         <p className="mt-1 text-sm text-ink-soft">
-                            Crops, trees, animals and decorations for the island's store, with what they cost and give.
-                            Each comes with blank drawings to fill in: its store icon, and how it stands on the island.
+                            {t(
+                                "Crops, trees, animals and decorations for the island's store, with what they cost and give. Each comes with blank drawings to fill in: its store icon, and how it stands on the island.",
+                            )}
                         </p>
                     </div>
                     {editable && editing === null && (
                         <Button icon="plus" onClick={() => setEditing('new')}>
-                            New thing
+                            {t('New thing')}
                         </Button>
                     )}
                 </div>
                 {editing === 'new' && <ItemForm pack={pack} item={null} onDone={() => setEditing(null)} />}
                 {content.items.length === 0 && editing === null ? (
-                    <EmptyState icon="sparkle" title="No new things yet">
-                        Add a crop, a tree, an animal or a decoration of your own.
+                    <EmptyState icon="sparkle" title={t('No new things yet')}>
+                        {t('Add a crop, a tree, an animal or a decoration of your own.')}
                     </EmptyState>
                 ) : (
                     <ul className="mt-4 space-y-3">
@@ -179,7 +193,9 @@ export default function Things({
                                 <div className="flex flex-wrap items-center gap-3">
                                     <span className="font-medium">{item.names.en}</span>
                                     <span className="font-mono text-xs text-ink-soft">
-                                        {item.key} · {item.kind} · {item.price} coins · level {item.level}
+                                        {item.key} · {t(KINDS.find((kind) => kind.value === item.kind)?.label ?? '')} ·{' '}
+                                        {tn(item.price, '{count} coin', '{count} coins')} ·{' '}
+                                        {t('level {level}', { level: item.level })}
                                     </span>
                                     {editable && (
                                         <span className="ml-auto flex gap-3 text-xs">
@@ -188,19 +204,25 @@ export default function Things({
                                                 className="font-medium text-accent hover:underline"
                                                 onClick={() => setEditing(item)}
                                             >
-                                                Edit
+                                                {t('Edit')}
                                             </button>
                                             <button
                                                 type="button"
                                                 className="text-ink-soft hover:text-bad"
                                                 onClick={() => {
-                                                    if (window.confirm(`Remove "${item.names.en}" and its drawings?`))
+                                                    if (
+                                                        window.confirm(
+                                                            t('Remove "{name}" and its drawings?', {
+                                                                name: item.names.en,
+                                                            }),
+                                                        )
+                                                    )
                                                         router.delete(`/packs/${pack.id}/items/${item.id}`, {
                                                             preserveScroll: true,
                                                         });
                                                 }}
                                             >
-                                                Remove
+                                                {t('Remove')}
                                             </button>
                                         </span>
                                     )}
@@ -213,7 +235,7 @@ export default function Things({
                                             className="groove flex w-24 flex-col items-center rounded-[12px] p-2 text-[11px]"
                                         >
                                             <SpriteThumb art={sprite} box={48} />
-                                            <span className="mt-1">{sprite.slot?.split(':')[2]}</span>
+                                            <span className="mt-1">{stageOf(sprite, t)}</span>
                                         </Link>
                                     ))}
                                 </div>

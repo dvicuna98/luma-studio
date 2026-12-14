@@ -2,20 +2,25 @@ import { router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import Pictures, { PictureSelect } from '@/components/pack/Pictures';
 import { Button, Card, EmptyState, Field, Segmented } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { slots } from '@/lib/catalog';
+import { msg } from '@/lib/i18n';
 import type { PackContent, PackLook, PackSummary, Sprite } from '@/types';
 
 /** The colours of the ground a look may set, with what each is, as the launcher names them. */
 const GROUND: { role: string; label: string; meadow: string }[] = [
-    { role: 'grass', label: 'Grass', meadow: '#7fae42' },
-    { role: 'grassDark', label: 'Grass in shade', meadow: '#5f8f36' },
-    { role: 'grassLight', label: 'Grass in sun', meadow: '#9cc656' },
-    { role: 'grassEdge', label: 'Edge of the grass', meadow: '#4e7b2f' },
-    { role: 'soil', label: 'Soil', meadow: '#c58848' },
-    { role: 'soilDark', label: 'Soil in shade', meadow: '#9f6a39' },
-    { role: 'path', label: 'Path', meadow: '#d6a058' },
-    { role: 'pathDark', label: 'Path in shade', meadow: '#b98444' },
+    { role: 'grass', label: msg('Grass'), meadow: '#7fae42' },
+    { role: 'grassDark', label: msg('Grass in shade'), meadow: '#5f8f36' },
+    { role: 'grassLight', label: msg('Grass in sun'), meadow: '#9cc656' },
+    { role: 'grassEdge', label: msg('Edge of the grass'), meadow: '#4e7b2f' },
+    { role: 'soil', label: msg('Soil'), meadow: '#c58848' },
+    { role: 'soilDark', label: msg('Soil in shade'), meadow: '#9f6a39' },
+    { role: 'path', label: msg('Path'), meadow: '#d6a058' },
+    { role: 'pathDark', label: msg('Path in shade'), meadow: '#b98444' },
 ];
+
+/** The launcher's own look a drawing can be made for besides the pack's, by its key. */
+const SNOW = msg('snow');
 
 interface LookData {
     key: string;
@@ -48,6 +53,7 @@ function LookForm({
     look: PackLook | null;
     onDone: () => void;
 }) {
+    const { t, tm } = useLanguage();
     const form = useForm(dataOf(look));
     const submit = () => {
         const ground = Object.entries(form.data.ground)
@@ -68,37 +74,37 @@ function LookForm({
             }}
         >
             <Field
-                label="Key"
+                label={t('Key')}
                 maxLength={24}
                 placeholder="autumn"
                 disabled={look !== null}
                 value={form.data.key}
                 onChange={(event) => form.setData('key', event.target.value)}
                 error={form.errors.key}
-                hint="Lower-case letters, numbers and hyphens. It names the look inside the launcher."
+                hint={t('Lower-case letters, numbers and hyphens. It names the look inside the launcher.')}
             />
             <div>
-                <span className="mb-1.5 block text-xs font-medium text-ink-soft">Behaves like</span>
+                <span className="mb-1.5 block text-xs font-medium text-ink-soft">{t('Behaves like')}</span>
                 <Segmented
-                    label="Behaves like"
+                    label={t('Behaves like')}
                     size="sm"
                     value={form.data.base}
                     onChange={(base) => form.setData('base', base)}
                     options={[
-                        { value: 'meadow', label: 'Meadow' },
-                        { value: 'snow', label: 'Snow (swept paths, snowy caps)' },
+                        { value: 'meadow', label: t('Meadow') },
+                        { value: 'snow', label: t('Snow (swept paths, snowy caps)') },
                     ]}
                 />
             </div>
             <Field
-                label="Name (English)"
+                label={t('Name (English)')}
                 maxLength={24}
                 value={form.data.name}
                 onChange={(event) => form.setData('name', event.target.value)}
                 error={form.errors.name}
             />
             <Field
-                label="Name (Spanish, optional)"
+                label={t('Name (Spanish, optional)')}
                 maxLength={24}
                 value={form.data.name_es}
                 onChange={(event) => form.setData('name_es', event.target.value)}
@@ -106,7 +112,7 @@ function LookForm({
             />
             <div className="sm:col-span-2">
                 <span className="mb-1.5 block text-xs font-medium text-ink-soft">
-                    Colours of the ground (leave any as the base has it)
+                    {t('Colours of the ground (leave any as the base has it)')}
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {GROUND.map(({ role, label, meadow }) => {
@@ -116,12 +122,12 @@ function LookForm({
                                 <input
                                     type="color"
                                     value={value ?? meadow}
-                                    aria-label={label}
+                                    aria-label={t(label)}
                                     onChange={(event) =>
                                         form.setData('ground', { ...form.data.ground, [role]: event.target.value })
                                     }
                                 />
-                                <span className="flex-1">{label}</span>
+                                <span className="flex-1">{t(label)}</span>
                                 {value && (
                                     <button
                                         type="button"
@@ -138,19 +144,19 @@ function LookForm({
                         );
                     })}
                 </div>
-                {form.errors.ground && <span className="mt-1 block text-xs text-bad">{form.errors.ground}</span>}
+                {form.errors.ground && <span className="mt-1 block text-xs text-bad">{tm(form.errors.ground)}</span>}
             </div>
             <PictureSelect
-                label="Wallpaper on the immersive theme (optional)"
+                label={t('Wallpaper on the immersive theme (optional)')}
                 pictures={content.pictures}
                 value={form.data.wallpaper}
                 onChange={(path) => form.setData('wallpaper', path)}
                 error={form.errors.wallpaper}
             />
             <div className="flex items-end justify-end gap-3">
-                <Button onClick={onDone}>Cancel</Button>
+                <Button onClick={onDone}>{t('Cancel')}</Button>
                 <Button type="submit" variant="accent" disabled={form.processing}>
-                    {look ? 'Save' : 'Add look'}
+                    {look ? t('Save') : t('Add look')}
                 </Button>
             </div>
         </form>
@@ -159,34 +165,36 @@ function LookForm({
 
 /** Redraws a launcher sprite for one look: winter, or one of the pack's own looks. */
 function RedrawForLook({ pack, looks, sprites }: { pack: PackSummary; looks: string[]; sprites: Sprite[] }) {
+    const { t } = useLanguage();
     const [slot, setSlot] = useState(slots[0]?.key ?? '');
     const [look, setLook] = useState(looks[0] ?? 'snow');
     const taken = sprites.some((sprite) => sprite.slot === slot && sprite.look === look);
 
     return (
         <Card>
-            <h3 className="text-lg font-medium">A drawing for one look</h3>
+            <h3 className="text-lg font-medium">{t('A drawing for one look')}</h3>
             <p className="mt-1 text-sm text-ink-soft">
-                The launcher lays snow on its own sprites in winter; a drawing for “snow” replaces that. A drawing for
-                one of the pack's looks shows only while the island wears it.
+                {t(
+                    "The launcher lays snow on its own sprites in winter; a drawing for “snow” replaces that. A drawing for one of the pack's looks shows only while the island wears it.",
+                )}
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                 <label className="block text-xs font-medium text-ink-soft">
-                    Sprite
+                    {t('Sprite')}
                     <select className="field mt-1.5" value={slot} onChange={(event) => setSlot(event.target.value)}>
                         {slots.map((option) => (
                             <option key={option.key} value={option.key}>
-                                {option.label}
+                                {t(option.label)}
                             </option>
                         ))}
                     </select>
                 </label>
                 <label className="block text-xs font-medium text-ink-soft">
-                    Look
+                    {t('Look')}
                     <select className="field mt-1.5" value={look} onChange={(event) => setLook(event.target.value)}>
                         {['snow', ...looks].map((option) => (
                             <option key={option} value={option}>
-                                {option}
+                                {option === 'snow' ? t(SNOW) : option}
                             </option>
                         ))}
                     </select>
@@ -196,7 +204,7 @@ function RedrawForLook({ pack, looks, sprites }: { pack: PackSummary; looks: str
                     disabled={taken}
                     onClick={() => router.post(`/packs/${pack.id}/sprites`, { slot, look })}
                 >
-                    {taken ? 'In the pack' : 'Redraw'}
+                    {taken ? t('In the pack') : t('Redraw')}
                 </Button>
             </div>
         </Card>
@@ -214,6 +222,7 @@ export default function Looks({
     sprites: Sprite[];
     editable: boolean;
 }) {
+    const { t } = useLanguage();
     const [editing, setEditing] = useState<PackLook | 'new' | null>(null);
 
     return (
@@ -221,15 +230,16 @@ export default function Looks({
             <Card>
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <h3 className="text-lg font-medium">Looks for the island</h3>
+                        <h3 className="text-lg font-medium">{t('Looks for the island')}</h3>
                         <p className="mt-1 text-sm text-ink-soft">
-                            A look dresses the island: the colours of its ground, its own drawings and, on the immersive
-                            theme, a wallpaper. Players wear it from the island's shop of looks, for free.
+                            {t(
+                                "A look dresses the island: the colours of its ground, its own drawings and, on the immersive theme, a wallpaper. Players wear it from the island's shop of looks, for free.",
+                            )}
                         </p>
                     </div>
                     {editable && editing === null && (
                         <Button icon="plus" onClick={() => setEditing('new')}>
-                            New look
+                            {t('New look')}
                         </Button>
                     )}
                 </div>
@@ -237,8 +247,8 @@ export default function Looks({
                     <LookForm pack={pack} content={content} look={null} onDone={() => setEditing(null)} />
                 )}
                 {content.looks.length === 0 && editing === null ? (
-                    <EmptyState icon="sparkle" title="No looks yet">
-                        Add one to give the island a season or a mood of its own.
+                    <EmptyState icon="sparkle" title={t('No looks yet')}>
+                        {t('Add one to give the island a season or a mood of its own.')}
                     </EmptyState>
                 ) : (
                     <ul className="mt-4 space-y-3">
@@ -256,7 +266,7 @@ export default function Looks({
                                     </span>
                                     <span className="font-medium">{look.names.en}</span>
                                     <span className="font-mono text-xs text-ink-soft">
-                                        {look.key} · {look.base}
+                                        {look.key} · {look.base === 'snow' ? t('Snow') : t('Meadow')}
                                         {look.wallpaper ? ` · ${look.wallpaper}` : ''}
                                     </span>
                                     {editable && (
@@ -266,7 +276,7 @@ export default function Looks({
                                                 className="font-medium text-accent hover:underline"
                                                 onClick={() => setEditing(look)}
                                             >
-                                                Edit
+                                                {t('Edit')}
                                             </button>
                                             <button
                                                 type="button"
@@ -274,7 +284,12 @@ export default function Looks({
                                                 onClick={() => {
                                                     if (
                                                         window.confirm(
-                                                            `Remove the look "${look.names.en}" and the drawings made for it?`,
+                                                            t(
+                                                                'Remove the look "{name}" and the drawings made for it?',
+                                                                {
+                                                                    name: look.names.en,
+                                                                },
+                                                            ),
                                                         )
                                                     )
                                                         router.delete(`/packs/${pack.id}/looks/${look.id}`, {
@@ -282,7 +297,7 @@ export default function Looks({
                                                         });
                                                 }}
                                             >
-                                                Remove
+                                                {t('Remove')}
                                             </button>
                                         </span>
                                     )}

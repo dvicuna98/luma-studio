@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import SpriteThumb from '@/components/SpriteThumb';
 import { IconButton } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import { usePlayback } from '@/hooks/usePlayback';
 import { evenPace, MAX_FRAMES, MAX_HOLD, MIN_HOLD } from '@/lib/film';
 import type { Editor } from './useEditor';
@@ -22,6 +23,7 @@ function seconds(millis: number): string {
 
 /** The frames of the drawing in a row: pick the one to draw, watch them play, and add or drop frames. */
 export default function FramesBar({ editor, readOnly, fixed, playing, onion, onPlaying, onOnion }: Props) {
+    const { t } = useLanguage();
     const { film, frame } = editor;
     const count = film.frames.length;
     const moving = count > 1;
@@ -43,7 +45,7 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
         <div data-tour="editor-frames" className="glass flex shrink-0 items-center gap-3 rounded-[18px]! px-3 py-2">
             <IconButton
                 icon={playing && moving ? 'pause' : 'play'}
-                label={playing ? 'Pause the preview (P)' : 'Play the preview (P)'}
+                label={playing ? t('Pause the preview (P)') : t('Play the preview (P)')}
                 size={32}
                 disabled={!moving}
                 pressed={playing && moving}
@@ -55,7 +57,14 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
                     <li key={index} className="shrink-0 text-center">
                         <button
                             type="button"
-                            title={`Frame ${index + 1}${moving ? `, shown for ${seconds(film.holds[index])}` : ''}`}
+                            title={
+                                moving
+                                    ? t('Frame {frame}, shown for {time}', {
+                                          frame: index + 1,
+                                          time: seconds(film.holds[index]),
+                                      })
+                                    : t('Frame {frame}', { frame: index + 1 })
+                            }
                             aria-current={index === frame ? 'true' : undefined}
                             onClick={() => editor.selectFrame(index)}
                             className={`groove block rounded-[10px] p-1 transition-shadow ${
@@ -82,8 +91,8 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
                         icon="plus"
                         label={
                             editor.canAddFrame
-                                ? 'New frame: a copy of this one, to change into the next pose'
-                                : `A sprite has at most ${MAX_FRAMES} frames, and large ones fewer`
+                                ? t('New frame: a copy of this one, to change into the next pose')
+                                : t('A sprite has at most {max} frames, and large ones fewer', { max: MAX_FRAMES })
                         }
                         size={32}
                         disabled={!editor.canAddFrame}
@@ -91,21 +100,21 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
                     />
                     <IconButton
                         icon="back"
-                        label="Move this frame earlier"
+                        label={t('Move this frame earlier')}
                         size={32}
                         disabled={frame === 0}
                         onClick={() => editor.moveFrame(-1)}
                     />
                     <IconButton
                         icon="forward"
-                        label="Move this frame later"
+                        label={t('Move this frame later')}
                         size={32}
                         disabled={frame === count - 1}
                         onClick={() => editor.moveFrame(1)}
                     />
                     <IconButton
                         icon="trash"
-                        label="Delete this frame"
+                        label={t('Delete this frame')}
                         size={32}
                         disabled={!moving}
                         onClick={editor.removeFrame}
@@ -116,14 +125,14 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
             <div className="ml-auto flex shrink-0 items-center gap-3">
                 {moving && canEdit && (
                     <label className="flex items-center gap-1.5 text-[11px] text-ink-soft">
-                        Each frame
+                        {t('Each frame')}
                         <input
                             type="number"
                             min={MIN_HOLD}
                             max={MAX_HOLD}
                             step={10}
                             value={typed}
-                            placeholder="mixed"
+                            placeholder={t('mixed')}
                             onChange={(event) => setTyped(event.target.value)}
                             onBlur={setPace}
                             onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
@@ -134,12 +143,14 @@ export default function FramesBar({ editor, readOnly, fixed, playing, onion, onP
                 )}
                 {moving && !canEdit && (
                     <span className="hidden text-[11px] text-ink-soft sm:block">
-                        {pace === null ? 'Plays now and then, as in the launcher' : `${seconds(pace)} a frame`}
+                        {pace === null
+                            ? t('Plays now and then, as in the launcher')
+                            : t('{time} a frame', { time: seconds(pace) })}
                     </span>
                 )}
                 <IconButton
                     icon="layers"
-                    label="Onion skin: see the frame before through this one (Shift+O)"
+                    label={t('Onion skin: see the frame before through this one (Shift+O)')}
                     size={32}
                     disabled={!moving}
                     pressed={onion && moving}

@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Panel } from '@/components/editor/panels';
 import { Segmented } from '@/components/ui';
+import { useLanguage } from '@/hooks/useLanguage';
 import type { Artwork } from '@/lib/artwork';
 import { scenePixels, type Ground, type Moment } from '@/lib/launcherPreview';
 
@@ -17,6 +18,7 @@ export function GlowPanel({
     glow: string[];
     editable: boolean;
 }) {
+    const { t } = useLanguage();
     const glowing = useMemo(() => new Set(glow.map((colour) => colour.toLowerCase())), [glow]);
     const toggle = (colour: string) => {
         const next = new Set(glowing);
@@ -30,10 +32,11 @@ export function GlowPanel({
     };
 
     return (
-        <Panel title="Glows at night" icon="sun" startOpen={false}>
+        <Panel title={t('Glows at night')} icon="sun" startOpen={false}>
             <p className="mb-2 text-xs text-ink-soft">
-                Colours that keep their brightness when the island's night falls: flames, lit windows, lanterns. They
-                count among the pack's own colours.
+                {t(
+                    "Colours that keep their brightness when the island's night falls: flames, lit windows, lanterns. They count among the pack's own colours.",
+                )}
             </p>
             <div className="flex flex-wrap gap-1.5">
                 {colours.map((colour) => {
@@ -44,7 +47,7 @@ export function GlowPanel({
                             type="button"
                             disabled={!editable}
                             aria-pressed={on}
-                            title={`${colour}${on ? ' glows' : ''}`}
+                            title={on ? t('{colour} glows', { colour }) : colour}
                             onClick={() => toggle(colour.toLowerCase())}
                             className={`size-7 rounded-full transition-shadow ${on ? 'ring-2 ring-accent ring-offset-2 ring-offset-card' : ''}`}
                             style={{ background: colour, boxShadow: on ? `0 0 12px ${colour}` : undefined }}
@@ -58,6 +61,7 @@ export function GlowPanel({
 
 /** The drawing standing on the island, lit as the launcher lights it at a moment of the day. */
 export function IslandPreviewPanel({ art, glow, startOn }: { art: Artwork; glow: string[]; startOn: Ground }) {
+    const { t } = useLanguage();
     const [moment, setMoment] = useState<Moment>('day');
     const [ground, setGround] = useState<Ground>(startOn);
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -76,27 +80,27 @@ export function IslandPreviewPanel({ art, glow, startOn }: { art: Artwork; glow:
     const sky = moment === 'day' ? '#bfe6ff' : moment === 'dusk' ? '#f0a888' : '#1e2340';
 
     return (
-        <Panel title="On the island" icon="eye">
+        <Panel title={t('On the island')} icon="eye">
             <div className="space-y-2">
                 <Segmented
-                    label="Moment"
+                    label={t('Moment')}
                     size="sm"
                     value={moment}
                     onChange={setMoment}
                     options={[
-                        { value: 'day', label: 'Day' },
-                        { value: 'dusk', label: 'Dusk' },
-                        { value: 'night', label: 'Night' },
+                        { value: 'day', label: t('Day') },
+                        { value: 'dusk', label: t('Dusk') },
+                        { value: 'night', label: t('Night') },
                     ]}
                 />
                 <Segmented
-                    label="Ground"
+                    label={t('Ground')}
                     size="sm"
                     value={ground}
                     onChange={setGround}
                     options={[
-                        { value: 'meadow', label: 'Meadow' },
-                        { value: 'snow', label: 'Snow' },
+                        { value: 'meadow', label: t('Meadow') },
+                        { value: 'snow', label: t('Snow') },
                     ]}
                 />
                 <div className="flex justify-center rounded-[12px] p-3" style={{ background: sky }}>
@@ -107,7 +111,7 @@ export function IslandPreviewPanel({ art, glow, startOn }: { art: Artwork; glow:
                     />
                 </div>
                 <p className="text-[11px] text-ink-soft">
-                    A sketch of the launcher's light, not the island itself: shapes and contrast read the same.
+                    {t("A sketch of the launcher's light, not the island itself: shapes and contrast read the same.")}
                 </p>
             </div>
         </Panel>
