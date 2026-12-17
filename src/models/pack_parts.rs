@@ -1,5 +1,5 @@
 //! What a pack holds besides its drawings: looks for the island, new things for its store, whole
-//! scenes, and the pictures they use. Each belongs to one pack and goes with it.
+//! scenes, the pictures they use, and landscapes and thoughts for the point of view. Each belongs to one pack and goes with it.
 
 use laravel::model::{BelongsTo, model};
 use laravel::time::Timestamp;
@@ -80,6 +80,65 @@ pub struct PackScene {
     pub actors: serde_json::Value,
     #[default]
     pub rain: bool,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[belongs_to]
+    pub pack: BelongsTo<Pack>,
+}
+
+/// A landscape for the point of view scene: its picture and the map of how far and what each pixel is, both
+/// PNGs of the same size kept as base64.
+#[model]
+pub struct PackLandscape {
+    pub id: u64,
+    pub pack_id: u64,
+    pub key: String,
+    pub names: serde_json::Value,
+    /// What it suits, separated by commas.
+    #[default]
+    pub moods: String,
+    #[default]
+    pub by_day: bool,
+    /// The moon's style and where it hangs on the whole page and on the strip.
+    pub moon: Option<serde_json::Value>,
+    pub lamp: Option<serde_json::Value>,
+    #[default]
+    pub mist_rgb: String,
+    #[default]
+    pub mist_percent: u32,
+    #[default]
+    pub leaves: u32,
+    #[serde(skip)]
+    pub picture: String,
+    #[serde(skip)]
+    pub map: String,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[belongs_to]
+    pub pack: BelongsTo<Pack>,
+}
+
+impl PackLandscape {
+    /// The paths its picture and its map have inside the pack.
+    pub fn paths(&self) -> (String, String) {
+        (
+            format!("landscapes/{}.png", self.key),
+            format!("landscapes/{}-map.png", self.key),
+        )
+    }
+}
+
+/// A line for whoever sits before a landscape to say, about one mood.
+#[model]
+pub struct PackThought {
+    pub id: u64,
+    pub pack_id: u64,
+    pub mood: String,
+    pub texts: serde_json::Value,
+    /// The key of the pack's landscape it was written for; none when it goes with any of its mood.
+    pub landscape: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

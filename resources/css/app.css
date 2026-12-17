@@ -527,6 +527,11 @@
     --sky-middle: #1b1f33;
 }
 
+html {
+    /* What is scrolled to stops clear of the bar that stays at the top. */
+    scroll-padding: 6rem 0 1.5rem;
+}
+
 html:has(.landing) {
     scroll-behavior: smooth;
 }

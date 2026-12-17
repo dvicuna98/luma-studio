@@ -15,6 +15,8 @@ import {
     type PlaygroundPack,
 } from '@/lib/playground';
 import { msg, interpolate } from '@/lib/i18n';
+import { giveOwnPictures } from '@/lib/landscapePreview';
+import { readPicture, urlOfArgb } from '@/lib/pictures';
 import type { PackSummary } from '@/types';
 
 type Engine = InstanceType<PlaygroundModule['LumaPlayground']>;
@@ -22,6 +24,7 @@ type Status = ReturnType<Engine['status']>;
 type Thing = ReturnType<Engine['shop']>[number];
 type Where = 'strip' | 'page';
 type Weather = 'clear' | 'cloudy' | 'rain' | 'snow';
+type Sitter = 'cat' | 'robot';
 type Tool = 'hand' | 'hoe' | 'shovel' | 'move' | 'store';
 
 /** The launcher redraws the scene at most this often. */
@@ -89,43 +92,13 @@ const GOODS: Record<string, string> = {
     WINDMILL: msg('Windmill'),
 };
 
-/** Reads a picture of the pack into the engine's pixels. */
-async function decodePicture(base64: string): Promise<{ width: number; height: number; argb: Int32Array }> {
-    const bitmap = await createImageBitmap(new Blob([bytesOfBase64(base64) as BlobPart]), {
-        premultiplyAlpha: 'none',
-        colorSpaceConversion: 'none',
-    });
-    const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('This browser cannot read pictures');
-    context.drawImage(bitmap, 0, 0);
-    const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height).data;
-    bitmap.close();
-    return { width: canvas.width, height: canvas.height, argb: argbOf(pixels) };
-}
-
-/** A small picture of the engine's as a URL for an <img>. */
-function pictureUrl(picture: { width: number; height: number; argb: Int32Array }): string {
-    const canvas = document.createElement('canvas');
-    canvas.width = picture.width;
-    canvas.height = picture.height;
-    const context = canvas.getContext('2d');
-    if (!context) return '';
-    const image = context.createImageData(picture.width, picture.height);
-    paintArgb(picture.argb, image.data);
-    context.putImageData(image, 0, 0);
-    return canvas.toDataURL();
-}
-
 /**
  * The pack tried before a phone ever sees it: the launcher's own engine and island rules,
  * compiled for the web, show the island and the pack's scenes as the home screen would, at any
  * hour and in any weather, and the island can be played with the pack's things in its shop.
  */
 export default function Playground({ pack }: { pack: PackSummary }) {
-    const { t, tn, tm } = useLanguage();
+    const { t, tn, tm, language } = useLanguage();
     const [engine, setEngine] = useState<Engine | null>(null);
     const [failure, setFailure] = useState<string | null>(null);
     const [problems, setProblems] = useState<string[]>([]);
@@ -134,6 +107,8 @@ export default function Playground({ pack }: { pack: PackSummary }) {
     const [where, setWhere] = useState<Where>('strip');
     const [hour, setHour] = useState(12);
     const [weather, setWeather] = useState<Weather>('clear');
+    const [sitter, setSitter] = useState<Sitter>('cat');
+    const [phrase, setPhrase] = useState(0);
     const [look, setLook] = useState('meadow');
     const [shelf, setShelf] = useState('seeds');
     const [status, setStatus] = useState<Status | null>(null);
@@ -160,12 +135,13 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                 const file = data.export.files[path];
                 if (!file) continue;
                 try {
-                    const picture = await decodePicture(file);
-                    playground.putPicture(path, picture.width, picture.height, picture.argb);
+                    const picture = await readPicture(new Blob([bytesOfBase64(file) as BlobPart]));
+                    playground.putPicture(path, picture.width, picture.height, argbOf(picture.rgba));
                 } catch {
                     // A picture the browser cannot read is missing on a phone too; the scene says so.
                 }
             }
+            if (playground.landscapes().length > 0) await giveOwnPictures(playground);
             setEngine(playground);
             setStatus(playground.status());
             setPackVersion((version) => version + 1);
@@ -179,6 +155,11 @@ export default function Playground({ pack }: { pack: PackSummary }) {
     }, [load]);
 
     const scenes = useMemo(() => (engine && packVersion ? engine.scenes() : []), [engine, packVersion]);
+    const landscapes = useMemo(() => (engine && packVersion ? engine.landscapes() : []), [engine, packVersion]);
+    const thoughts = useMemo(
+        () => (engine && packVersion ? engine.thoughts(language) : []),
+        [engine, packVersion, language],
+    );
     const looks = useMemo(() => (engine && packVersion ? engine.looks() : []), [engine, packVersion]);
     const shop = useMemo(() => (engine && packVersion ? engine.shop() : []), [engine, packVersion]);
 
@@ -186,7 +167,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
     const icons = useMemo(() => {
         const urls = new Map<string, string>();
         if (!engine || engine.lookWorn !== look) return urls;
-        for (const thing of shop) urls.set(thing.name, pictureUrl(engine.thingIcon(thing.name)));
+        for (const thing of shop) urls.set(thing.name, urlOfArgb(engine.thingIcon(thing.name)));
         return urls;
     }, [engine, shop, look]);
 
@@ -197,9 +178,12 @@ export default function Playground({ pack }: { pack: PackSummary }) {
             if (next === 'island') {
                 engine.showIsland(nextWhere === 'page');
                 setSceneProblem(null);
+            } else if (engine.landscapes().some((landscape) => landscape.key === next)) {
+                setSceneProblem(engine.showLandscape(next, nextWhere === 'page') ?? null);
             } else {
                 setSceneProblem(engine.showScene(next, nextWhere === 'page') ?? null);
             }
+            setPhrase(0);
             setShown(next);
             setWhere(nextWhere);
             setSize({ width: engine.frameWidth, height: engine.frameHeight });
@@ -319,10 +303,16 @@ export default function Playground({ pack }: { pack: PackSummary }) {
     const frame = frameCssSize(size.width, size.height, engine.pixelSize);
     const playing = shown === 'island' && where === 'page';
     const holding = status.holding;
+    const lookedOver = landscapes.find((landscape) => landscape.key === shown);
+    // A landscape says its own phrases; one that has none says those that go with any.
+    const own = thoughts.filter((thought) => thought.landscape === shown);
+    const said = own.length > 0 ? own : thoughts.filter((thought) => !thought.landscape);
+    const text = lookedOver && said.length > 0 ? said[phrase % said.length].text : null;
+    const phraseTop = (engine.ledgeRow / Math.max(1, size.height)) * frame.height;
 
     return (
         <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
-            <div>
+            <div data-tour="playground">
                 <div
                     className="relative overflow-hidden rounded-[28px] border-[6px] border-ink/80 bg-[#14121c] shadow-xl"
                     style={{ width: PHONE_SCREEN.width + 12, height: PHONE_SCREEN.height + 12 }}
@@ -337,6 +327,14 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                         onPointerUp={onPointerUp}
                         onPointerCancel={() => (pointer.current = null)}
                     />
+                    {text && where === 'page' && (
+                        <p
+                            className="pointer-events-none absolute inset-x-8 text-center font-mono text-base leading-snug text-[#f1e9ff]"
+                            style={{ top: phraseTop + 40, textShadow: '0 1px 0 #100c26, 0 0 8px #100c26' }}
+                        >
+                            {text}
+                        </p>
+                    )}
                     {where === 'strip' && (
                         <div className="flex h-full flex-col items-center gap-3 p-6 text-xs text-white/40">
                             <div className="grid w-full grid-cols-4 gap-5 px-2">
@@ -391,6 +389,7 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                                 options={[
                                     { value: 'island', label: t('Island') },
                                     ...scenes.map((scene) => ({ value: scene.key, label: scene.name })),
+                                    ...landscapes.map((landscape) => ({ value: landscape.key, label: landscape.name })),
                                 ]}
                             />
                             <Segmented<Where>
@@ -429,6 +428,27 @@ export default function Playground({ pack }: { pack: PackSummary }) {
                                 { value: 'snow', label: t('Snow') },
                             ]}
                         />
+                        {lookedOver && (
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Segmented<Sitter>
+                                    label={t('Who sits there')}
+                                    value={sitter}
+                                    onChange={(value) => {
+                                        setSitter(value);
+                                        engine.sitter = value;
+                                    }}
+                                    options={[
+                                        { value: 'cat', label: t('Cat') },
+                                        { value: 'robot', label: t('Robot') },
+                                    ]}
+                                />
+                                {where === 'page' && said.length > 1 && (
+                                    <Button size="sm" onClick={() => setPhrase(phrase + 1)}>
+                                        {t('Another phrase')}
+                                    </Button>
+                                )}
+                            </div>
+                        )}
                         {shown === 'island' && (
                             <Segmented
                                 label={t('Look')}

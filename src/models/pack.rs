@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
-use crate::models::{PackItem, PackLook, PackPicture, PackScene, Sprite, User};
+use crate::models::{PackItem, PackLandscape, PackLook, PackPicture, PackScene, PackThought, Sprite, User};
 
 /// A set of sprites one creator draws to be shipped together.
 #[model]
@@ -43,6 +43,10 @@ pub struct Pack {
     pub items: HasMany<PackItem>,
     #[has_many]
     pub scenes: HasMany<PackScene>,
+    #[has_many]
+    pub landscapes: HasMany<PackLandscape>,
+    #[has_many]
+    pub thoughts: HasMany<PackThought>,
     #[has_many]
     pub pictures: HasMany<PackPicture>,
 }

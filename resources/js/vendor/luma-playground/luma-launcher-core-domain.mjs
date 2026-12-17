@@ -1,13 +1,16 @@
 import {
   protoOf180f3jzyo7rfj as protoOf,
   initMetadataForCompanion1wyw17z38v6ac as initMetadataForCompanion,
+  emptyList1g2z5xcrvp2zy as emptyList,
+  VOID3gxj6tk5isa35 as VOID,
   toString1pkumu07cwy4m as toString,
   getStringHashCode26igk1bx568vk as getStringHashCode,
   hashCodeq5arwsb9dgti as hashCode,
   equals2au1ep9vhcato as equals,
   initMetadataForClassbxx6q50dy2s7 as initMetadataForClass,
-  VOID3gxj6tk5isa35 as VOID,
+  Long2qws0ah9gnpki as Long,
   toString30pk9tzaqopn as toString_0,
+  equalsLong28bsrfhwvd686 as equalsLong,
   Unit$instance3kz1zqli6gr1r as Unit$instance,
   staticInitializationFailureWithClassName361v7ih158jx0 as staticInitializationFailureWithClassName,
   staticInitializationFailure3bt9sgdbkogwk as staticInitializationFailure,
@@ -15,7 +18,6 @@ import {
   substringBeforeLastqh7oeuvefdek as substringBeforeLast,
   substringAfterLast3r0t0my8cpqhk as substringAfterLast,
   to2cs3ny02qtbcb as to,
-  emptyList1g2z5xcrvp2zy as emptyList,
   getBooleanHashCode1bbj3u6b3v0a7 as getBooleanHashCode,
   firstOrNullf6vlo6vdgu1e as firstOrNull,
   listOf1jh22dvmctj1r as listOf,
@@ -23,7 +25,6 @@ import {
   getNumberHashCode2l4nbdcihl25f as getNumberHashCode,
   enumEntries20mr21zbe3az4 as enumEntries,
   initMetadataForObject1cxne3s9w65el as initMetadataForObject,
-  Long2qws0ah9gnpki as Long,
   compare2uud5j30pw5xc as compare,
   subtract16cg4lfi29fq9 as subtract,
   Collection1k04j3hzsbod0 as Collection,
@@ -52,7 +53,6 @@ import {
   getOrNull1go7ef9ldk0df as getOrNull,
   sum1ib1hqt64m6qf as sum,
   LinkedHashMap$LinkedHashMap_init_$Create$s27yccuovnls as LinkedHashMap$LinkedHashMap_init_$Create$,
-  equalsLong28bsrfhwvd686 as equalsLong,
   getValue48kllevslyh6 as getValue,
   constructCallableReference23y65rf941mch as constructCallableReference,
   lazy2hsh8ze7j6ikd as lazy,
@@ -80,7 +80,9 @@ initMetadataForClass(ContentPack, 'ContentPack');
 initMetadataForClass(InstalledPack, 'InstalledPack');
 initMetadataForCompanion(ContentPacksState$Companion);
 initMetadataForClass(ContentPacksState, 'ContentPacksState');
+initMetadataForClass(PackLandscapeSpec, 'PackLandscapeSpec');
 initMetadataForClass(PackSceneSpec, 'PackSceneSpec');
+initMetadataForClass(PackThoughtSpec, 'PackThoughtSpec');
 initMetadataForCompanion(PackLookSpec$Companion);
 initMetadataForClass(PackLookSpec, 'PackLookSpec');
 initMetadataForClass(PackLookBase, 'PackLookBase', VOID, Enum);
@@ -90,6 +92,10 @@ initMetadataForClass(PackSpriteSpec, 'PackSpriteSpec');
 initMetadataForClass(SceneCue, 'SceneCue', VOID, Enum);
 initMetadataForClass(PackWindowSpec, 'PackWindowSpec');
 initMetadataForClass(PackLightSpec, 'PackLightSpec');
+initMetadataForClass(PackMoonSpec, 'PackMoonSpec');
+initMetadataForClass(PackSpot, 'PackSpot');
+initMetadataForClass(PackMoonStyle, 'PackMoonStyle', VOID, Enum);
+initMetadataForClass(PackMistSpec, 'PackMistSpec');
 initMetadataForClass(PackItemSpec, 'PackItemSpec');
 initMetadataForClass(PackItemKind, 'PackItemKind', VOID, Enum);
 initMetadataForClass(Weather, 'Weather', VOID, Enum);
@@ -127,46 +133,54 @@ initMetadataForClass(AnimationSpeed, 'AnimationSpeed', VOID, Enum);
 initMetadataForClass(MotionDetail, 'MotionDetail', VOID, Enum);
 initMetadataForClass(SceneKind, 'SceneKind', VOID, Enum);
 initMetadataForClass(ScenePlacement, 'ScenePlacement', VOID, Enum);
+initMetadataForClass(LandscapeChoice$FromPack, 'FromPack');
 initMetadataForCompanion(IslandLook$Companion);
 initMetadataForClass(IslandLook, 'IslandLook', VOID, Enum);
+initMetadataForClass(ThoughtMood, 'ThoughtMood', VOID, Enum);
 //endregion
 var AppCategory$static_init_state;
 var IconStyle$static_init_state;
 var ContentPack$Companion$instance;
 var ContentPack$static_init_state;
 function ContentPack$Companion() {
-  this.g18_1 = 'luma-content-pack';
-  this.h18_1 = 1;
-  this.i18_1 = 1;
+  this.m1n_1 = 'luma-content-pack';
+  this.n1n_1 = 1;
+  this.o1n_1 = 1;
 }
-function ContentPack(id, name, author, description, credits, catalog, colours, sprites, looks, items, scenes) {
-  this.j18_1 = id;
-  this.k18_1 = name;
-  this.l18_1 = author;
-  this.m18_1 = description;
-  this.n18_1 = credits;
-  this.o18_1 = catalog;
-  this.p18_1 = colours;
-  this.q18_1 = sprites;
-  this.r18_1 = looks;
-  this.s18_1 = items;
-  this.t18_1 = scenes;
+function ContentPack(id, name, author, description, credits, catalog, colours, sprites, looks, items, scenes, landscapes, thoughts) {
+  landscapes = landscapes === VOID ? emptyList() : landscapes;
+  thoughts = thoughts === VOID ? emptyList() : thoughts;
+  this.p1n_1 = id;
+  this.q1n_1 = name;
+  this.r1n_1 = author;
+  this.s1n_1 = description;
+  this.t1n_1 = credits;
+  this.u1n_1 = catalog;
+  this.v1n_1 = colours;
+  this.w1n_1 = sprites;
+  this.x1n_1 = looks;
+  this.y1n_1 = items;
+  this.z1n_1 = scenes;
+  this.a1o_1 = landscapes;
+  this.b1o_1 = thoughts;
 }
 protoOf(ContentPack).toString = function () {
-  return 'ContentPack(' + 'id=' + this.j18_1 + ', ' + 'name=' + this.k18_1 + ', ' + 'author=' + this.l18_1 + ', ' + 'description=' + this.m18_1 + ', ' + 'credits=' + toString(this.n18_1) + ', ' + 'catalog=' + this.o18_1 + ', ' + 'colours=' + toString(this.p18_1) + ', ' + 'sprites=' + toString(this.q18_1) + ', ' + 'looks=' + toString(this.r18_1) + ', ' + 'items=' + toString(this.s18_1) + ', ' + 'scenes=' + toString(this.t18_1) + ')';
+  return 'ContentPack(' + 'id=' + this.p1n_1 + ', ' + 'name=' + this.q1n_1 + ', ' + 'author=' + this.r1n_1 + ', ' + 'description=' + this.s1n_1 + ', ' + 'credits=' + toString(this.t1n_1) + ', ' + 'catalog=' + this.u1n_1 + ', ' + 'colours=' + toString(this.v1n_1) + ', ' + 'sprites=' + toString(this.w1n_1) + ', ' + 'looks=' + toString(this.x1n_1) + ', ' + 'items=' + toString(this.y1n_1) + ', ' + 'scenes=' + toString(this.z1n_1) + ', ' + 'landscapes=' + toString(this.a1o_1) + ', ' + 'thoughts=' + toString(this.b1o_1) + ')';
 };
 protoOf(ContentPack).hashCode = function () {
-  var result = getStringHashCode(this.j18_1);
-  result = imul(result, 31) + getStringHashCode(this.k18_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.l18_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.m18_1) | 0;
-  result = imul(result, 31) + hashCode(this.n18_1) | 0;
-  result = imul(result, 31) + this.o18_1 | 0;
-  result = imul(result, 31) + hashCode(this.p18_1) | 0;
-  result = imul(result, 31) + hashCode(this.q18_1) | 0;
-  result = imul(result, 31) + hashCode(this.r18_1) | 0;
-  result = imul(result, 31) + hashCode(this.s18_1) | 0;
-  result = imul(result, 31) + hashCode(this.t18_1) | 0;
+  var result = getStringHashCode(this.p1n_1);
+  result = imul(result, 31) + getStringHashCode(this.q1n_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.r1n_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.s1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.t1n_1) | 0;
+  result = imul(result, 31) + this.u1n_1 | 0;
+  result = imul(result, 31) + hashCode(this.v1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.w1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.x1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.y1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.z1n_1) | 0;
+  result = imul(result, 31) + hashCode(this.a1o_1) | 0;
+  result = imul(result, 31) + hashCode(this.b1o_1) | 0;
   return result;
 };
 protoOf(ContentPack).equals = function (other) {
@@ -174,46 +188,53 @@ protoOf(ContentPack).equals = function (other) {
     return true;
   if (!(other instanceof ContentPack))
     return false;
-  if (!(this.j18_1 === other.j18_1))
+  if (!(this.p1n_1 === other.p1n_1))
     return false;
-  if (!(this.k18_1 === other.k18_1))
+  if (!(this.q1n_1 === other.q1n_1))
     return false;
-  if (!(this.l18_1 === other.l18_1))
+  if (!(this.r1n_1 === other.r1n_1))
     return false;
-  if (!(this.m18_1 === other.m18_1))
+  if (!(this.s1n_1 === other.s1n_1))
     return false;
-  if (!equals(this.n18_1, other.n18_1))
+  if (!equals(this.t1n_1, other.t1n_1))
     return false;
-  if (!(this.o18_1 === other.o18_1))
+  if (!(this.u1n_1 === other.u1n_1))
     return false;
-  if (!equals(this.p18_1, other.p18_1))
+  if (!equals(this.v1n_1, other.v1n_1))
     return false;
-  if (!equals(this.q18_1, other.q18_1))
+  if (!equals(this.w1n_1, other.w1n_1))
     return false;
-  if (!equals(this.r18_1, other.r18_1))
+  if (!equals(this.x1n_1, other.x1n_1))
     return false;
-  if (!equals(this.s18_1, other.s18_1))
+  if (!equals(this.y1n_1, other.y1n_1))
     return false;
-  if (!equals(this.t18_1, other.t18_1))
+  if (!equals(this.z1n_1, other.z1n_1))
+    return false;
+  if (!equals(this.a1o_1, other.a1o_1))
+    return false;
+  if (!equals(this.b1o_1, other.b1o_1))
     return false;
   return true;
 };
-function InstalledPack(packageName, pack, problem) {
+function InstalledPack(packageName, pack, problem, updatedAt) {
   problem = problem === VOID ? null : problem;
-  this.u18_1 = packageName;
-  this.v18_1 = pack;
-  this.w18_1 = problem;
+  updatedAt = updatedAt === VOID ? new Long(0, 0) : updatedAt;
+  this.c1o_1 = packageName;
+  this.d1o_1 = pack;
+  this.e1o_1 = problem;
+  this.f1o_1 = updatedAt;
 }
-protoOf(InstalledPack).x18 = function (thingId) {
-  return this.u18_1 + '/' + thingId;
+protoOf(InstalledPack).g1o = function (thingId) {
+  return this.c1o_1 + '/' + thingId;
 };
 protoOf(InstalledPack).toString = function () {
-  return 'InstalledPack(' + 'packageName=' + this.u18_1 + ', ' + 'pack=' + toString_0(this.v18_1) + ', ' + 'problem=' + this.w18_1 + ')';
+  return 'InstalledPack(' + 'packageName=' + this.c1o_1 + ', ' + 'pack=' + toString_0(this.d1o_1) + ', ' + 'problem=' + this.e1o_1 + ', ' + 'updatedAt=' + this.f1o_1.toString() + ')';
 };
 protoOf(InstalledPack).hashCode = function () {
-  var result = getStringHashCode(this.u18_1);
-  result = imul(result, 31) + (this.v18_1 == null ? 0 : this.v18_1.hashCode()) | 0;
-  result = imul(result, 31) + (this.w18_1 == null ? 0 : getStringHashCode(this.w18_1)) | 0;
+  var result = getStringHashCode(this.c1o_1);
+  result = imul(result, 31) + (this.d1o_1 == null ? 0 : this.d1o_1.hashCode()) | 0;
+  result = imul(result, 31) + (this.e1o_1 == null ? 0 : getStringHashCode(this.e1o_1)) | 0;
+  result = imul(result, 31) + this.f1o_1.hashCode() | 0;
   return result;
 };
 protoOf(InstalledPack).equals = function (other) {
@@ -221,11 +242,13 @@ protoOf(InstalledPack).equals = function (other) {
     return true;
   if (!(other instanceof InstalledPack))
     return false;
-  if (!(this.u18_1 === other.u18_1))
+  if (!(this.c1o_1 === other.c1o_1))
     return false;
-  if (!equals(this.v18_1, other.v18_1))
+  if (!equals(this.d1o_1, other.d1o_1))
     return false;
-  if (!(this.w18_1 == other.w18_1))
+  if (!(this.e1o_1 == other.e1o_1))
+    return false;
+  if (!equalsLong(this.f1o_1, other.f1o_1))
     return false;
   return true;
 };
@@ -257,14 +280,14 @@ function ContentPacksState$find($this, key, pick) {
     return null;
   var packageName = substringBeforeLast(key, Char$__init__impl__fq95zl(47));
   var id = substringAfterLast(key, Char$__init__impl__fq95zl(47));
-  var tmp0 = $this.z18_1;
+  var tmp0 = $this.i1o_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.firstOrNull' call
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      if (element.u18_1 === packageName) {
+      if (element.c1o_1 === packageName) {
         tmp$ret$0 = element;
         break $l$block;
       }
@@ -279,7 +302,7 @@ function ContentPacksState$find($this, key, pick) {
     tmp = tmp0_elvis_lhs;
   }
   var installed = tmp;
-  var tmp1_elvis_lhs = installed.v18_1;
+  var tmp1_elvis_lhs = installed.d1o_1;
   var tmp_0;
   if (tmp1_elvis_lhs == null) {
     return null;
@@ -298,17 +321,34 @@ function ContentPacksState$find($this, key, pick) {
 }
 function ContentPacksState$Companion() {
   ContentPacksState$Companion$instance = this;
-  this.a19_1 = new ContentPacksState(emptyList(), emptyList());
+  this.j1o_1 = new ContentPacksState(emptyList(), emptyList());
 }
 function ContentPacksState$ContentPacksState$scene$lambda(pack, id) {
-  var tmp0 = pack.t18_1;
+  var tmp0 = pack.z1n_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.firstOrNull' call
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      if (element.b19_1 === id) {
+      if (element.k1o_1 === id) {
+        tmp$ret$0 = element;
+        break $l$block;
+      }
+    }
+    tmp$ret$0 = null;
+  }
+  return tmp$ret$0;
+}
+function ContentPacksState$ContentPacksState$landscape$lambda(pack, id) {
+  var tmp0 = pack.a1o_1;
+  var tmp$ret$0;
+  $l$block: {
+    // Inline function 'kotlin.collections.firstOrNull' call
+    var _iterator__ex2g4s = tmp0.i();
+    while (_iterator__ex2g4s.j()) {
+      var element = _iterator__ex2g4s.k();
+      if (element.u1o_1 === id) {
         tmp$ret$0 = element;
         break $l$block;
       }
@@ -320,18 +360,21 @@ function ContentPacksState$ContentPacksState$scene$lambda(pack, id) {
 function ContentPacksState(installed, enabled) {
   ContentPacksState$Companion$getInstance();
   ContentPacksState$static_init();
-  this.y18_1 = installed;
-  this.z18_1 = enabled;
+  this.h1o_1 = installed;
+  this.i1o_1 = enabled;
 }
-protoOf(ContentPacksState).l19 = function (key) {
+protoOf(ContentPacksState).e1p = function (key) {
   return ContentPacksState$find(this, key, ContentPacksState$ContentPacksState$scene$lambda);
 };
+protoOf(ContentPacksState).f1p = function (key) {
+  return ContentPacksState$find(this, key, ContentPacksState$ContentPacksState$landscape$lambda);
+};
 protoOf(ContentPacksState).toString = function () {
-  return 'ContentPacksState(' + 'installed=' + toString(this.y18_1) + ', ' + 'enabled=' + toString(this.z18_1) + ')';
+  return 'ContentPacksState(' + 'installed=' + toString(this.h1o_1) + ', ' + 'enabled=' + toString(this.i1o_1) + ')';
 };
 protoOf(ContentPacksState).hashCode = function () {
-  var result = hashCode(this.y18_1);
-  result = imul(result, 31) + hashCode(this.z18_1) | 0;
+  var result = hashCode(this.h1o_1);
+  result = imul(result, 31) + hashCode(this.i1o_1) | 0;
   return result;
 };
 protoOf(ContentPacksState).equals = function (other) {
@@ -339,38 +382,93 @@ protoOf(ContentPacksState).equals = function (other) {
     return true;
   if (!(other instanceof ContentPacksState))
     return false;
-  if (!equals(this.y18_1, other.y18_1))
+  if (!equals(this.h1o_1, other.h1o_1))
     return false;
-  if (!equals(this.z18_1, other.z18_1))
+  if (!equals(this.i1o_1, other.i1o_1))
+    return false;
+  return true;
+};
+function PackLandscapeSpec(id, names, picture, map, moods, byDay, moon, lamp, mist, leaves) {
+  this.u1o_1 = id;
+  this.v1o_1 = names;
+  this.w1o_1 = picture;
+  this.x1o_1 = map;
+  this.y1o_1 = moods;
+  this.z1o_1 = byDay;
+  this.a1p_1 = moon;
+  this.b1p_1 = lamp;
+  this.c1p_1 = mist;
+  this.d1p_1 = leaves;
+}
+protoOf(PackLandscapeSpec).toString = function () {
+  return 'PackLandscapeSpec(' + 'id=' + this.u1o_1 + ', ' + 'names=' + toString(this.v1o_1) + ', ' + 'picture=' + this.w1o_1 + ', ' + 'map=' + this.x1o_1 + ', ' + 'moods=' + toString(this.y1o_1) + ', ' + 'byDay=' + this.z1o_1 + ', ' + 'moon=' + toString_0(this.a1p_1) + ', ' + 'lamp=' + toString_0(this.b1p_1) + ', ' + 'mist=' + this.c1p_1.toString() + ', ' + 'leaves=' + this.d1p_1 + ')';
+};
+protoOf(PackLandscapeSpec).hashCode = function () {
+  var result = getStringHashCode(this.u1o_1);
+  result = imul(result, 31) + hashCode(this.v1o_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.w1o_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.x1o_1) | 0;
+  result = imul(result, 31) + hashCode(this.y1o_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.z1o_1) | 0;
+  result = imul(result, 31) + (this.a1p_1 == null ? 0 : this.a1p_1.hashCode()) | 0;
+  result = imul(result, 31) + (this.b1p_1 == null ? 0 : this.b1p_1.hashCode()) | 0;
+  result = imul(result, 31) + this.c1p_1.hashCode() | 0;
+  result = imul(result, 31) + this.d1p_1 | 0;
+  return result;
+};
+protoOf(PackLandscapeSpec).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PackLandscapeSpec))
+    return false;
+  if (!(this.u1o_1 === other.u1o_1))
+    return false;
+  if (!equals(this.v1o_1, other.v1o_1))
+    return false;
+  if (!(this.w1o_1 === other.w1o_1))
+    return false;
+  if (!(this.x1o_1 === other.x1o_1))
+    return false;
+  if (!equals(this.y1o_1, other.y1o_1))
+    return false;
+  if (!(this.z1o_1 === other.z1o_1))
+    return false;
+  if (!equals(this.a1p_1, other.a1p_1))
+    return false;
+  if (!equals(this.b1p_1, other.b1p_1))
+    return false;
+  if (!this.c1p_1.equals(other.c1p_1))
+    return false;
+  if (!(this.d1p_1 === other.d1p_1))
     return false;
   return true;
 };
 function PackSceneSpec(id, names, backdrop, artTop, artHeight, glow, window_0, lights, actors, rain) {
-  this.b19_1 = id;
-  this.c19_1 = names;
-  this.d19_1 = backdrop;
-  this.e19_1 = artTop;
-  this.f19_1 = artHeight;
-  this.g19_1 = glow;
-  this.h19_1 = window_0;
-  this.i19_1 = lights;
-  this.j19_1 = actors;
-  this.k19_1 = rain;
+  this.k1o_1 = id;
+  this.l1o_1 = names;
+  this.m1o_1 = backdrop;
+  this.n1o_1 = artTop;
+  this.o1o_1 = artHeight;
+  this.p1o_1 = glow;
+  this.q1o_1 = window_0;
+  this.r1o_1 = lights;
+  this.s1o_1 = actors;
+  this.t1o_1 = rain;
 }
 protoOf(PackSceneSpec).toString = function () {
-  return 'PackSceneSpec(' + 'id=' + this.b19_1 + ', ' + 'names=' + toString(this.c19_1) + ', ' + 'backdrop=' + this.d19_1 + ', ' + 'artTop=' + this.e19_1 + ', ' + 'artHeight=' + this.f19_1 + ', ' + 'glow=' + toString(this.g19_1) + ', ' + 'window=' + toString_0(this.h19_1) + ', ' + 'lights=' + toString(this.i19_1) + ', ' + 'actors=' + toString(this.j19_1) + ', ' + 'rain=' + this.k19_1 + ')';
+  return 'PackSceneSpec(' + 'id=' + this.k1o_1 + ', ' + 'names=' + toString(this.l1o_1) + ', ' + 'backdrop=' + this.m1o_1 + ', ' + 'artTop=' + this.n1o_1 + ', ' + 'artHeight=' + this.o1o_1 + ', ' + 'glow=' + toString(this.p1o_1) + ', ' + 'window=' + toString_0(this.q1o_1) + ', ' + 'lights=' + toString(this.r1o_1) + ', ' + 'actors=' + toString(this.s1o_1) + ', ' + 'rain=' + this.t1o_1 + ')';
 };
 protoOf(PackSceneSpec).hashCode = function () {
-  var result = getStringHashCode(this.b19_1);
-  result = imul(result, 31) + hashCode(this.c19_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.d19_1) | 0;
-  result = imul(result, 31) + this.e19_1 | 0;
-  result = imul(result, 31) + (this.f19_1 == null ? 0 : this.f19_1) | 0;
-  result = imul(result, 31) + hashCode(this.g19_1) | 0;
-  result = imul(result, 31) + (this.h19_1 == null ? 0 : this.h19_1.hashCode()) | 0;
-  result = imul(result, 31) + hashCode(this.i19_1) | 0;
-  result = imul(result, 31) + hashCode(this.j19_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.k19_1) | 0;
+  var result = getStringHashCode(this.k1o_1);
+  result = imul(result, 31) + hashCode(this.l1o_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.m1o_1) | 0;
+  result = imul(result, 31) + this.n1o_1 | 0;
+  result = imul(result, 31) + (this.o1o_1 == null ? 0 : this.o1o_1) | 0;
+  result = imul(result, 31) + hashCode(this.p1o_1) | 0;
+  result = imul(result, 31) + (this.q1o_1 == null ? 0 : this.q1o_1.hashCode()) | 0;
+  result = imul(result, 31) + hashCode(this.r1o_1) | 0;
+  result = imul(result, 31) + hashCode(this.s1o_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.t1o_1) | 0;
   return result;
 };
 protoOf(PackSceneSpec).equals = function (other) {
@@ -378,41 +476,68 @@ protoOf(PackSceneSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackSceneSpec))
     return false;
-  if (!(this.b19_1 === other.b19_1))
+  if (!(this.k1o_1 === other.k1o_1))
     return false;
-  if (!equals(this.c19_1, other.c19_1))
+  if (!equals(this.l1o_1, other.l1o_1))
     return false;
-  if (!(this.d19_1 === other.d19_1))
+  if (!(this.m1o_1 === other.m1o_1))
     return false;
-  if (!(this.e19_1 === other.e19_1))
+  if (!(this.n1o_1 === other.n1o_1))
     return false;
-  if (!(this.f19_1 == other.f19_1))
+  if (!(this.o1o_1 == other.o1o_1))
     return false;
-  if (!equals(this.g19_1, other.g19_1))
+  if (!equals(this.p1o_1, other.p1o_1))
     return false;
-  if (!equals(this.h19_1, other.h19_1))
+  if (!equals(this.q1o_1, other.q1o_1))
     return false;
-  if (!equals(this.i19_1, other.i19_1))
+  if (!equals(this.r1o_1, other.r1o_1))
     return false;
-  if (!equals(this.j19_1, other.j19_1))
+  if (!equals(this.s1o_1, other.s1o_1))
     return false;
-  if (!(this.k19_1 === other.k19_1))
+  if (!(this.t1o_1 === other.t1o_1))
     return false;
   return true;
 };
 function inLanguage(_this__u8e3s4, language) {
-  var tmp0_elvis_lhs = _this__u8e3s4.s1(language);
-  var tmp1_elvis_lhs = tmp0_elvis_lhs == null ? _this__u8e3s4.s1('en') : tmp0_elvis_lhs;
+  var tmp0_elvis_lhs = _this__u8e3s4.u1(language);
+  var tmp1_elvis_lhs = tmp0_elvis_lhs == null ? _this__u8e3s4.u1('en') : tmp0_elvis_lhs;
   var tmp;
   if (tmp1_elvis_lhs == null) {
     // Inline function 'kotlin.text.orEmpty' call
-    var tmp0_elvis_lhs_0 = firstOrNull(_this__u8e3s4.u1());
+    var tmp0_elvis_lhs_0 = firstOrNull(_this__u8e3s4.w1());
     tmp = tmp0_elvis_lhs_0 == null ? '' : tmp0_elvis_lhs_0;
   } else {
     tmp = tmp1_elvis_lhs;
   }
   return tmp;
 }
+function PackThoughtSpec(mood, texts, landscape) {
+  this.g1p_1 = mood;
+  this.h1p_1 = texts;
+  this.i1p_1 = landscape;
+}
+protoOf(PackThoughtSpec).toString = function () {
+  return 'PackThoughtSpec(' + 'mood=' + this.g1p_1.toString() + ', ' + 'texts=' + toString(this.h1p_1) + ', ' + 'landscape=' + this.i1p_1 + ')';
+};
+protoOf(PackThoughtSpec).hashCode = function () {
+  var result = this.g1p_1.hashCode();
+  result = imul(result, 31) + hashCode(this.h1p_1) | 0;
+  result = imul(result, 31) + (this.i1p_1 == null ? 0 : getStringHashCode(this.i1p_1)) | 0;
+  return result;
+};
+protoOf(PackThoughtSpec).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PackThoughtSpec))
+    return false;
+  if (!this.g1p_1.equals(other.g1p_1))
+    return false;
+  if (!equals(this.h1p_1, other.h1p_1))
+    return false;
+  if (!(this.i1p_1 == other.i1p_1))
+    return false;
+  return true;
+};
 var PackLookSpec$Companion$instance;
 function PackLookSpec$Companion$getInstance() {
   PackLookSpec$static_init();
@@ -438,26 +563,26 @@ function PackLookSpec$static_init() {
 }
 function PackLookSpec$Companion() {
   PackLookSpec$Companion$instance = this;
-  this.m19_1 = listOf(['grass', 'grassDark', 'grassLight', 'grassEdge', 'soil', 'soilDark', 'path', 'pathDark']);
+  this.j1p_1 = listOf(['grass', 'grassDark', 'grassLight', 'grassEdge', 'soil', 'soilDark', 'path', 'pathDark']);
 }
 function PackLookSpec(id, names, base, ground, wallpaper) {
   PackLookSpec$Companion$getInstance();
   PackLookSpec$static_init();
-  this.n19_1 = id;
-  this.o19_1 = names;
-  this.p19_1 = base;
-  this.q19_1 = ground;
-  this.r19_1 = wallpaper;
+  this.k1p_1 = id;
+  this.l1p_1 = names;
+  this.m1p_1 = base;
+  this.n1p_1 = ground;
+  this.o1p_1 = wallpaper;
 }
 protoOf(PackLookSpec).toString = function () {
-  return 'PackLookSpec(' + 'id=' + this.n19_1 + ', ' + 'names=' + toString(this.o19_1) + ', ' + 'base=' + this.p19_1.toString() + ', ' + 'ground=' + toString(this.q19_1) + ', ' + 'wallpaper=' + this.r19_1 + ')';
+  return 'PackLookSpec(' + 'id=' + this.k1p_1 + ', ' + 'names=' + toString(this.l1p_1) + ', ' + 'base=' + this.m1p_1.toString() + ', ' + 'ground=' + toString(this.n1p_1) + ', ' + 'wallpaper=' + this.o1p_1 + ')';
 };
 protoOf(PackLookSpec).hashCode = function () {
-  var result = getStringHashCode(this.n19_1);
-  result = imul(result, 31) + hashCode(this.o19_1) | 0;
-  result = imul(result, 31) + this.p19_1.hashCode() | 0;
-  result = imul(result, 31) + hashCode(this.q19_1) | 0;
-  result = imul(result, 31) + (this.r19_1 == null ? 0 : getStringHashCode(this.r19_1)) | 0;
+  var result = getStringHashCode(this.k1p_1);
+  result = imul(result, 31) + hashCode(this.l1p_1) | 0;
+  result = imul(result, 31) + this.m1p_1.hashCode() | 0;
+  result = imul(result, 31) + hashCode(this.n1p_1) | 0;
+  result = imul(result, 31) + (this.o1p_1 == null ? 0 : getStringHashCode(this.o1p_1)) | 0;
   return result;
 };
 protoOf(PackLookSpec).equals = function (other) {
@@ -465,15 +590,15 @@ protoOf(PackLookSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackLookSpec))
     return false;
-  if (!(this.n19_1 === other.n19_1))
+  if (!(this.k1p_1 === other.k1p_1))
     return false;
-  if (!equals(this.o19_1, other.o19_1))
+  if (!equals(this.l1p_1, other.l1p_1))
     return false;
-  if (!this.p19_1.equals(other.p19_1))
+  if (!this.m1p_1.equals(other.m1p_1))
     return false;
-  if (!equals(this.q19_1, other.q19_1))
+  if (!equals(this.n1p_1, other.n1p_1))
     return false;
-  if (!(this.r19_1 == other.r19_1))
+  if (!(this.o1p_1 == other.o1p_1))
     return false;
   return true;
 };
@@ -509,15 +634,15 @@ function PackLookBase(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
 function PackColourSpec(rgb, glow) {
-  this.s19_1 = rgb;
-  this.t19_1 = glow;
+  this.p1p_1 = rgb;
+  this.q1p_1 = glow;
 }
 protoOf(PackColourSpec).toString = function () {
-  return 'PackColourSpec(' + 'rgb=' + this.s19_1 + ', ' + 'glow=' + this.t19_1 + ')';
+  return 'PackColourSpec(' + 'rgb=' + this.p1p_1 + ', ' + 'glow=' + this.q1p_1 + ')';
 };
 protoOf(PackColourSpec).hashCode = function () {
-  var result = this.s19_1;
-  result = imul(result, 31) + getBooleanHashCode(this.t19_1) | 0;
+  var result = this.p1p_1;
+  result = imul(result, 31) + getBooleanHashCode(this.q1p_1) | 0;
   return result;
 };
 protoOf(PackColourSpec).equals = function (other) {
@@ -525,26 +650,26 @@ protoOf(PackColourSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackColourSpec))
     return false;
-  if (!(this.s19_1 === other.s19_1))
+  if (!(this.p1p_1 === other.p1p_1))
     return false;
-  if (!(this.t19_1 === other.t19_1))
+  if (!(this.q1p_1 === other.q1p_1))
     return false;
   return true;
 };
 function PackActorSpec(sprite, x, y, cue) {
-  this.u19_1 = sprite;
-  this.v19_1 = x;
-  this.w19_1 = y;
-  this.x19_1 = cue;
+  this.r1p_1 = sprite;
+  this.s1p_1 = x;
+  this.t1p_1 = y;
+  this.u1p_1 = cue;
 }
 protoOf(PackActorSpec).toString = function () {
-  return 'PackActorSpec(' + 'sprite=' + this.u19_1 + ', ' + 'x=' + this.v19_1 + ', ' + 'y=' + this.w19_1 + ', ' + 'cue=' + this.x19_1.toString() + ')';
+  return 'PackActorSpec(' + 'sprite=' + this.r1p_1 + ', ' + 'x=' + this.s1p_1 + ', ' + 'y=' + this.t1p_1 + ', ' + 'cue=' + this.u1p_1.toString() + ')';
 };
 protoOf(PackActorSpec).hashCode = function () {
-  var result = getStringHashCode(this.u19_1);
-  result = imul(result, 31) + this.v19_1 | 0;
-  result = imul(result, 31) + this.w19_1 | 0;
-  result = imul(result, 31) + this.x19_1.hashCode() | 0;
+  var result = getStringHashCode(this.r1p_1);
+  result = imul(result, 31) + this.s1p_1 | 0;
+  result = imul(result, 31) + this.t1p_1 | 0;
+  result = imul(result, 31) + this.u1p_1.hashCode() | 0;
   return result;
 };
 protoOf(PackActorSpec).equals = function (other) {
@@ -552,23 +677,23 @@ protoOf(PackActorSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackActorSpec))
     return false;
-  if (!(this.u19_1 === other.u19_1))
+  if (!(this.r1p_1 === other.r1p_1))
     return false;
-  if (!(this.v19_1 === other.v19_1))
+  if (!(this.s1p_1 === other.s1p_1))
     return false;
-  if (!(this.w19_1 === other.w19_1))
+  if (!(this.t1p_1 === other.t1p_1))
     return false;
-  if (!this.x19_1.equals(other.x19_1))
+  if (!this.u1p_1.equals(other.u1p_1))
     return false;
   return true;
 };
 function PackSpriteSpec(slot, look, width, height, frames, holds) {
-  this.y19_1 = slot;
-  this.z19_1 = look;
-  this.a1a_1 = width;
-  this.b1a_1 = height;
-  this.c1a_1 = frames;
-  this.d1a_1 = holds;
+  this.v1p_1 = slot;
+  this.w1p_1 = look;
+  this.x1p_1 = width;
+  this.y1p_1 = height;
+  this.z1p_1 = frames;
+  this.a1q_1 = holds;
 }
 var SceneCue$static_init_state;
 function SceneCue$static_init() {
@@ -632,21 +757,21 @@ function SceneCue(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
 function PackWindowSpec(colours, x, y, width, height) {
-  this.e1a_1 = colours;
-  this.f1a_1 = x;
-  this.g1a_1 = y;
-  this.h1a_1 = width;
-  this.i1a_1 = height;
+  this.b1q_1 = colours;
+  this.c1q_1 = x;
+  this.d1q_1 = y;
+  this.e1q_1 = width;
+  this.f1q_1 = height;
 }
 protoOf(PackWindowSpec).toString = function () {
-  return 'PackWindowSpec(' + 'colours=' + toString(this.e1a_1) + ', ' + 'x=' + this.f1a_1 + ', ' + 'y=' + this.g1a_1 + ', ' + 'width=' + this.h1a_1 + ', ' + 'height=' + this.i1a_1 + ')';
+  return 'PackWindowSpec(' + 'colours=' + toString(this.b1q_1) + ', ' + 'x=' + this.c1q_1 + ', ' + 'y=' + this.d1q_1 + ', ' + 'width=' + this.e1q_1 + ', ' + 'height=' + this.f1q_1 + ')';
 };
 protoOf(PackWindowSpec).hashCode = function () {
-  var result = hashCode(this.e1a_1);
-  result = imul(result, 31) + this.f1a_1 | 0;
-  result = imul(result, 31) + this.g1a_1 | 0;
-  result = imul(result, 31) + this.h1a_1 | 0;
-  result = imul(result, 31) + this.i1a_1 | 0;
+  var result = hashCode(this.b1q_1);
+  result = imul(result, 31) + this.c1q_1 | 0;
+  result = imul(result, 31) + this.d1q_1 | 0;
+  result = imul(result, 31) + this.e1q_1 | 0;
+  result = imul(result, 31) + this.f1q_1 | 0;
   return result;
 };
 protoOf(PackWindowSpec).equals = function (other) {
@@ -654,36 +779,36 @@ protoOf(PackWindowSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackWindowSpec))
     return false;
-  if (!equals(this.e1a_1, other.e1a_1))
+  if (!equals(this.b1q_1, other.b1q_1))
     return false;
-  if (!(this.f1a_1 === other.f1a_1))
+  if (!(this.c1q_1 === other.c1q_1))
     return false;
-  if (!(this.g1a_1 === other.g1a_1))
+  if (!(this.d1q_1 === other.d1q_1))
     return false;
-  if (!(this.h1a_1 === other.h1a_1))
+  if (!(this.e1q_1 === other.e1q_1))
     return false;
-  if (!(this.i1a_1 === other.i1a_1))
+  if (!(this.f1q_1 === other.f1q_1))
     return false;
   return true;
 };
 function PackLightSpec(x, y, radius, rgb, upward, night) {
-  this.j1a_1 = x;
-  this.k1a_1 = y;
-  this.l1a_1 = radius;
-  this.m1a_1 = rgb;
-  this.n1a_1 = upward;
-  this.o1a_1 = night;
+  this.g1q_1 = x;
+  this.h1q_1 = y;
+  this.i1q_1 = radius;
+  this.j1q_1 = rgb;
+  this.k1q_1 = upward;
+  this.l1q_1 = night;
 }
 protoOf(PackLightSpec).toString = function () {
-  return 'PackLightSpec(' + 'x=' + this.j1a_1 + ', ' + 'y=' + this.k1a_1 + ', ' + 'radius=' + this.l1a_1 + ', ' + 'rgb=' + this.m1a_1 + ', ' + 'upward=' + this.n1a_1 + ', ' + 'night=' + this.o1a_1 + ')';
+  return 'PackLightSpec(' + 'x=' + this.g1q_1 + ', ' + 'y=' + this.h1q_1 + ', ' + 'radius=' + this.i1q_1 + ', ' + 'rgb=' + this.j1q_1 + ', ' + 'upward=' + this.k1q_1 + ', ' + 'night=' + this.l1q_1 + ')';
 };
 protoOf(PackLightSpec).hashCode = function () {
-  var result = this.j1a_1;
-  result = imul(result, 31) + this.k1a_1 | 0;
-  result = imul(result, 31) + this.l1a_1 | 0;
-  result = imul(result, 31) + this.m1a_1 | 0;
-  result = imul(result, 31) + getNumberHashCode(this.n1a_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.o1a_1) | 0;
+  var result = this.g1q_1;
+  result = imul(result, 31) + this.h1q_1 | 0;
+  result = imul(result, 31) + this.i1q_1 | 0;
+  result = imul(result, 31) + this.j1q_1 | 0;
+  result = imul(result, 31) + getNumberHashCode(this.k1q_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.l1q_1) | 0;
   return result;
 };
 protoOf(PackLightSpec).equals = function (other) {
@@ -691,46 +816,156 @@ protoOf(PackLightSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackLightSpec))
     return false;
-  if (!(this.j1a_1 === other.j1a_1))
+  if (!(this.g1q_1 === other.g1q_1))
     return false;
-  if (!(this.k1a_1 === other.k1a_1))
+  if (!(this.h1q_1 === other.h1q_1))
     return false;
-  if (!(this.l1a_1 === other.l1a_1))
+  if (!(this.i1q_1 === other.i1q_1))
     return false;
-  if (!(this.m1a_1 === other.m1a_1))
+  if (!(this.j1q_1 === other.j1q_1))
     return false;
-  if (!equals(this.n1a_1, other.n1a_1))
+  if (!equals(this.k1q_1, other.k1q_1))
     return false;
-  if (!(this.o1a_1 === other.o1a_1))
+  if (!(this.l1q_1 === other.l1q_1))
+    return false;
+  return true;
+};
+function PackMoonSpec(style, high, low) {
+  this.m1q_1 = style;
+  this.n1q_1 = high;
+  this.o1q_1 = low;
+}
+protoOf(PackMoonSpec).toString = function () {
+  return 'PackMoonSpec(' + 'style=' + this.m1q_1.toString() + ', ' + 'high=' + this.n1q_1.toString() + ', ' + 'low=' + this.o1q_1.toString() + ')';
+};
+protoOf(PackMoonSpec).hashCode = function () {
+  var result = this.m1q_1.hashCode();
+  result = imul(result, 31) + this.n1q_1.hashCode() | 0;
+  result = imul(result, 31) + this.o1q_1.hashCode() | 0;
+  return result;
+};
+protoOf(PackMoonSpec).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PackMoonSpec))
+    return false;
+  if (!this.m1q_1.equals(other.m1q_1))
+    return false;
+  if (!this.n1q_1.equals(other.n1q_1))
+    return false;
+  if (!this.o1q_1.equals(other.o1q_1))
+    return false;
+  return true;
+};
+function PackSpot(x, y) {
+  this.p1q_1 = x;
+  this.q1q_1 = y;
+}
+protoOf(PackSpot).toString = function () {
+  return 'PackSpot(' + 'x=' + this.p1q_1 + ', ' + 'y=' + this.q1q_1 + ')';
+};
+protoOf(PackSpot).hashCode = function () {
+  var result = this.p1q_1;
+  result = imul(result, 31) + this.q1q_1 | 0;
+  return result;
+};
+protoOf(PackSpot).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PackSpot))
+    return false;
+  if (!(this.p1q_1 === other.p1q_1))
+    return false;
+  if (!(this.q1q_1 === other.q1q_1))
+    return false;
+  return true;
+};
+var PackMoonStyle$static_init_state;
+function PackMoonStyle$static_init() {
+  var state = PackMoonStyle$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(PackMoonStyle);
+  }
+  PackMoonStyle$static_init_state = 0;
+  try {
+    PackMoonStyle$VIOLET$instance = new PackMoonStyle('VIOLET', 0);
+    PackMoonStyle$SILVER$instance = new PackMoonStyle('SILVER', 1);
+    PackMoonStyle$AMBER$instance = new PackMoonStyle('AMBER', 2);
+  } catch ($p) {
+    var reason = $p;
+    PackMoonStyle$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+var PackMoonStyle$VIOLET$instance;
+var PackMoonStyle$SILVER$instance;
+var PackMoonStyle$AMBER$instance;
+function PackMoonStyle$VIOLET$getInstance() {
+  PackMoonStyle$static_init();
+  return PackMoonStyle$VIOLET$instance;
+}
+function PackMoonStyle$SILVER$getInstance() {
+  PackMoonStyle$static_init();
+  return PackMoonStyle$SILVER$instance;
+}
+function PackMoonStyle$AMBER$getInstance() {
+  PackMoonStyle$static_init();
+  return PackMoonStyle$AMBER$instance;
+}
+function PackMoonStyle(name, ordinal) {
+  Enum.call(this, name, ordinal);
+}
+function PackMistSpec(rgb, percent) {
+  this.r1q_1 = rgb;
+  this.s1q_1 = percent;
+}
+protoOf(PackMistSpec).toString = function () {
+  return 'PackMistSpec(' + 'rgb=' + this.r1q_1 + ', ' + 'percent=' + this.s1q_1 + ')';
+};
+protoOf(PackMistSpec).hashCode = function () {
+  var result = this.r1q_1;
+  result = imul(result, 31) + this.s1q_1 | 0;
+  return result;
+};
+protoOf(PackMistSpec).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PackMistSpec))
+    return false;
+  if (!(this.r1q_1 === other.r1q_1))
+    return false;
+  if (!(this.s1q_1 === other.s1q_1))
     return false;
   return true;
 };
 function PackItemSpec(id, names, kind, price, sell, xp, level, growMinutes, regrowMinutes, turns) {
-  this.p1a_1 = id;
-  this.q1a_1 = names;
-  this.r1a_1 = kind;
-  this.s1a_1 = price;
-  this.t1a_1 = sell;
-  this.u1a_1 = xp;
-  this.v1a_1 = level;
-  this.w1a_1 = growMinutes;
-  this.x1a_1 = regrowMinutes;
-  this.y1a_1 = turns;
+  this.t1q_1 = id;
+  this.u1q_1 = names;
+  this.v1q_1 = kind;
+  this.w1q_1 = price;
+  this.x1q_1 = sell;
+  this.y1q_1 = xp;
+  this.z1q_1 = level;
+  this.a1r_1 = growMinutes;
+  this.b1r_1 = regrowMinutes;
+  this.c1r_1 = turns;
 }
 protoOf(PackItemSpec).toString = function () {
-  return 'PackItemSpec(' + 'id=' + this.p1a_1 + ', ' + 'names=' + toString(this.q1a_1) + ', ' + 'kind=' + this.r1a_1.toString() + ', ' + 'price=' + this.s1a_1 + ', ' + 'sell=' + this.t1a_1 + ', ' + 'xp=' + this.u1a_1 + ', ' + 'level=' + this.v1a_1 + ', ' + 'growMinutes=' + this.w1a_1 + ', ' + 'regrowMinutes=' + this.x1a_1 + ', ' + 'turns=' + this.y1a_1 + ')';
+  return 'PackItemSpec(' + 'id=' + this.t1q_1 + ', ' + 'names=' + toString(this.u1q_1) + ', ' + 'kind=' + this.v1q_1.toString() + ', ' + 'price=' + this.w1q_1 + ', ' + 'sell=' + this.x1q_1 + ', ' + 'xp=' + this.y1q_1 + ', ' + 'level=' + this.z1q_1 + ', ' + 'growMinutes=' + this.a1r_1 + ', ' + 'regrowMinutes=' + this.b1r_1 + ', ' + 'turns=' + this.c1r_1 + ')';
 };
 protoOf(PackItemSpec).hashCode = function () {
-  var result = getStringHashCode(this.p1a_1);
-  result = imul(result, 31) + hashCode(this.q1a_1) | 0;
-  result = imul(result, 31) + this.r1a_1.hashCode() | 0;
-  result = imul(result, 31) + this.s1a_1 | 0;
-  result = imul(result, 31) + this.t1a_1 | 0;
-  result = imul(result, 31) + this.u1a_1 | 0;
-  result = imul(result, 31) + this.v1a_1 | 0;
-  result = imul(result, 31) + this.w1a_1 | 0;
-  result = imul(result, 31) + this.x1a_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.y1a_1) | 0;
+  var result = getStringHashCode(this.t1q_1);
+  result = imul(result, 31) + hashCode(this.u1q_1) | 0;
+  result = imul(result, 31) + this.v1q_1.hashCode() | 0;
+  result = imul(result, 31) + this.w1q_1 | 0;
+  result = imul(result, 31) + this.x1q_1 | 0;
+  result = imul(result, 31) + this.y1q_1 | 0;
+  result = imul(result, 31) + this.z1q_1 | 0;
+  result = imul(result, 31) + this.a1r_1 | 0;
+  result = imul(result, 31) + this.b1r_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.c1r_1) | 0;
   return result;
 };
 protoOf(PackItemSpec).equals = function (other) {
@@ -738,25 +973,25 @@ protoOf(PackItemSpec).equals = function (other) {
     return true;
   if (!(other instanceof PackItemSpec))
     return false;
-  if (!(this.p1a_1 === other.p1a_1))
+  if (!(this.t1q_1 === other.t1q_1))
     return false;
-  if (!equals(this.q1a_1, other.q1a_1))
+  if (!equals(this.u1q_1, other.u1q_1))
     return false;
-  if (!this.r1a_1.equals(other.r1a_1))
+  if (!this.v1q_1.equals(other.v1q_1))
     return false;
-  if (!(this.s1a_1 === other.s1a_1))
+  if (!(this.w1q_1 === other.w1q_1))
     return false;
-  if (!(this.t1a_1 === other.t1a_1))
+  if (!(this.x1q_1 === other.x1q_1))
     return false;
-  if (!(this.u1a_1 === other.u1a_1))
+  if (!(this.y1q_1 === other.y1q_1))
     return false;
-  if (!(this.v1a_1 === other.v1a_1))
+  if (!(this.z1q_1 === other.z1q_1))
     return false;
-  if (!(this.w1a_1 === other.w1a_1))
+  if (!(this.a1r_1 === other.a1r_1))
     return false;
-  if (!(this.x1a_1 === other.x1a_1))
+  if (!(this.b1r_1 === other.b1r_1))
     return false;
-  if (!(this.y1a_1 === other.y1a_1))
+  if (!(this.c1r_1 === other.c1r_1))
     return false;
   return true;
 };
@@ -908,23 +1143,23 @@ function CatRoutine(name, ordinal) {
 }
 var DayLife$instance;
 function DayLife() {
-  this.z1a_1 = 24;
-  this.a1b_1 = 3;
-  this.b1b_1 = 50;
-  this.c1b_1 = 30;
-  this.d1b_1 = 1;
-  this.e1b_1 = 5;
-  this.f1b_1 = 6.0;
-  this.g1b_1 = 8.0;
-  this.h1b_1 = 10.0;
-  this.i1b_1 = 8.0;
-  this.j1b_1 = 12.0;
-  this.k1b_1 = 13.0;
-  this.l1b_1 = 18.0;
-  this.m1b_1 = 20.0;
-  this.n1b_1 = 23.0;
+  this.d1r_1 = 24;
+  this.e1r_1 = 3;
+  this.f1r_1 = 50;
+  this.g1r_1 = 30;
+  this.h1r_1 = 1;
+  this.i1r_1 = 5;
+  this.j1r_1 = 6.0;
+  this.k1r_1 = 8.0;
+  this.l1r_1 = 10.0;
+  this.m1r_1 = 8.0;
+  this.n1r_1 = 12.0;
+  this.o1r_1 = 13.0;
+  this.p1r_1 = 18.0;
+  this.q1r_1 = 20.0;
+  this.r1r_1 = 23.0;
 }
-protoOf(DayLife).o1b = function (dayOfWeek, hour) {
+protoOf(DayLife).s1r = function (dayOfWeek, hour) {
   var workday = 1 <= dayOfWeek ? dayOfWeek <= 5 : false;
   var wakes = workday ? 6.0 : 8.0;
   var coffeeUntil = workday ? 8.0 : 10.0;
@@ -954,7 +1189,7 @@ function IslandState$static_init() {
   }
 }
 function IslandState$nextStreak($this, now) {
-  return compare($this.v1b_1, new Long(0, 0)) > 0 && compare(subtract(now, $this.v1b_1), new Long(172800000, 0)) < 0 ? $this.w1b_1 + 1 | 0 : 1;
+  return compare($this.z1r_1, new Long(0, 0)) > 0 && compare(subtract(now, $this.z1r_1), new Long(172800000, 0)) < 0 ? $this.a1s_1 + 1 | 0 : 1;
 }
 function IslandState$isFree($this, position, ignoring) {
   ignoring = ignoring === VOID ? null : ignoring;
@@ -975,13 +1210,13 @@ function IslandState$isFree($this, position, ignoring) {
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      var other = position.d1c(VOID, VOID, element);
+      var other = position.h1s(VOID, VOID, element);
       var tmp_0;
-      if (element.h1c(position.c1c_1) && !other.equals(ignoring)) {
+      if (element.l1s(position.g1s_1) && !other.equals(ignoring)) {
         // Inline function 'kotlin.collections.contains' call
         // Inline function 'kotlin.collections.containsKey' call
-        var this_0 = $this.t1b_1;
-        tmp_0 = (isInterface(this_0, KtMap) ? this_0 : THROW_CCE()).q1(other);
+        var this_0 = $this.x1r_1;
+        tmp_0 = (isInterface(this_0, KtMap) ? this_0 : THROW_CCE()).s1(other);
       } else {
         tmp_0 = false;
       }
@@ -996,16 +1231,16 @@ function IslandState$isFree($this, position, ignoring) {
 }
 function IslandState$place($this, position, now, flipped) {
   flipped = flipped === VOID ? false : flipped;
-  var tool = $this.s1b_1;
+  var tool = $this.w1r_1;
   var tmp;
   if (equals(tool, IslandTool$Hoe$instance)) {
-    tmp = IslandItem$Companion$getInstance().m1c_1;
+    tmp = IslandItem$Companion$getInstance().q1s_1;
   } else {
     if (tool instanceof IslandTool$Place) {
       // Inline function 'kotlin.takeIf' call
-      var this_0 = tool.i1c_1;
+      var this_0 = tool.m1s_1;
       var tmp_0;
-      if (!this_0.k1c().equals(IslandItemKind$CROP$getInstance())) {
+      if (!this_0.o1s().equals(IslandItemKind$CROP$getInstance())) {
         tmp_0 = this_0;
       } else {
         tmp_0 = null;
@@ -1023,42 +1258,42 @@ function IslandState$place($this, position, now, flipped) {
     tmp_1 = tmp0_elvis_lhs;
   }
   var item = tmp_1;
-  var target = position.d1c(VOID, VOID, IslandSpot$Companion$getInstance().z1d(item.w1d(), position.c1c_1));
+  var target = position.h1s(VOID, VOID, IslandSpot$Companion$getInstance().d1u(item.a1u(), position.g1s_1));
   if (!IslandState$isFree($this, target))
     return $this;
-  var facing = flipped && item.a1e() && !item.w1d().equals(IslandFootprint$HALF$getInstance());
+  var facing = flipped && item.e1u() && !item.a1u().equals(IslandFootprint$HALF$getInstance());
   var tmp1_safe_receiver = IslandState$takenOut($this, item, now);
   if (tmp1_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    var state = tmp1_safe_receiver.ka();
-    var tile = tmp1_safe_receiver.la();
-    return state.g1e(VOID, VOID, VOID, VOID, plus($this.t1b_1, to(target, tile.f1e(VOID, VOID, VOID, facing))));
+    var state = tmp1_safe_receiver.ma();
+    var tile = tmp1_safe_receiver.na();
+    return state.k1u(VOID, VOID, VOID, VOID, plus($this.x1r_1, to(target, tile.j1u(VOID, VOID, VOID, facing))));
   }
-  if ($this.q1b_1 < item.h1e() || !$this.i1e(item))
+  if ($this.u1r_1 < item.l1u() || !$this.m1u(item))
     return $this;
-  var placed = $this.g1e(VOID, $this.q1b_1 - item.h1e() | 0, VOID, VOID, plus($this.t1b_1, to(target, new IslandTile(item, now, VOID, facing))));
-  return item.equals(IslandItem$Companion$getInstance().m1c_1) ? IslandState$learned(placed, item.j1e()) : placed;
+  var placed = $this.k1u(VOID, $this.u1r_1 - item.l1u() | 0, VOID, VOID, plus($this.x1r_1, to(target, new IslandTile(item, now, VOID, facing))));
+  return item.equals(IslandItem$Companion$getInstance().q1s_1) ? IslandState$learned(placed, item.n1u()) : placed;
 }
 function IslandState$putAway($this, position, tile, now) {
-  var item = tile.b1e_1;
-  if (item.k1c().equals(IslandItemKind$BUILDING$getInstance()))
+  var item = tile.f1u_1;
+  if (item.o1s().equals(IslandItemKind$BUILDING$getInstance()))
     return $this;
-  var grown = item.k1e() && tile.d1e_1 > 0;
-  var tmp = item.k1c().equals(IslandItemKind$CROP$getInstance()) ? plus($this.t1b_1, to(position, new IslandTile(IslandItem$Companion$getInstance().m1c_1, now))) : minus($this.t1b_1, position);
-  var tmp_0 = plus($this.x1b_1, to(item, $this.l1e(item) + 1 | 0));
+  var grown = item.o1u() && tile.h1u_1 > 0;
+  var tmp = item.o1s().equals(IslandItemKind$CROP$getInstance()) ? plus($this.x1r_1, to(position, new IslandTile(IslandItem$Companion$getInstance().q1s_1, now))) : minus($this.x1r_1, position);
+  var tmp_0 = plus($this.b1s_1, to(item, $this.p1u(item) + 1 | 0));
   var tmp_1;
   if (grown) {
-    var tmp0_elvis_lhs = $this.y1b_1.s1(item);
-    tmp_1 = plus($this.y1b_1, to(item, (tmp0_elvis_lhs == null ? 0 : tmp0_elvis_lhs) + 1 | 0));
+    var tmp0_elvis_lhs = $this.c1s_1.u1(item);
+    tmp_1 = plus($this.c1s_1, to(item, (tmp0_elvis_lhs == null ? 0 : tmp0_elvis_lhs) + 1 | 0));
   } else {
-    tmp_1 = $this.y1b_1;
+    tmp_1 = $this.c1s_1;
   }
-  return $this.g1e(VOID, VOID, VOID, VOID, tmp, VOID, VOID, VOID, tmp_0, tmp_1);
+  return $this.k1u(VOID, VOID, VOID, VOID, tmp, VOID, VOID, VOID, tmp_0, tmp_1);
 }
 function IslandState$takenOut($this, item, now) {
-  var tmp0_elvis_lhs = $this.x1b_1.s1(item);
+  var tmp0_elvis_lhs = $this.b1s_1.u1(item);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return null;
@@ -1066,21 +1301,21 @@ function IslandState$takenOut($this, item, now) {
     tmp = tmp0_elvis_lhs;
   }
   var count = tmp;
-  var tmp1_elvis_lhs = $this.y1b_1.s1(item);
+  var tmp1_elvis_lhs = $this.c1s_1.u1(item);
   var grown = tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
-  var state = $this.g1e(VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, count > 1 ? plus($this.x1b_1, to(item, count - 1 | 0)) : minus($this.x1b_1, item), grown > 1 ? plus($this.y1b_1, to(item, grown - 1 | 0)) : minus($this.y1b_1, item));
+  var state = $this.k1u(VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, count > 1 ? plus($this.b1s_1, to(item, count - 1 | 0)) : minus($this.b1s_1, item), grown > 1 ? plus($this.c1s_1, to(item, grown - 1 | 0)) : minus($this.c1s_1, item));
   return to(state, new IslandTile(item, now, grown > 0 ? 1 : 0));
 }
 function IslandState$cleared($this, position, now) {
-  return $this.g1e(VOID, VOID, VOID, VOID, plus($this.t1b_1, to(position, new IslandTile(IslandItem$Companion$getInstance().m1c_1, now))));
+  return $this.k1u(VOID, VOID, VOID, VOID, plus($this.x1r_1, to(position, new IslandTile(IslandItem$Companion$getInstance().q1s_1, now))));
 }
 function IslandState$learned($this, gain) {
-  var after = $this.r1b_1 + gain | 0;
+  var after = $this.v1r_1 + gain | 0;
   // Inline function 'kotlin.collections.sumOf' call
   var sum = 0;
-  var progression = numberRangeToNumber($this.m1e() + 1 | 0, IslandState$Companion$getInstance().e1f(after));
-  var inductionVariable = progression.w_1;
-  var last = progression.x_1;
+  var progression = numberRangeToNumber($this.q1u() + 1 | 0, IslandState$Companion$getInstance().i1v(after));
+  var inductionVariable = progression.y_1;
+  var last = progression.z_1;
   if (inductionVariable <= last)
     do {
       var element = inductionVariable;
@@ -1091,88 +1326,88 @@ function IslandState$learned($this, gain) {
     }
      while (!(element === last));
   var bonus = sum;
-  var tmp0_coins = $this.q1b_1 + bonus | 0;
-  return $this.g1e(VOID, tmp0_coins, after);
+  var tmp0_coins = $this.u1r_1 + bonus | 0;
+  return $this.k1u(VOID, tmp0_coins, after);
 }
 function IslandState$sow($this, position, item, now) {
-  if (!item.k1c().equals(IslandItemKind$CROP$getInstance()))
+  if (!item.o1s().equals(IslandItemKind$CROP$getInstance()))
     return $this;
   var tmp0_safe_receiver = IslandState$takenOut($this, item, now);
   if (tmp0_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    var state = tmp0_safe_receiver.ka();
-    var tile = tmp0_safe_receiver.la();
-    return state.g1e(VOID, VOID, VOID, VOID, plus($this.t1b_1, to(position, tile)));
+    var state = tmp0_safe_receiver.ma();
+    var tile = tmp0_safe_receiver.na();
+    return state.k1u(VOID, VOID, VOID, VOID, plus($this.x1r_1, to(position, tile)));
   }
-  if ($this.q1b_1 < item.h1e() || !$this.i1e(item))
+  if ($this.u1r_1 < item.l1u() || !$this.m1u(item))
     return $this;
-  return $this.g1e(VOID, $this.q1b_1 - item.h1e() | 0, VOID, VOID, plus($this.t1b_1, to(position, new IslandTile(item, now))));
+  return $this.k1u(VOID, $this.u1r_1 - item.l1u() | 0, VOID, VOID, plus($this.x1r_1, to(position, new IslandTile(item, now))));
 }
 function IslandState$harvest($this, position, tile, now) {
   var tmp;
-  if (tile.b1e_1.k1e()) {
-    tmp = plus($this.t1b_1, to(position, tile.f1e(VOID, now, tile.d1e_1 + 1 | 0)));
+  if (tile.f1u_1.o1u()) {
+    tmp = plus($this.x1r_1, to(position, tile.j1u(VOID, now, tile.h1u_1 + 1 | 0)));
   } else {
-    tmp = minus($this.t1b_1, position);
+    tmp = minus($this.x1r_1, position);
   }
   var after = tmp;
-  var goods = tile.b1e_1.f1f();
-  var kept = coerceAtLeast(coerceAtMost(tile.b1e_1.g1f(), 24 - $this.h1f() | 0), 0);
+  var goods = tile.f1u_1.j1v();
+  var kept = coerceAtLeast(coerceAtMost(tile.f1u_1.k1v(), 24 - $this.l1v() | 0), 0);
   var tmp_0;
   if (kept > 0) {
-    var tmp0_elvis_lhs = $this.u1b_1.s1(goods);
-    tmp_0 = plus($this.u1b_1, to(goods, (tmp0_elvis_lhs == null ? 0 : tmp0_elvis_lhs) + kept | 0));
+    var tmp0_elvis_lhs = $this.y1r_1.u1(goods);
+    tmp_0 = plus($this.y1r_1, to(goods, (tmp0_elvis_lhs == null ? 0 : tmp0_elvis_lhs) + kept | 0));
   } else {
-    tmp_0 = $this.u1b_1;
+    tmp_0 = $this.y1r_1;
   }
   var tmp1_stock = tmp_0;
-  var tmp2_coins = $this.q1b_1 + imul(tile.b1e_1.g1f() - kept | 0, goods.i1f()) | 0;
-  var gathered = $this.g1e(VOID, tmp2_coins, VOID, VOID, after, tmp1_stock);
-  return IslandState$learned(gathered, tile.b1e_1.j1e());
+  var tmp2_coins = $this.u1r_1 + imul(tile.f1u_1.k1v() - kept | 0, goods.m1v()) | 0;
+  var gathered = $this.k1u(VOID, tmp2_coins, VOID, VOID, after, tmp1_stock);
+  return IslandState$learned(gathered, tile.f1u_1.n1u());
 }
 function IslandState$Companion() {
   IslandState$Companion$instance = this;
-  this.n1e_1 = 4;
-  this.o1e_1 = 8;
-  this.p1e_1 = 30;
-  this.q1e_1 = 10;
-  this.r1e_1 = listOf([0, 10, 30, 70, 140, 250, 400, 600, 850, 1200]);
-  this.s1e_1 = this.r1e_1.l();
-  this.t1e_1 = 24;
-  this.u1e_1 = 150;
-  this.v1e_1 = new Long(3600000, 0);
-  this.w1e_1 = new Long(72000000, 0);
-  this.x1e_1 = new Long(172800000, 0);
-  this.y1e_1 = 10;
-  this.z1e_1 = 10;
-  this.a1f_1 = 7;
+  this.r1u_1 = 4;
+  this.s1u_1 = 8;
+  this.t1u_1 = 30;
+  this.u1u_1 = 10;
+  this.v1u_1 = listOf([0, 10, 30, 70, 140, 250, 400, 600, 850, 1200]);
+  this.w1u_1 = this.v1u_1.l();
+  this.x1u_1 = 24;
+  this.y1u_1 = 150;
+  this.z1u_1 = new Long(3600000, 0);
+  this.a1v_1 = new Long(72000000, 0);
+  this.b1v_1 = new Long(172800000, 0);
+  this.c1v_1 = 10;
+  this.d1v_1 = 10;
+  this.e1v_1 = 7;
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = IslandItem$Companion$getInstance().v1();
+  var tmp0 = IslandItem$Companion$getInstance().x1();
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList$ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    if (element.j1f() && element.f1f().equals(element)) {
+    if (element.n1v() && element.j1v().equals(element)) {
       destination.h(element);
     }
   }
-  this.b1f_1 = destination;
-  this.c1f_1 = listOf([150, 400, 900, 1800]);
-  this.d1f_1 = mapOf([to(new IslandPosition(0, 0), new IslandTile(IslandItem$Companion$getInstance().l1c_1, new Long(0, 0))), to(new IslandPosition(2, 1), new IslandTile(IslandItem$Companion$getInstance().j1d_1, new Long(0, 0)))]);
+  this.f1v_1 = destination;
+  this.g1v_1 = listOf([150, 400, 900, 1800]);
+  this.h1v_1 = mapOf([to(new IslandPosition(0, 0), new IslandTile(IslandItem$Companion$getInstance().p1s_1, new Long(0, 0))), to(new IslandPosition(2, 1), new IslandTile(IslandItem$Companion$getInstance().n1t_1, new Long(0, 0)))]);
 }
-protoOf(IslandState$Companion).k1f = function (now) {
+protoOf(IslandState$Companion).o1v = function (now) {
   var tmp0 = divide(now, new Long(86400000, 0));
   // Inline function 'kotlin.mod' call
-  var other = fromInt(this.b1f_1.l());
+  var other = fromInt(this.f1v_1.l());
   var r = modulo(tmp0, other);
   var tmp$ret$0 = add(r, bitwiseAnd(other, shiftRight(bitwiseAnd(bitwiseXor(r, other), bitwiseOr(r, negate(r))), 63)));
-  return this.b1f_1.q(convertToInt(tmp$ret$0));
+  return this.f1v_1.q(convertToInt(tmp$ret$0));
 };
-protoOf(IslandState$Companion).e1f = function (xp) {
-  var tmp0 = this.r1e_1;
+protoOf(IslandState$Companion).i1v = function (xp) {
+  var tmp0 = this.v1u_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.count' call
@@ -1205,7 +1440,7 @@ function IslandState(size, coins, xp, tool, tiles, stock, giftAt, giftStreak, ke
   coins = coins === VOID ? 30 : coins;
   xp = xp === VOID ? 0 : xp;
   tool = tool === VOID ? IslandTool$Hand$instance : tool;
-  tiles = tiles === VOID ? IslandState$Companion$getInstance().d1f_1 : tiles;
+  tiles = tiles === VOID ? IslandState$Companion$getInstance().h1v_1 : tiles;
   stock = stock === VOID ? emptyMap() : stock;
   giftAt = giftAt === VOID ? new Long(0, 0) : giftAt;
   giftStreak = giftStreak === VOID ? 0 : giftStreak;
@@ -1213,28 +1448,28 @@ function IslandState(size, coins, xp, tool, tiles, stock, giftAt, giftStreak, ke
   keptGrown = keptGrown === VOID ? emptyMap() : keptGrown;
   ownedSize = ownedSize === VOID ? size : ownedSize;
   IslandState$static_init();
-  this.p1b_1 = size;
-  this.q1b_1 = coins;
-  this.r1b_1 = xp;
-  this.s1b_1 = tool;
-  this.t1b_1 = tiles;
-  this.u1b_1 = stock;
-  this.v1b_1 = giftAt;
-  this.w1b_1 = giftStreak;
-  this.x1b_1 = kept;
-  this.y1b_1 = keptGrown;
-  this.z1b_1 = ownedSize;
+  this.t1r_1 = size;
+  this.u1r_1 = coins;
+  this.v1r_1 = xp;
+  this.w1r_1 = tool;
+  this.x1r_1 = tiles;
+  this.y1r_1 = stock;
+  this.z1r_1 = giftAt;
+  this.a1s_1 = giftStreak;
+  this.b1s_1 = kept;
+  this.c1s_1 = keptGrown;
+  this.d1s_1 = ownedSize;
 }
-protoOf(IslandState).l1e = function (item) {
-  var tmp0_elvis_lhs = this.x1b_1.s1(item);
+protoOf(IslandState).p1u = function (item) {
+  var tmp0_elvis_lhs = this.b1s_1.u1(item);
   return tmp0_elvis_lhs == null ? 0 : tmp0_elvis_lhs;
 };
-protoOf(IslandState).m1e = function () {
-  return IslandState$Companion$getInstance().e1f(this.r1b_1);
+protoOf(IslandState).q1u = function () {
+  return IslandState$Companion$getInstance().i1v(this.v1r_1);
 };
-protoOf(IslandState).l1f = function () {
-  var floor = IslandState$Companion$getInstance().r1e_1.q(this.m1e() - 1 | 0);
-  var tmp0_elvis_lhs = getOrNull(IslandState$Companion$getInstance().r1e_1, this.m1e());
+protoOf(IslandState).p1v = function () {
+  var floor = IslandState$Companion$getInstance().v1u_1.q(this.q1u() - 1 | 0);
+  var tmp0_elvis_lhs = getOrNull(IslandState$Companion$getInstance().v1u_1, this.q1u());
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return 100;
@@ -1242,21 +1477,21 @@ protoOf(IslandState).l1f = function () {
     tmp = tmp0_elvis_lhs;
   }
   var next = tmp;
-  return imul(this.r1b_1 - floor | 0, 100) / (next - floor | 0) | 0;
+  return imul(this.v1r_1 - floor | 0, 100) / (next - floor | 0) | 0;
 };
-protoOf(IslandState).i1e = function (item) {
-  return this.m1e() >= item.m1e();
+protoOf(IslandState).m1u = function (item) {
+  return this.q1u() >= item.q1u();
 };
-protoOf(IslandState).h1f = function () {
-  return sum(this.u1b_1.u1());
+protoOf(IslandState).l1v = function () {
+  return sum(this.y1r_1.w1());
 };
-protoOf(IslandState).m1f = function (item, now) {
-  return IslandState$Companion$getInstance().k1f(now).equals(item) ? imul(item.i1f(), 150) / 100 | 0 : item.i1f();
+protoOf(IslandState).q1v = function (item, now) {
+  return IslandState$Companion$getInstance().o1v(now).equals(item) ? imul(item.m1v(), 150) / 100 | 0 : item.m1v();
 };
-protoOf(IslandState).n1f = function (item, now) {
-  if (!item.o1f())
+protoOf(IslandState).r1v = function (item, now) {
+  if (!item.s1v())
     return this;
-  var tmp0_elvis_lhs = this.u1b_1.s1(item);
+  var tmp0_elvis_lhs = this.y1r_1.u1(item);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1264,32 +1499,32 @@ protoOf(IslandState).n1f = function (item, now) {
     tmp = tmp0_elvis_lhs;
   }
   var count = tmp;
-  return this.g1e(VOID, this.q1b_1 + imul(count, this.m1f(item, now)) | 0, VOID, VOID, VOID, minus(this.u1b_1, item));
+  return this.k1u(VOID, this.u1r_1 + imul(count, this.q1v(item, now)) | 0, VOID, VOID, VOID, minus(this.y1r_1, item));
 };
-protoOf(IslandState).p1f = function (now) {
+protoOf(IslandState).t1v = function (now) {
   // Inline function 'kotlin.collections.filterKeys' call
-  var this_0 = this.u1b_1;
+  var this_0 = this.y1r_1;
   var result = LinkedHashMap$LinkedHashMap_init_$Create$();
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s = this_0.v1().i();
+  var _iterator__ex2g4s = this_0.x1().i();
   while (_iterator__ex2g4s.j()) {
     var entry = _iterator__ex2g4s.k();
-    if (!entry.o1().o1f()) {
-      result.m3(entry.o1(), entry.p1());
+    if (!entry.q1().s1v()) {
+      result.o3(entry.q1(), entry.r1());
     }
   }
   var waiting = result;
-  return this.u1b_1.l() === waiting.l() ? this : this.g1e(VOID, this.q1b_1 + this.q1f(now) | 0, VOID, VOID, VOID, waiting);
+  return this.y1r_1.l() === waiting.l() ? this : this.k1u(VOID, this.u1r_1 + this.u1v(now) | 0, VOID, VOID, VOID, waiting);
 };
-protoOf(IslandState).q1f = function (now) {
+protoOf(IslandState).u1v = function (now) {
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = this.u1b_1.v1();
+  var tmp0 = this.y1r_1.x1();
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList$ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    if (element.o1().o1f()) {
+    if (element.q1().s1v()) {
       destination.h(element);
     }
   }
@@ -1300,33 +1535,33 @@ protoOf(IslandState).q1f = function (now) {
     var element_0 = _iterator__ex2g4s_0.k();
     var tmp = sum;
     // Inline function 'kotlin.collections.component1' call
-    var item = element_0.o1();
+    var item = element_0.q1();
     // Inline function 'kotlin.collections.component2' call
-    var count = element_0.p1();
-    sum = tmp + imul(count, this.m1f(item, now)) | 0;
+    var count = element_0.r1();
+    sum = tmp + imul(count, this.q1v(item, now)) | 0;
   }
   return sum;
 };
-protoOf(IslandState).r1f = function () {
-  return equalsLong(this.v1b_1, new Long(0, 0)) ? new Long(0, 0) : add(this.v1b_1, new Long(72000000, 0));
+protoOf(IslandState).v1v = function () {
+  return equalsLong(this.z1r_1, new Long(0, 0)) ? new Long(0, 0) : add(this.z1r_1, new Long(72000000, 0));
 };
-protoOf(IslandState).s1f = function (now) {
-  return compare(now, this.r1f()) >= 0;
+protoOf(IslandState).w1v = function (now) {
+  return compare(now, this.v1v()) >= 0;
 };
-protoOf(IslandState).t1f = function (now) {
+protoOf(IslandState).x1v = function (now) {
   return 10 + imul(10, coerceAtMost(IslandState$nextStreak(this, now), 7)) | 0;
 };
-protoOf(IslandState).u1f = function (now) {
-  return this.s1f(now) ? this.g1e(VOID, this.q1b_1 + this.t1f(now) | 0, VOID, VOID, VOID, VOID, now, IslandState$nextStreak(this, now)) : this;
+protoOf(IslandState).y1v = function (now) {
+  return this.w1v(now) ? this.k1u(VOID, this.u1r_1 + this.x1v(now) | 0, VOID, VOID, VOID, VOID, now, IslandState$nextStreak(this, now)) : this;
 };
-protoOf(IslandState).v1f = function () {
-  return getOrNull(IslandState$Companion$getInstance().c1f_1, this.z1b_1 - 4 | 0);
+protoOf(IslandState).z1v = function () {
+  return getOrNull(IslandState$Companion$getInstance().g1v_1, this.d1s_1 - 4 | 0);
 };
-protoOf(IslandState).w1f = function (tool) {
-  return this.g1e(VOID, VOID, VOID, tool);
+protoOf(IslandState).a1w = function (tool) {
+  return this.k1u(VOID, VOID, VOID, tool);
 };
-protoOf(IslandState).x1f = function () {
-  var tmp0_elvis_lhs = this.v1f();
+protoOf(IslandState).b1w = function () {
+  var tmp0_elvis_lhs = this.z1v();
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1334,61 +1569,61 @@ protoOf(IslandState).x1f = function () {
     tmp = tmp0_elvis_lhs;
   }
   var cost = tmp;
-  if (this.q1b_1 < cost)
+  if (this.u1r_1 < cost)
     return this;
-  var tmp1_size = this.z1b_1 + 1 | 0;
-  var tmp2_ownedSize = this.z1b_1 + 1 | 0;
-  var tmp3_coins = this.q1b_1 - cost | 0;
-  return this.g1e(tmp1_size, tmp3_coins, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, tmp2_ownedSize);
+  var tmp1_size = this.d1s_1 + 1 | 0;
+  var tmp2_ownedSize = this.d1s_1 + 1 | 0;
+  var tmp3_coins = this.u1r_1 - cost | 0;
+  return this.k1u(tmp1_size, tmp3_coins, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, tmp2_ownedSize);
 };
-protoOf(IslandState).y1f = function (position, now, flipped) {
+protoOf(IslandState).c1w = function (position, now, flipped) {
   var tmp;
-  var containsUpper = this.p1b_1;
-  var containsArg = position.a1c_1;
+  var containsUpper = this.t1r_1;
+  var containsArg = position.e1s_1;
   if (!(0 <= containsArg ? containsArg < containsUpper : false)) {
     tmp = true;
   } else {
-    var containsUpper_0 = this.p1b_1;
-    var containsArg_0 = position.b1c_1;
+    var containsUpper_0 = this.t1r_1;
+    var containsArg_0 = position.f1s_1;
     tmp = !(0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false);
   }
   if (tmp)
     return this;
-  var at = this.z1f(position);
+  var at = this.d1w(position);
   var tmp_0;
   if (at == null) {
     tmp_0 = null;
   } else {
     // Inline function 'kotlin.let' call
-    tmp_0 = this.t1b_1.s1(at);
+    tmp_0 = this.x1r_1.u1(at);
   }
   var tile = tmp_0;
-  if (!(tile == null) && !tile.b1e_1.o1f())
+  if (!(tile == null) && !tile.f1u_1.s1v())
     return this;
   var tmp_1;
   if (at == null || tile == null) {
     tmp_1 = IslandState$place(this, position, now, flipped);
   } else {
-    if (tile.b1g(now)) {
+    if (tile.f1w(now)) {
       tmp_1 = IslandState$cleared(this, at, now);
     } else {
-      if (tile.a1g(now)) {
+      if (tile.e1w(now)) {
         tmp_1 = IslandState$harvest(this, at, tile, now);
       } else {
         var tmp_2;
-        if (tile.b1e_1.equals(IslandItem$Companion$getInstance().m1c_1)) {
-          tmp_2 = this.s1b_1 instanceof IslandTool$Place;
+        if (tile.f1u_1.equals(IslandItem$Companion$getInstance().q1s_1)) {
+          tmp_2 = this.w1r_1 instanceof IslandTool$Place;
         } else {
           tmp_2 = false;
         }
         if (tmp_2) {
-          tmp_1 = IslandState$sow(this, at, this.s1b_1.i1c_1, now);
+          tmp_1 = IslandState$sow(this, at, this.w1r_1.m1s_1, now);
         } else {
-          if (equals(this.s1b_1, IslandTool$Store$instance)) {
+          if (equals(this.w1r_1, IslandTool$Store$instance)) {
             tmp_1 = IslandState$putAway(this, at, tile, now);
           } else {
-            if (equals(this.s1b_1, IslandTool$Shovel$instance) && !tile.b1e_1.k1c().equals(IslandItemKind$BUILDING$getInstance())) {
-              tmp_1 = this.g1e(VOID, VOID, VOID, VOID, minus(this.t1b_1, at));
+            if (equals(this.w1r_1, IslandTool$Shovel$instance) && !tile.f1u_1.o1s().equals(IslandItemKind$BUILDING$getInstance())) {
+              tmp_1 = this.k1u(VOID, VOID, VOID, VOID, minus(this.x1r_1, at));
             } else {
               tmp_1 = this;
             }
@@ -1399,13 +1634,13 @@ protoOf(IslandState).y1f = function (position, now, flipped) {
   }
   return tmp_1;
 };
-protoOf(IslandState).z1f = function (position) {
+protoOf(IslandState).d1w = function (position) {
   // Inline function 'kotlin.takeIf' call
   var tmp;
   // Inline function 'kotlin.collections.contains' call
   // Inline function 'kotlin.collections.containsKey' call
-  var this_0 = this.t1b_1;
-  if ((isInterface(this_0, KtMap) ? this_0 : THROW_CCE()).q1(position)) {
+  var this_0 = this.x1r_1;
+  if ((isInterface(this_0, KtMap) ? this_0 : THROW_CCE()).s1(position)) {
     tmp = position;
   } else {
     tmp = null;
@@ -1421,14 +1656,14 @@ protoOf(IslandState).z1f = function (position) {
       while (_iterator__ex2g4s.j()) {
         var element = _iterator__ex2g4s.k();
         // Inline function 'kotlin.takeIf' call
-        var this_1 = position.d1c(VOID, VOID, element);
+        var this_1 = position.h1s(VOID, VOID, element);
         var tmp_1;
         var tmp_2;
-        if (element.h1c(position.c1c_1)) {
+        if (element.l1s(position.g1s_1)) {
           // Inline function 'kotlin.collections.contains' call
           // Inline function 'kotlin.collections.containsKey' call
-          var this_2 = this.t1b_1;
-          tmp_2 = (isInterface(this_2, KtMap) ? this_2 : THROW_CCE()).q1(this_1);
+          var this_2 = this.x1r_1;
+          tmp_2 = (isInterface(this_2, KtMap) ? this_2 : THROW_CCE()).s1(this_1);
         } else {
           tmp_2 = false;
         }
@@ -1451,8 +1686,8 @@ protoOf(IslandState).z1f = function (position) {
   }
   return tmp_0;
 };
-protoOf(IslandState).c1g = function (position) {
-  var tmp0_elvis_lhs = this.z1f(position);
+protoOf(IslandState).g1w = function (position) {
+  var tmp0_elvis_lhs = this.d1w(position);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1460,16 +1695,16 @@ protoOf(IslandState).c1g = function (position) {
     tmp = tmp0_elvis_lhs;
   }
   var at = tmp;
-  var tile = getValue(this.t1b_1, at);
-  if (!tile.b1e_1.a1e() || !tile.b1e_1.o1f())
+  var tile = getValue(this.x1r_1, at);
+  if (!tile.f1u_1.e1u() || !tile.f1u_1.s1v())
     return this;
-  if (!at.c1c_1.w1d().equals(IslandFootprint$HALF$getInstance()))
-    return this.g1e(VOID, VOID, VOID, VOID, plus(this.t1b_1, to(at, tile.f1e(VOID, VOID, VOID, !tile.e1e_1))));
-  var across = at.d1c(VOID, VOID, at.c1c_1.d1g());
-  return IslandState$isFree(this, across, at) ? this.g1e(VOID, VOID, VOID, VOID, plus(minus(this.t1b_1, at), to(across, tile))) : this;
+  if (!at.g1s_1.a1u().equals(IslandFootprint$HALF$getInstance()))
+    return this.k1u(VOID, VOID, VOID, VOID, plus(this.x1r_1, to(at, tile.j1u(VOID, VOID, VOID, !tile.i1u_1))));
+  var across = at.h1s(VOID, VOID, at.g1s_1.h1w());
+  return IslandState$isFree(this, across, at) ? this.k1u(VOID, VOID, VOID, VOID, plus(minus(this.x1r_1, at), to(across, tile))) : this;
 };
-protoOf(IslandState).e1g = function (position, now) {
-  var tmp0_elvis_lhs = this.z1f(position);
+protoOf(IslandState).i1w = function (position, now) {
+  var tmp0_elvis_lhs = this.d1w(position);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1477,11 +1712,11 @@ protoOf(IslandState).e1g = function (position, now) {
     tmp = tmp0_elvis_lhs;
   }
   var at = tmp;
-  var tile = getValue(this.t1b_1, at);
-  return !tile.b1e_1.o1f() ? this : tile.b1g(now) ? IslandState$cleared(this, at, now) : tile.a1g(now) ? IslandState$harvest(this, at, tile, now) : this;
+  var tile = getValue(this.x1r_1, at);
+  return !tile.f1u_1.s1v() ? this : tile.f1w(now) ? IslandState$cleared(this, at, now) : tile.e1w(now) ? IslandState$harvest(this, at, tile, now) : this;
 };
-protoOf(IslandState).f1g = function (from, to_0, turned) {
-  var tmp0_elvis_lhs = this.t1b_1.s1(from);
+protoOf(IslandState).j1w = function (from, to_0, turned) {
+  var tmp0_elvis_lhs = this.x1r_1.u1(from);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1491,66 +1726,66 @@ protoOf(IslandState).f1g = function (from, to_0, turned) {
   var tile = tmp;
   var tmp_0;
   var tmp_1;
-  if (!tile.b1e_1.o1f()) {
+  if (!tile.f1u_1.s1v()) {
     tmp_1 = true;
   } else {
-    var containsUpper = this.p1b_1;
-    var containsArg = to_0.a1c_1;
+    var containsUpper = this.t1r_1;
+    var containsArg = to_0.e1s_1;
     tmp_1 = !(0 <= containsArg ? containsArg < containsUpper : false);
   }
   if (tmp_1) {
     tmp_0 = true;
   } else {
-    var containsUpper_0 = this.p1b_1;
-    var containsArg_0 = to_0.b1c_1;
+    var containsUpper_0 = this.t1r_1;
+    var containsArg_0 = to_0.f1s_1;
     tmp_0 = !(0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false);
   }
   if (tmp_0)
     return this;
-  var target = to_0.d1c(VOID, VOID, IslandSpot$Companion$getInstance().h1g(tile.b1e_1.w1d(), to_0.c1c_1, from.c1c_1.g1g()));
-  var facing = turned && tile.b1e_1.a1e() && !from.c1c_1.w1d().equals(IslandFootprint$HALF$getInstance());
+  var target = to_0.h1s(VOID, VOID, IslandSpot$Companion$getInstance().l1w(tile.f1u_1.a1u(), to_0.g1s_1, from.g1s_1.k1w()));
+  var facing = turned && tile.f1u_1.e1u() && !from.g1s_1.a1u().equals(IslandFootprint$HALF$getInstance());
   if (target.equals(from) && !facing || !IslandState$isFree(this, target, from))
     return this;
-  return this.g1e(VOID, VOID, VOID, VOID, plus(minus(this.t1b_1, from), to(target, facing ? tile.f1e(VOID, VOID, VOID, !tile.e1e_1) : tile)));
+  return this.k1u(VOID, VOID, VOID, VOID, plus(minus(this.x1r_1, from), to(target, facing ? tile.j1u(VOID, VOID, VOID, !tile.i1u_1) : tile)));
 };
-protoOf(IslandState).i1g = function (position, item, ignoring) {
+protoOf(IslandState).m1w = function (position, item, ignoring) {
   var tmp;
   var tmp_0;
-  var containsUpper = this.p1b_1;
-  var containsArg = position.a1c_1;
+  var containsUpper = this.t1r_1;
+  var containsArg = position.e1s_1;
   if (!(0 <= containsArg ? containsArg < containsUpper : false)) {
     tmp_0 = true;
   } else {
-    var containsUpper_0 = this.p1b_1;
-    var containsArg_0 = position.b1c_1;
+    var containsUpper_0 = this.t1r_1;
+    var containsArg_0 = position.f1s_1;
     tmp_0 = !(0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false);
   }
   if (tmp_0) {
     tmp = false;
   } else {
-    if (item.k1c().equals(IslandItemKind$CROP$getInstance())) {
-      var tmp0_safe_receiver = this.z1f(position);
+    if (item.o1s().equals(IslandItemKind$CROP$getInstance())) {
+      var tmp0_safe_receiver = this.d1w(position);
       var tmp_1;
       if (tmp0_safe_receiver == null) {
         tmp_1 = null;
       } else {
         // Inline function 'kotlin.let' call
-        tmp_1 = this.t1b_1.s1(tmp0_safe_receiver);
+        tmp_1 = this.x1r_1.u1(tmp0_safe_receiver);
       }
       var tmp1_safe_receiver = tmp_1;
-      tmp = equals(tmp1_safe_receiver == null ? null : tmp1_safe_receiver.b1e_1, IslandItem$Companion$getInstance().m1c_1);
+      tmp = equals(tmp1_safe_receiver == null ? null : tmp1_safe_receiver.f1u_1, IslandItem$Companion$getInstance().q1s_1);
     } else {
-      tmp = IslandState$isFree(this, position.d1c(VOID, VOID, IslandSpot$Companion$getInstance().z1d(item.w1d(), position.c1c_1)), ignoring);
+      tmp = IslandState$isFree(this, position.h1s(VOID, VOID, IslandSpot$Companion$getInstance().d1u(item.a1u(), position.g1s_1)), ignoring);
     }
   }
   return tmp;
 };
-protoOf(IslandState).j1g = function (position, item, ignoring, $super) {
+protoOf(IslandState).n1w = function (position, item, ignoring, $super) {
   ignoring = ignoring === VOID ? null : ignoring;
-  return $super === VOID ? this.i1g(position, item, ignoring) : $super.i1g.call(this, position, item, ignoring);
+  return $super === VOID ? this.m1w(position, item, ignoring) : $super.m1w.call(this, position, item, ignoring);
 };
-protoOf(IslandState).k1g = function (position, now) {
-  var tmp0_elvis_lhs = this.z1f(position);
+protoOf(IslandState).o1w = function (position, now) {
+  var tmp0_elvis_lhs = this.d1w(position);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return this;
@@ -1558,41 +1793,41 @@ protoOf(IslandState).k1g = function (position, now) {
     tmp = tmp0_elvis_lhs;
   }
   var at = tmp;
-  var tile = getValue(this.t1b_1, at);
-  return tile.b1e_1.o1f() ? IslandState$putAway(this, at, tile, now) : this;
+  var tile = getValue(this.x1r_1, at);
+  return tile.f1u_1.s1v() ? IslandState$putAway(this, at, tile, now) : this;
 };
-protoOf(IslandState).l1g = function (size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize) {
+protoOf(IslandState).p1w = function (size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize) {
   return new IslandState(size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize);
 };
-protoOf(IslandState).g1e = function (size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize, $super) {
-  size = size === VOID ? this.p1b_1 : size;
-  coins = coins === VOID ? this.q1b_1 : coins;
-  xp = xp === VOID ? this.r1b_1 : xp;
-  tool = tool === VOID ? this.s1b_1 : tool;
-  tiles = tiles === VOID ? this.t1b_1 : tiles;
-  stock = stock === VOID ? this.u1b_1 : stock;
-  giftAt = giftAt === VOID ? this.v1b_1 : giftAt;
-  giftStreak = giftStreak === VOID ? this.w1b_1 : giftStreak;
-  kept = kept === VOID ? this.x1b_1 : kept;
-  keptGrown = keptGrown === VOID ? this.y1b_1 : keptGrown;
-  ownedSize = ownedSize === VOID ? this.z1b_1 : ownedSize;
-  return $super === VOID ? this.l1g(size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize) : $super.l1g.call(this, size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize);
+protoOf(IslandState).k1u = function (size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize, $super) {
+  size = size === VOID ? this.t1r_1 : size;
+  coins = coins === VOID ? this.u1r_1 : coins;
+  xp = xp === VOID ? this.v1r_1 : xp;
+  tool = tool === VOID ? this.w1r_1 : tool;
+  tiles = tiles === VOID ? this.x1r_1 : tiles;
+  stock = stock === VOID ? this.y1r_1 : stock;
+  giftAt = giftAt === VOID ? this.z1r_1 : giftAt;
+  giftStreak = giftStreak === VOID ? this.a1s_1 : giftStreak;
+  kept = kept === VOID ? this.b1s_1 : kept;
+  keptGrown = keptGrown === VOID ? this.c1s_1 : keptGrown;
+  ownedSize = ownedSize === VOID ? this.d1s_1 : ownedSize;
+  return $super === VOID ? this.p1w(size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize) : $super.p1w.call(this, size, coins, xp, tool, tiles, stock, giftAt, giftStreak, kept, keptGrown, ownedSize);
 };
 protoOf(IslandState).toString = function () {
-  return 'IslandState(' + 'size=' + this.p1b_1 + ', ' + 'coins=' + this.q1b_1 + ', ' + 'xp=' + this.r1b_1 + ', ' + 'tool=' + toString(this.s1b_1) + ', ' + 'tiles=' + toString(this.t1b_1) + ', ' + 'stock=' + toString(this.u1b_1) + ', ' + 'giftAt=' + this.v1b_1.toString() + ', ' + 'giftStreak=' + this.w1b_1 + ', ' + 'kept=' + toString(this.x1b_1) + ', ' + 'keptGrown=' + toString(this.y1b_1) + ', ' + 'ownedSize=' + this.z1b_1 + ')';
+  return 'IslandState(' + 'size=' + this.t1r_1 + ', ' + 'coins=' + this.u1r_1 + ', ' + 'xp=' + this.v1r_1 + ', ' + 'tool=' + toString(this.w1r_1) + ', ' + 'tiles=' + toString(this.x1r_1) + ', ' + 'stock=' + toString(this.y1r_1) + ', ' + 'giftAt=' + this.z1r_1.toString() + ', ' + 'giftStreak=' + this.a1s_1 + ', ' + 'kept=' + toString(this.b1s_1) + ', ' + 'keptGrown=' + toString(this.c1s_1) + ', ' + 'ownedSize=' + this.d1s_1 + ')';
 };
 protoOf(IslandState).hashCode = function () {
-  var result = this.p1b_1;
-  result = imul(result, 31) + this.q1b_1 | 0;
-  result = imul(result, 31) + this.r1b_1 | 0;
-  result = imul(result, 31) + hashCode(this.s1b_1) | 0;
-  result = imul(result, 31) + hashCode(this.t1b_1) | 0;
-  result = imul(result, 31) + hashCode(this.u1b_1) | 0;
-  result = imul(result, 31) + this.v1b_1.hashCode() | 0;
-  result = imul(result, 31) + this.w1b_1 | 0;
-  result = imul(result, 31) + hashCode(this.x1b_1) | 0;
-  result = imul(result, 31) + hashCode(this.y1b_1) | 0;
-  result = imul(result, 31) + this.z1b_1 | 0;
+  var result = this.t1r_1;
+  result = imul(result, 31) + this.u1r_1 | 0;
+  result = imul(result, 31) + this.v1r_1 | 0;
+  result = imul(result, 31) + hashCode(this.w1r_1) | 0;
+  result = imul(result, 31) + hashCode(this.x1r_1) | 0;
+  result = imul(result, 31) + hashCode(this.y1r_1) | 0;
+  result = imul(result, 31) + this.z1r_1.hashCode() | 0;
+  result = imul(result, 31) + this.a1s_1 | 0;
+  result = imul(result, 31) + hashCode(this.b1s_1) | 0;
+  result = imul(result, 31) + hashCode(this.c1s_1) | 0;
+  result = imul(result, 31) + this.d1s_1 | 0;
   return result;
 };
 protoOf(IslandState).equals = function (other) {
@@ -1600,52 +1835,52 @@ protoOf(IslandState).equals = function (other) {
     return true;
   if (!(other instanceof IslandState))
     return false;
-  if (!(this.p1b_1 === other.p1b_1))
+  if (!(this.t1r_1 === other.t1r_1))
     return false;
-  if (!(this.q1b_1 === other.q1b_1))
+  if (!(this.u1r_1 === other.u1r_1))
     return false;
-  if (!(this.r1b_1 === other.r1b_1))
+  if (!(this.v1r_1 === other.v1r_1))
     return false;
-  if (!equals(this.s1b_1, other.s1b_1))
+  if (!equals(this.w1r_1, other.w1r_1))
     return false;
-  if (!equals(this.t1b_1, other.t1b_1))
+  if (!equals(this.x1r_1, other.x1r_1))
     return false;
-  if (!equals(this.u1b_1, other.u1b_1))
+  if (!equals(this.y1r_1, other.y1r_1))
     return false;
-  if (!equalsLong(this.v1b_1, other.v1b_1))
+  if (!equalsLong(this.z1r_1, other.z1r_1))
     return false;
-  if (!(this.w1b_1 === other.w1b_1))
+  if (!(this.a1s_1 === other.a1s_1))
     return false;
-  if (!equals(this.x1b_1, other.x1b_1))
+  if (!equals(this.b1s_1, other.b1s_1))
     return false;
-  if (!equals(this.y1b_1, other.y1b_1))
+  if (!equals(this.c1s_1, other.c1s_1))
     return false;
-  if (!(this.z1b_1 === other.z1b_1))
+  if (!(this.d1s_1 === other.d1s_1))
     return false;
   return true;
 };
 function IslandPosition(col, row, spot) {
   spot = spot === VOID ? IslandSpot$WHOLE$getInstance() : spot;
-  this.a1c_1 = col;
-  this.b1c_1 = row;
-  this.c1c_1 = spot;
+  this.e1s_1 = col;
+  this.f1s_1 = row;
+  this.g1s_1 = spot;
 }
-protoOf(IslandPosition).m1g = function (col, row, spot) {
+protoOf(IslandPosition).q1w = function (col, row, spot) {
   return new IslandPosition(col, row, spot);
 };
-protoOf(IslandPosition).d1c = function (col, row, spot, $super) {
-  col = col === VOID ? this.a1c_1 : col;
-  row = row === VOID ? this.b1c_1 : row;
-  spot = spot === VOID ? this.c1c_1 : spot;
-  return $super === VOID ? this.m1g(col, row, spot) : $super.m1g.call(this, col, row, spot);
+protoOf(IslandPosition).h1s = function (col, row, spot, $super) {
+  col = col === VOID ? this.e1s_1 : col;
+  row = row === VOID ? this.f1s_1 : row;
+  spot = spot === VOID ? this.g1s_1 : spot;
+  return $super === VOID ? this.q1w(col, row, spot) : $super.q1w.call(this, col, row, spot);
 };
 protoOf(IslandPosition).toString = function () {
-  return 'IslandPosition(' + 'col=' + this.a1c_1 + ', ' + 'row=' + this.b1c_1 + ', ' + 'spot=' + this.c1c_1.toString() + ')';
+  return 'IslandPosition(' + 'col=' + this.e1s_1 + ', ' + 'row=' + this.f1s_1 + ', ' + 'spot=' + this.g1s_1.toString() + ')';
 };
 protoOf(IslandPosition).hashCode = function () {
-  var result = this.a1c_1;
-  result = imul(result, 31) + this.b1c_1 | 0;
-  result = imul(result, 31) + this.c1c_1.hashCode() | 0;
+  var result = this.e1s_1;
+  result = imul(result, 31) + this.f1s_1 | 0;
+  result = imul(result, 31) + this.g1s_1.hashCode() | 0;
   return result;
 };
 protoOf(IslandPosition).equals = function (other) {
@@ -1653,11 +1888,11 @@ protoOf(IslandPosition).equals = function (other) {
     return true;
   if (!(other instanceof IslandPosition))
     return false;
-  if (!(this.a1c_1 === other.a1c_1))
+  if (!(this.e1s_1 === other.e1s_1))
     return false;
-  if (!(this.b1c_1 === other.b1c_1))
+  if (!(this.f1s_1 === other.f1s_1))
     return false;
-  if (!this.c1c_1.equals(other.c1c_1))
+  if (!this.g1s_1.equals(other.g1s_1))
     return false;
   return true;
 };
@@ -1742,20 +1977,20 @@ protoOf(IslandTool$Store).equals = function (other) {
   return true;
 };
 function IslandTool$Place(item) {
-  this.i1c_1 = item;
+  this.m1s_1 = item;
 }
 protoOf(IslandTool$Place).toString = function () {
-  return 'Place(' + 'item=' + this.i1c_1.toString() + ')';
+  return 'Place(' + 'item=' + this.m1s_1.toString() + ')';
 };
 protoOf(IslandTool$Place).hashCode = function () {
-  return this.i1c_1.hashCode();
+  return this.m1s_1.hashCode();
 };
 protoOf(IslandTool$Place).equals = function (other) {
   if (this === other)
     return true;
   if (!(other instanceof IslandTool$Place))
     return false;
-  if (!this.i1c_1.equals(other.i1c_1))
+  if (!this.m1s_1.equals(other.m1s_1))
     return false;
   return true;
 };
@@ -1794,7 +2029,7 @@ function IslandItem$FromPack$static_init() {
   }
 }
 function IslandItem$FromPack$_get_spec__14ol11($this) {
-  return IslandPackItems$getInstance().q1g($this.j1c_1);
+  return IslandPackItems$getInstance().u1w($this.n1s_1);
 }
 var IslandItem$Companion$instance;
 function IslandItem$Companion$getInstance() {
@@ -1802,12 +2037,12 @@ function IslandItem$Companion$getInstance() {
   return IslandItem$Companion$instance;
 }
 function IslandItem$Companion$IslandItem$Companion$entries$delegate$lambda() {
-  return listOf([IslandItem$Companion$getInstance().l1c_1, IslandItem$Companion$getInstance().m1c_1, IslandItem$Companion$getInstance().n1c_1, IslandItem$Companion$getInstance().o1c_1, IslandItem$Companion$getInstance().p1c_1, IslandItem$Companion$getInstance().q1c_1, IslandItem$Companion$getInstance().r1c_1, IslandItem$Companion$getInstance().s1c_1, IslandItem$Companion$getInstance().t1c_1, IslandItem$Companion$getInstance().u1c_1, IslandItem$Companion$getInstance().v1c_1, IslandItem$Companion$getInstance().w1c_1, IslandItem$Companion$getInstance().x1c_1, IslandItem$Companion$getInstance().y1c_1, IslandItem$Companion$getInstance().z1c_1, IslandItem$Companion$getInstance().a1d_1, IslandItem$Companion$getInstance().b1d_1, IslandItem$Companion$getInstance().c1d_1, IslandItem$Companion$getInstance().d1d_1, IslandItem$Companion$getInstance().e1d_1, IslandItem$Companion$getInstance().f1d_1, IslandItem$Companion$getInstance().g1d_1, IslandItem$Companion$getInstance().h1d_1, IslandItem$Companion$getInstance().i1d_1, IslandItem$Companion$getInstance().j1d_1, IslandItem$Companion$getInstance().k1d_1, IslandItem$Companion$getInstance().l1d_1, IslandItem$Companion$getInstance().m1d_1, IslandItem$Companion$getInstance().n1d_1, IslandItem$Companion$getInstance().o1d_1, IslandItem$Companion$getInstance().p1d_1, IslandItem$Companion$getInstance().q1d_1, IslandItem$Companion$getInstance().r1d_1, IslandItem$Companion$getInstance().s1d_1, IslandItem$Companion$getInstance().t1d_1, IslandItem$Companion$getInstance().u1d_1]);
+  return listOf([IslandItem$Companion$getInstance().p1s_1, IslandItem$Companion$getInstance().q1s_1, IslandItem$Companion$getInstance().r1s_1, IslandItem$Companion$getInstance().s1s_1, IslandItem$Companion$getInstance().t1s_1, IslandItem$Companion$getInstance().u1s_1, IslandItem$Companion$getInstance().v1s_1, IslandItem$Companion$getInstance().w1s_1, IslandItem$Companion$getInstance().x1s_1, IslandItem$Companion$getInstance().y1s_1, IslandItem$Companion$getInstance().z1s_1, IslandItem$Companion$getInstance().a1t_1, IslandItem$Companion$getInstance().b1t_1, IslandItem$Companion$getInstance().c1t_1, IslandItem$Companion$getInstance().d1t_1, IslandItem$Companion$getInstance().e1t_1, IslandItem$Companion$getInstance().f1t_1, IslandItem$Companion$getInstance().g1t_1, IslandItem$Companion$getInstance().h1t_1, IslandItem$Companion$getInstance().i1t_1, IslandItem$Companion$getInstance().j1t_1, IslandItem$Companion$getInstance().k1t_1, IslandItem$Companion$getInstance().l1t_1, IslandItem$Companion$getInstance().m1t_1, IslandItem$Companion$getInstance().n1t_1, IslandItem$Companion$getInstance().o1t_1, IslandItem$Companion$getInstance().p1t_1, IslandItem$Companion$getInstance().q1t_1, IslandItem$Companion$getInstance().r1t_1, IslandItem$Companion$getInstance().s1t_1, IslandItem$Companion$getInstance().t1t_1, IslandItem$Companion$getInstance().u1t_1, IslandItem$Companion$getInstance().v1t_1, IslandItem$Companion$getInstance().w1t_1, IslandItem$Companion$getInstance().x1t_1, IslandItem$Companion$getInstance().y1t_1]);
 }
 function IslandItem$Companion$IslandItem$Companion$_get_entries_$ref_6lbb80() {
   return constructCallableReference(function (p0) {
-    return p0.v1();
-  }, 1, 0, 3);
+    return p0.x1();
+  }, 1, 0, 11);
 }
 var IslandItem$static_init_state;
 function IslandItem$static_init() {
@@ -1838,156 +2073,156 @@ function IslandItem$BuiltIn(name, kind, cost, growMillis, regrowMillis, reward, 
   footprint = footprint === VOID ? IslandFootprint$WHOLE$getInstance() : footprint;
   IslandItem$BuiltIn$static_init();
   IslandItem.call(this, name);
-  this.s1g_1 = kind;
-  this.t1g_1 = cost;
-  this.u1g_1 = growMillis;
-  this.v1g_1 = regrowMillis;
-  this.w1g_1 = reward;
-  this.x1g_1 = level;
-  this.y1g_1 = xp;
-  this.z1g_1 = yield_0;
-  this.a1h_1 = footprint;
+  this.w1w_1 = kind;
+  this.x1w_1 = cost;
+  this.y1w_1 = growMillis;
+  this.z1w_1 = regrowMillis;
+  this.a1x_1 = reward;
+  this.b1x_1 = level;
+  this.c1x_1 = xp;
+  this.d1x_1 = yield_0;
+  this.e1x_1 = footprint;
 }
-protoOf(IslandItem$BuiltIn).k1c = function () {
-  return this.s1g_1;
+protoOf(IslandItem$BuiltIn).o1s = function () {
+  return this.w1w_1;
 };
-protoOf(IslandItem$BuiltIn).h1e = function () {
-  return this.t1g_1;
+protoOf(IslandItem$BuiltIn).l1u = function () {
+  return this.x1w_1;
 };
-protoOf(IslandItem$BuiltIn).b1h = function () {
-  return this.u1g_1;
+protoOf(IslandItem$BuiltIn).f1x = function () {
+  return this.y1w_1;
 };
-protoOf(IslandItem$BuiltIn).c1h = function () {
-  return this.v1g_1;
+protoOf(IslandItem$BuiltIn).g1x = function () {
+  return this.z1w_1;
 };
-protoOf(IslandItem$BuiltIn).i1f = function () {
-  return this.w1g_1;
+protoOf(IslandItem$BuiltIn).m1v = function () {
+  return this.a1x_1;
 };
-protoOf(IslandItem$BuiltIn).m1e = function () {
-  return this.x1g_1;
+protoOf(IslandItem$BuiltIn).q1u = function () {
+  return this.b1x_1;
 };
-protoOf(IslandItem$BuiltIn).j1e = function () {
-  return this.y1g_1;
+protoOf(IslandItem$BuiltIn).n1u = function () {
+  return this.c1x_1;
 };
-protoOf(IslandItem$BuiltIn).g1f = function () {
-  return this.z1g_1;
+protoOf(IslandItem$BuiltIn).k1v = function () {
+  return this.d1x_1;
 };
-protoOf(IslandItem$BuiltIn).w1d = function () {
-  return this.a1h_1;
+protoOf(IslandItem$BuiltIn).a1u = function () {
+  return this.e1x_1;
 };
 function IslandItem$FromPack(name) {
   IslandItem$FromPack$static_init();
   IslandItem.call(this, name);
 }
-protoOf(IslandItem$FromPack).o1f = function () {
+protoOf(IslandItem$FromPack).s1v = function () {
   return !(IslandItem$FromPack$_get_spec__14ol11(this) == null);
 };
-protoOf(IslandItem$FromPack).k1c = function () {
+protoOf(IslandItem$FromPack).o1s = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.g1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.k1x_1;
   return tmp1_elvis_lhs == null ? IslandItemKind$DECORATION$getInstance() : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).h1e = function () {
+protoOf(IslandItem$FromPack).l1u = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.h1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.l1x_1;
   return tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).b1h = function () {
+protoOf(IslandItem$FromPack).f1x = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.i1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.m1x_1;
   return tmp1_elvis_lhs == null ? new Long(0, 0) : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).c1h = function () {
+protoOf(IslandItem$FromPack).g1x = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.j1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.n1x_1;
   return tmp1_elvis_lhs == null ? new Long(0, 0) : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).i1f = function () {
+protoOf(IslandItem$FromPack).m1v = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.k1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.o1x_1;
   return tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).m1e = function () {
+protoOf(IslandItem$FromPack).q1u = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.l1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.p1x_1;
   return tmp1_elvis_lhs == null ? 2147483647 : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).j1e = function () {
+protoOf(IslandItem$FromPack).n1u = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.m1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.q1x_1;
   return tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
 };
-protoOf(IslandItem$FromPack).g1f = function () {
+protoOf(IslandItem$FromPack).k1v = function () {
   return 1;
 };
-protoOf(IslandItem$FromPack).w1d = function () {
+protoOf(IslandItem$FromPack).a1u = function () {
   return IslandFootprint$WHOLE$getInstance();
 };
-protoOf(IslandItem$FromPack).a1e = function () {
+protoOf(IslandItem$FromPack).e1u = function () {
   var tmp0_safe_receiver = IslandItem$FromPack$_get_spec__14ol11(this);
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.n1h_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.r1x_1;
   return tmp1_elvis_lhs == null ? false : tmp1_elvis_lhs;
 };
 function IslandItem$Companion() {
   IslandItem$Companion$instance = this;
-  this.l1c_1 = new IslandItem$BuiltIn('HOUSE', IslandItemKind$BUILDING$getInstance());
-  this.m1c_1 = new IslandItem$BuiltIn('PLOT', IslandItemKind$GROUND$getInstance(), 1, VOID, VOID, VOID, VOID, 1);
-  this.n1c_1 = new IslandItem$BuiltIn('CARROT', IslandItemKind$CROP$getInstance(), 5, new Long(300000, 0), VOID, 12, VOID, 2);
-  this.o1c_1 = new IslandItem$BuiltIn('BERRY', IslandItemKind$CROP$getInstance(), 15, new Long(1800000, 0), VOID, 40, 2, 5);
-  this.p1c_1 = new IslandItem$BuiltIn('PUMPKIN', IslandItemKind$CROP$getInstance(), 40, new Long(10800000, 0), VOID, 130, 4, 14);
-  this.q1c_1 = new IslandItem$BuiltIn('WHEAT', IslandItemKind$CROP$getInstance(), 8, new Long(720000, 0), VOID, 20, 2, 3);
-  this.r1c_1 = new IslandItem$BuiltIn('TOMATO', IslandItemKind$CROP$getInstance(), 22, new Long(3600000, 0), VOID, 62, 3, 7);
-  this.s1c_1 = new IslandItem$BuiltIn('CORN', IslandItemKind$CROP$getInstance(), 30, new Long(7200000, 0), VOID, 95, 5, 10);
-  this.t1c_1 = new IslandItem$BuiltIn('SUNFLOWER', IslandItemKind$CROP$getInstance(), 55, new Long(14400000, 0), VOID, 180, 6, 16);
-  this.u1c_1 = new IslandItem$BuiltIn('APPLE_TREE', IslandItemKind$TREE$getInstance(), 80, new Long(7200000, 0), new Long(2700000, 0), 30, 3, 4);
-  this.v1c_1 = new IslandItem$BuiltIn('ORANGE_TREE', IslandItemKind$TREE$getInstance(), 120, new Long(10800000, 0), new Long(3600000, 0), 45, 6, 5);
-  this.w1c_1 = new IslandItem$BuiltIn('CHICKEN', IslandItemKind$ANIMAL$getInstance(), 60, new Long(900000, 0), new Long(900000, 0), 14, 3, 2);
-  this.x1c_1 = new IslandItem$BuiltIn('COW', IslandItemKind$ANIMAL$getInstance(), 150, new Long(3600000, 0), new Long(3600000, 0), 50, 5, 6);
-  this.y1c_1 = new IslandItem$BuiltIn('SHEEP', IslandItemKind$ANIMAL$getInstance(), 110, new Long(2700000, 0), new Long(2700000, 0), 38, 4, 4);
-  this.z1c_1 = new IslandItem$BuiltIn('PIG', IslandItemKind$ANIMAL$getInstance(), 200, new Long(5400000, 0), new Long(5400000, 0), 80, 7, 8);
-  this.a1d_1 = new IslandItem$BuiltIn('COOP', IslandItemKind$ANIMAL$getInstance(), 350, new Long(2700000, 0), new Long(2700000, 0), VOID, 6, 6, 4);
-  this.b1d_1 = new IslandItem$BuiltIn('COW_SHED', IslandItemKind$ANIMAL$getInstance(), 700, new Long(7200000, 0), new Long(7200000, 0), VOID, 8, 14, 3);
-  this.c1d_1 = new IslandItem$BuiltIn('CHERRY_TREE', IslandItemKind$DECORATION$getInstance(), 60, VOID, VOID, VOID, 5);
-  this.d1d_1 = new IslandItem$BuiltIn('PATH', IslandItemKind$DECORATION$getInstance(), 2);
-  this.e1d_1 = new IslandItem$BuiltIn('POND', IslandItemKind$DECORATION$getInstance(), 30, VOID, VOID, VOID, 4);
-  this.f1d_1 = new IslandItem$BuiltIn('FLOWERS', IslandItemKind$DECORATION$getInstance(), 10, VOID, VOID, VOID, VOID, VOID, VOID, IslandFootprint$QUARTER$getInstance());
-  this.g1d_1 = new IslandItem$BuiltIn('STONES', IslandItemKind$DECORATION$getInstance(), 5, VOID, VOID, VOID, 2);
-  this.h1d_1 = new IslandItem$BuiltIn('FENCE', IslandItemKind$DECORATION$getInstance(), 15, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$HALF$getInstance());
-  this.i1d_1 = new IslandItem$BuiltIn('LANTERN', IslandItemKind$DECORATION$getInstance(), 40, VOID, VOID, VOID, 3, VOID, VOID, IslandFootprint$QUARTER$getInstance());
-  this.j1d_1 = new IslandItem$BuiltIn('CAMPFIRE', IslandItemKind$DECORATION$getInstance(), 50);
-  this.k1d_1 = new IslandItem$BuiltIn('PINE', IslandItemKind$DECORATION$getInstance(), 45, VOID, VOID, VOID, 3);
-  this.l1d_1 = new IslandItem$BuiltIn('SHRUB', IslandItemKind$DECORATION$getInstance(), 8);
-  this.m1d_1 = new IslandItem$BuiltIn('MUSHROOMS', IslandItemKind$DECORATION$getInstance(), 6, VOID, VOID, VOID, VOID, VOID, VOID, IslandFootprint$QUARTER$getInstance());
-  this.n1d_1 = new IslandItem$BuiltIn('STUMP', IslandItemKind$DECORATION$getInstance(), 6, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$QUARTER$getInstance());
-  this.o1d_1 = new IslandItem$BuiltIn('HEDGE', IslandItemKind$DECORATION$getInstance(), 12, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$HALF$getInstance());
-  this.p1d_1 = new IslandItem$BuiltIn('HAY_BALE', IslandItemKind$DECORATION$getInstance(), 15, VOID, VOID, VOID, 2);
-  this.q1d_1 = new IslandItem$BuiltIn('STONE_WALL', IslandItemKind$DECORATION$getInstance(), 20, VOID, VOID, VOID, 3, VOID, VOID, IslandFootprint$HALF$getInstance());
-  this.r1d_1 = new IslandItem$BuiltIn('SCARECROW', IslandItemKind$DECORATION$getInstance(), 35, VOID, VOID, VOID, 3);
-  this.s1d_1 = new IslandItem$BuiltIn('BENCH', IslandItemKind$DECORATION$getInstance(), 30, VOID, VOID, VOID, 4);
-  this.t1d_1 = new IslandItem$BuiltIn('WELL', IslandItemKind$DECORATION$getInstance(), 90, VOID, VOID, VOID, 4);
-  this.u1d_1 = new IslandItem$BuiltIn('WINDMILL', IslandItemKind$DECORATION$getInstance(), 400, VOID, VOID, VOID, 7);
-  this.v1d_1 = lazy(IslandItem$Companion$IslandItem$Companion$entries$delegate$lambda);
+  this.p1s_1 = new IslandItem$BuiltIn('HOUSE', IslandItemKind$BUILDING$getInstance());
+  this.q1s_1 = new IslandItem$BuiltIn('PLOT', IslandItemKind$GROUND$getInstance(), 1, VOID, VOID, VOID, VOID, 1);
+  this.r1s_1 = new IslandItem$BuiltIn('CARROT', IslandItemKind$CROP$getInstance(), 5, new Long(300000, 0), VOID, 12, VOID, 2);
+  this.s1s_1 = new IslandItem$BuiltIn('BERRY', IslandItemKind$CROP$getInstance(), 15, new Long(1800000, 0), VOID, 40, 2, 5);
+  this.t1s_1 = new IslandItem$BuiltIn('PUMPKIN', IslandItemKind$CROP$getInstance(), 40, new Long(10800000, 0), VOID, 130, 4, 14);
+  this.u1s_1 = new IslandItem$BuiltIn('WHEAT', IslandItemKind$CROP$getInstance(), 8, new Long(720000, 0), VOID, 20, 2, 3);
+  this.v1s_1 = new IslandItem$BuiltIn('TOMATO', IslandItemKind$CROP$getInstance(), 22, new Long(3600000, 0), VOID, 62, 3, 7);
+  this.w1s_1 = new IslandItem$BuiltIn('CORN', IslandItemKind$CROP$getInstance(), 30, new Long(7200000, 0), VOID, 95, 5, 10);
+  this.x1s_1 = new IslandItem$BuiltIn('SUNFLOWER', IslandItemKind$CROP$getInstance(), 55, new Long(14400000, 0), VOID, 180, 6, 16);
+  this.y1s_1 = new IslandItem$BuiltIn('APPLE_TREE', IslandItemKind$TREE$getInstance(), 80, new Long(7200000, 0), new Long(2700000, 0), 30, 3, 4);
+  this.z1s_1 = new IslandItem$BuiltIn('ORANGE_TREE', IslandItemKind$TREE$getInstance(), 120, new Long(10800000, 0), new Long(3600000, 0), 45, 6, 5);
+  this.a1t_1 = new IslandItem$BuiltIn('CHICKEN', IslandItemKind$ANIMAL$getInstance(), 60, new Long(900000, 0), new Long(900000, 0), 14, 3, 2);
+  this.b1t_1 = new IslandItem$BuiltIn('COW', IslandItemKind$ANIMAL$getInstance(), 150, new Long(3600000, 0), new Long(3600000, 0), 50, 5, 6);
+  this.c1t_1 = new IslandItem$BuiltIn('SHEEP', IslandItemKind$ANIMAL$getInstance(), 110, new Long(2700000, 0), new Long(2700000, 0), 38, 4, 4);
+  this.d1t_1 = new IslandItem$BuiltIn('PIG', IslandItemKind$ANIMAL$getInstance(), 200, new Long(5400000, 0), new Long(5400000, 0), 80, 7, 8);
+  this.e1t_1 = new IslandItem$BuiltIn('COOP', IslandItemKind$ANIMAL$getInstance(), 350, new Long(2700000, 0), new Long(2700000, 0), VOID, 6, 6, 4);
+  this.f1t_1 = new IslandItem$BuiltIn('COW_SHED', IslandItemKind$ANIMAL$getInstance(), 700, new Long(7200000, 0), new Long(7200000, 0), VOID, 8, 14, 3);
+  this.g1t_1 = new IslandItem$BuiltIn('CHERRY_TREE', IslandItemKind$DECORATION$getInstance(), 60, VOID, VOID, VOID, 5);
+  this.h1t_1 = new IslandItem$BuiltIn('PATH', IslandItemKind$DECORATION$getInstance(), 2);
+  this.i1t_1 = new IslandItem$BuiltIn('POND', IslandItemKind$DECORATION$getInstance(), 30, VOID, VOID, VOID, 4);
+  this.j1t_1 = new IslandItem$BuiltIn('FLOWERS', IslandItemKind$DECORATION$getInstance(), 10, VOID, VOID, VOID, VOID, VOID, VOID, IslandFootprint$QUARTER$getInstance());
+  this.k1t_1 = new IslandItem$BuiltIn('STONES', IslandItemKind$DECORATION$getInstance(), 5, VOID, VOID, VOID, 2);
+  this.l1t_1 = new IslandItem$BuiltIn('FENCE', IslandItemKind$DECORATION$getInstance(), 15, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$HALF$getInstance());
+  this.m1t_1 = new IslandItem$BuiltIn('LANTERN', IslandItemKind$DECORATION$getInstance(), 40, VOID, VOID, VOID, 3, VOID, VOID, IslandFootprint$QUARTER$getInstance());
+  this.n1t_1 = new IslandItem$BuiltIn('CAMPFIRE', IslandItemKind$DECORATION$getInstance(), 50);
+  this.o1t_1 = new IslandItem$BuiltIn('PINE', IslandItemKind$DECORATION$getInstance(), 45, VOID, VOID, VOID, 3);
+  this.p1t_1 = new IslandItem$BuiltIn('SHRUB', IslandItemKind$DECORATION$getInstance(), 8);
+  this.q1t_1 = new IslandItem$BuiltIn('MUSHROOMS', IslandItemKind$DECORATION$getInstance(), 6, VOID, VOID, VOID, VOID, VOID, VOID, IslandFootprint$QUARTER$getInstance());
+  this.r1t_1 = new IslandItem$BuiltIn('STUMP', IslandItemKind$DECORATION$getInstance(), 6, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$QUARTER$getInstance());
+  this.s1t_1 = new IslandItem$BuiltIn('HEDGE', IslandItemKind$DECORATION$getInstance(), 12, VOID, VOID, VOID, 2, VOID, VOID, IslandFootprint$HALF$getInstance());
+  this.t1t_1 = new IslandItem$BuiltIn('HAY_BALE', IslandItemKind$DECORATION$getInstance(), 15, VOID, VOID, VOID, 2);
+  this.u1t_1 = new IslandItem$BuiltIn('STONE_WALL', IslandItemKind$DECORATION$getInstance(), 20, VOID, VOID, VOID, 3, VOID, VOID, IslandFootprint$HALF$getInstance());
+  this.v1t_1 = new IslandItem$BuiltIn('SCARECROW', IslandItemKind$DECORATION$getInstance(), 35, VOID, VOID, VOID, 3);
+  this.w1t_1 = new IslandItem$BuiltIn('BENCH', IslandItemKind$DECORATION$getInstance(), 30, VOID, VOID, VOID, 4);
+  this.x1t_1 = new IslandItem$BuiltIn('WELL', IslandItemKind$DECORATION$getInstance(), 90, VOID, VOID, VOID, 4);
+  this.y1t_1 = new IslandItem$BuiltIn('WINDMILL', IslandItemKind$DECORATION$getInstance(), 400, VOID, VOID, VOID, 7);
+  this.z1t_1 = lazy(IslandItem$Companion$IslandItem$Companion$entries$delegate$lambda);
 }
-protoOf(IslandItem$Companion).v1 = function () {
-  var tmp0 = this.v1d_1;
+protoOf(IslandItem$Companion).x1 = function () {
+  var tmp0 = this.z1t_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('entries', 1, tmp, IslandItem$Companion$IslandItem$Companion$_get_entries_$ref_6lbb80(), null);
-  return tmp0.p1();
+  return tmp0.r1();
 };
-protoOf(IslandItem$Companion).o1h = function (name) {
+protoOf(IslandItem$Companion).s1x = function (name) {
   var tmp;
   if (startsWith(name, 'pack:')) {
     tmp = new IslandItem$FromPack(name);
   } else {
-    var tmp0 = this.v1();
+    var tmp0 = this.x1();
     var tmp$ret$0;
     $l$block: {
       // Inline function 'kotlin.collections.first' call
       var _iterator__ex2g4s = tmp0.i();
       while (_iterator__ex2g4s.j()) {
         var element = _iterator__ex2g4s.k();
-        if (element.j1c_1 === name) {
+        if (element.n1s_1 === name) {
           tmp$ret$0 = element;
           break $l$block;
         }
@@ -2001,64 +2236,64 @@ protoOf(IslandItem$Companion).o1h = function (name) {
 function IslandItem(name) {
   IslandItem$Companion$getInstance();
   IslandItem$static_init();
-  this.j1c_1 = name;
+  this.n1s_1 = name;
 }
-protoOf(IslandItem).o1f = function () {
+protoOf(IslandItem).s1v = function () {
   return true;
 };
-protoOf(IslandItem).j1f = function () {
-  return this.k1c().equals(IslandItemKind$CROP$getInstance()) || this.k1c().equals(IslandItemKind$TREE$getInstance()) || this.k1c().equals(IslandItemKind$ANIMAL$getInstance());
+protoOf(IslandItem).n1v = function () {
+  return this.o1s().equals(IslandItemKind$CROP$getInstance()) || this.o1s().equals(IslandItemKind$TREE$getInstance()) || this.o1s().equals(IslandItemKind$ANIMAL$getInstance());
 };
-protoOf(IslandItem).f1f = function () {
-  return this.equals(IslandItem$Companion$getInstance().a1d_1) ? IslandItem$Companion$getInstance().w1c_1 : this.equals(IslandItem$Companion$getInstance().b1d_1) ? IslandItem$Companion$getInstance().x1c_1 : this;
+protoOf(IslandItem).j1v = function () {
+  return this.equals(IslandItem$Companion$getInstance().e1t_1) ? IslandItem$Companion$getInstance().a1t_1 : this.equals(IslandItem$Companion$getInstance().f1t_1) ? IslandItem$Companion$getInstance().b1t_1 : this;
 };
-protoOf(IslandItem).d1h = function () {
-  return imul(this.f1f().i1f(), this.g1f());
+protoOf(IslandItem).h1x = function () {
+  return imul(this.j1v().m1v(), this.k1v());
 };
-protoOf(IslandItem).a1e = function () {
-  return this.k1c().equals(IslandItemKind$BUILDING$getInstance()) || this.k1c().equals(IslandItemKind$ANIMAL$getInstance()) || this.w1d().equals(IslandFootprint$HALF$getInstance());
+protoOf(IslandItem).e1u = function () {
+  return this.o1s().equals(IslandItemKind$BUILDING$getInstance()) || this.o1s().equals(IslandItemKind$ANIMAL$getInstance()) || this.a1u().equals(IslandFootprint$HALF$getInstance());
 };
-protoOf(IslandItem).k1e = function () {
-  return this.k1c().equals(IslandItemKind$TREE$getInstance()) || this.k1c().equals(IslandItemKind$ANIMAL$getInstance());
+protoOf(IslandItem).o1u = function () {
+  return this.o1s().equals(IslandItemKind$TREE$getInstance()) || this.o1s().equals(IslandItemKind$ANIMAL$getInstance());
 };
 protoOf(IslandItem).equals = function (other) {
   var tmp;
   if (other instanceof IslandItem) {
-    tmp = other.j1c_1 === this.j1c_1;
+    tmp = other.n1s_1 === this.n1s_1;
   } else {
     tmp = false;
   }
   return tmp;
 };
 protoOf(IslandItem).hashCode = function () {
-  return getStringHashCode(this.j1c_1);
+  return getStringHashCode(this.n1s_1);
 };
 protoOf(IslandItem).toString = function () {
-  return this.j1c_1;
+  return this.n1s_1;
 };
 var IslandTile$Companion$instance;
 var IslandTile$static_init_state;
 function IslandTile$Companion() {
-  this.p1h_1 = 4;
+  this.t1x_1 = 4;
 }
 function IslandTile(item, since, harvests, flipped) {
   harvests = harvests === VOID ? 0 : harvests;
   flipped = flipped === VOID ? false : flipped;
-  this.b1e_1 = item;
-  this.c1e_1 = since;
-  this.d1e_1 = harvests;
-  this.e1e_1 = flipped;
+  this.f1u_1 = item;
+  this.g1u_1 = since;
+  this.h1u_1 = harvests;
+  this.i1u_1 = flipped;
 }
-protoOf(IslandTile).q1h = function () {
-  return this.d1e_1 === 0 ? this.b1e_1.b1h() : this.b1e_1.c1h();
+protoOf(IslandTile).u1x = function () {
+  return this.h1u_1 === 0 ? this.f1u_1.f1x() : this.f1u_1.g1x();
 };
-protoOf(IslandTile).r1h = function () {
+protoOf(IslandTile).v1x = function () {
   var tmp;
-  if (this.b1e_1.k1c().equals(IslandItemKind$CROP$getInstance())) {
-    var tmp_0 = add(this.c1e_1, this.q1h());
+  if (this.f1u_1.o1s().equals(IslandItemKind$CROP$getInstance())) {
+    var tmp_0 = add(this.g1u_1, this.u1x());
     var tmp0 = new Long(86400000, 0);
     // Inline function 'kotlin.Long.times' call
-    var this_0 = this.q1h();
+    var this_0 = this.u1x();
     // Inline function 'kotlin.comparisons.maxOf' call
     var b = multiply(this_0, fromInt(4));
     var tmp$ret$1 = compare(tmp0, b) >= 0 ? tmp0 : b;
@@ -2068,8 +2303,8 @@ protoOf(IslandTile).r1h = function () {
   }
   return tmp;
 };
-protoOf(IslandTile).b1g = function (now) {
-  var tmp0_safe_receiver = this.r1h();
+protoOf(IslandTile).f1w = function (now) {
+  var tmp0_safe_receiver = this.v1x();
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
@@ -2079,27 +2314,27 @@ protoOf(IslandTile).b1g = function (now) {
   }
   return tmp === true;
 };
-protoOf(IslandTile).a1g = function (now) {
-  return this.b1e_1.j1f() && compare(subtract(now, this.c1e_1), this.q1h()) >= 0 && !this.b1g(now);
+protoOf(IslandTile).e1w = function (now) {
+  return this.f1u_1.n1v() && compare(subtract(now, this.g1u_1), this.u1x()) >= 0 && !this.f1w(now);
 };
-protoOf(IslandTile).s1h = function (item, since, harvests, flipped) {
+protoOf(IslandTile).w1x = function (item, since, harvests, flipped) {
   return new IslandTile(item, since, harvests, flipped);
 };
-protoOf(IslandTile).f1e = function (item, since, harvests, flipped, $super) {
-  item = item === VOID ? this.b1e_1 : item;
-  since = since === VOID ? this.c1e_1 : since;
-  harvests = harvests === VOID ? this.d1e_1 : harvests;
-  flipped = flipped === VOID ? this.e1e_1 : flipped;
-  return $super === VOID ? this.s1h(item, since, harvests, flipped) : $super.s1h.call(this, item, since, harvests, flipped);
+protoOf(IslandTile).j1u = function (item, since, harvests, flipped, $super) {
+  item = item === VOID ? this.f1u_1 : item;
+  since = since === VOID ? this.g1u_1 : since;
+  harvests = harvests === VOID ? this.h1u_1 : harvests;
+  flipped = flipped === VOID ? this.i1u_1 : flipped;
+  return $super === VOID ? this.w1x(item, since, harvests, flipped) : $super.w1x.call(this, item, since, harvests, flipped);
 };
 protoOf(IslandTile).toString = function () {
-  return 'IslandTile(' + 'item=' + this.b1e_1.toString() + ', ' + 'since=' + this.c1e_1.toString() + ', ' + 'harvests=' + this.d1e_1 + ', ' + 'flipped=' + this.e1e_1 + ')';
+  return 'IslandTile(' + 'item=' + this.f1u_1.toString() + ', ' + 'since=' + this.g1u_1.toString() + ', ' + 'harvests=' + this.h1u_1 + ', ' + 'flipped=' + this.i1u_1 + ')';
 };
 protoOf(IslandTile).hashCode = function () {
-  var result = this.b1e_1.hashCode();
-  result = imul(result, 31) + this.c1e_1.hashCode() | 0;
-  result = imul(result, 31) + this.d1e_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.e1e_1) | 0;
+  var result = this.f1u_1.hashCode();
+  result = imul(result, 31) + this.g1u_1.hashCode() | 0;
+  result = imul(result, 31) + this.h1u_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.i1u_1) | 0;
   return result;
 };
 protoOf(IslandTile).equals = function (other) {
@@ -2107,13 +2342,13 @@ protoOf(IslandTile).equals = function (other) {
     return true;
   if (!(other instanceof IslandTile))
     return false;
-  if (!this.b1e_1.equals(other.b1e_1))
+  if (!this.f1u_1.equals(other.f1u_1))
     return false;
-  if (!equalsLong(this.c1e_1, other.c1e_1))
+  if (!equalsLong(this.g1u_1, other.g1u_1))
     return false;
-  if (!(this.d1e_1 === other.d1e_1))
+  if (!(this.h1u_1 === other.h1u_1))
     return false;
-  if (!(this.e1e_1 === other.e1e_1))
+  if (!(this.i1u_1 === other.i1u_1))
     return false;
   return true;
 };
@@ -2196,14 +2431,14 @@ var IslandSpot$FRONT_ROW$instance;
 var IslandSpot$BACK_COLUMN$instance;
 var IslandSpot$FRONT_COLUMN$instance;
 function IslandSpot$shift($this, first) {
-  return ($this.g1c_1 & first) === $this.g1c_1 ? -1 : ($this.g1c_1 & first) === 0 ? 1 : 0;
+  return ($this.k1s_1 & first) === $this.k1s_1 ? -1 : ($this.k1s_1 & first) === 0 ? 1 : 0;
 }
 function IslandSpot$Companion() {
   IslandSpot$Companion$instance = this;
-  this.x1d_1 = 5;
-  this.y1d_1 = 3;
+  this.b1u_1 = 5;
+  this.c1u_1 = 3;
 }
-protoOf(IslandSpot$Companion).t1h = function (column, row) {
+protoOf(IslandSpot$Companion).x1x = function (column, row) {
   switch (imul(row, 2) + column | 0) {
     case 0:
       return IslandSpot$FAR$getInstance();
@@ -2215,11 +2450,11 @@ protoOf(IslandSpot$Companion).t1h = function (column, row) {
       return IslandSpot$NEAR$getInstance();
   }
 };
-protoOf(IslandSpot$Companion).h1g = function (footprint, pointed, alongRows) {
-  if (pointed.w1d().equals(footprint))
+protoOf(IslandSpot$Companion).l1w = function (footprint, pointed, alongRows) {
+  if (pointed.a1u().equals(footprint))
     return pointed;
-  var quarter = pointed.w1d().equals(IslandFootprint$QUARTER$getInstance()) ? pointed : IslandSpot$NEAR$getInstance();
-  switch (footprint.x1_1) {
+  var quarter = pointed.a1u().equals(IslandFootprint$QUARTER$getInstance()) ? pointed : IslandSpot$NEAR$getInstance();
+  switch (footprint.z1_1) {
     case 0:
       var tmp = IslandSpot$WHOLE$getInstance();
       break;
@@ -2227,7 +2462,7 @@ protoOf(IslandSpot$Companion).h1g = function (footprint, pointed, alongRows) {
       tmp = quarter;
       break;
     case 1:
-      tmp = alongRows ? quarter.v1h() < 0 ? IslandSpot$BACK_COLUMN$getInstance() : IslandSpot$FRONT_COLUMN$getInstance() : quarter.u1h() < 0 ? IslandSpot$BACK_ROW$getInstance() : IslandSpot$FRONT_ROW$getInstance();
+      tmp = alongRows ? quarter.z1x() < 0 ? IslandSpot$BACK_COLUMN$getInstance() : IslandSpot$FRONT_COLUMN$getInstance() : quarter.y1x() < 0 ? IslandSpot$BACK_ROW$getInstance() : IslandSpot$FRONT_ROW$getInstance();
       break;
     default:
       throwNoWhenBranchMatchedException(footprint);
@@ -2235,9 +2470,9 @@ protoOf(IslandSpot$Companion).h1g = function (footprint, pointed, alongRows) {
   }
   return tmp;
 };
-protoOf(IslandSpot$Companion).z1d = function (footprint, pointed, alongRows, $super) {
+protoOf(IslandSpot$Companion).d1u = function (footprint, pointed, alongRows, $super) {
   alongRows = alongRows === VOID ? false : alongRows;
-  return $super === VOID ? this.h1g(footprint, pointed, alongRows) : $super.h1g.call(this, footprint, pointed, alongRows);
+  return $super === VOID ? this.l1w(footprint, pointed, alongRows) : $super.l1w.call(this, footprint, pointed, alongRows);
 };
 function IslandSpot$values() {
   IslandSpot$static_init();
@@ -2288,10 +2523,10 @@ function IslandSpot$FRONT_COLUMN$getInstance() {
 var IslandSpot$ENTRIES;
 function IslandSpot(name, ordinal, quarters) {
   Enum.call(this, name, ordinal);
-  this.g1c_1 = quarters;
+  this.k1s_1 = quarters;
 }
-protoOf(IslandSpot).w1d = function () {
-  switch (countOneBits(this.g1c_1)) {
+protoOf(IslandSpot).a1u = function () {
+  switch (countOneBits(this.k1s_1)) {
     case 1:
       return IslandFootprint$QUARTER$getInstance();
     case 2:
@@ -2300,17 +2535,17 @@ protoOf(IslandSpot).w1d = function () {
       return IslandFootprint$WHOLE$getInstance();
   }
 };
-protoOf(IslandSpot).g1g = function () {
+protoOf(IslandSpot).k1w = function () {
   return this.equals(IslandSpot$BACK_COLUMN$getInstance()) || this.equals(IslandSpot$FRONT_COLUMN$getInstance());
 };
-protoOf(IslandSpot).v1h = function () {
+protoOf(IslandSpot).z1x = function () {
   return IslandSpot$shift(this, 5);
 };
-protoOf(IslandSpot).u1h = function () {
+protoOf(IslandSpot).y1x = function () {
   return IslandSpot$shift(this, 3);
 };
-protoOf(IslandSpot).d1g = function () {
-  switch (this.x1_1) {
+protoOf(IslandSpot).h1w = function () {
+  switch (this.z1_1) {
     case 5:
       return IslandSpot$BACK_COLUMN$getInstance();
     case 7:
@@ -2323,8 +2558,8 @@ protoOf(IslandSpot).d1g = function () {
       return this;
   }
 };
-protoOf(IslandSpot).h1c = function (other) {
-  return !((this.g1c_1 & other.g1c_1) === 0);
+protoOf(IslandSpot).l1s = function (other) {
+  return !((this.k1s_1 & other.k1s_1) === 0);
 };
 var IslandItemKind$static_init_state;
 function IslandItemKind$static_init() {
@@ -2388,29 +2623,29 @@ function IslandPackItems$getInstance() {
   return IslandPackItems$instance;
 }
 function IslandPackItems$Spec(names, kind, cost, growMillis, regrowMillis, reward, level, xp, turns) {
-  this.f1h_1 = names;
-  this.g1h_1 = kind;
-  this.h1h_1 = cost;
-  this.i1h_1 = growMillis;
-  this.j1h_1 = regrowMillis;
-  this.k1h_1 = reward;
-  this.l1h_1 = level;
-  this.m1h_1 = xp;
-  this.n1h_1 = turns;
+  this.j1x_1 = names;
+  this.k1x_1 = kind;
+  this.l1x_1 = cost;
+  this.m1x_1 = growMillis;
+  this.n1x_1 = regrowMillis;
+  this.o1x_1 = reward;
+  this.p1x_1 = level;
+  this.q1x_1 = xp;
+  this.r1x_1 = turns;
 }
 protoOf(IslandPackItems$Spec).toString = function () {
-  return 'Spec(' + 'names=' + toString(this.f1h_1) + ', ' + 'kind=' + this.g1h_1.toString() + ', ' + 'cost=' + this.h1h_1 + ', ' + 'growMillis=' + this.i1h_1.toString() + ', ' + 'regrowMillis=' + this.j1h_1.toString() + ', ' + 'reward=' + this.k1h_1 + ', ' + 'level=' + this.l1h_1 + ', ' + 'xp=' + this.m1h_1 + ', ' + 'turns=' + this.n1h_1 + ')';
+  return 'Spec(' + 'names=' + toString(this.j1x_1) + ', ' + 'kind=' + this.k1x_1.toString() + ', ' + 'cost=' + this.l1x_1 + ', ' + 'growMillis=' + this.m1x_1.toString() + ', ' + 'regrowMillis=' + this.n1x_1.toString() + ', ' + 'reward=' + this.o1x_1 + ', ' + 'level=' + this.p1x_1 + ', ' + 'xp=' + this.q1x_1 + ', ' + 'turns=' + this.r1x_1 + ')';
 };
 protoOf(IslandPackItems$Spec).hashCode = function () {
-  var result = hashCode(this.f1h_1);
-  result = imul(result, 31) + this.g1h_1.hashCode() | 0;
-  result = imul(result, 31) + this.h1h_1 | 0;
-  result = imul(result, 31) + this.i1h_1.hashCode() | 0;
-  result = imul(result, 31) + this.j1h_1.hashCode() | 0;
-  result = imul(result, 31) + this.k1h_1 | 0;
-  result = imul(result, 31) + this.l1h_1 | 0;
-  result = imul(result, 31) + this.m1h_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.n1h_1) | 0;
+  var result = hashCode(this.j1x_1);
+  result = imul(result, 31) + this.k1x_1.hashCode() | 0;
+  result = imul(result, 31) + this.l1x_1 | 0;
+  result = imul(result, 31) + this.m1x_1.hashCode() | 0;
+  result = imul(result, 31) + this.n1x_1.hashCode() | 0;
+  result = imul(result, 31) + this.o1x_1 | 0;
+  result = imul(result, 31) + this.p1x_1 | 0;
+  result = imul(result, 31) + this.q1x_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.r1x_1) | 0;
   return result;
 };
 protoOf(IslandPackItems$Spec).equals = function (other) {
@@ -2418,29 +2653,29 @@ protoOf(IslandPackItems$Spec).equals = function (other) {
     return true;
   if (!(other instanceof IslandPackItems$Spec))
     return false;
-  if (!equals(this.f1h_1, other.f1h_1))
+  if (!equals(this.j1x_1, other.j1x_1))
     return false;
-  if (!this.g1h_1.equals(other.g1h_1))
+  if (!this.k1x_1.equals(other.k1x_1))
     return false;
-  if (!(this.h1h_1 === other.h1h_1))
+  if (!(this.l1x_1 === other.l1x_1))
     return false;
-  if (!equalsLong(this.i1h_1, other.i1h_1))
+  if (!equalsLong(this.m1x_1, other.m1x_1))
     return false;
-  if (!equalsLong(this.j1h_1, other.j1h_1))
+  if (!equalsLong(this.n1x_1, other.n1x_1))
     return false;
-  if (!(this.k1h_1 === other.k1h_1))
+  if (!(this.o1x_1 === other.o1x_1))
     return false;
-  if (!(this.l1h_1 === other.l1h_1))
+  if (!(this.p1x_1 === other.p1x_1))
     return false;
-  if (!(this.m1h_1 === other.m1h_1))
+  if (!(this.q1x_1 === other.q1x_1))
     return false;
-  if (!(this.n1h_1 === other.n1h_1))
+  if (!(this.r1x_1 === other.r1x_1))
     return false;
   return true;
 };
 function IslandPackItems$specOf($this, item) {
-  var tmp0_subject = item.r1a_1;
-  switch (tmp0_subject.x1_1) {
+  var tmp0_subject = item.v1q_1;
+  switch (tmp0_subject.z1_1) {
     case 0:
       var tmp = IslandItemKind$CROP$getInstance();
       break;
@@ -2457,23 +2692,23 @@ function IslandPackItems$specOf($this, item) {
       throwNoWhenBranchMatchedException(tmp0_subject);
       break;
   }
-  return new IslandPackItems$Spec(item.q1a_1, tmp, item.s1a_1, multiply(numberToLong(item.w1a_1), new Long(60000, 0)), multiply(numberToLong(item.x1a_1), new Long(60000, 0)), item.t1a_1, item.v1a_1, item.u1a_1, item.y1a_1);
+  return new IslandPackItems$Spec(item.u1q_1, tmp, item.w1q_1, multiply(numberToLong(item.a1r_1), new Long(60000, 0)), multiply(numberToLong(item.b1r_1), new Long(60000, 0)), item.x1q_1, item.z1q_1, item.y1q_1, item.c1r_1);
 }
 function IslandPackItems() {
   IslandPackItems$instance = this;
-  this.n1g_1 = 'pack:';
-  this.o1g_1 = emptyMap();
-  this.p1g_1 = new Long(60000, 0);
+  this.r1w_1 = 'pack:';
+  this.s1w_1 = emptyMap();
+  this.t1w_1 = new Long(60000, 0);
 }
-protoOf(IslandPackItems).w1h = function (packageName, itemId) {
+protoOf(IslandPackItems).a1y = function (packageName, itemId) {
   return 'pack:' + packageName + '/' + itemId;
 };
-protoOf(IslandPackItems).q1g = function (name) {
-  return this.o1g_1.s1(name);
+protoOf(IslandPackItems).u1w = function (name) {
+  return this.s1w_1.u1(name);
 };
-protoOf(IslandPackItems).x1h = function () {
+protoOf(IslandPackItems).b1y = function () {
   // Inline function 'kotlin.collections.map' call
-  var this_0 = this.o1g_1.t1();
+  var this_0 = this.s1w_1.v1();
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList$ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.i();
@@ -2484,17 +2719,17 @@ protoOf(IslandPackItems).x1h = function () {
   }
   return destination;
 };
-protoOf(IslandPackItems).y1h = function (packs) {
+protoOf(IslandPackItems).c1y = function (packs) {
   // Inline function 'kotlin.collections.flatMap' call
-  var tmp0 = packs.z18_1;
+  var tmp0 = packs.i1o_1;
   // Inline function 'kotlin.collections.flatMapTo' call
   var destination = ArrayList$ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var tmp0_safe_receiver = element.v18_1;
+    var tmp0_safe_receiver = element.d1o_1;
     // Inline function 'kotlin.collections.orEmpty' call
-    var tmp0_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.s18_1;
+    var tmp0_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.y1n_1;
     // Inline function 'kotlin.collections.map' call
     var this_0 = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
     // Inline function 'kotlin.collections.mapTo' call
@@ -2502,15 +2737,15 @@ protoOf(IslandPackItems).y1h = function (packs) {
     var _iterator__ex2g4s_0 = this_0.i();
     while (_iterator__ex2g4s_0.j()) {
       var item = _iterator__ex2g4s_0.k();
-      var tmp$ret$6 = to(IslandPackItems$getInstance().w1h(element.u18_1, item.p1a_1), IslandPackItems$specOf(IslandPackItems$getInstance(), item));
+      var tmp$ret$6 = to(IslandPackItems$getInstance().a1y(element.c1o_1, item.t1q_1), IslandPackItems$specOf(IslandPackItems$getInstance(), item));
       destination_0.h(tmp$ret$6);
     }
     var list = destination_0;
     addAll(destination, list);
   }
-  this.o1g_1 = toMap(destination);
+  this.s1w_1 = toMap(destination);
 };
-function LauncherSettings(desktopColumns, desktopRows, splitColumns, splitRows, splitLayout, desktopPages, pageEffect, homePage, infiniteScroll, lockDesktop, doubleTapAction, swipeDownAction, swipeUpAction, pinchInAction, pinchOutAction, twoFingerSwipeDownAction, notificationBadges, badgeCounts, desktopLabels, iconScalePercent, labelSizeSp, pageIndicator, searchBar, homeClock, homeDate, font, spacesPage, hiddenSpaceCards, dockEnabled, dockIcons, dockPages, dockSizePercent, dockAutoHide, dockBackground, dockAppsButton, appDrawer, drawerColumns, drawerLabels, drawerTabs, drawerLetterScroll, themeMode, darkFromMinute, darkUntilMinute, themedIcons, iconPack, themeId, originalIconKeys, appCategories, customLabels, customIcons, hiddenApps, lockedApps, hiddenFolder, hiddenFolderDisguise, hiddenFolderCode, appLockCode, welcomeSeen, animationSpeed, motionDetail, backdropBlur, wallpaperBackground, wallpaperBlurPercent, glassBackdrop, frostedGlass, sceneEnabled, sceneKind, immersiveScene, islandLook, claimedIslandLooks, enabledContentPacks, packLook, packScene, sceneHeightPercent, scenePlacement, sceneSideWidthPercent, sceneFrameRate) {
+function LauncherSettings(desktopColumns, desktopRows, splitColumns, splitRows, splitLayout, desktopPages, pageEffect, homePage, infiniteScroll, lockDesktop, doubleTapAction, swipeDownAction, swipeUpAction, pinchInAction, pinchOutAction, twoFingerSwipeDownAction, notificationBadges, badgeCounts, desktopLabels, iconScalePercent, labelSizeSp, pageIndicator, searchBar, homeClock, homeDate, font, spacesPage, hiddenSpaceCards, dockEnabled, dockIcons, dockPages, dockSizePercent, dockAutoHide, dockBackground, dockAppsButton, appDrawer, drawerColumns, drawerLabels, drawerTabs, drawerLetterScroll, themeMode, darkFromMinute, darkUntilMinute, themedIcons, iconPack, themeId, originalIconKeys, appCategories, customLabels, customIcons, hiddenApps, lockedApps, hiddenFolder, hiddenFolderDisguise, hiddenFolderCode, appLockCode, welcomeSeen, animationSpeed, motionDetail, backdropBlur, wallpaperBackground, wallpaperBlurPercent, glassBackdrop, frostedGlass, sceneEnabled, sceneKind, povLandscape, packLandscape, immersiveScene, islandLook, claimedIslandLooks, enabledContentPacks, packLook, packScene, sceneHeightPercent, scenePlacement, sceneSideWidthPercent, sceneFrameRate) {
   desktopColumns = desktopColumns === VOID ? 4 : desktopColumns;
   desktopRows = desktopRows === VOID ? 6 : desktopRows;
   splitColumns = splitColumns === VOID ? 4 : splitColumns;
@@ -2577,6 +2812,8 @@ function LauncherSettings(desktopColumns, desktopRows, splitColumns, splitRows, 
   frostedGlass = frostedGlass === VOID ? true : frostedGlass;
   sceneEnabled = sceneEnabled === VOID ? true : sceneEnabled;
   sceneKind = sceneKind === VOID ? SceneKind$ROOM$getInstance() : sceneKind;
+  povLandscape = povLandscape === VOID ? null : povLandscape;
+  packLandscape = packLandscape === VOID ? null : packLandscape;
   immersiveScene = immersiveScene === VOID ? false : immersiveScene;
   islandLook = islandLook === VOID ? IslandLook$MEADOW$getInstance() : islandLook;
   claimedIslandLooks = claimedIslandLooks === VOID ? emptySet() : claimedIslandLooks;
@@ -2587,163 +2824,167 @@ function LauncherSettings(desktopColumns, desktopRows, splitColumns, splitRows, 
   scenePlacement = scenePlacement === VOID ? ScenePlacement$TOP$getInstance() : scenePlacement;
   sceneSideWidthPercent = sceneSideWidthPercent === VOID ? 34 : sceneSideWidthPercent;
   sceneFrameRate = sceneFrameRate === VOID ? 24 : sceneFrameRate;
-  this.z1h_1 = desktopColumns;
-  this.a1i_1 = desktopRows;
-  this.b1i_1 = splitColumns;
-  this.c1i_1 = splitRows;
-  this.d1i_1 = splitLayout;
-  this.e1i_1 = desktopPages;
-  this.f1i_1 = pageEffect;
-  this.g1i_1 = homePage;
-  this.h1i_1 = infiniteScroll;
-  this.i1i_1 = lockDesktop;
-  this.j1i_1 = doubleTapAction;
-  this.k1i_1 = swipeDownAction;
-  this.l1i_1 = swipeUpAction;
-  this.m1i_1 = pinchInAction;
-  this.n1i_1 = pinchOutAction;
-  this.o1i_1 = twoFingerSwipeDownAction;
-  this.p1i_1 = notificationBadges;
-  this.q1i_1 = badgeCounts;
-  this.r1i_1 = desktopLabels;
-  this.s1i_1 = iconScalePercent;
-  this.t1i_1 = labelSizeSp;
-  this.u1i_1 = pageIndicator;
-  this.v1i_1 = searchBar;
-  this.w1i_1 = homeClock;
-  this.x1i_1 = homeDate;
-  this.y1i_1 = font;
-  this.z1i_1 = spacesPage;
-  this.a1j_1 = hiddenSpaceCards;
-  this.b1j_1 = dockEnabled;
-  this.c1j_1 = dockIcons;
-  this.d1j_1 = dockPages;
-  this.e1j_1 = dockSizePercent;
-  this.f1j_1 = dockAutoHide;
-  this.g1j_1 = dockBackground;
-  this.h1j_1 = dockAppsButton;
-  this.i1j_1 = appDrawer;
-  this.j1j_1 = drawerColumns;
-  this.k1j_1 = drawerLabels;
-  this.l1j_1 = drawerTabs;
-  this.m1j_1 = drawerLetterScroll;
-  this.n1j_1 = themeMode;
-  this.o1j_1 = darkFromMinute;
-  this.p1j_1 = darkUntilMinute;
-  this.q1j_1 = themedIcons;
-  this.r1j_1 = iconPack;
-  this.s1j_1 = themeId;
-  this.t1j_1 = originalIconKeys;
-  this.u1j_1 = appCategories;
-  this.v1j_1 = customLabels;
-  this.w1j_1 = customIcons;
-  this.x1j_1 = hiddenApps;
-  this.y1j_1 = lockedApps;
-  this.z1j_1 = hiddenFolder;
-  this.a1k_1 = hiddenFolderDisguise;
-  this.b1k_1 = hiddenFolderCode;
-  this.c1k_1 = appLockCode;
-  this.d1k_1 = welcomeSeen;
-  this.e1k_1 = animationSpeed;
-  this.f1k_1 = motionDetail;
-  this.g1k_1 = backdropBlur;
-  this.h1k_1 = wallpaperBackground;
-  this.i1k_1 = wallpaperBlurPercent;
-  this.j1k_1 = glassBackdrop;
-  this.k1k_1 = frostedGlass;
-  this.l1k_1 = sceneEnabled;
-  this.m1k_1 = sceneKind;
-  this.n1k_1 = immersiveScene;
-  this.o1k_1 = islandLook;
-  this.p1k_1 = claimedIslandLooks;
-  this.q1k_1 = enabledContentPacks;
-  this.r1k_1 = packLook;
-  this.s1k_1 = packScene;
-  this.t1k_1 = sceneHeightPercent;
-  this.u1k_1 = scenePlacement;
-  this.v1k_1 = sceneSideWidthPercent;
-  this.w1k_1 = sceneFrameRate;
+  this.d1y_1 = desktopColumns;
+  this.e1y_1 = desktopRows;
+  this.f1y_1 = splitColumns;
+  this.g1y_1 = splitRows;
+  this.h1y_1 = splitLayout;
+  this.i1y_1 = desktopPages;
+  this.j1y_1 = pageEffect;
+  this.k1y_1 = homePage;
+  this.l1y_1 = infiniteScroll;
+  this.m1y_1 = lockDesktop;
+  this.n1y_1 = doubleTapAction;
+  this.o1y_1 = swipeDownAction;
+  this.p1y_1 = swipeUpAction;
+  this.q1y_1 = pinchInAction;
+  this.r1y_1 = pinchOutAction;
+  this.s1y_1 = twoFingerSwipeDownAction;
+  this.t1y_1 = notificationBadges;
+  this.u1y_1 = badgeCounts;
+  this.v1y_1 = desktopLabels;
+  this.w1y_1 = iconScalePercent;
+  this.x1y_1 = labelSizeSp;
+  this.y1y_1 = pageIndicator;
+  this.z1y_1 = searchBar;
+  this.a1z_1 = homeClock;
+  this.b1z_1 = homeDate;
+  this.c1z_1 = font;
+  this.d1z_1 = spacesPage;
+  this.e1z_1 = hiddenSpaceCards;
+  this.f1z_1 = dockEnabled;
+  this.g1z_1 = dockIcons;
+  this.h1z_1 = dockPages;
+  this.i1z_1 = dockSizePercent;
+  this.j1z_1 = dockAutoHide;
+  this.k1z_1 = dockBackground;
+  this.l1z_1 = dockAppsButton;
+  this.m1z_1 = appDrawer;
+  this.n1z_1 = drawerColumns;
+  this.o1z_1 = drawerLabels;
+  this.p1z_1 = drawerTabs;
+  this.q1z_1 = drawerLetterScroll;
+  this.r1z_1 = themeMode;
+  this.s1z_1 = darkFromMinute;
+  this.t1z_1 = darkUntilMinute;
+  this.u1z_1 = themedIcons;
+  this.v1z_1 = iconPack;
+  this.w1z_1 = themeId;
+  this.x1z_1 = originalIconKeys;
+  this.y1z_1 = appCategories;
+  this.z1z_1 = customLabels;
+  this.a20_1 = customIcons;
+  this.b20_1 = hiddenApps;
+  this.c20_1 = lockedApps;
+  this.d20_1 = hiddenFolder;
+  this.e20_1 = hiddenFolderDisguise;
+  this.f20_1 = hiddenFolderCode;
+  this.g20_1 = appLockCode;
+  this.h20_1 = welcomeSeen;
+  this.i20_1 = animationSpeed;
+  this.j20_1 = motionDetail;
+  this.k20_1 = backdropBlur;
+  this.l20_1 = wallpaperBackground;
+  this.m20_1 = wallpaperBlurPercent;
+  this.n20_1 = glassBackdrop;
+  this.o20_1 = frostedGlass;
+  this.p20_1 = sceneEnabled;
+  this.q20_1 = sceneKind;
+  this.r20_1 = povLandscape;
+  this.s20_1 = packLandscape;
+  this.t20_1 = immersiveScene;
+  this.u20_1 = islandLook;
+  this.v20_1 = claimedIslandLooks;
+  this.w20_1 = enabledContentPacks;
+  this.x20_1 = packLook;
+  this.y20_1 = packScene;
+  this.z20_1 = sceneHeightPercent;
+  this.a21_1 = scenePlacement;
+  this.b21_1 = sceneSideWidthPercent;
+  this.c21_1 = sceneFrameRate;
 }
 protoOf(LauncherSettings).toString = function () {
-  return 'LauncherSettings(' + 'desktopColumns=' + this.z1h_1 + ', ' + 'desktopRows=' + this.a1i_1 + ', ' + 'splitColumns=' + this.b1i_1 + ', ' + 'splitRows=' + this.c1i_1 + ', ' + 'splitLayout=' + this.d1i_1 + ', ' + 'desktopPages=' + this.e1i_1 + ', ' + 'pageEffect=' + this.f1i_1.toString() + ', ' + 'homePage=' + this.g1i_1 + ', ' + 'infiniteScroll=' + this.h1i_1 + ', ' + 'lockDesktop=' + this.i1i_1 + ', ' + 'doubleTapAction=' + this.j1i_1.toString() + ', ' + 'swipeDownAction=' + this.k1i_1.toString() + ', ' + 'swipeUpAction=' + this.l1i_1.toString() + ', ' + 'pinchInAction=' + this.m1i_1.toString() + ', ' + 'pinchOutAction=' + this.n1i_1.toString() + ', ' + 'twoFingerSwipeDownAction=' + this.o1i_1.toString() + ', ' + 'notificationBadges=' + this.p1i_1 + ', ' + 'badgeCounts=' + this.q1i_1 + ', ' + 'desktopLabels=' + this.r1i_1 + ', ' + 'iconScalePercent=' + this.s1i_1 + ', ' + 'labelSizeSp=' + this.t1i_1 + ', ' + 'pageIndicator=' + this.u1i_1 + ', ' + 'searchBar=' + this.v1i_1 + ', ' + 'homeClock=' + this.w1i_1 + ', ' + 'homeDate=' + this.x1i_1 + ', ' + 'font=' + this.y1i_1.toString() + ', ' + 'spacesPage=' + this.z1i_1 + ', ' + 'hiddenSpaceCards=' + toString(this.a1j_1) + ', ' + 'dockEnabled=' + this.b1j_1 + ', ' + 'dockIcons=' + this.c1j_1 + ', ' + 'dockPages=' + this.d1j_1 + ', ' + 'dockSizePercent=' + this.e1j_1 + ', ' + 'dockAutoHide=' + this.f1j_1 + ', ' + 'dockBackground=' + this.g1j_1 + ', ' + 'dockAppsButton=' + this.h1j_1 + ', ' + 'appDrawer=' + this.i1j_1 + ', ' + 'drawerColumns=' + this.j1j_1 + ', ' + 'drawerLabels=' + this.k1j_1 + ', ' + 'drawerTabs=' + this.l1j_1 + ', ' + 'drawerLetterScroll=' + this.m1j_1 + ', ' + 'themeMode=' + this.n1j_1.toString() + ', ' + 'darkFromMinute=' + this.o1j_1 + ', ' + 'darkUntilMinute=' + this.p1j_1 + ', ' + 'themedIcons=' + this.q1j_1 + ', ' + 'iconPack=' + this.r1j_1 + ', ' + 'themeId=' + this.s1j_1 + ', ' + 'originalIconKeys=' + toString(this.t1j_1) + ', ' + 'appCategories=' + toString(this.u1j_1) + ', ' + 'customLabels=' + toString(this.v1j_1) + ', ' + 'customIcons=' + toString(this.w1j_1) + ', ' + 'hiddenApps=' + toString(this.x1j_1) + ', ' + 'lockedApps=' + toString(this.y1j_1) + ', ' + 'hiddenFolder=' + this.z1j_1 + ', ' + 'hiddenFolderDisguise=' + this.a1k_1.toString() + ', ' + 'hiddenFolderCode=' + this.b1k_1 + ', ' + 'appLockCode=' + this.c1k_1 + ', ' + 'welcomeSeen=' + this.d1k_1 + ', ' + 'animationSpeed=' + this.e1k_1.toString() + ', ' + 'motionDetail=' + this.f1k_1.toString() + ', ' + 'backdropBlur=' + this.g1k_1 + ', ' + 'wallpaperBackground=' + this.h1k_1 + ', ' + 'wallpaperBlurPercent=' + this.i1k_1 + ', ' + 'glassBackdrop=' + this.j1k_1 + ', ' + 'frostedGlass=' + this.k1k_1 + ', ' + 'sceneEnabled=' + this.l1k_1 + ', ' + 'sceneKind=' + this.m1k_1.toString() + ', ' + 'immersiveScene=' + this.n1k_1 + ', ' + 'islandLook=' + this.o1k_1.toString() + ', ' + 'claimedIslandLooks=' + toString(this.p1k_1) + ', ' + 'enabledContentPacks=' + toString(this.q1k_1) + ', ' + 'packLook=' + this.r1k_1 + ', ' + 'packScene=' + this.s1k_1 + ', ' + 'sceneHeightPercent=' + this.t1k_1 + ', ' + 'scenePlacement=' + this.u1k_1.toString() + ', ' + 'sceneSideWidthPercent=' + this.v1k_1 + ', ' + 'sceneFrameRate=' + this.w1k_1 + ')';
+  return 'LauncherSettings(' + 'desktopColumns=' + this.d1y_1 + ', ' + 'desktopRows=' + this.e1y_1 + ', ' + 'splitColumns=' + this.f1y_1 + ', ' + 'splitRows=' + this.g1y_1 + ', ' + 'splitLayout=' + this.h1y_1 + ', ' + 'desktopPages=' + this.i1y_1 + ', ' + 'pageEffect=' + this.j1y_1.toString() + ', ' + 'homePage=' + this.k1y_1 + ', ' + 'infiniteScroll=' + this.l1y_1 + ', ' + 'lockDesktop=' + this.m1y_1 + ', ' + 'doubleTapAction=' + this.n1y_1.toString() + ', ' + 'swipeDownAction=' + this.o1y_1.toString() + ', ' + 'swipeUpAction=' + this.p1y_1.toString() + ', ' + 'pinchInAction=' + this.q1y_1.toString() + ', ' + 'pinchOutAction=' + this.r1y_1.toString() + ', ' + 'twoFingerSwipeDownAction=' + this.s1y_1.toString() + ', ' + 'notificationBadges=' + this.t1y_1 + ', ' + 'badgeCounts=' + this.u1y_1 + ', ' + 'desktopLabels=' + this.v1y_1 + ', ' + 'iconScalePercent=' + this.w1y_1 + ', ' + 'labelSizeSp=' + this.x1y_1 + ', ' + 'pageIndicator=' + this.y1y_1 + ', ' + 'searchBar=' + this.z1y_1 + ', ' + 'homeClock=' + this.a1z_1 + ', ' + 'homeDate=' + this.b1z_1 + ', ' + 'font=' + this.c1z_1.toString() + ', ' + 'spacesPage=' + this.d1z_1 + ', ' + 'hiddenSpaceCards=' + toString(this.e1z_1) + ', ' + 'dockEnabled=' + this.f1z_1 + ', ' + 'dockIcons=' + this.g1z_1 + ', ' + 'dockPages=' + this.h1z_1 + ', ' + 'dockSizePercent=' + this.i1z_1 + ', ' + 'dockAutoHide=' + this.j1z_1 + ', ' + 'dockBackground=' + this.k1z_1 + ', ' + 'dockAppsButton=' + this.l1z_1 + ', ' + 'appDrawer=' + this.m1z_1 + ', ' + 'drawerColumns=' + this.n1z_1 + ', ' + 'drawerLabels=' + this.o1z_1 + ', ' + 'drawerTabs=' + this.p1z_1 + ', ' + 'drawerLetterScroll=' + this.q1z_1 + ', ' + 'themeMode=' + this.r1z_1.toString() + ', ' + 'darkFromMinute=' + this.s1z_1 + ', ' + 'darkUntilMinute=' + this.t1z_1 + ', ' + 'themedIcons=' + this.u1z_1 + ', ' + 'iconPack=' + this.v1z_1 + ', ' + 'themeId=' + this.w1z_1 + ', ' + 'originalIconKeys=' + toString(this.x1z_1) + ', ' + 'appCategories=' + toString(this.y1z_1) + ', ' + 'customLabels=' + toString(this.z1z_1) + ', ' + 'customIcons=' + toString(this.a20_1) + ', ' + 'hiddenApps=' + toString(this.b20_1) + ', ' + 'lockedApps=' + toString(this.c20_1) + ', ' + 'hiddenFolder=' + this.d20_1 + ', ' + 'hiddenFolderDisguise=' + this.e20_1.toString() + ', ' + 'hiddenFolderCode=' + this.f20_1 + ', ' + 'appLockCode=' + this.g20_1 + ', ' + 'welcomeSeen=' + this.h20_1 + ', ' + 'animationSpeed=' + this.i20_1.toString() + ', ' + 'motionDetail=' + this.j20_1.toString() + ', ' + 'backdropBlur=' + this.k20_1 + ', ' + 'wallpaperBackground=' + this.l20_1 + ', ' + 'wallpaperBlurPercent=' + this.m20_1 + ', ' + 'glassBackdrop=' + this.n20_1 + ', ' + 'frostedGlass=' + this.o20_1 + ', ' + 'sceneEnabled=' + this.p20_1 + ', ' + 'sceneKind=' + this.q20_1.toString() + ', ' + 'povLandscape=' + toString_0(this.r20_1) + ', ' + 'packLandscape=' + this.s20_1 + ', ' + 'immersiveScene=' + this.t20_1 + ', ' + 'islandLook=' + this.u20_1.toString() + ', ' + 'claimedIslandLooks=' + toString(this.v20_1) + ', ' + 'enabledContentPacks=' + toString(this.w20_1) + ', ' + 'packLook=' + this.x20_1 + ', ' + 'packScene=' + this.y20_1 + ', ' + 'sceneHeightPercent=' + this.z20_1 + ', ' + 'scenePlacement=' + this.a21_1.toString() + ', ' + 'sceneSideWidthPercent=' + this.b21_1 + ', ' + 'sceneFrameRate=' + this.c21_1 + ')';
 };
 protoOf(LauncherSettings).hashCode = function () {
-  var result = this.z1h_1;
-  result = imul(result, 31) + this.a1i_1 | 0;
-  result = imul(result, 31) + this.b1i_1 | 0;
-  result = imul(result, 31) + this.c1i_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.d1i_1) | 0;
-  result = imul(result, 31) + this.e1i_1 | 0;
-  result = imul(result, 31) + this.f1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.g1i_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.h1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.i1i_1) | 0;
-  result = imul(result, 31) + this.j1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.k1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.l1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.m1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.n1i_1.hashCode() | 0;
-  result = imul(result, 31) + this.o1i_1.hashCode() | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.p1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.q1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.r1i_1) | 0;
-  result = imul(result, 31) + this.s1i_1 | 0;
-  result = imul(result, 31) + this.t1i_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.u1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.v1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.w1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.x1i_1) | 0;
-  result = imul(result, 31) + this.y1i_1.hashCode() | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.z1i_1) | 0;
-  result = imul(result, 31) + hashCode(this.a1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.b1j_1) | 0;
-  result = imul(result, 31) + this.c1j_1 | 0;
-  result = imul(result, 31) + this.d1j_1 | 0;
-  result = imul(result, 31) + this.e1j_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.f1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.g1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.h1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.i1j_1) | 0;
-  result = imul(result, 31) + this.j1j_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.k1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.l1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.m1j_1) | 0;
-  result = imul(result, 31) + this.n1j_1.hashCode() | 0;
-  result = imul(result, 31) + this.o1j_1 | 0;
-  result = imul(result, 31) + this.p1j_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.q1j_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.r1j_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.s1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.t1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.u1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.v1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.w1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.x1j_1) | 0;
-  result = imul(result, 31) + hashCode(this.y1j_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.z1j_1) | 0;
-  result = imul(result, 31) + this.a1k_1.hashCode() | 0;
-  result = imul(result, 31) + getStringHashCode(this.b1k_1) | 0;
-  result = imul(result, 31) + getStringHashCode(this.c1k_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.d1k_1) | 0;
-  result = imul(result, 31) + this.e1k_1.hashCode() | 0;
-  result = imul(result, 31) + this.f1k_1.hashCode() | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.g1k_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.h1k_1) | 0;
-  result = imul(result, 31) + this.i1k_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.j1k_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.k1k_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.l1k_1) | 0;
-  result = imul(result, 31) + this.m1k_1.hashCode() | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.n1k_1) | 0;
-  result = imul(result, 31) + this.o1k_1.hashCode() | 0;
-  result = imul(result, 31) + hashCode(this.p1k_1) | 0;
-  result = imul(result, 31) + hashCode(this.q1k_1) | 0;
-  result = imul(result, 31) + (this.r1k_1 == null ? 0 : getStringHashCode(this.r1k_1)) | 0;
-  result = imul(result, 31) + (this.s1k_1 == null ? 0 : getStringHashCode(this.s1k_1)) | 0;
-  result = imul(result, 31) + this.t1k_1 | 0;
-  result = imul(result, 31) + this.u1k_1.hashCode() | 0;
-  result = imul(result, 31) + this.v1k_1 | 0;
-  result = imul(result, 31) + this.w1k_1 | 0;
+  var result = this.d1y_1;
+  result = imul(result, 31) + this.e1y_1 | 0;
+  result = imul(result, 31) + this.f1y_1 | 0;
+  result = imul(result, 31) + this.g1y_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.h1y_1) | 0;
+  result = imul(result, 31) + this.i1y_1 | 0;
+  result = imul(result, 31) + this.j1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.k1y_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.l1y_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.m1y_1) | 0;
+  result = imul(result, 31) + this.n1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.o1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.p1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.q1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.r1y_1.hashCode() | 0;
+  result = imul(result, 31) + this.s1y_1.hashCode() | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.t1y_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.u1y_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.v1y_1) | 0;
+  result = imul(result, 31) + this.w1y_1 | 0;
+  result = imul(result, 31) + this.x1y_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.y1y_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.z1y_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.a1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.b1z_1) | 0;
+  result = imul(result, 31) + this.c1z_1.hashCode() | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.d1z_1) | 0;
+  result = imul(result, 31) + hashCode(this.e1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.f1z_1) | 0;
+  result = imul(result, 31) + this.g1z_1 | 0;
+  result = imul(result, 31) + this.h1z_1 | 0;
+  result = imul(result, 31) + this.i1z_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.j1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.k1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.l1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.m1z_1) | 0;
+  result = imul(result, 31) + this.n1z_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.o1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.p1z_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.q1z_1) | 0;
+  result = imul(result, 31) + this.r1z_1.hashCode() | 0;
+  result = imul(result, 31) + this.s1z_1 | 0;
+  result = imul(result, 31) + this.t1z_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.u1z_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.v1z_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.w1z_1) | 0;
+  result = imul(result, 31) + hashCode(this.x1z_1) | 0;
+  result = imul(result, 31) + hashCode(this.y1z_1) | 0;
+  result = imul(result, 31) + hashCode(this.z1z_1) | 0;
+  result = imul(result, 31) + hashCode(this.a20_1) | 0;
+  result = imul(result, 31) + hashCode(this.b20_1) | 0;
+  result = imul(result, 31) + hashCode(this.c20_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.d20_1) | 0;
+  result = imul(result, 31) + this.e20_1.hashCode() | 0;
+  result = imul(result, 31) + getStringHashCode(this.f20_1) | 0;
+  result = imul(result, 31) + getStringHashCode(this.g20_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.h20_1) | 0;
+  result = imul(result, 31) + this.i20_1.hashCode() | 0;
+  result = imul(result, 31) + this.j20_1.hashCode() | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.k20_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.l20_1) | 0;
+  result = imul(result, 31) + this.m20_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.n20_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.o20_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.p20_1) | 0;
+  result = imul(result, 31) + this.q20_1.hashCode() | 0;
+  result = imul(result, 31) + (this.r20_1 == null ? 0 : this.r20_1.hashCode()) | 0;
+  result = imul(result, 31) + (this.s20_1 == null ? 0 : getStringHashCode(this.s20_1)) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.t20_1) | 0;
+  result = imul(result, 31) + this.u20_1.hashCode() | 0;
+  result = imul(result, 31) + hashCode(this.v20_1) | 0;
+  result = imul(result, 31) + hashCode(this.w20_1) | 0;
+  result = imul(result, 31) + (this.x20_1 == null ? 0 : getStringHashCode(this.x20_1)) | 0;
+  result = imul(result, 31) + (this.y20_1 == null ? 0 : getStringHashCode(this.y20_1)) | 0;
+  result = imul(result, 31) + this.z20_1 | 0;
+  result = imul(result, 31) + this.a21_1.hashCode() | 0;
+  result = imul(result, 31) + this.b21_1 | 0;
+  result = imul(result, 31) + this.c21_1 | 0;
   return result;
 };
 protoOf(LauncherSettings).equals = function (other) {
@@ -2751,157 +2992,161 @@ protoOf(LauncherSettings).equals = function (other) {
     return true;
   if (!(other instanceof LauncherSettings))
     return false;
-  if (!(this.z1h_1 === other.z1h_1))
+  if (!(this.d1y_1 === other.d1y_1))
     return false;
-  if (!(this.a1i_1 === other.a1i_1))
+  if (!(this.e1y_1 === other.e1y_1))
     return false;
-  if (!(this.b1i_1 === other.b1i_1))
+  if (!(this.f1y_1 === other.f1y_1))
     return false;
-  if (!(this.c1i_1 === other.c1i_1))
+  if (!(this.g1y_1 === other.g1y_1))
     return false;
-  if (!(this.d1i_1 === other.d1i_1))
+  if (!(this.h1y_1 === other.h1y_1))
     return false;
-  if (!(this.e1i_1 === other.e1i_1))
+  if (!(this.i1y_1 === other.i1y_1))
     return false;
-  if (!this.f1i_1.equals(other.f1i_1))
+  if (!this.j1y_1.equals(other.j1y_1))
     return false;
-  if (!(this.g1i_1 === other.g1i_1))
+  if (!(this.k1y_1 === other.k1y_1))
     return false;
-  if (!(this.h1i_1 === other.h1i_1))
+  if (!(this.l1y_1 === other.l1y_1))
     return false;
-  if (!(this.i1i_1 === other.i1i_1))
+  if (!(this.m1y_1 === other.m1y_1))
     return false;
-  if (!this.j1i_1.equals(other.j1i_1))
+  if (!this.n1y_1.equals(other.n1y_1))
     return false;
-  if (!this.k1i_1.equals(other.k1i_1))
+  if (!this.o1y_1.equals(other.o1y_1))
     return false;
-  if (!this.l1i_1.equals(other.l1i_1))
+  if (!this.p1y_1.equals(other.p1y_1))
     return false;
-  if (!this.m1i_1.equals(other.m1i_1))
+  if (!this.q1y_1.equals(other.q1y_1))
     return false;
-  if (!this.n1i_1.equals(other.n1i_1))
+  if (!this.r1y_1.equals(other.r1y_1))
     return false;
-  if (!this.o1i_1.equals(other.o1i_1))
+  if (!this.s1y_1.equals(other.s1y_1))
     return false;
-  if (!(this.p1i_1 === other.p1i_1))
+  if (!(this.t1y_1 === other.t1y_1))
     return false;
-  if (!(this.q1i_1 === other.q1i_1))
+  if (!(this.u1y_1 === other.u1y_1))
     return false;
-  if (!(this.r1i_1 === other.r1i_1))
+  if (!(this.v1y_1 === other.v1y_1))
     return false;
-  if (!(this.s1i_1 === other.s1i_1))
+  if (!(this.w1y_1 === other.w1y_1))
     return false;
-  if (!(this.t1i_1 === other.t1i_1))
+  if (!(this.x1y_1 === other.x1y_1))
     return false;
-  if (!(this.u1i_1 === other.u1i_1))
+  if (!(this.y1y_1 === other.y1y_1))
     return false;
-  if (!(this.v1i_1 === other.v1i_1))
+  if (!(this.z1y_1 === other.z1y_1))
     return false;
-  if (!(this.w1i_1 === other.w1i_1))
+  if (!(this.a1z_1 === other.a1z_1))
     return false;
-  if (!(this.x1i_1 === other.x1i_1))
+  if (!(this.b1z_1 === other.b1z_1))
     return false;
-  if (!this.y1i_1.equals(other.y1i_1))
+  if (!this.c1z_1.equals(other.c1z_1))
     return false;
-  if (!(this.z1i_1 === other.z1i_1))
+  if (!(this.d1z_1 === other.d1z_1))
     return false;
-  if (!equals(this.a1j_1, other.a1j_1))
+  if (!equals(this.e1z_1, other.e1z_1))
     return false;
-  if (!(this.b1j_1 === other.b1j_1))
+  if (!(this.f1z_1 === other.f1z_1))
     return false;
-  if (!(this.c1j_1 === other.c1j_1))
+  if (!(this.g1z_1 === other.g1z_1))
     return false;
-  if (!(this.d1j_1 === other.d1j_1))
+  if (!(this.h1z_1 === other.h1z_1))
     return false;
-  if (!(this.e1j_1 === other.e1j_1))
+  if (!(this.i1z_1 === other.i1z_1))
     return false;
-  if (!(this.f1j_1 === other.f1j_1))
+  if (!(this.j1z_1 === other.j1z_1))
     return false;
-  if (!(this.g1j_1 === other.g1j_1))
+  if (!(this.k1z_1 === other.k1z_1))
     return false;
-  if (!(this.h1j_1 === other.h1j_1))
+  if (!(this.l1z_1 === other.l1z_1))
     return false;
-  if (!(this.i1j_1 === other.i1j_1))
+  if (!(this.m1z_1 === other.m1z_1))
     return false;
-  if (!(this.j1j_1 === other.j1j_1))
+  if (!(this.n1z_1 === other.n1z_1))
     return false;
-  if (!(this.k1j_1 === other.k1j_1))
+  if (!(this.o1z_1 === other.o1z_1))
     return false;
-  if (!(this.l1j_1 === other.l1j_1))
+  if (!(this.p1z_1 === other.p1z_1))
     return false;
-  if (!(this.m1j_1 === other.m1j_1))
+  if (!(this.q1z_1 === other.q1z_1))
     return false;
-  if (!this.n1j_1.equals(other.n1j_1))
+  if (!this.r1z_1.equals(other.r1z_1))
     return false;
-  if (!(this.o1j_1 === other.o1j_1))
+  if (!(this.s1z_1 === other.s1z_1))
     return false;
-  if (!(this.p1j_1 === other.p1j_1))
+  if (!(this.t1z_1 === other.t1z_1))
     return false;
-  if (!(this.q1j_1 === other.q1j_1))
+  if (!(this.u1z_1 === other.u1z_1))
     return false;
-  if (!(this.r1j_1 === other.r1j_1))
+  if (!(this.v1z_1 === other.v1z_1))
     return false;
-  if (!(this.s1j_1 === other.s1j_1))
+  if (!(this.w1z_1 === other.w1z_1))
     return false;
-  if (!equals(this.t1j_1, other.t1j_1))
+  if (!equals(this.x1z_1, other.x1z_1))
     return false;
-  if (!equals(this.u1j_1, other.u1j_1))
+  if (!equals(this.y1z_1, other.y1z_1))
     return false;
-  if (!equals(this.v1j_1, other.v1j_1))
+  if (!equals(this.z1z_1, other.z1z_1))
     return false;
-  if (!equals(this.w1j_1, other.w1j_1))
+  if (!equals(this.a20_1, other.a20_1))
     return false;
-  if (!equals(this.x1j_1, other.x1j_1))
+  if (!equals(this.b20_1, other.b20_1))
     return false;
-  if (!equals(this.y1j_1, other.y1j_1))
+  if (!equals(this.c20_1, other.c20_1))
     return false;
-  if (!(this.z1j_1 === other.z1j_1))
+  if (!(this.d20_1 === other.d20_1))
     return false;
-  if (!this.a1k_1.equals(other.a1k_1))
+  if (!this.e20_1.equals(other.e20_1))
     return false;
-  if (!(this.b1k_1 === other.b1k_1))
+  if (!(this.f20_1 === other.f20_1))
     return false;
-  if (!(this.c1k_1 === other.c1k_1))
+  if (!(this.g20_1 === other.g20_1))
     return false;
-  if (!(this.d1k_1 === other.d1k_1))
+  if (!(this.h20_1 === other.h20_1))
     return false;
-  if (!this.e1k_1.equals(other.e1k_1))
+  if (!this.i20_1.equals(other.i20_1))
     return false;
-  if (!this.f1k_1.equals(other.f1k_1))
+  if (!this.j20_1.equals(other.j20_1))
     return false;
-  if (!(this.g1k_1 === other.g1k_1))
+  if (!(this.k20_1 === other.k20_1))
     return false;
-  if (!(this.h1k_1 === other.h1k_1))
+  if (!(this.l20_1 === other.l20_1))
     return false;
-  if (!(this.i1k_1 === other.i1k_1))
+  if (!(this.m20_1 === other.m20_1))
     return false;
-  if (!(this.j1k_1 === other.j1k_1))
+  if (!(this.n20_1 === other.n20_1))
     return false;
-  if (!(this.k1k_1 === other.k1k_1))
+  if (!(this.o20_1 === other.o20_1))
     return false;
-  if (!(this.l1k_1 === other.l1k_1))
+  if (!(this.p20_1 === other.p20_1))
     return false;
-  if (!this.m1k_1.equals(other.m1k_1))
+  if (!this.q20_1.equals(other.q20_1))
     return false;
-  if (!(this.n1k_1 === other.n1k_1))
+  if (!equals(this.r20_1, other.r20_1))
     return false;
-  if (!this.o1k_1.equals(other.o1k_1))
+  if (!(this.s20_1 == other.s20_1))
     return false;
-  if (!equals(this.p1k_1, other.p1k_1))
+  if (!(this.t20_1 === other.t20_1))
     return false;
-  if (!equals(this.q1k_1, other.q1k_1))
+  if (!this.u20_1.equals(other.u20_1))
     return false;
-  if (!(this.r1k_1 == other.r1k_1))
+  if (!equals(this.v20_1, other.v20_1))
     return false;
-  if (!(this.s1k_1 == other.s1k_1))
+  if (!equals(this.w20_1, other.w20_1))
     return false;
-  if (!(this.t1k_1 === other.t1k_1))
+  if (!(this.x20_1 == other.x20_1))
     return false;
-  if (!this.u1k_1.equals(other.u1k_1))
+  if (!(this.y20_1 == other.y20_1))
     return false;
-  if (!(this.v1k_1 === other.v1k_1))
+  if (!(this.z20_1 === other.z20_1))
     return false;
-  if (!(this.w1k_1 === other.w1k_1))
+  if (!this.a21_1.equals(other.a21_1))
+    return false;
+  if (!(this.b21_1 === other.b21_1))
+    return false;
+  if (!(this.c21_1 === other.c21_1))
     return false;
   return true;
 };
@@ -3007,6 +3252,7 @@ function LauncherFont$static_init() {
     LauncherFont$MONOSPACE$instance = new LauncherFont('MONOSPACE', 3, 'monospace');
     LauncherFont$CASUAL$instance = new LauncherFont('CASUAL', 4, 'casual');
     LauncherFont$CURSIVE$instance = new LauncherFont('CURSIVE', 5, 'cursive');
+    LauncherFont$PIXEL$instance = new LauncherFont('PIXEL', 6, 'luma-pixel');
   } catch ($p) {
     var reason = $p;
     LauncherFont$static_init_state = 2;
@@ -3019,13 +3265,14 @@ var LauncherFont$SERIF$instance;
 var LauncherFont$MONOSPACE$instance;
 var LauncherFont$CASUAL$instance;
 var LauncherFont$CURSIVE$instance;
+var LauncherFont$PIXEL$instance;
 function LauncherFont$DEFAULT$getInstance() {
   LauncherFont$static_init();
   return LauncherFont$DEFAULT$instance;
 }
 function LauncherFont(name, ordinal, family) {
   Enum.call(this, name, ordinal);
-  this.z1k_1 = family;
+  this.f21_1 = family;
 }
 var ThemeMode$static_init_state;
 function ThemeMode$static_init() {
@@ -3085,7 +3332,7 @@ var FolderDisguise$GALLERY$instance;
 var FolderDisguise$VOLUME$instance;
 function FolderDisguise$Companion() {
   FolderDisguise$Companion$instance = this;
-  this.a1l_1 = 'com.luma.launcher.home.decoy.';
+  this.g21_1 = 'com.luma.launcher.home.decoy.';
 }
 function FolderDisguise$CALCULATOR$getInstance() {
   FolderDisguise$static_init();
@@ -3126,7 +3373,7 @@ function AnimationSpeed$BALANCED$getInstance() {
 }
 function AnimationSpeed(name, ordinal, durationScale) {
   Enum.call(this, name, ordinal);
-  this.d1l_1 = durationScale;
+  this.j21_1 = durationScale;
 }
 var MotionDetail$static_init_state;
 function MotionDetail$static_init() {
@@ -3169,6 +3416,7 @@ function SceneKind$static_init() {
   try {
     SceneKind$ROOM$instance = new SceneKind('ROOM', 0);
     SceneKind$ISLAND$instance = new SceneKind('ISLAND', 1);
+    SceneKind$POV$instance = new SceneKind('POV', 2);
   } catch ($p) {
     var reason = $p;
     SceneKind$static_init_state = 2;
@@ -3177,6 +3425,7 @@ function SceneKind$static_init() {
 }
 var SceneKind$ROOM$instance;
 var SceneKind$ISLAND$instance;
+var SceneKind$POV$instance;
 function SceneKind$ROOM$getInstance() {
   SceneKind$static_init();
   return SceneKind$ROOM$instance;
@@ -3215,6 +3464,30 @@ function ScenePlacement$TOP$getInstance() {
 function ScenePlacement(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
+function LandscapeChoice$FromPack(key, spec) {
+  this.k21_1 = key;
+  this.l21_1 = spec;
+}
+protoOf(LandscapeChoice$FromPack).toString = function () {
+  return 'FromPack(' + 'key=' + this.k21_1 + ', ' + 'spec=' + this.l21_1.toString() + ')';
+};
+protoOf(LandscapeChoice$FromPack).hashCode = function () {
+  var result = getStringHashCode(this.k21_1);
+  result = imul(result, 31) + this.l21_1.hashCode() | 0;
+  return result;
+};
+protoOf(LandscapeChoice$FromPack).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof LandscapeChoice$FromPack))
+    return false;
+  if (!(this.k21_1 === other.k21_1))
+    return false;
+  if (!this.l21_1.equals(other.l21_1))
+    return false;
+  return true;
+};
+var PovLandscape$static_init_state;
 var Space$static_init_state;
 var IslandLook$Companion$instance;
 var IslandLook$static_init_state;
@@ -3249,7 +3522,7 @@ function IslandLook$Companion() {
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var tmp0_safe_receiver = element.g1l_1;
+    var tmp0_safe_receiver = element.o21_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
@@ -3257,7 +3530,7 @@ function IslandLook$Companion() {
       destination.h(tmp0_safe_receiver);
     }
   }
-  this.i1l_1 = toSet(destination);
+  this.q21_1 = toSet(destination);
 }
 function IslandLook$values() {
   IslandLook$static_init();
@@ -3282,9 +3555,126 @@ function IslandLook(name, ordinal, productId, gift) {
   productId = productId === VOID ? null : productId;
   gift = gift === VOID ? false : gift;
   Enum.call(this, name, ordinal);
-  this.g1l_1 = productId;
-  this.h1l_1 = gift;
+  this.o21_1 = productId;
+  this.p21_1 = gift;
 }
+var ThoughtMood$static_init_state;
+function ThoughtMood$static_init() {
+  var state = ThoughtMood$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(ThoughtMood);
+  }
+  ThoughtMood$static_init_state = 0;
+  try {
+    ThoughtMood$LONGING$instance = new ThoughtMood('LONGING', 0);
+    ThoughtMood$BONDS$instance = new ThoughtMood('BONDS', 1);
+    ThoughtMood$LONELINESS$instance = new ThoughtMood('LONELINESS', 2);
+    ThoughtMood$COURAGE$instance = new ThoughtMood('COURAGE', 3);
+    ThoughtMood$SELF_DOUBT$instance = new ThoughtMood('SELF_DOUBT', 4);
+    ThoughtMood$COMPARISON$instance = new ThoughtMood('COMPARISON', 5);
+    ThoughtMood$HURT$instance = new ThoughtMood('HURT', 6);
+    ThoughtMood$WEARINESS$instance = new ThoughtMood('WEARINESS', 7);
+    ThoughtMood$CHANGE$instance = new ThoughtMood('CHANGE', 8);
+    ThoughtMood$PURPOSE$instance = new ThoughtMood('PURPOSE', 9);
+    ThoughtMood$SCREEN$instance = new ThoughtMood('SCREEN', 10);
+    ThoughtMood$TIME$instance = new ThoughtMood('TIME', 11);
+    ThoughtMood$ADVENTURE$instance = new ThoughtMood('ADVENTURE', 12);
+    ThoughtMood$WONDER$instance = new ThoughtMood('WONDER', 13);
+  } catch ($p) {
+    var reason = $p;
+    ThoughtMood$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+var ThoughtMood$LONGING$instance;
+var ThoughtMood$BONDS$instance;
+var ThoughtMood$LONELINESS$instance;
+var ThoughtMood$COURAGE$instance;
+var ThoughtMood$SELF_DOUBT$instance;
+var ThoughtMood$COMPARISON$instance;
+var ThoughtMood$HURT$instance;
+var ThoughtMood$WEARINESS$instance;
+var ThoughtMood$CHANGE$instance;
+var ThoughtMood$PURPOSE$instance;
+var ThoughtMood$SCREEN$instance;
+var ThoughtMood$TIME$instance;
+var ThoughtMood$ADVENTURE$instance;
+var ThoughtMood$WONDER$instance;
+function ThoughtMood$values() {
+  ThoughtMood$static_init();
+  return [ThoughtMood$LONGING$getInstance(), ThoughtMood$BONDS$getInstance(), ThoughtMood$LONELINESS$getInstance(), ThoughtMood$COURAGE$getInstance(), ThoughtMood$SELF_DOUBT$getInstance(), ThoughtMood$COMPARISON$getInstance(), ThoughtMood$HURT$getInstance(), ThoughtMood$WEARINESS$getInstance(), ThoughtMood$CHANGE$getInstance(), ThoughtMood$PURPOSE$getInstance(), ThoughtMood$SCREEN$getInstance(), ThoughtMood$TIME$getInstance(), ThoughtMood$ADVENTURE$getInstance(), ThoughtMood$WONDER$getInstance()];
+}
+function get_entries_2() {
+  ThoughtMood$static_init();
+  if (ThoughtMood$ENTRIES == null)
+    ThoughtMood$ENTRIES = enumEntries(ThoughtMood$values());
+  return ThoughtMood$ENTRIES;
+}
+function ThoughtMood$LONGING$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$LONGING$instance;
+}
+function ThoughtMood$BONDS$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$BONDS$instance;
+}
+function ThoughtMood$LONELINESS$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$LONELINESS$instance;
+}
+function ThoughtMood$COURAGE$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$COURAGE$instance;
+}
+function ThoughtMood$SELF_DOUBT$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$SELF_DOUBT$instance;
+}
+function ThoughtMood$COMPARISON$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$COMPARISON$instance;
+}
+function ThoughtMood$HURT$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$HURT$instance;
+}
+function ThoughtMood$WEARINESS$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$WEARINESS$instance;
+}
+function ThoughtMood$CHANGE$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$CHANGE$instance;
+}
+function ThoughtMood$PURPOSE$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$PURPOSE$instance;
+}
+function ThoughtMood$SCREEN$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$SCREEN$instance;
+}
+function ThoughtMood$TIME$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$TIME$instance;
+}
+function ThoughtMood$ADVENTURE$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$ADVENTURE$instance;
+}
+function ThoughtMood$WONDER$getInstance() {
+  ThoughtMood$static_init();
+  return ThoughtMood$WONDER$instance;
+}
+var ThoughtMood$ENTRIES;
+function ThoughtMood(name, ordinal) {
+  Enum.call(this, name, ordinal);
+}
+var WorkspaceItem$static_init_state;
+var ItemContainer$static_init_state;
+var ItemKind$static_init_state;
 function currentTimeMillis() {
   return numberToLong(Date.now());
 }
@@ -3297,6 +3687,7 @@ ContentPacksState$static_init_state = 1;
 PackLookSpec$static_init_state = 1;
 PackLookBase$static_init_state = 1;
 SceneCue$static_init_state = 1;
+PackMoonStyle$static_init_state = 1;
 PackItemKind$static_init_state = 1;
 Weather$static_init_state = 1;
 CatRoutine$static_init_state = 1;
@@ -3324,8 +3715,13 @@ AnimationSpeed$static_init_state = 1;
 MotionDetail$static_init_state = 1;
 SceneKind$static_init_state = 1;
 ScenePlacement$static_init_state = 1;
+PovLandscape$static_init_state = 1;
 Space$static_init_state = 1;
 IslandLook$static_init_state = 1;
+ThoughtMood$static_init_state = 1;
+WorkspaceItem$static_init_state = 1;
+ItemContainer$static_init_state = 1;
+ItemKind$static_init_state = 1;
 //endregion
 //region block: exports
 export {
@@ -3338,15 +3734,22 @@ export {
   IslandState as IslandState2sw85b6iansji,
   IslandTile as IslandTilegtmxheusz9ym,
   IslandTool$Place as IslandTool$Place2lshp73p79hys,
+  LandscapeChoice$FromPack as LandscapeChoice$FromPack2kld92w7l7onv,
   LauncherSettings as LauncherSettings23aymw8l6smx7,
   PackActorSpec as PackActorSpec3jt63oy3zob5u,
   PackColourSpec as PackColourSpec13drqbhnekfx0,
   PackItemSpec as PackItemSpec1tpwbksd4h3xa,
+  PackLandscapeSpec as PackLandscapeSpec2n5a7xgfx1ljn,
   PackLightSpec as PackLightSpec1ky6bi9geylfw,
   PackLookSpec as PackLookSpec2jzsd622vx0e2,
+  PackMistSpec as PackMistSpec31bw29pt09csp,
+  PackMoonSpec as PackMoonSpec3oyojrcr8tlfq,
   PackSceneSpec as PackSceneSpec1ac8nsgy8xjya,
+  PackSpot as PackSpot1xylz00i80k37,
   PackSpriteSpec as PackSpriteSpecx5qaf4mf12g6,
+  PackThoughtSpec as PackThoughtSpec1trv54ya4o6k7,
   PackWindowSpec as PackWindowSpec21d22swfz5fn8,
+  get_entries_2 as get_entries2sukx4d9os9pm,
   get_entries as get_entries1gy9bwonkrx91,
   currentTimeMillis as currentTimeMillis51736br4sfa8,
   inLanguage as inLanguageya5c5a32re5b,
@@ -3365,6 +3768,9 @@ export {
   PackItemKind$TREE$getInstance as PackItemKind$TREE$getInstancerknfhn6e0kbj,
   PackLookBase$MEADOW$getInstance as PackLookBase$MEADOW$getInstance1krz33pqwoh3f,
   PackLookBase$SNOW$getInstance as PackLookBase$SNOW$getInstance1q9izd5b90qqf,
+  PackMoonStyle$AMBER$getInstance as PackMoonStyle$AMBER$getInstance27ffdi6o61028,
+  PackMoonStyle$SILVER$getInstance as PackMoonStyle$SILVER$getInstance3hs89udbeh7z7,
+  PackMoonStyle$VIOLET$getInstance as PackMoonStyle$VIOLET$getInstance3v98t0cooxmcx,
   SceneCue$ALWAYS$getInstance as SceneCue$ALWAYS$getInstance2delx0bi2qpt9,
   SceneCue$CHARGING$getInstance as SceneCue$CHARGING$getInstance1y60erafumbgg,
   SceneCue$DAY$getInstance as SceneCue$DAY$getInstancekies3682faz9,

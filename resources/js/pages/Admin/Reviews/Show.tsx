@@ -7,6 +7,7 @@ import { Banner, Button, Card, Chip, PageHeader, Segmented, StatusBadge } from '
 import { categoryLabel, filmOf, slotOf } from '@/lib/catalog';
 import { useLanguage } from '@/hooks/useLanguage';
 import { msg } from '@/lib/i18n';
+import { moodLabel, moodsOf } from '@/lib/moods';
 import type { ItemKind, Names, PackContent, PackLook, PackSummary, Sprite } from '@/types';
 
 interface Props {
@@ -56,6 +57,16 @@ function ContentSummary({ content }: { content: PackContent }) {
                 }),
             ),
         ],
+        [
+            t('Landscapes'),
+            content.landscapes.map(
+                (landscape) =>
+                    `${name(landscape.names)} (${moodsOf(landscape.moods)
+                        .map((mood) => t(moodLabel(mood)))
+                        .join(', ')})`,
+            ),
+        ],
+        [t('Phrases'), content.thoughts.map((thought) => name(thought.texts))],
         [t('Theme'), content.theme ? [JSON.parse(content.theme).name ?? t('Unnamed')] : []],
         [t('Credits'), (content.credits ?? '').split('\n').filter(Boolean)],
     ];

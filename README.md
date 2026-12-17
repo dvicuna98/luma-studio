@@ -97,6 +97,12 @@ A pack leaves the studio as a LUMA content pack: one `<name>.lumapack.json` hold
   each with blank drawings for its icon and stages.
 - **Scenes**: whole places for the living scene, composed on their backdrop: the window that shows the
   sky, lights that come on at night, and small animated drawings set for moments of the day.
+- **Landscapes** for the POV scene, what the cat or the robot looks out over: any picture is framed, cut to few
+  colours and given a ledge to sit on, then its map says which parts are near or far and which are water,
+  stars, lights or leaves, so the launcher can put its moon, mist, rain and wind between them. The map is
+  guessed (`resources/js/lib/landscapeArt.ts`) and corrected by painting.
+- **Phrases** for that scene, in English and Spanish, each about one mood. By default the landscape changes to
+  suit the day's phrase; one kept for good in the launcher's settings says the phrases written only for it.
 - **A theme**, edited with a preview of the home screen in light and dark.
 - **Colours that glow at night**, picked in the editor, which also shows the drawing on an island tile
   by day, at dusk and at night.
@@ -111,13 +117,17 @@ packs with notes on what they bring; the credits a creator writes are shown with
 ## The playground
 
 "Try it" on a pack runs the launcher itself in the page: its scene engine, its island rules and its reader of
-content packs, compiled to JavaScript from the launcher's own Kotlin. The island and the pack's scenes show at
-their size on a 1080 × 2400 phone, across the top of the home screen or on their own page, at any hour and in
-any weather. The island can be played with the pack's things in its shop, with coins to spare and a clock that
-can be moved on. The pack comes from `GET /packs/{pack}/playground`, which gives it as an export would even
-while it still has problems; a pack the launcher would refuse is shown refused, with the launcher's reason.
+content packs, compiled to JavaScript from the launcher's own Kotlin. The island, the pack's scenes and its
+landscapes show at their size on a 1080 × 2400 phone, across the top of the home screen or on their own page, at
+any hour and in any weather. The island can be played with the pack's things in its shop, with coins to spare
+and a clock that can be moved on. The pack comes from `GET /packs/{pack}/playground`, which gives it as an
+export would even while it still has problems; a pack the launcher would refuse is shown refused, with the
+launcher's reason.
 
-The module lives in `resources/js/vendor/luma-playground`, loaded only by the playground. It is built in the
+The page of a landscape draws its preview with the same engine, from the picture and the map as they are being
+painted. The launcher's own pictures it needs, such as the cat and the moon, come with the module.
+
+The module lives in `resources/js/vendor/luma-playground`, loaded only by those previews. It is built in the
 launcher's repository and copied in:
 
 ```sh
@@ -157,9 +167,10 @@ Behind a reverse proxy, configure the trusted proxies so the limits see the visi
 ## Guided tours
 
 A first visit offers a one-minute tour of the essentials, and each tour ends by offering the rest: the studio, a
-pack, and five tours of the editor. They are always under the help button, and what a person has taken is kept
-in their browser. Tours are plain data in `resources/js/lib/tours.ts`; a step points at an element by its
-`data-tour` name, and `resources/js/components/tour/TourHost.tsx` draws them.
+pack, its landscapes and phrases, the page of a landscape, and five tours of the editor. They are always under
+the help button, and what a person has taken is kept in their browser. Tours are plain data in
+`resources/js/lib/tours.ts`; a step points at an element by its `data-tour` name and may open a section of the
+pack first, and `resources/js/components/tour/TourHost.tsx` draws them.
 
 ## Design system
 

@@ -4,8 +4,9 @@ use laravel::prelude::*;
 
 use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews};
 use crate::http::handlers::{
-    catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_looks, pack_pictures,
-    pack_playground, pack_publications, pack_scenes, pack_submissions, pack_themes, packs, sessions, sprites, terms,
+    catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_landscape_art, pack_landscapes,
+    pack_looks, pack_pictures, pack_playground, pack_publications, pack_scenes, pack_submissions, pack_themes,
+    pack_thoughts, packs, sessions, sprites, terms,
 };
 use crate::http::middleware::ensure_admin;
 
@@ -62,6 +63,22 @@ pub fn routes(route: &mut Router) {
         route.post("/packs/{pack}/scenes", pack_scenes::store);
         route.put("/packs/{pack}/scenes/{pack_scene}", pack_scenes::update);
         route.delete("/packs/{pack}/scenes/{pack_scene}", pack_scenes::destroy);
+        route.post("/packs/{pack}/landscapes", pack_landscapes::store);
+        route.get("/packs/{pack}/landscapes/{pack_landscape}", pack_landscapes::edit);
+        route.put("/packs/{pack}/landscapes/{pack_landscape}", pack_landscapes::update);
+        route.delete("/packs/{pack}/landscapes/{pack_landscape}", pack_landscapes::destroy);
+        route.post(
+            "/packs/{pack}/landscapes/{pack_landscape}/art",
+            pack_landscape_art::store,
+        );
+        route.get(
+            "/packs/{pack}/landscapes/{pack_landscape}/picture",
+            pack_landscape_art::picture,
+        );
+        route.get("/packs/{pack}/landscapes/{pack_landscape}/map", pack_landscape_art::map);
+        route.post("/packs/{pack}/thoughts", pack_thoughts::store);
+        route.put("/packs/{pack}/thoughts/{pack_thought}", pack_thoughts::update);
+        route.delete("/packs/{pack}/thoughts/{pack_thought}", pack_thoughts::destroy);
         route.post("/packs/{pack}/pictures", pack_pictures::store);
         route.get("/packs/{pack}/pictures/{pack_picture}", pack_pictures::show);
         route.delete("/packs/{pack}/pictures/{pack_picture}", pack_pictures::destroy);

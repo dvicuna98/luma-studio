@@ -4,6 +4,10 @@ export declare class LumaPlayground {
     constructor();
     get lookWorn(): string;
     set lookWorn(value: string);
+    get landscapeShown(): Nullable<string>;
+    set landscapeShown(value: Nullable<string>);
+    get sitter(): string;
+    set sitter(value: string);
     get sceneShown(): Nullable<string>;
     set sceneShown(value: Nullable<string>);
     get hour(): number;
@@ -32,6 +36,12 @@ export declare class LumaPlayground {
     showIsland(page: boolean): void;
     scenes(): Array<PlaygroundScene>;
     showScene(key: string, page: boolean): Nullable<string>;
+    landscapes(): Array<PlaygroundLandscape>;
+    thoughts(language: string): Array<PlaygroundThought>;
+    ownPicturesWanted(): Array<string>;
+    putOwnPicture(path: string, width: number, height: number, argb: Int32Array): void;
+    showLandscape(key: string, page: boolean): Nullable<string>;
+    get ledgeRow(): number;
     frame(uptimeMillis: number): Nullable<Int32Array>;
     tap(x: number, y: number): boolean;
     grab(x: number, y: number): boolean;
@@ -77,6 +87,29 @@ export declare namespace PlaygroundScene {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
         const constructor: abstract new () => PlaygroundScene;
+    }
+}
+export declare class PlaygroundLandscape {
+    constructor(key: string, name: string);
+    get key(): string;
+    get name(): string;
+}
+export declare namespace PlaygroundLandscape {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PlaygroundLandscape;
+    }
+}
+export declare class PlaygroundThought {
+    constructor(text: string, mood: string, landscape: Nullable<string>);
+    get text(): string;
+    get mood(): string;
+    get landscape(): Nullable<string>;
+}
+export declare namespace PlaygroundThought {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PlaygroundThought;
     }
 }
 export declare class PlaygroundThing {

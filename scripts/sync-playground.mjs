@@ -15,8 +15,8 @@ const target = 'resources/js/vendor/luma-playground';
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 
-// The modules and their types; source maps stay with the launcher.
-const files = readdirSync(source).filter((name) => name.endsWith('.mjs') || name.endsWith('.d.mts'));
+// The modules, their types and the launcher's pictures a landscape is shown with; source maps stay with the launcher.
+const files = readdirSync(source).filter((name) => /\.(mjs|d\.mts|png)$/.test(name));
 for (const name of files) copyFileSync(join(source, name), join(target, name));
 
 console.log(`Copied ${files.length} files to ${target}`);

@@ -3,7 +3,19 @@
 import { msg } from '@/lib/i18n';
 
 /** The part of the studio a tour runs in. A tour's steps point at things that only exist there. */
-export type TourArea = 'studio' | 'pack' | 'editor';
+export type TourArea = 'studio' | 'pack' | 'landscape' | 'editor';
+
+/** The sections of a pack's page. */
+export type PackSection =
+    | 'pack'
+    | 'launcher'
+    | 'looks'
+    | 'things'
+    | 'scenes'
+    | 'landscapes'
+    | 'theme'
+    | 'try'
+    | 'publish';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 
@@ -12,6 +24,8 @@ export interface TourStep {
     target?: string;
     title: string;
     text: string;
+    /** The section of the pack's page the step shows, opened for it. */
+    section?: PackSection;
     /** Where the card goes around the element, when there is room. */
     side?: Side;
 }
@@ -29,6 +43,12 @@ export interface Tour {
 export const AREAS: Record<TourArea, { label: string; where: string; href: string; go: string }> = {
     studio: { label: msg('The studio'), where: msg('on the home page'), href: '/', go: msg('Go home') },
     pack: { label: msg('Packs'), where: msg('inside a pack'), href: '/packs', go: msg('Open my packs') },
+    landscape: {
+        label: msg('Landscapes'),
+        where: msg('on the page of a landscape'),
+        href: '/packs',
+        go: msg('Open my packs'),
+    },
     editor: { label: msg('The editor'), where: msg('in the editor'), href: '/packs', go: msg('Open my packs') },
 };
 
@@ -95,9 +115,9 @@ export const TOURS: readonly Tour[] = [
             },
             {
                 target: 'pack-sections',
-                title: msg('Three sections'),
+                title: msg('Its sections'),
                 text: msg(
-                    "What is in the pack, the launcher's sprites you can redesign, and a form for an item of your own.",
+                    "What is in the pack, the launcher's sprites you can redesign, and the looks, things, scenes, landscapes and theme of your own.",
                 ),
             },
             {
@@ -113,6 +133,117 @@ export const TOURS: readonly Tour[] = [
                 text: msg(
                     'Export downloads the pack. Sending it asks the owner to review it; you can take it back while it waits.',
                 ),
+                side: 'bottom',
+            },
+        ],
+    },
+    {
+        id: 'pack-landscapes',
+        title: msg('Landscapes and phrases'),
+        summary: msg('Your own places and lines for the POV scene.'),
+        area: 'pack',
+        essential: false,
+        steps: [
+            {
+                title: msg('What the POV scene is'),
+                text: msg(
+                    'On the home screen the cat or the robot looks out over a landscape and says one phrase a day. A pack can bring both.',
+                ),
+                section: 'landscapes',
+            },
+            {
+                target: 'new-landscape',
+                title: msg('Start a landscape'),
+                text: msg(
+                    'Choose, drop or paste any picture. It is framed, its colours are reduced and it gets a ledge to sit on. Then its own page opens.',
+                ),
+                section: 'landscapes',
+            },
+            {
+                target: 'phrases',
+                title: msg('Write the phrases'),
+                text: msg(
+                    'Each phrase has a mood. The day picks a phrase, and the launcher looks for a landscape that suits its mood.',
+                ),
+                section: 'landscapes',
+                side: 'top',
+            },
+            {
+                title: msg('Rotating or kept'),
+                text: msg(
+                    'By default the landscape changes with the phrase. Whoever picks one in the settings keeps it, and then reads the phrases written only for it.',
+                ),
+                section: 'landscapes',
+            },
+            {
+                target: 'playground',
+                title: msg('Try it'),
+                text: msg('See the whole pack here as a phone would show it, at any hour and in any weather.'),
+                section: 'try',
+            },
+        ],
+    },
+    {
+        id: 'landscape-essentials',
+        title: msg('Painting a landscape'),
+        summary: msg('The map, the moods, the moon and the mist.'),
+        area: 'landscape',
+        essential: true,
+        steps: [
+            {
+                title: msg('A picture with depth'),
+                text: msg(
+                    'The launcher puts the moon, the mist and the rain between the parts of your picture. This page tells it which part is near and which is far.',
+                ),
+            },
+            {
+                target: 'landscape-map',
+                title: msg('The map'),
+                text: msg(
+                    'The colours over the picture are a first guess. The dashed figure is where the cat sits, and the dashed lines are what the home screen shows.',
+                ),
+                side: 'right',
+            },
+            {
+                target: 'landscape-layers',
+                title: msg('Correct it by painting'),
+                text: msg(
+                    'Choose how far a part is, or what it is, and paint over it: water, falling water, stars, small lights and leaves come alive.',
+                ),
+                side: 'left',
+            },
+            {
+                target: 'landscape-moods',
+                title: msg('What it suits'),
+                text: msg('Pick the moods that fit. The launcher shows this landscape with phrases about them.'),
+                side: 'top',
+            },
+            {
+                target: 'landscape-air',
+                title: msg('Moon, lamp and air'),
+                text: msg(
+                    'Choose a moon and click where it hangs, light a lamp, and set the colour and thickness of the mist.',
+                ),
+                side: 'top',
+            },
+            {
+                target: 'landscape-preview',
+                title: msg('On a phone'),
+                text: msg(
+                    "The launcher's own engine draws this preview. Change who sits there, the weather and the hour.",
+                ),
+                side: 'left',
+            },
+            {
+                target: 'phrases',
+                title: msg('Its own phrases'),
+                text: msg('Write lines that are only said here. With seven there is one for each day of the week.'),
+                side: 'top',
+            },
+            {
+                target: 'landscape-save',
+                title: msg('Save'),
+                text: msg('Nothing changes in the pack until you save. Then export it or send it for review.'),
                 side: 'bottom',
             },
         ],
@@ -359,6 +490,7 @@ export function areaOf(path: string): TourArea | null {
     const clean = path.split(/[?#]/)[0].replace(/\/+$/, '');
 
     if (/^\/packs\/\d+\/sprites\/\d+$/.test(clean)) return 'editor';
+    if (/^\/packs\/\d+\/landscapes\/\d+$/.test(clean)) return 'landscape';
     if (/^\/packs\/\d+$/.test(clean)) return 'pack';
     if (clean === '/login') return null;
 

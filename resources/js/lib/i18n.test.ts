@@ -8,6 +8,7 @@ import catalogNames from '@/lang/es/catalog';
 import common from '@/lang/es/common';
 import editor from '@/lang/es/editor';
 import landing from '@/lang/es/landing';
+import landscapes from '@/lang/es/landscapes';
 import pack from '@/lang/es/pack';
 import server from '@/lang/es/server';
 import tours from '@/lang/es/tours';
@@ -184,7 +185,17 @@ describe('the Spanish catalog', () => {
     });
 
     test('gives a phrase the same translation in every part of the studio', () => {
-        const parts: Record<string, Catalog> = { common, server, catalogNames, landing, tours, admin, editor, pack };
+        const parts: Record<string, Catalog> = {
+            common,
+            server,
+            catalogNames,
+            landing,
+            tours,
+            admin,
+            editor,
+            pack,
+            landscapes,
+        };
         const seen = new Map<string, { part: string; translation: string }>();
         const clashes: string[] = [];
 

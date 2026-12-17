@@ -4,7 +4,9 @@ use laravel::model::update;
 use laravel::time::Timestamp;
 use serde_json::{Map, Value, json};
 
-use crate::models::{Pack, PackItem, PackLook, PackPicture, PackScene, PackStatus, Sprite, User};
+use crate::models::{
+    Pack, PackItem, PackLandscape, PackLook, PackPicture, PackScene, PackStatus, PackThought, Sprite, User,
+};
 use crate::support::artwork;
 use crate::support::catalog::Catalog;
 use crate::support::content_pack::{self, ColourBook, MAX_OWN};
@@ -15,6 +17,8 @@ pub struct PackParts {
     pub looks: Vec<PackLook>,
     pub items: Vec<PackItem>,
     pub scenes: Vec<PackScene>,
+    pub landscapes: Vec<PackLandscape>,
+    pub thoughts: Vec<PackThought>,
     pub pictures: Vec<PackPicture>,
 }
 
@@ -25,6 +29,8 @@ impl PackParts {
             looks: pack.looks().order_by(PackLook::key.asc()).get().await?,
             items: pack.items().order_by(PackItem::key.asc()).get().await?,
             scenes: pack.scenes().order_by(PackScene::key.asc()).get().await?,
+            landscapes: pack.landscapes().order_by(PackLandscape::key.asc()).get().await?,
+            thoughts: pack.thoughts().order_by(PackThought::id.asc()).get().await?,
             pictures: pack.pictures().order_by(PackPicture::path.asc()).get().await?,
         })
     }
@@ -50,7 +56,13 @@ pub fn scene_slot(scene: &str, name: &str) -> String {
 
 /// What still keeps a pack from being exported or sent for review, in words for its creator.
 pub fn problems(pack: &Pack, parts: &PackParts) -> Vec<String> {
-    if parts.sprites.is_empty() && parts.looks.is_empty() && parts.scenes.is_empty() && pack.theme.is_none() {
+    if parts.sprites.is_empty()
+        && parts.looks.is_empty()
+        && parts.scenes.is_empty()
+        && parts.landscapes.is_empty()
+        && parts.thoughts.is_empty()
+        && pack.theme.is_none()
+    {
         return vec!["The pack has nothing in it yet.".to_string()];
     }
 
@@ -63,6 +75,7 @@ pub fn problems(pack: &Pack, parts: &PackParts) -> Vec<String> {
     problems.extend(item_problems(parts));
     problems.extend(scene_problems(parts));
     problems.extend(look_problems(parts));
+    problems.extend(landscape_problems(parts));
     if let Some(problem) = colour_problem(pack, parts) {
         problems.push(problem);
     }
@@ -177,6 +190,20 @@ fn look_problems(parts: &PackParts) -> Vec<String> {
         .iter()
         .filter(|look| look.wallpaper.as_deref().is_some_and(|path| !parts.has_picture(path)))
         .map(|look| format!("Look \"{}\" names a wallpaper the pack no longer has.", look.key))
+        .collect()
+}
+
+fn landscape_problems(parts: &PackParts) -> Vec<String> {
+    parts
+        .landscapes
+        .iter()
+        .filter(|landscape| landscape.moods.is_empty())
+        .map(|landscape| {
+            format!(
+                "Landscape \"{}\" suits no mood yet. Choose at least one.",
+                landscape.key
+            )
+        })
         .collect()
 }
 
@@ -359,7 +386,26 @@ pub fn export(pack: &Pack, author: &User, parts: &PackParts) -> Value {
         })
         .collect();
 
+    let landscapes: Vec<Value> = parts.landscapes.iter().map(landscape_entry).collect();
+
+    let thoughts: Vec<Value> = parts
+        .thoughts
+        .iter()
+        .map(|thought| {
+            let mut entry = json!({ "mood": thought.mood, "texts": thought.texts });
+            if let Some(landscape) = &thought.landscape {
+                entry["landscape"] = json!(landscape);
+            }
+            entry
+        })
+        .collect();
+
     let mut files = Map::new();
+    for landscape in &parts.landscapes {
+        let (picture, map) = landscape.paths();
+        files.insert(picture, json!(landscape.picture));
+        files.insert(map, json!(landscape.map));
+    }
     let used: BTreeSet<String> = parts
         .looks
         .iter()
@@ -398,9 +444,33 @@ pub fn export(pack: &Pack, author: &User, parts: &PackParts) -> Value {
             "looks": looks,
             "items": items,
             "scenes": scenes,
+            "landscapes": landscapes,
+            "thoughts": thoughts,
         },
         "files": files,
     })
+}
+
+fn landscape_entry(landscape: &PackLandscape) -> Value {
+    let (picture, map) = landscape.paths();
+    let moods: Vec<&str> = landscape.moods.split(',').filter(|mood| !mood.is_empty()).collect();
+    let mut entry = json!({
+        "id": landscape.key,
+        "names": landscape.names,
+        "picture": picture,
+        "map": map,
+        "moods": moods,
+        "byDay": landscape.by_day,
+        "mist": { "rgb": landscape.mist_rgb, "percent": landscape.mist_percent },
+        "leaves": landscape.leaves,
+    });
+    if let Some(moon) = &landscape.moon {
+        entry["moon"] = moon.clone();
+    }
+    if let Some(lamp) = &landscape.lamp {
+        entry["lamp"] = lamp.clone();
+    }
+    entry
 }
 
 /// The pictures a theme file names: its wallpaper and those of its looks.

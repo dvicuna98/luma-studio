@@ -25,7 +25,7 @@ describe('the tours themselves', () => {
     });
 
     test('every area has exactly one essential tour', () => {
-        for (const area of ['studio', 'pack', 'editor'] as const)
+        for (const area of ['studio', 'pack', 'landscape', 'editor'] as const)
             expect(TOURS.filter((tour) => tour.essential && tour.area === area)).toHaveLength(1);
     });
 });
@@ -38,6 +38,7 @@ describe('areas', () => {
         expect(areaOf('/packs/12')).toBe('pack');
         expect(areaOf('/packs/12/')).toBe('pack');
         expect(areaOf('/packs/12/sprites/7')).toBe('editor');
+        expect(areaOf('/packs/12/landscapes/3')).toBe('landscape');
         expect(areaOf('/login')).toBeNull();
     });
 });

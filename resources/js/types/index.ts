@@ -121,6 +121,45 @@ export interface PackScene {
     rain: boolean;
 }
 
+/** A place on a landscape's picture. */
+export interface Spot {
+    x: number;
+    y: number;
+}
+
+export type MoonStyle = 'violet' | 'silver' | 'amber';
+
+export interface LandscapeMoon {
+    style: MoonStyle;
+    /** Its middle over the whole page, and on the strip across the home screen. */
+    high: Spot;
+    low: Spot;
+}
+
+/** A place for the launcher's point of view scene; its picture and map have addresses of their own. */
+export interface PackLandscape {
+    id: number;
+    key: string;
+    names: Names;
+    /** What it suits, separated by commas. */
+    moods: string;
+    by_day: boolean;
+    moon: LandscapeMoon | null;
+    lamp: Spot | null;
+    mist_rgb: string;
+    mist_percent: number;
+    leaves: number;
+    updated_at: string;
+}
+
+/** A phrase said before a landscape: one of the pack's, by its key, or any of its mood. */
+export interface PackThought {
+    id: number;
+    mood: string;
+    texts: Names;
+    landscape: string | null;
+}
+
 export interface PackPicture {
     id: number;
     path: string;
@@ -134,6 +173,8 @@ export interface PackContent {
     looks: PackLook[];
     items: PackItem[];
     scenes: PackScene[];
+    landscapes: PackLandscape[];
+    thoughts: PackThought[];
     pictures: PackPicture[];
     theme: string | null;
     glow_colours: string;

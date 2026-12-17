@@ -1,7 +1,8 @@
 import { Link, router, useForm } from '@inertiajs/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import Layout from '@/components/Layout';
+import Landscapes from '@/components/pack/Landscapes';
 import Looks from '@/components/pack/Looks';
 import Playground from '@/components/pack/Playground';
 import Publish from '@/components/pack/Publish';
@@ -12,7 +13,9 @@ import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, EmptyState, Field, Modal, PageHeader, Segmented, StatusBadge } from '@/components/ui';
 import { useLanguage, type Translator } from '@/hooks/useLanguage';
+import { useTours } from '@/hooks/useTours';
 import { categories, categoryLabel, groupOf, slotOf, slots } from '@/lib/catalog';
+import type { PackSection } from '@/lib/tours';
 import type { PackAbilities, PackContent, PackSummary, Sprite } from '@/types';
 
 interface Props {
@@ -25,8 +28,6 @@ interface Props {
     /** Whether the creator accepted the contributor terms in force. */
     terms_accepted: boolean;
 }
-
-type Tab = 'pack' | 'launcher' | 'looks' | 'things' | 'scenes' | 'theme' | 'try' | 'publish';
 
 const GRID = 'stagger grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5';
 
@@ -121,7 +122,7 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
 
 export default function Show({ pack, sprites, problems, can, content, terms_accepted }: Props) {
     const { t, tn, tm } = useLanguage();
-    const [tab, setTab] = useState<Tab>(sprites.length === 0 && can.update ? 'launcher' : 'pack');
+    const [tab, setTab] = useState<PackSection>(sprites.length === 0 && can.update ? 'launcher' : 'pack');
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
     const [dialog, setDialog] = useState<'details' | 'delete' | null>(null);
@@ -140,6 +141,13 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
         );
     }, [category, query, t]);
     const ready = problems.length === 0;
+
+    // A step of a running tour may show a section of its own.
+    const { active } = useTours();
+    const toured = can.update ? active?.tour.steps[active.index].section : undefined;
+    useEffect(() => {
+        if (toured) setTab(toured);
+    }, [toured]);
 
     const redesign = (slot: string) => {
         setAdding(slot);
@@ -248,7 +256,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
             {can.update && (
                 <div className="mb-6">
                     <div className="inline-block max-w-full" data-tour="pack-sections">
-                        <Segmented<Tab>
+                        <Segmented<PackSection>
                             label={t('Section')}
                             value={tab}
                             onChange={setTab}
@@ -258,6 +266,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 { value: 'looks', label: t('Looks'), count: content.looks.length },
                                 { value: 'things', label: t('Things'), count: content.items.length },
                                 { value: 'scenes', label: t('Scenes'), count: content.scenes.length },
+                                { value: 'landscapes', label: t('Landscapes'), count: content.landscapes.length },
                                 { value: 'theme', label: t('Theme') },
                                 { value: 'try', label: t('Try it') },
                                 { value: 'publish', label: t('Publish') },
@@ -353,6 +362,7 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
             {tab === 'looks' && <Looks pack={pack} content={content} sprites={sprites} editable={can.update} />}
             {tab === 'things' && <Things pack={pack} content={content} sprites={sprites} editable={can.update} />}
             {tab === 'scenes' && <Scenes pack={pack} content={content} sprites={sprites} editable={can.update} />}
+            {tab === 'landscapes' && <Landscapes pack={pack} content={content} editable={can.update} />}
             {tab === 'theme' && <ThemeSection pack={pack} content={content} editable={can.update} />}
             {tab === 'try' && <Playground pack={pack} />}
             {tab === 'publish' && <Publish pack={pack} content={content} can={can} termsAccepted={terms_accepted} />}

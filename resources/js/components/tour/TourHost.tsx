@@ -29,6 +29,9 @@ const HALO = 6;
 const ARRIVAL: Record<TourArea, string> = {
     studio: msg('This tour runs on the home page. It starts by itself as soon as you get there.'),
     pack: msg('This tour runs inside a pack. It starts by itself as soon as you get there.'),
+    landscape: msg(
+        'This tour runs on the page of a landscape. It starts by itself as soon as you get there: open one from the Landscapes section of a pack.',
+    ),
     editor: msg(
         'This tour runs in the editor. It starts by itself as soon as you get there: open any sprite of a pack.',
     ),
@@ -72,12 +75,18 @@ function StepView({ tour, index }: { tour: Tour; index: number }) {
         if (placement && !sliding) setSliding(true);
     }, [index]);
 
-    // The element is brought into view once, then followed as the page scrolls, resizes or settles.
+    // The element is brought into view as soon as it is there, then followed as the page scrolls, resizes or settles.
     useEffect(() => {
-        document.querySelector(`[data-tour="${step.target}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-
         let frame = 0;
+        let found = false;
         const measure = () => {
+            const element = found ? null : document.querySelector(`[data-tour="${step.target}"]`);
+            if (element) {
+                found = true;
+                // What does not fit on the screen is shown from its top.
+                const tall = element.getBoundingClientRect().height > window.innerHeight * 0.85;
+                element.scrollIntoView({ block: tall ? 'start' : 'nearest', inline: 'nearest' });
+            }
             const next = boxOf(step);
             const size = card.current?.getBoundingClientRect();
 

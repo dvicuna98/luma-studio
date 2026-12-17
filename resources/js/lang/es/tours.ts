@@ -39,9 +39,9 @@ export default {
     'Your pack': 'Tu pack',
     'This page lists what the pack holds and what it still needs before it can leave the studio.':
         'Esta página muestra lo que contiene el pack y lo que todavía le falta para poder salir del estudio.',
-    'Three sections': 'Tres secciones',
-    "What is in the pack, the launcher's sprites you can redesign, and a form for an item of your own.":
-        'Lo que hay en el pack, los sprites del launcher que puedes rediseñar y un formulario para un objeto propio.',
+    'Its sections': 'Sus secciones',
+    "What is in the pack, the launcher's sprites you can redesign, and the looks, things, scenes, landscapes and theme of your own.":
+        'Lo que hay en el pack, los sprites del launcher que puedes rediseñar y los estilos, objetos, escenas, paisajes y tema propios.',
     'What is missing': 'Lo que falta',
     'A pack is ready once every sprite is drawn and no set is left half redone. Anything in the way is listed here.':
         'Un pack está listo cuando todos sus sprites están dibujados y ningún conjunto queda a medio rehacer. Aquí aparece todo lo que lo impide.',
