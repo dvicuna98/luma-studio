@@ -29,7 +29,12 @@ impl PackParts {
             looks: pack.looks().order_by(PackLook::key.asc()).get().await?,
             items: pack.items().order_by(PackItem::key.asc()).get().await?,
             scenes: pack.scenes().order_by(PackScene::key.asc()).get().await?,
-            landscapes: pack.landscapes().order_by(PackLandscape::key.asc()).get().await?,
+            landscapes: pack
+                .landscapes()
+                .with(PackLandscape::other)
+                .order_by(PackLandscape::key.asc())
+                .get()
+                .await?,
             thoughts: pack.thoughts().order_by(PackThought::id.asc()).get().await?,
             pictures: pack.pictures().order_by(PackPicture::path.asc()).get().await?,
         })
@@ -405,6 +410,11 @@ pub fn export(pack: &Pack, author: &User, parts: &PackParts) -> Value {
         let (picture, map) = landscape.paths();
         files.insert(picture, json!(landscape.picture));
         files.insert(map, json!(landscape.map));
+        if let Some(other) = landscape.other.as_ref() {
+            let (picture, map) = landscape.other_paths();
+            files.insert(picture, json!(other.picture));
+            files.insert(map, json!(other.map));
+        }
     }
     let used: BTreeSet<String> = parts
         .looks
@@ -464,13 +474,28 @@ fn landscape_entry(landscape: &PackLandscape) -> Value {
         "mist": { "rgb": landscape.mist_rgb, "percent": landscape.mist_percent },
         "leaves": landscape.leaves,
     });
-    if let Some(moon) = &landscape.moon {
-        entry["moon"] = moon.clone();
-    }
-    if let Some(lamp) = &landscape.lamp {
-        entry["lamp"] = lamp.clone();
+    hang(&mut entry, landscape.moon.as_ref(), landscape.lamp.as_ref());
+    if let Some(other) = landscape.other.as_ref() {
+        let (picture, map) = landscape.other_paths();
+        let mut hour = json!({
+            "picture": picture,
+            "map": map,
+            "mist": { "rgb": other.mist_rgb, "percent": other.mist_percent },
+            "leaves": other.leaves,
+        });
+        hang(&mut hour, other.moon.as_ref(), other.lamp.as_ref());
+        entry["otherHour"] = hour;
     }
     entry
+}
+
+/// Writes down the moon and the lamp of a landscape that has them.
+fn hang(entry: &mut Value, moon: Option<&Value>, lamp: Option<&Value>) {
+    for (name, thing) in [("moon", moon), ("lamp", lamp)] {
+        if let Some(thing) = thing {
+            entry[name] = thing.clone();
+        }
+    }
 }
 
 /// The pictures a theme file names: its wallpaper and those of its looks.

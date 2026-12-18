@@ -1,7 +1,7 @@
 mod support;
 
 use app::actions::packs::{PackParts, export, problems};
-use app::models::{Pack, PackLandscape, PackStatus, PackThought, User};
+use app::models::{Pack, PackLandscape, PackLandscapeHour, PackStatus, PackThought, User};
 use laravel::http::client::Attachment;
 use laravel::model::{create, update};
 use laravel::testing::prelude::*;
@@ -46,12 +46,18 @@ async fn a_landscape_is_made_from_a_picture_and_its_map(app: Application) -> lar
         .acting_as(&user)
         .attach("picture", Attachment::fake_image("harbour.png", 360, 540))
         .attach("map", Attachment::fake_image("map.png", 360, 540))
-        .form([("key", "harbour"), ("name", "Harbour"), ("name_es", "Puerto")])
+        .form([
+            ("key", "harbour"),
+            ("by_day", "1"),
+            ("name", "Harbour"),
+            ("name_es", "Puerto"),
+        ])
         .await
         .assert_redirect();
 
     let landscape = pack.landscapes().first().await?.expect("the landscape was made");
     assert_eq!(landscape.names, json!({ "en": "Harbour", "es": "Puerto" }));
+    assert!(landscape.by_day);
     assert_eq!((landscape.mist_rgb.as_str(), landscape.mist_percent), ("#8a94b8", 100));
 
     app.post(&url)
@@ -172,6 +178,86 @@ async fn the_map_changes_alone_or_with_the_picture(app: Application) -> laravel:
 }
 
 #[laravel::test]
+async fn a_landscape_gets_its_other_hour_and_loses_it(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = pack_of(&user).await?;
+    let landscape = landscape_of(&pack, "harbour").await?;
+    let url = format!("/packs/{}/landscapes/{}/other", pack.id, landscape.id);
+    let air = [
+        ("moon", ""),
+        ("lamp", r#"{"x":214,"y":377}"#),
+        ("mist_rgb", "#C4D8E4"),
+        ("mist_percent", "70"),
+        ("leaves", "3"),
+    ];
+
+    // There is nothing to see or to change before it is painted, and it is not painted without a picture.
+    app.get(format!("{url}/picture"))
+        .acting_as(&user)
+        .await
+        .assert_not_found();
+    app.put(&url).acting_as(&user).form(air).await.assert_not_found();
+    app.delete(&url).acting_as(&user).await.assert_not_found();
+    app.post(&url)
+        .acting_as(&user)
+        .attach("map", Attachment::fake_image("map.png", 360, 540))
+        .await
+        .assert_invalid(&["picture"]);
+    app.post(&url)
+        .acting_as(&user)
+        .attach("picture", Attachment::fake_image("noon.png", 320, 540))
+        .attach("map", Attachment::fake_image("map.png", 360, 540))
+        .await
+        .assert_invalid(&["picture"]);
+
+    app.post(&url)
+        .acting_as(&user)
+        .attach("picture", Attachment::fake_image("noon.png", 360, 540))
+        .attach("map", Attachment::fake_image("map.png", 360, 540))
+        .await
+        .assert_redirect();
+    for layer in ["picture", "map"] {
+        app.get(format!("{url}/{layer}"))
+            .acting_as(&user)
+            .await
+            .assert_ok()
+            .assert_header("content-type", "image/png");
+    }
+
+    app.put(&url).acting_as(&user).form(air).await.assert_redirect();
+    let mut hour = landscape.other().first().await?.expect("the other hour was made");
+    assert_eq!(
+        (hour.moon.clone(), hour.lamp.clone()),
+        (None, Some(json!({ "x": 214, "y": 377 })))
+    );
+    assert_eq!(
+        (hour.mist_rgb.as_str(), hour.mist_percent, hour.leaves),
+        ("#c4d8e4", 70, 3)
+    );
+    app.put(&url)
+        .acting_as(&user)
+        .form([("mist_rgb", "blue"), ("mist_percent", "70"), ("leaves", "3")])
+        .await
+        .assert_invalid(&["mist_rgb"]);
+
+    // Painted again it is the same one, with what hangs in it.
+    let before = hour.picture.clone();
+    app.post(&url)
+        .acting_as(&user)
+        .attach("map", Attachment::fake_image("map.png", 360, 540))
+        .await
+        .assert_redirect();
+    hour.refresh().await?;
+    assert_eq!((hour.picture, hour.leaves), (before, 3));
+
+    app.delete(&url).acting_as(&user).await.assert_redirect();
+    assert_eq!(landscape.other().count().await?, 0);
+    assert_eq!(pack.landscapes().count().await?, 1);
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn a_phrase_has_a_mood_fits_the_screen_and_may_belong_to_a_landscape(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let pack = pack_of(&user).await?;
@@ -285,6 +371,38 @@ async fn an_export_carries_the_landscapes_with_their_files_and_the_phrases(_app:
 }
 
 #[laravel::test]
+async fn an_export_carries_both_hours_of_a_landscape(_app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let pack = pack_of(&user).await?;
+    let landscape = landscape_of(&pack, "harbour").await?;
+    create!(PackLandscapeHour {
+        pack_landscape: &landscape,
+        moon: Some(json!({ "style": "silver", "high": { "x": 1, "y": 2 }, "low": { "x": 3, "y": 4 } })),
+        picture: "bm9vbg==",
+        map: "bm9vbiBtYXA=",
+    })
+    .await?;
+
+    let file = export(&pack, &user, &PackParts::of(&pack).await?);
+
+    assert_eq!(
+        file["pack"]["landscapes"][0]["otherHour"],
+        json!({
+            "picture": "landscapes/harbour/other.png",
+            "map": "landscapes/harbour/other-map.png",
+            "mist": { "rgb": "#8a94b8", "percent": 100 },
+            "leaves": 2,
+            "moon": { "style": "silver", "high": { "x": 1, "y": 2 }, "low": { "x": 3, "y": 4 } },
+        })
+    );
+    assert_eq!(file["files"]["landscapes/harbour.png"], "cGljdHVyZQ==");
+    assert_eq!(file["files"]["landscapes/harbour/other.png"], "bm9vbg==");
+    assert_eq!(file["files"]["landscapes/harbour/other-map.png"], "bm9vbiBtYXA=");
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn a_landscape_is_only_changed_by_its_creator_while_the_pack_is_open(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let stranger = User::factory().create().await?;
@@ -299,9 +417,19 @@ async fn a_landscape_is_only_changed_by_its_creator_while_the_pack_is_open(app: 
     .await?;
     let page = format!("/packs/{}/landscapes/{}", pack.id, landscape.id);
 
-    for address in [page.clone(), format!("{page}/picture"), format!("{page}/map")] {
+    for address in [
+        page.clone(),
+        format!("{page}/picture"),
+        format!("{page}/map"),
+        format!("{page}/other/picture"),
+        format!("{page}/other/map"),
+    ] {
         app.get(address).acting_as(&stranger).await.assert_forbidden();
     }
+    app.delete(format!("{page}/other"))
+        .acting_as(&stranger)
+        .await
+        .assert_forbidden();
     app.delete(&page).acting_as(&stranger).await.assert_forbidden();
     app.delete(format!("/packs/{}/thoughts/{}", pack.id, thought.id))
         .acting_as(&stranger)

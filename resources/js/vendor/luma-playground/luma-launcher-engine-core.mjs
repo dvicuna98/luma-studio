@@ -121,6 +121,7 @@ import {
   checkCountOverflow1ro2fe1r4xvgf as checkCountOverflow,
   until32cjhie5unyfs as until_0,
   get_ONEazvfdh9ju3d4 as get_ONE,
+  KMutableProperty11e8g1gb0ecb9j as KMutableProperty1,
   ensureNotNull1e947j3ixpazm as ensureNotNull,
   firstOrNull3uz00w9fm4mbv as firstOrNull,
   toShort36kaw0zjdq3ex as toShort,
@@ -236,23 +237,30 @@ initMetadataForClass(PovAir$Moon, 'Moon');
 initMetadataForClass(PovAir$Mood, 'Mood');
 initMetadataForCompanion(PovAir$Companion);
 initMetadataForClass(PovAir, 'PovAir');
+initMetadataForClass(PovLookout$Layout, 'Layout');
+initMetadataForCompanion(PovLookout$Companion);
+initMetadataForClass(PovLookout, 'PovLookout', VOID, VOID, [Scene, LivingScene, AtmosphericScene]);
 initMetadataForClass(PovMoon, 'PovMoon');
 initMetadataForClass(PovSpot, 'PovSpot');
 initMetadataForClass(PovMoonStyle, 'PovMoonStyle', VOID, Enum);
 initMetadataForCompanion(PovPlace$Companion);
 initMetadataForClass(PovPlace, 'PovPlace');
+initMetadataForClass(PovMover, 'PovMover');
+initMetadataForCompanion(PovVista$Companion);
+initMetadataForClass(PovVista, 'PovVista');
+initMetadataForClass(PovRecipes, 'PovRecipes');
 initMetadataForCompanion(PovRecipe$Companion);
 initMetadataForClass(PovRecipe, 'PovRecipe');
 initMetadataForCompanion(PovArt$Companion);
 initMetadataForClass(PovArt, 'PovArt');
+initMetadataForClass(PovSpeaker, 'PovSpeaker', VOID, Enum);
+initMetadataForClass(PovMark, 'PovMark', VOID, Enum);
 initMetadataForClass(PovScene$Lights, 'Lights');
 initMetadataForClass(PovScene$Flow, 'Flow');
 initMetadataForClass(PovScene$Figure, 'Figure');
 initMetadataForClass(PovScene$Pose, 'Pose', PovScene$Pose);
 initMetadataForCompanion(PovScene$Companion);
 initMetadataForClass(PovScene, 'PovScene', VOID, VOID, [Scene, LivingScene, AtmosphericScene]);
-initMetadataForClass(PovSpeaker, 'PovSpeaker', VOID, Enum);
-initMetadataForClass(PovMark, 'PovMark', VOID, Enum);
 initMetadataForCompanion(PovWind$Companion);
 initMetadataForClass(PovWind, 'PovWind');
 //endregion
@@ -1148,6 +1156,9 @@ function LightRamp$Tint(red, green, blue) {
 protoOf(LightRamp$Tint).bj = function (other, t) {
   return new LightRamp$Tint(this.yi_1 + (other.yi_1 - this.yi_1) * t, this.zi_1 + (other.zi_1 - this.zi_1) * t, this.aj_1 + (other.aj_1 - this.aj_1) * t);
 };
+protoOf(LightRamp$Tint).cj = function (factor) {
+  return new LightRamp$Tint(this.yi_1 * factor, this.zi_1 * factor, this.aj_1 * factor);
+};
 protoOf(LightRamp$Tint).toString = function () {
   return 'Tint(' + 'red=' + this.yi_1 + ', ' + 'green=' + this.zi_1 + ', ' + 'blue=' + this.aj_1 + ')';
 };
@@ -1171,9 +1182,9 @@ protoOf(LightRamp$Tint).equals = function (other) {
   return true;
 };
 function LightRamp$Companion() {
-  this.cj_1 = 32;
-  this.dj_1 = 256;
-  this.ej_1 = 3;
+  this.dj_1 = 32;
+  this.ej_1 = 256;
+  this.fj_1 = 3;
 }
 function LightRamp() {
   var tmp = 0;
@@ -1186,7 +1197,7 @@ function LightRamp() {
   this.wi_1 = new Int32Array(96);
   this.xi_1 = 0;
 }
-protoOf(LightRamp).fj = function (level, tint, lift) {
+protoOf(LightRamp).gj = function (level, tint, lift) {
   var at = imul(level, 3);
   // Inline function 'kotlin.math.roundToInt' call
   var this_0 = tint.yi_1 * 256;
@@ -1224,18 +1235,18 @@ protoOf(LightRamp).fj = function (level, tint, lift) {
     this.xi_1 = this.xi_1 + 1 | 0;
   }
 };
-protoOf(LightRamp).gj = function (level, tint, lift, $super) {
+protoOf(LightRamp).hj = function (level, tint, lift, $super) {
   lift = lift === VOID ? LightRamp$Tint$Companion$getInstance().si_1 : lift;
   var tmp;
   if ($super === VOID) {
-    this.fj(level, tint, lift);
+    this.gj(level, tint, lift);
     tmp = Unit$instance;
   } else {
-    tmp = $super.fj.call(this, level, tint, lift);
+    tmp = $super.gj.call(this, level, tint, lift);
   }
   return tmp;
 };
-protoOf(LightRamp).hj = function (level, rgb) {
+protoOf(LightRamp).ij = function (level, rgb) {
   var at = imul(level, 3);
   var red = LightRamp$channel(this, rgb >> 16 & 255, at);
   var green = LightRamp$channel(this, rgb >> 8 & 255, at + 1 | 0);
@@ -1251,40 +1262,40 @@ function MusicArt$getInstance() {
 function MusicArt() {
   MusicArt$instance = this;
   // Inline function 'kotlin.intArrayOf' call
-  this.ij_1 = new Int32Array([16736168, 6283519, 16769631, 8257418]);
-  this.jj_1 = 17;
-  this.kj_1 = new Long(150, 0);
-  this.lj_1 = 3;
-  this.mj_1 = 18;
-  this.nj_1 = 7;
-  this.oj_1 = 4;
+  this.jj_1 = new Int32Array([16736168, 6283519, 16769631, 8257418]);
+  this.kj_1 = 17;
+  this.lj_1 = new Long(150, 0);
+  this.mj_1 = 3;
+  this.nj_1 = 18;
+  this.oj_1 = 7;
+  this.pj_1 = 4;
   // Inline function 'kotlin.intArrayOf' call
-  this.pj_1 = new Int32Array([2, 3, 2, 14, 14]);
+  this.qj_1 = new Int32Array([2, 3, 2, 14, 14]);
   // Inline function 'kotlin.intArrayOf' call
-  this.qj_1 = new Int32Array([0, 1, 1, 0, -1, -1]);
-  this.rj_1 = 7;
-  this.sj_1 = 51;
-  this.tj_1 = 66;
-  this.uj_1 = 3;
-  this.vj_1 = 12;
+  this.rj_1 = new Int32Array([0, 1, 1, 0, -1, -1]);
+  this.sj_1 = 7;
+  this.tj_1 = 51;
+  this.uj_1 = 66;
+  this.vj_1 = 3;
+  this.wj_1 = 12;
   // Inline function 'kotlin.intArrayOf' call
-  this.wj_1 = new Int32Array([-3, 4, -5, 2, 5, -1]);
+  this.xj_1 = new Int32Array([-3, 4, -5, 2, 5, -1]);
   // Inline function 'kotlin.intArrayOf' call
-  this.xj_1 = new Int32Array([-4, -2, 1, 4, 2, -5]);
-  this.yj_1 = 8;
-  this.zj_1 = 9;
-  this.ak_1 = 3;
-  this.bk_1 = 2;
-  this.ck_1 = new LightMask(12, 9);
-  this.dk_1 = 6.2831855;
-  this.ek_1 = 0.09;
-  this.fk_1 = 0.55;
-  this.gk_1 = 3;
+  this.yj_1 = new Int32Array([-4, -2, 1, 4, 2, -5]);
+  this.zj_1 = 8;
+  this.ak_1 = 9;
+  this.bk_1 = 3;
+  this.ck_1 = 2;
+  this.dk_1 = new LightMask(12, 9);
+  this.ek_1 = 6.2831855;
+  this.fk_1 = 0.09;
+  this.gk_1 = 0.55;
+  this.hk_1 = 3;
 }
-protoOf(MusicArt).hk = function (uptimeMillis) {
+protoOf(MusicArt).ik = function (uptimeMillis) {
   return convertToInt(divide(uptimeMillis, new Long(150, 0)));
 };
-protoOf(MusicArt).ik = function (frame, x, y, step, colorIndex) {
+protoOf(MusicArt).jk = function (frame, x, y, step, colorIndex) {
   var inductionVariable = 0;
   if (inductionVariable < 3)
     $l$loop: do {
@@ -1293,9 +1304,9 @@ protoOf(MusicArt).ik = function (frame, x, y, step, colorIndex) {
       var age = (step + (imul(note, 18) / 3 | 0) | 0) % 18 | 0;
       if (age >= 15)
         continue $l$loop;
-      var left = (x + imul(note - 1 | 0, 7) | 0) + this.qj_1[((age / 2 | 0) + note | 0) % this.qj_1.length | 0] | 0;
-      var top = (y - age | 0) - this.pj_1.length | 0;
-      var indexedObject = this.pj_1;
+      var left = (x + imul(note - 1 | 0, 7) | 0) + this.rj_1[((age / 2 | 0) + note | 0) % this.rj_1.length | 0] | 0;
+      var top = (y - age | 0) - this.qj_1.length | 0;
+      var indexedObject = this.qj_1;
       var inductionVariable_0 = 0;
       var last = indexedObject.length;
       while (inductionVariable_0 < last) {
@@ -1319,41 +1330,41 @@ protoOf(MusicArt).ik = function (frame, x, y, step, colorIndex) {
 var Palette$Companion$instance;
 var Palette$static_init_state;
 function Palette$Companion() {
-  this.jk_1 = 8;
-  this.kk_1 = 256;
-  this.lk_1 = 255;
-  this.mk_1 = -16777216;
+  this.kk_1 = 8;
+  this.lk_1 = 256;
+  this.mk_1 = 255;
+  this.nk_1 = -16777216;
 }
 function Palette() {
-  this.nk_1 = new Int32Array(256);
-  this.ok_1 = booleanArray(256);
-  this.pk_1 = 0;
+  this.ok_1 = new Int32Array(256);
+  this.pk_1 = booleanArray(256);
+  this.qk_1 = 0;
 }
-protoOf(Palette).qk = function (index, rgb, emissive) {
+protoOf(Palette).rk = function (index, rgb, emissive) {
   var value = -16777216 | rgb;
-  if (this.nk_1[index] === value && this.ok_1[index] === emissive)
+  if (this.ok_1[index] === value && this.pk_1[index] === emissive)
     return Unit$instance;
-  this.nk_1[index] = value;
-  this.ok_1[index] = emissive;
-  this.pk_1 = this.pk_1 + 1 | 0;
+  this.ok_1[index] = value;
+  this.pk_1[index] = emissive;
+  this.qk_1 = this.qk_1 + 1 | 0;
 };
-protoOf(Palette).rk = function (index, rgb, emissive, $super) {
+protoOf(Palette).sk = function (index, rgb, emissive, $super) {
   emissive = emissive === VOID ? false : emissive;
   var tmp;
   if ($super === VOID) {
-    this.qk(index, rgb, emissive);
+    this.rk(index, rgb, emissive);
     tmp = Unit$instance;
   } else {
-    tmp = $super.qk.call(this, index, rgb, emissive);
+    tmp = $super.rk.call(this, index, rgb, emissive);
   }
   return tmp;
 };
-protoOf(Palette).sk = function (index) {
-  if (this.nk_1[index] === 0 && this.ok_1[index])
+protoOf(Palette).tk = function (index) {
+  if (this.ok_1[index] === 0 && this.pk_1[index])
     return Unit$instance;
-  this.nk_1[index] = 0;
-  this.ok_1[index] = true;
-  this.pk_1 = this.pk_1 + 1 | 0;
+  this.ok_1[index] = 0;
+  this.pk_1[index] = true;
+  this.qk_1 = this.qk_1 + 1 | 0;
 };
 function ColorMap$lerp($this, from, to, t) {
   return numberToInt(from + (to - from | 0) * t);
@@ -1361,7 +1372,7 @@ function ColorMap$lerp($this, from, to, t) {
 function ColorMap() {
   this.yg_1 = new Int32Array(8192);
 }
-protoOf(ColorMap).tk = function (palette, shadowTint, lightTint) {
+protoOf(ColorMap).uk = function (palette, shadowTint, lightTint) {
   var inductionVariable = 0;
   if (inductionVariable <= 31)
     do {
@@ -1377,10 +1388,10 @@ protoOf(ColorMap).tk = function (palette, shadowTint, lightTint) {
         do {
           var index = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var base = palette.nk_1[index];
+          var base = palette.ok_1[index];
           var tmp = row | index;
           var tmp_0;
-          if (palette.ok_1[index]) {
+          if (palette.pk_1[index]) {
             tmp_0 = base;
           } else {
             tmp_0 = -16777216 | (imul(base >> 16 & 255, red) / 255 | 0) << 16 | (imul(base >> 8 & 255, green) / 255 | 0) << 8 | (imul(base & 255, blue) / 255 | 0);
@@ -1391,7 +1402,7 @@ protoOf(ColorMap).tk = function (palette, shadowTint, lightTint) {
     }
      while (inductionVariable <= 31);
 };
-protoOf(ColorMap).uk = function (palette, ramp) {
+protoOf(ColorMap).vk = function (palette, ramp) {
   var inductionVariable = 0;
   if (inductionVariable <= 31)
     do {
@@ -1403,8 +1414,8 @@ protoOf(ColorMap).uk = function (palette, ramp) {
         do {
           var index = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var base = palette.nk_1[index];
-          this.yg_1[row | index] = palette.ok_1[index] ? base : -16777216 | ramp.hj(level, base & 16777215);
+          var base = palette.ok_1[index];
+          this.yg_1[row | index] = palette.pk_1[index] ? base : -16777216 | ramp.ij(level, base & 16777215);
         }
          while (inductionVariable_0 < 256);
     }
@@ -1539,7 +1550,7 @@ protoOf(PixelFont).hi = function (frame, text, x, y, colorIndex, size) {
        while (inductionVariable_0 < 5);
   }
 };
-protoOf(PixelFont).vk = function (frame, text, x, y, colorIndex, size, $super) {
+protoOf(PixelFont).wk = function (frame, text, x, y, colorIndex, size, $super) {
   size = size === VOID ? 1 : size;
   var tmp;
   if ($super === VOID) {
@@ -1550,10 +1561,10 @@ protoOf(PixelFont).vk = function (frame, text, x, y, colorIndex, size, $super) {
   }
   return tmp;
 };
-protoOf(PixelFont).wk = function (value, plus, size) {
+protoOf(PixelFont).xk = function (value, plus, size) {
   return imul(imul(PixelFont$digitCount(this, value) + (plus ? 1 : 0) | 0, 4) - 1 | 0, size);
 };
-protoOf(PixelFont).xk = function (frame, value, x, y, colorIndex, shadowIndex, plus, size) {
+protoOf(PixelFont).yk = function (frame, value, x, y, colorIndex, shadowIndex, plus, size) {
   var left = x;
   if (plus) {
     PixelFont$glyph(this, frame, 1488, left, y, colorIndex, shadowIndex, size);
@@ -1583,43 +1594,43 @@ protoOf(PixelFont).xk = function (frame, value, x, y, colorIndex, shadowIndex, p
     }
      while (inductionVariable_0 < count);
 };
-protoOf(PixelFont).yk = function (frame, value, x, y, colorIndex, shadowIndex, plus, size, $super) {
+protoOf(PixelFont).zk = function (frame, value, x, y, colorIndex, shadowIndex, plus, size, $super) {
   plus = plus === VOID ? false : plus;
   size = size === VOID ? 1 : size;
   var tmp;
   if ($super === VOID) {
-    this.xk(frame, value, x, y, colorIndex, shadowIndex, plus, size);
+    this.yk(frame, value, x, y, colorIndex, shadowIndex, plus, size);
     tmp = Unit$instance;
   } else {
-    tmp = $super.xk.call(this, frame, value, x, y, colorIndex, shadowIndex, plus, size);
+    tmp = $super.yk.call(this, frame, value, x, y, colorIndex, shadowIndex, plus, size);
   }
   return tmp;
 };
 function Scene() {
 }
 function SceneContext() {
-  this.ll_1 = 12.0;
   this.ml_1 = 12.0;
-  this.nl_1 = 100;
-  this.ol_1 = false;
-  this.pl_1 = new Long(0, 0);
+  this.nl_1 = 12.0;
+  this.ol_1 = 100;
+  this.pl_1 = false;
   this.ql_1 = new Long(0, 0);
-  this.rl_1 = 1;
+  this.rl_1 = new Long(0, 0);
+  this.sl_1 = 1;
 }
 function SceneFocus(x, y, width, height) {
-  this.sl_1 = x;
-  this.tl_1 = y;
-  this.ul_1 = width;
-  this.vl_1 = height;
+  this.tl_1 = x;
+  this.ul_1 = y;
+  this.vl_1 = width;
+  this.wl_1 = height;
 }
 protoOf(SceneFocus).toString = function () {
-  return 'SceneFocus(' + 'x=' + this.sl_1 + ', ' + 'y=' + this.tl_1 + ', ' + 'width=' + this.ul_1 + ', ' + 'height=' + this.vl_1 + ')';
+  return 'SceneFocus(' + 'x=' + this.tl_1 + ', ' + 'y=' + this.ul_1 + ', ' + 'width=' + this.vl_1 + ', ' + 'height=' + this.wl_1 + ')';
 };
 protoOf(SceneFocus).hashCode = function () {
-  var result = this.sl_1;
-  result = imul(result, 31) + this.tl_1 | 0;
+  var result = this.tl_1;
   result = imul(result, 31) + this.ul_1 | 0;
   result = imul(result, 31) + this.vl_1 | 0;
+  result = imul(result, 31) + this.wl_1 | 0;
   return result;
 };
 protoOf(SceneFocus).equals = function (other) {
@@ -1627,80 +1638,79 @@ protoOf(SceneFocus).equals = function (other) {
     return true;
   if (!(other instanceof SceneFocus))
     return false;
-  if (!(this.sl_1 === other.sl_1))
-    return false;
   if (!(this.tl_1 === other.tl_1))
     return false;
   if (!(this.ul_1 === other.ul_1))
     return false;
   if (!(this.vl_1 === other.vl_1))
     return false;
+  if (!(this.wl_1 === other.wl_1))
+    return false;
   return true;
 };
 function SceneRenderer() {
-  this.wl_1 = new ColorMap();
-  this.xl_1 = -1;
-  this.yl_1 = 0;
-  this.zl_1 = 0;
-  this.am_1 = -1;
+  this.xl_1 = new ColorMap();
+  this.yl_1 = null;
+  this.zl_1 = -1;
+  this.am_1 = 0;
+  this.bm_1 = 0;
+  this.cm_1 = -1;
 }
-protoOf(SceneRenderer).bm = function () {
-  this.xl_1 = -1;
-};
-protoOf(SceneRenderer).cm = function (scene, frame, pixels) {
-  scene.fl(frame);
-  var ramp = scene.cl();
+protoOf(SceneRenderer).dm = function (scene, frame, pixels) {
+  scene.gl(frame);
+  var ramp = scene.dl();
   var tmp;
-  if (!(this.xl_1 === scene.zk().pk_1) || !(this.yl_1 === scene.al()) || !(this.zl_1 === scene.bl())) {
+  if (!(this.yl_1 === scene.al()) || !(this.zl_1 === scene.al().qk_1) || !(this.am_1 === scene.bl()) || !(this.bm_1 === scene.cl())) {
     tmp = true;
   } else {
     var tmp3_elvis_lhs = ramp == null ? null : ramp.xi_1;
-    tmp = !(this.am_1 === (tmp3_elvis_lhs == null ? -1 : tmp3_elvis_lhs));
+    tmp = !(this.cm_1 === (tmp3_elvis_lhs == null ? -1 : tmp3_elvis_lhs));
   }
   if (tmp) {
-    this.xl_1 = scene.zk().pk_1;
     this.yl_1 = scene.al();
-    this.zl_1 = scene.bl();
+    this.zl_1 = scene.al().qk_1;
+    this.am_1 = scene.bl();
+    this.bm_1 = scene.cl();
     var tmp1_elvis_lhs = ramp == null ? null : ramp.xi_1;
-    this.am_1 = tmp1_elvis_lhs == null ? -1 : tmp1_elvis_lhs;
+    this.cm_1 = tmp1_elvis_lhs == null ? -1 : tmp1_elvis_lhs;
     if (!(ramp == null)) {
-      this.wl_1.uk(scene.zk(), ramp);
+      this.xl_1.vk(scene.al(), ramp);
     } else {
-      this.wl_1.tk(scene.zk(), this.yl_1, this.zl_1);
+      this.xl_1.uk(scene.al(), this.am_1, this.bm_1);
     }
   }
-  frame.xg(pixels, this.wl_1);
+  frame.xg(pixels, this.xl_1);
 };
 var SceneScale$instance;
 function SceneScale() {
-  this.dm_1 = 216;
-  this.em_1 = 120;
+  this.em_1 = 216;
+  this.fm_1 = 120;
 }
-protoOf(SceneScale).fm = function (viewWidth, logicalWidth, zoom) {
+protoOf(SceneScale).gm = function (viewWidth, logicalWidth, zoom) {
   // Inline function 'kotlin.math.roundToInt' call
   var this_0 = viewWidth / logicalWidth * zoom;
   // Inline function 'kotlin.math.max' call
   var b = roundToInt(this_0);
   return Math.max(1, b);
 };
-protoOf(SceneScale).gm = function (viewWidth, logicalWidth, zoom, $super) {
+protoOf(SceneScale).hm = function (viewWidth, logicalWidth, zoom, $super) {
   zoom = zoom === VOID ? 1.0 : zoom;
-  return $super === VOID ? this.fm(viewWidth, logicalWidth, zoom) : $super.fm.call(this, viewWidth, logicalWidth, zoom);
+  return $super === VOID ? this.gm(viewWidth, logicalWidth, zoom) : $super.gm.call(this, viewWidth, logicalWidth, zoom);
 };
 function FrameBox(left, top, right, bottom) {
-  this.hm_1 = left;
-  this.im_1 = top;
-  this.jm_1 = right;
-  this.km_1 = bottom;
+  this.im_1 = left;
+  this.jm_1 = top;
+  this.km_1 = right;
+  this.lm_1 = bottom;
 }
 protoOf(FrameBox).toString = function () {
-  return 'FrameBox(' + 'left=' + this.hm_1 + ', ' + 'top=' + this.im_1 + ', ' + 'right=' + this.jm_1 + ', ' + 'bottom=' + this.km_1 + ')';
+  return 'FrameBox(' + 'left=' + this.im_1 + ', ' + 'top=' + this.jm_1 + ', ' + 'right=' + this.km_1 + ', ' + 'bottom=' + this.lm_1 + ')';
 };
 protoOf(FrameBox).hashCode = function () {
-  var result = this.hm_1;
-  result = imul(result, 31) + this.im_1 | 0;
+  var result = this.im_1;
   result = imul(result, 31) + this.jm_1 | 0;
   result = imul(result, 31) + this.km_1 | 0;
+  result = imul(result, 31) + this.lm_1 | 0;
   return result;
 };
 protoOf(FrameBox).equals = function (other) {
@@ -1708,13 +1718,13 @@ protoOf(FrameBox).equals = function (other) {
     return true;
   if (!(other instanceof FrameBox))
     return false;
-  if (!(this.hm_1 === other.hm_1))
-    return false;
   if (!(this.im_1 === other.im_1))
     return false;
   if (!(this.jm_1 === other.jm_1))
     return false;
   if (!(this.km_1 === other.km_1))
+    return false;
+  if (!(this.lm_1 === other.lm_1))
     return false;
   return true;
 };
@@ -1742,19 +1752,19 @@ function SpeechBubble$static_init() {
   }
 }
 function SpeechBubble$Written(maxWidth, maxHeight, words) {
-  this.lm_1 = maxWidth;
-  this.mm_1 = maxHeight;
-  this.nm_1 = words;
+  this.mm_1 = maxWidth;
+  this.nm_1 = maxHeight;
+  this.om_1 = words;
 }
 function SpeechBubble$words($this, maxWidth, maxHeight) {
-  var tmp0_safe_receiver = $this.um_1;
+  var tmp0_safe_receiver = $this.vm_1;
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
   } else {
     // Inline function 'kotlin.takeIf' call
     var tmp_0;
-    if (tmp0_safe_receiver.lm_1 === maxWidth && tmp0_safe_receiver.mm_1 === maxHeight) {
+    if (tmp0_safe_receiver.mm_1 === maxWidth && tmp0_safe_receiver.nm_1 === maxHeight) {
       tmp_0 = tmp0_safe_receiver;
     } else {
       tmp_0 = null;
@@ -1765,71 +1775,71 @@ function SpeechBubble$words($this, maxWidth, maxHeight) {
   var tmp_1;
   if (last == null) {
     // Inline function 'kotlin.also' call
-    var this_0 = new SpeechBubble$Written(maxWidth, maxHeight, $this.qm_1.li($this.rm_1, maxWidth, maxHeight));
-    $this.um_1 = this_0;
+    var this_0 = new SpeechBubble$Written(maxWidth, maxHeight, $this.rm_1.li($this.sm_1, maxWidth, maxHeight));
+    $this.vm_1 = this_0;
     tmp_1 = this_0;
   } else {
     tmp_1 = last;
   }
-  return tmp_1.nm_1;
+  return tmp_1.om_1;
 }
 function SpeechBubble$Companion() {
   SpeechBubble$Companion$instance = this;
-  this.wm_1 = new Long(6000, 0);
-  this.xm_1 = 4;
+  this.xm_1 = new Long(6000, 0);
   this.ym_1 = 4;
+  this.zm_1 = 4;
 }
 function SpeechBubble(fillIndex, inkIndex) {
   SpeechBubble$Companion$getInstance();
   SpeechBubble$static_init();
-  this.om_1 = fillIndex;
-  this.pm_1 = inkIndex;
-  this.qm_1 = TinyLettering$instance;
-  this.rm_1 = '';
-  this.sm_1 = false;
-  this.tm_1 = new Long(0, 0);
-  this.um_1 = null;
+  this.pm_1 = fillIndex;
+  this.qm_1 = inkIndex;
+  this.rm_1 = TinyLettering$instance;
+  this.sm_1 = '';
+  this.tm_1 = false;
+  this.um_1 = new Long(0, 0);
   this.vm_1 = null;
+  this.wm_1 = null;
 }
-protoOf(SpeechBubble).zm = function (value) {
-  this.qm_1 = value;
-  this.um_1 = null;
+protoOf(SpeechBubble).an = function (value) {
+  this.rm_1 = value;
+  this.vm_1 = null;
 };
-protoOf(SpeechBubble).an = function () {
+protoOf(SpeechBubble).bn = function () {
   var tmp;
   // Inline function 'kotlin.text.isNotEmpty' call
-  var this_0 = this.rm_1;
+  var this_0 = this.sm_1;
   if (charSequenceLength(this_0) > 0) {
-    tmp = !this.sm_1;
+    tmp = !this.tm_1;
   } else {
     tmp = false;
   }
   return tmp;
 };
-protoOf(SpeechBubble).bn = function (uptime) {
-  if (this.sm_1) {
-    this.sm_1 = false;
-    this.tm_1 = uptime;
+protoOf(SpeechBubble).cn = function (uptime) {
+  if (this.tm_1) {
+    this.tm_1 = false;
+    this.um_1 = uptime;
     return true;
   }
   var tmp;
   // Inline function 'kotlin.text.isNotEmpty' call
-  var this_0 = this.rm_1;
+  var this_0 = this.sm_1;
   if (charSequenceLength(this_0) > 0) {
-    tmp = compare(subtract(uptime, this.tm_1), new Long(6000, 0)) > 0;
+    tmp = compare(subtract(uptime, this.um_1), new Long(6000, 0)) > 0;
   } else {
     tmp = false;
   }
   if (tmp) {
-    this.rm_1 = '';
-    this.um_1 = null;
+    this.sm_1 = '';
+    this.vm_1 = null;
     return true;
   }
   return false;
 };
-protoOf(SpeechBubble).cn = function (frame, anchorX, above, below, minTop) {
-  this.vm_1 = null;
-  if (!this.an())
+protoOf(SpeechBubble).dn = function (frame, anchorX, above, below, minTop) {
+  this.wm_1 = null;
+  if (!this.bn())
     return Unit$instance;
   var roomAbove = (above - 4 | 0) - minTop | 0;
   var roomBelow = (frame.ig_1 - 2 | 0) - ((below + 4 | 0) + 1 | 0) | 0;
@@ -1850,7 +1860,7 @@ protoOf(SpeechBubble).cn = function (frame, anchorX, above, below, minTop) {
   var hangs = boxHeight > roomAbove && roomBelow > roomAbove;
   var lowest = coerceAtLeast((frame.ig_1 - boxHeight | 0) - 1 | 0, minTop);
   var top = coerceIn_0(hangs ? (below + 4 | 0) + 1 | 0 : (above - 4 | 0) - boxHeight | 0, minTop, lowest);
-  this.vm_1 = new FrameBox(left - 1 | 0, top - 1 | 0, (left + boxWidth | 0) + 1 | 0, (top + boxHeight | 0) + 1 | 0);
+  this.wm_1 = new FrameBox(left - 1 | 0, top - 1 | 0, (left + boxWidth | 0) + 1 | 0, (top + boxHeight | 0) + 1 | 0);
   var inductionVariable = -1;
   if (inductionVariable <= boxHeight)
     do {
@@ -1865,7 +1875,7 @@ protoOf(SpeechBubble).cn = function (frame, anchorX, above, below, minTop) {
           var edgeY = y === -1 || y === boxHeight;
           if (edgeX && edgeY)
             continue $l$loop;
-          frame.mg(left + x | 0, top + y | 0, edgeX || edgeY ? this.pm_1 : this.om_1);
+          frame.mg(left + x | 0, top + y | 0, edgeX || edgeY ? this.qm_1 : this.pm_1);
         }
          while (!(x === boxWidth));
     }
@@ -1885,22 +1895,22 @@ protoOf(SpeechBubble).cn = function (frame, anchorX, above, below, minTop) {
           var x_0 = inductionVariable_2;
           inductionVariable_2 = inductionVariable_2 + 1 | 0;
           var edge = x_0 === ((-half | 0) - 1 | 0) || x_0 === (half + 1 | 0);
-          frame.mg(tailX + x_0 | 0, y_0, edge ? this.pm_1 : this.om_1);
+          frame.mg(tailX + x_0 | 0, y_0, edge ? this.qm_1 : this.pm_1);
         }
          while (!(x_0 === last));
     }
      while (inductionVariable_1 < 4);
-  frame.mg(tailX, hangs ? (top - 1 | 0) - 4 | 0 : (top + boxHeight | 0) + 4 | 0, this.pm_1);
-  words.ri(frame, left + 4 | 0, top + 4 | 0, this.pm_1);
+  frame.mg(tailX, hangs ? (top - 1 | 0) - 4 | 0 : (top + boxHeight | 0) + 4 | 0, this.qm_1);
+  words.ri(frame, left + 4 | 0, top + 4 | 0, this.qm_1);
 };
 function IslandScene$SpeechBubble$_get_lettering_$ref_djz3wb(p0) {
   return constructCallableReference(function () {
-    return p0.qm_1;
+    return p0.rm_1;
   }, 0, 0, 1, VOID, [p0]);
 }
 function IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(p0) {
   return constructCallableReference(function (value) {
-    p0.zm(value);
+    p0.an(value);
     return Unit$instance;
   }, 1, 0, 2, VOID, [p0]);
 }
@@ -1932,7 +1942,7 @@ function LightMask(radius, peak, upward, dither) {
           var tmp = imul(y, this.vg_1) + x | 0;
           var tmp_0;
           if (dither) {
-            tmp_0 = toByte(numberToInt(strength + OrderedDither$getInstance().en(x, y)));
+            tmp_0 = toByte(numberToInt(strength + OrderedDither$getInstance().fn(x, y)));
           } else {
             // Inline function 'kotlin.math.roundToInt' call
             var tmp$ret$1 = roundToInt(strength);
@@ -1947,7 +1957,7 @@ function LightMask(radius, peak, upward, dither) {
 var Sprite$Companion$instance;
 function Sprite$Companion() {
 }
-protoOf(Sprite$Companion).fn = function (legend, rows) {
+protoOf(Sprite$Companion).gn = function (legend, rows) {
   // Inline function 'kotlin.collections.maxOf' call
   // Inline function 'kotlin.collections.isEmpty' call
   if (rows.length === 0)
@@ -2017,39 +2027,39 @@ function OrderedDither() {
     var tmp$ret$3 = (item + 0.5) / 16.0;
     destination.h(tmp$ret$3);
   }
-  this.dn_1 = toFloatArray(destination);
+  this.en_1 = toFloatArray(destination);
 }
-protoOf(OrderedDither).en = function (x, y) {
-  return this.dn_1[imul(y & 3, 4) + (x & 3) | 0];
+protoOf(OrderedDither).fn = function (x, y) {
+  return this.en_1[imul(y & 3, 4) + (x & 3) | 0];
 };
-protoOf(OrderedDither).gn = function (steps, x, y) {
-  return numberToInt(steps) + (steps - numberToInt(steps) > this.en(x, y) ? 1 : 0) | 0;
+protoOf(OrderedDither).hn = function (steps, x, y) {
+  return numberToInt(steps) + (steps - numberToInt(steps) > this.fn(x, y) ? 1 : 0) | 0;
 };
 var SpriteCanvas$Companion$instance;
 function SpriteCanvas$Companion() {
 }
-protoOf(SpriteCanvas$Companion).hn = function (x, y) {
+protoOf(SpriteCanvas$Companion).in = function (x, y) {
   var value = imul(x, 374761393) + imul(y, 668265263) | 0;
   value = imul(value ^ (value >>> 13 | 0), 1274126177);
   return ((value ^ (value >>> 16 | 0)) & 2147483647) % 100 | 0;
 };
 function SpriteCanvas$outline$filled(this$0, before, x, y) {
-  return (0 <= x ? x < this$0.in_1 : false) && (0 <= y ? y < this$0.jn_1 : false) && !(before[imul(y, this$0.in_1) + x | 0] === 0);
+  return (0 <= x ? x < this$0.jn_1 : false) && (0 <= y ? y < this$0.kn_1 : false) && !(before[imul(y, this$0.jn_1) + x | 0] === 0);
 }
 function SpriteCanvas(width, height) {
-  this.in_1 = width;
-  this.jn_1 = height;
-  this.kn_1 = new Int8Array(imul(this.in_1, this.jn_1));
+  this.jn_1 = width;
+  this.kn_1 = height;
+  this.ln_1 = new Int8Array(imul(this.jn_1, this.kn_1));
 }
-protoOf(SpriteCanvas).ln = function (x, y) {
-  return (0 <= x ? x < this.in_1 : false) && (0 <= y ? y < this.jn_1 : false) ? this.kn_1[imul(y, this.in_1) + x | 0] & 255 : 0;
+protoOf(SpriteCanvas).mn = function (x, y) {
+  return (0 <= x ? x < this.jn_1 : false) && (0 <= y ? y < this.kn_1 : false) ? this.ln_1[imul(y, this.jn_1) + x | 0] & 255 : 0;
 };
-protoOf(SpriteCanvas).mn = function (x, y, index) {
-  if ((0 <= x ? x < this.in_1 : false) && (0 <= y ? y < this.jn_1 : false)) {
-    this.kn_1[imul(y, this.in_1) + x | 0] = toByte(index);
+protoOf(SpriteCanvas).nn = function (x, y, index) {
+  if ((0 <= x ? x < this.jn_1 : false) && (0 <= y ? y < this.kn_1 : false)) {
+    this.ln_1[imul(y, this.jn_1) + x | 0] = toByte(index);
   }
 };
-protoOf(SpriteCanvas).nn = function (left, top, width, height, index) {
+protoOf(SpriteCanvas).on = function (left, top, width, height, index) {
   var inductionVariable = top;
   var last = top + height | 0;
   if (inductionVariable < last)
@@ -2062,13 +2072,13 @@ protoOf(SpriteCanvas).nn = function (left, top, width, height, index) {
         do {
           var x = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          this.mn(x, y, index);
+          this.nn(x, y, index);
         }
          while (inductionVariable_0 < last_0);
     }
      while (inductionVariable < last);
 };
-protoOf(SpriteCanvas).on = function (cx, cy, rx, ry, light, base, dark) {
+protoOf(SpriteCanvas).pn = function (cx, cy, rx, ry, light, base, dark) {
   // Inline function 'kotlin.math.floor' call
   var x = cy - ry;
   var tmp$ret$0 = Math.floor(x);
@@ -2097,14 +2107,14 @@ protoOf(SpriteCanvas).on = function (cx, cy, rx, ry, light, base, dark) {
           var ny = (y + 0.5 - cy) / ry;
           if (nx * nx + ny * ny > 1.0)
             continue $l$loop;
-          var facing = -(nx * 0.55 + ny * 0.8) + (SpriteCanvas$Companion$instance.hn(x_3, y) - 50 | 0) / 160.0;
-          this.mn(x_3, y, facing > 0.38 ? light : facing < -0.3 ? dark : base);
+          var facing = -(nx * 0.55 + ny * 0.8) + (SpriteCanvas$Companion$instance.in(x_3, y) - 50 | 0) / 160.0;
+          this.nn(x_3, y, facing > 0.38 ? light : facing < -0.3 ? dark : base);
         }
          while (!(x_3 === last_0));
     }
      while (!(y === last));
 };
-protoOf(SpriteCanvas).pn = function (sprite, dx, dy) {
+protoOf(SpriteCanvas).qn = function (sprite, dx, dy) {
   var inductionVariable = 0;
   var last = sprite.pg_1;
   if (inductionVariable < last)
@@ -2119,25 +2129,25 @@ protoOf(SpriteCanvas).pn = function (sprite, dx, dy) {
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var index = sprite.qg_1[imul(y, sprite.og_1) + x | 0];
           if (!(index === 0)) {
-            this.mn(dx + x | 0, dy + y | 0, index);
+            this.nn(dx + x | 0, dy + y | 0, index);
           }
         }
          while (inductionVariable_0 < last_0);
     }
      while (inductionVariable < last);
 };
-protoOf(SpriteCanvas).qn = function (index) {
+protoOf(SpriteCanvas).rn = function (index) {
   // Inline function 'kotlin.collections.copyOf' call
   // Inline function 'kotlin.js.asDynamic' call
-  var before = this.kn_1.slice();
+  var before = this.ln_1.slice();
   var inductionVariable = 0;
-  var last = this.jn_1;
+  var last = this.kn_1;
   if (inductionVariable < last)
     do {
       var y = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var inductionVariable_0 = 0;
-      var last_0 = this.in_1;
+      var last_0 = this.jn_1;
       if (inductionVariable_0 < last_0)
         $l$loop: do {
           var x = inductionVariable_0;
@@ -2145,15 +2155,15 @@ protoOf(SpriteCanvas).qn = function (index) {
           if (SpriteCanvas$outline$filled(this, before, x, y))
             continue $l$loop;
           if (SpriteCanvas$outline$filled(this, before, x - 1 | 0, y) || SpriteCanvas$outline$filled(this, before, x + 1 | 0, y) || SpriteCanvas$outline$filled(this, before, x, y - 1 | 0) || SpriteCanvas$outline$filled(this, before, x, y + 1 | 0)) {
-            this.mn(x, y, index);
+            this.nn(x, y, index);
           }
         }
          while (inductionVariable_0 < last_0);
     }
      while (inductionVariable < last);
 };
-protoOf(SpriteCanvas).rn = function () {
-  return new Sprite(this.in_1, this.jn_1, this.kn_1);
+protoOf(SpriteCanvas).sn = function () {
+  return new Sprite(this.jn_1, this.kn_1, this.ln_1);
 };
 function toPicture(_this__u8e3s4, palette) {
   var tmp = 0;
@@ -2162,7 +2172,7 @@ function toPicture(_this__u8e3s4, palette) {
   while (tmp < tmp_0) {
     var tmp_2 = tmp;
     var index = _this__u8e3s4.qg_1[tmp_2] & 255;
-    tmp_1[tmp_2] = index === 0 ? 0 : palette.nk_1[index];
+    tmp_1[tmp_2] = index === 0 ? 0 : palette.ok_1[index];
     tmp = tmp + 1 | 0;
   }
   var argb = tmp_1;
@@ -2192,15 +2202,15 @@ function mirrored(_this__u8e3s4) {
 function outlined(_this__u8e3s4, index) {
   // Inline function 'kotlin.also' call
   var this_0 = new SpriteCanvas(_this__u8e3s4.og_1 + 2 | 0, _this__u8e3s4.pg_1 + 2 | 0);
-  this_0.pn(_this__u8e3s4, 1, 1);
-  this_0.qn(index);
-  return this_0.rn();
+  this_0.qn(_this__u8e3s4, 1, 1);
+  this_0.rn(index);
+  return this_0.sn();
 }
 function LivingScene() {
 }
 function SceneMoment(weather, routine) {
-  this.tn_1 = weather;
-  this.un_1 = routine;
+  this.un_1 = weather;
+  this.vn_1 = routine;
 }
 var SceneWeather$static_init_state;
 function SceneWeather$static_init() {
@@ -2334,15 +2344,15 @@ function IslandArt$getInstance() {
   return IslandArt$instance;
 }
 function IslandArt$art($this, rows) {
-  return Sprite$Companion$instance.fn($this.dr_1, rows.slice());
+  return Sprite$Companion$instance.gn($this.er_1, rows.slice());
 }
 function IslandArt$canvas($this, width, height, paint) {
   // Inline function 'kotlin.apply' call
   var this_0 = new SpriteCanvas(width, height);
   paint(this_0);
   // Inline function 'kotlin.also' call
-  this_0.qn(43);
-  return this_0.rn();
+  this_0.rn(43);
+  return this_0.sn();
 }
 function IslandArt$leaning($this, $receiver, rows) {
   // Inline function 'kotlin.collections.copyOf' call
@@ -2394,7 +2404,7 @@ function IslandArt$nodding($this, $receiver, left, right, rows) {
   return new Sprite($receiver.og_1, $receiver.pg_1, nodded);
 }
 function IslandArt$foliage($this, $receiver, cx, cy, rx, ry, tones, clumps, clumpRadius, seed) {
-  $receiver.on(cx, cy, rx, ry, tones[3], tones[3], tones[4]);
+  $receiver.pn(cx, cy, rx, ry, tones[3], tones[3], tones[4]);
   // Inline function 'kotlin.collections.map' call
   var this_0 = until(0, clumps);
   // Inline function 'kotlin.collections.mapTo' call
@@ -2406,11 +2416,11 @@ function IslandArt$foliage($this, $receiver, cx, cy, rx, ry, tones, clumps, clum
       var item = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var i = item;
-      var angle = SpriteCanvas$Companion$instance.hn(seed + imul(i, 7) | 0, 3) / 100.0 * 6.2832;
+      var angle = SpriteCanvas$Companion$instance.in(seed + imul(i, 7) | 0, 3) / 100.0 * 6.2832;
       // Inline function 'kotlin.math.sqrt' call
-      var x = SpriteCanvas$Companion$instance.hn(seed + imul(i, 13) | 0, 5) / 100.0;
+      var x = SpriteCanvas$Companion$instance.in(seed + imul(i, 13) | 0, 5) / 100.0;
       var reach = Math.sqrt(x);
-      var radius = clumpRadius * (0.8 + SpriteCanvas$Companion$instance.hn(seed + i | 0, 9) / 250.0);
+      var radius = clumpRadius * (0.8 + SpriteCanvas$Companion$instance.in(seed + i | 0, 9) / 250.0);
       // Inline function 'kotlin.math.cos' call
       var tmp = cx + Math.cos(angle) * reach * (rx - clumpRadius * 0.6);
       // Inline function 'kotlin.math.sin' call
@@ -2432,11 +2442,11 @@ function IslandArt$foliage($this, $receiver, cx, cy, rx, ry, tones, clumps, clum
     var radius_0 = _destruct__k2r9zo.id();
     var facing = -((x_0 - cx) / rx * 0.55 + (y - cy) / ry * 0.8);
     var first = facing > 0.22 ? 0 : facing > -0.2 ? 1 : 2;
-    $receiver.on(x_0, y, radius_0, radius_0 * 0.85, tones[first], tones[first + 1 | 0], tones[first + 2 | 0]);
+    $receiver.pn(x_0, y, radius_0, radius_0 * 0.85, tones[first], tones[first + 1 | 0], tones[first + 2 | 0]);
   }
 }
 function IslandArt$fruit($this, $receiver, tones, light, base, dark, step_0, chance) {
-  var progression = step(until(3, $receiver.jn_1 - 5 | 0), step_0);
+  var progression = step(until(3, $receiver.kn_1 - 5 | 0), step_0);
   var inductionVariable = progression.y_1;
   var last = progression.z_1;
   var step_1 = progression.a1_1;
@@ -2444,7 +2454,7 @@ function IslandArt$fruit($this, $receiver, tones, light, base, dark, step_0, cha
     do {
       var y = inductionVariable;
       inductionVariable = inductionVariable + step_1 | 0;
-      var progression_0 = step(until(3, $receiver.in_1 - 5 | 0), step_0);
+      var progression_0 = step(until(3, $receiver.jn_1 - 5 | 0), step_0);
       var inductionVariable_0 = progression_0.y_1;
       var last_0 = progression_0.z_1;
       var step_2 = progression_0.a1_1;
@@ -2452,11 +2462,11 @@ function IslandArt$fruit($this, $receiver, tones, light, base, dark, step_0, cha
         $l$loop_0: do {
           var x = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + step_2 | 0;
-          if (SpriteCanvas$Companion$instance.hn(imul(x, 5), imul(y, 3)) >= chance)
+          if (SpriteCanvas$Companion$instance.in(imul(x, 5), imul(y, 3)) >= chance)
             continue $l$loop_0;
-          var px = x + (SpriteCanvas$Companion$instance.hn(x, y) % 3 | 0) | 0;
-          var py = y + (SpriteCanvas$Companion$instance.hn(y, x) % 3 | 0) | 0;
-          if (!contains(tones, $receiver.ln(px - 1 | 0, py - 1 | 0)) || !contains(tones, $receiver.ln(px + 3 | 0, py + 3 | 0)))
+          var px = x + (SpriteCanvas$Companion$instance.in(x, y) % 3 | 0) | 0;
+          var py = y + (SpriteCanvas$Companion$instance.in(y, x) % 3 | 0) | 0;
+          if (!contains(tones, $receiver.mn(px - 1 | 0, py - 1 | 0)) || !contains(tones, $receiver.mn(px + 3 | 0, py + 3 | 0)))
             continue $l$loop_0;
           var inductionVariable_1 = 0;
           if (inductionVariable_1 <= 2)
@@ -2468,14 +2478,14 @@ function IslandArt$fruit($this, $receiver, tones, light, base, dark, step_0, cha
                 do {
                   var dx = inductionVariable_2;
                   inductionVariable_2 = inductionVariable_2 + 1 | 0;
-                  $receiver.mn(px + dx | 0, py + dy | 0, base);
+                  $receiver.nn(px + dx | 0, py + dy | 0, base);
                 }
                  while (inductionVariable_2 <= 2);
             }
              while (inductionVariable_1 <= 2);
-          $receiver.mn(px, py, light);
-          $receiver.mn(px + 2 | 0, py + 2 | 0, dark);
-          $receiver.mn(px + 1 | 0, py + 2 | 0, dark);
+          $receiver.nn(px, py, light);
+          $receiver.nn(px + 2 | 0, py + 2 | 0, dark);
+          $receiver.nn(px + 1 | 0, py + 2 | 0, dark);
         }
          while (!(x === last_0));
     }
@@ -2491,10 +2501,10 @@ function IslandArt$plot($this, plant, places) {
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 2 | 0;
-      canvas.pn(plant, places[i], ((places[i + 1 | 0] + 12 | 0) + extra | 0) - plant.pg_1 | 0);
+      canvas.qn(plant, places[i], ((places[i + 1 | 0] + 12 | 0) + extra | 0) - plant.pg_1 | 0);
     }
      while (!(i === last));
-  return canvas.rn();
+  return canvas.sn();
 }
 function IslandArt$bush($this, berries) {
   return IslandArt$canvas($this, 38, 27, IslandArt$IslandArt$bush$lambda(berries));
@@ -2546,7 +2556,7 @@ function IslandArt$snowed($this, $receiver, depth) {
       if (top < $receiver.pg_1 && IslandArt$snowed$at(covered, $receiver, x, top) === 43) {
         top = top + 1 | 0;
       }
-      var deep = coerceAtLeast(depth - (SpriteCanvas$Companion$instance.hn(x / 2 | 0, depth) % 2 | 0) | 0, 1);
+      var deep = coerceAtLeast(depth - (SpriteCanvas$Companion$instance.in(x / 2 | 0, depth) % 2 | 0) | 0, 1);
       var inductionVariable_0 = 0;
       if (inductionVariable_0 < deep)
         $l$loop: do {
@@ -2563,7 +2573,7 @@ function IslandArt$snowed($this, $receiver, depth) {
   return new Sprite($receiver.og_1, $receiver.pg_1, covered);
 }
 function IslandArt$_get_winter__o4cqp0($this) {
-  var tmp0 = $this.wu_1;
+  var tmp0 = $this.xu_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('winter', 1, tmp, IslandArt$IslandArt$_get_winter_$ref_ybhozj(), null);
@@ -2594,16 +2604,16 @@ function IslandArt$button($this, face, glyph) {
   return IslandArt$canvas($this, 27, 27, IslandArt$IslandArt$button$lambda(face, glyph));
 }
 function IslandArt$sam$kotlin_Comparator$0(function_0) {
-  this.yv_1 = function_0;
+  this.zv_1 = function_0;
 }
 protoOf(IslandArt$sam$kotlin_Comparator$0).w9 = function (a, b) {
-  return this.yv_1(a, b);
+  return this.zv_1(a, b);
 };
 protoOf(IslandArt$sam$kotlin_Comparator$0).compare = function (a, b) {
   return this.w9(a, b);
 };
 protoOf(IslandArt$sam$kotlin_Comparator$0).i2 = function () {
-  return this.yv_1;
+  return this.zv_1;
 };
 protoOf(IslandArt$sam$kotlin_Comparator$0).equals = function (other) {
   var tmp;
@@ -2631,9 +2641,9 @@ function IslandArt$IslandArt$foliage$lambda(a, b) {
 }
 function IslandArt$IslandArt$bush$lambda($berries) {
   return function ($this$canvas) {
-    IslandArt$foliage(IslandArt$getInstance(), $this$canvas, 19.0, 14.5, 16.0, 10.0, IslandArt$getInstance().hr_1, 16, 5.0, 31);
+    IslandArt$foliage(IslandArt$getInstance(), $this$canvas, 19.0, 14.5, 16.0, 10.0, IslandArt$getInstance().ir_1, 16, 5.0, 31);
     if ($berries) {
-      IslandArt$fruit(IslandArt$getInstance(), $this$canvas, IslandArt$getInstance().hr_1, 47, 23, 24, 5, 60);
+      IslandArt$fruit(IslandArt$getInstance(), $this$canvas, IslandArt$getInstance().ir_1, 47, 23, 24, 5, 60);
     }
     return Unit$instance;
   };
@@ -2652,10 +2662,10 @@ function IslandArt$IslandArt$tree$lambda($tones, $seed, $fruit) {
           do {
             var x = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            $this$canvas.mn(x, y, x >= 25 ? 20 : SpriteCanvas$Companion$instance.hn(x, y / 3 | 0) < 22 ? 20 : 19);
+            $this$canvas.nn(x, y, x >= 25 ? 20 : SpriteCanvas$Companion$instance.in(x, y / 3 | 0) < 22 ? 20 : 19);
           }
            while (!(x === last));
-        $this$canvas.mn(21 - spread | 0, y, 39);
+        $this$canvas.nn(21 - spread | 0, y, 39);
       }
        while (inductionVariable <= 57);
     }
@@ -2668,8 +2678,8 @@ function IslandArt$IslandArt$tree$lambda($tones, $seed, $fruit) {
 }
 function IslandArt$IslandArt$sapling$lambda($tones, $seed) {
   return function ($this$canvas) {
-    $this$canvas.nn(10, 15, 3, 11, 19);
-    $this$canvas.nn(12, 15, 1, 11, 20);
+    $this$canvas.on(10, 15, 3, 11, 19);
+    $this$canvas.on(12, 15, 1, 11, 20);
     IslandArt$foliage(IslandArt$getInstance(), $this$canvas, 11.0, 10.0, 9.0, 8.0, $tones, 9, 3.6, $seed);
     return Unit$instance;
   };
@@ -2738,9 +2748,9 @@ function IslandArt$IslandArt$house$lambda($this$canvas) {
             continue $l$loop;
           var tmp0_3 = x;
           var down = y - (33 + (imul(tmp0_3 - 7 | 0, 12) / 23 | 0) | 0) | 0;
-          var index = down >= 14 ? ((tmp0_3 + (down >= 16 ? 3 : 0) | 0) % 6 | 0) === 0 ? 35 : 34 : tmp0_3 <= 8 || tmp0_3 >= 28 ? 20 : (15 <= tmp0_3 ? tmp0_3 <= 22 : false) && down >= 3 ? tmp0_3 === 15 || tmp0_3 === 22 || down === 3 ? 20 : tmp0_3 === 20 && down === 9 ? 37 : tmp0_3 === 18 ? 19 : 28 : down < 2 ? 26 : (down % 4 | 0) === 1 ? 26 : (down % 4 | 0) === 2 && SpriteCanvas$Companion$instance.hn(tmp0_3 / 2 | 0, down) < 45 ? 65 : 25;
+          var index = down >= 14 ? ((tmp0_3 + (down >= 16 ? 3 : 0) | 0) % 6 | 0) === 0 ? 35 : 34 : tmp0_3 <= 8 || tmp0_3 >= 28 ? 20 : (15 <= tmp0_3 ? tmp0_3 <= 22 : false) && down >= 3 ? tmp0_3 === 15 || tmp0_3 === 22 || down === 3 ? 20 : tmp0_3 === 20 && down === 9 ? 37 : tmp0_3 === 18 ? 19 : 28 : down < 2 ? 26 : (down % 4 | 0) === 1 ? 26 : (down % 4 | 0) === 2 && SpriteCanvas$Companion$instance.in(tmp0_3 / 2 | 0, down) < 45 ? 65 : 25;
           if (!(index === 0)) {
-            $this$canvas.mn(x, y, index);
+            $this$canvas.nn(x, y, index);
           }
         }
          while (!(x === last_0));
@@ -2811,7 +2821,7 @@ function IslandArt$IslandArt$house$lambda($this$canvas) {
           var down_0 = y_0 - (45 - (imul(tmp0_8 - 30 | 0, 12) / 23 | 0) | 0) | 0;
           var index_0 = down_0 >= 14 ? ((tmp0_8 + (down_0 >= 16 ? 3 : 0) | 0) % 6 | 0) === 0 ? 13 : 35 : tmp0_8 <= 31 || tmp0_8 >= 52 ? 20 : (37 <= tmp0_8 ? tmp0_8 <= 47 : false) && (4 <= down_0 ? down_0 <= 11 : false) ? tmp0_8 === 37 || tmp0_8 === 47 || down_0 === 4 || down_0 === 11 ? 20 : tmp0_8 === 42 || down_0 === 7 ? 19 : 27 : (36 <= tmp0_8 ? tmp0_8 <= 48 : false) && down_0 === 12 ? 39 : down_0 < 2 ? 20 : (down_0 % 4 | 0) === 1 ? 19 : 26;
           if (!(index_0 === 0)) {
-            $this$canvas.mn(x_0, y_0, index_0);
+            $this$canvas.nn(x_0, y_0, index_0);
           }
         }
          while (!(x_0 === last_2));
@@ -2880,9 +2890,9 @@ function IslandArt$IslandArt$house$lambda($this$canvas) {
             continue $l$loop_1;
           var tmp0_13 = x_1;
           var y_2 = y_1;
-          var index_1 = ((y_2 + (SpriteCanvas$Companion$instance.hn(tmp0_13 / 2 | 0, 0) % 2 | 0) | 0) % 5 | 0) === 0 ? 48 : SpriteCanvas$Companion$instance.hn(tmp0_13, y_2 / 3 | 0) < 16 ? 64 : 50;
+          var index_1 = ((y_2 + (SpriteCanvas$Companion$instance.in(tmp0_13 / 2 | 0, 0) % 2 | 0) | 0) % 5 | 0) === 0 ? 48 : SpriteCanvas$Companion$instance.in(tmp0_13, y_2 / 3 | 0) < 16 ? 64 : 50;
           if (!(index_1 === 0)) {
-            $this$canvas.mn(x_1, y_1, index_1);
+            $this$canvas.nn(x_1, y_1, index_1);
           }
         }
          while (!(x_1 === last_4));
@@ -2951,9 +2961,9 @@ function IslandArt$IslandArt$house$lambda($this$canvas) {
             continue $l$loop_2;
           var tmp0_18 = x_2;
           var y_4 = y_3;
-          var index_2 = ((y_4 + (SpriteCanvas$Companion$instance.hn(tmp0_18 / 2 | 0, 0) % 2 | 0) | 0) % 5 | 0) === 0 ? 49 : SpriteCanvas$Companion$instance.hn(tmp0_18, y_4 / 3 | 0) < 12 ? 50 : 48;
+          var index_2 = ((y_4 + (SpriteCanvas$Companion$instance.in(tmp0_18 / 2 | 0, 0) % 2 | 0) | 0) % 5 | 0) === 0 ? 49 : SpriteCanvas$Companion$instance.in(tmp0_18, y_4 / 3 | 0) < 12 ? 50 : 48;
           if (!(index_2 === 0)) {
-            $this$canvas.mn(x_2, y_3, index_2);
+            $this$canvas.nn(x_2, y_3, index_2);
           }
         }
          while (!(x_2 === last_6));
@@ -2965,11 +2975,11 @@ function IslandArt$IslandArt$house$lambda($this$canvas) {
       var x_3 = inductionVariable_15;
       inductionVariable_15 = inductionVariable_15 + 1 | 0;
       var y_5 = x_3 <= 30 ? 33 + (imul(x_3 - 2 | 0, 15) / 28 | 0) | 0 : 48 - (imul(x_3 - 30 | 0, 15) / 28 | 0) | 0;
-      $this$canvas.mn(x_3, y_5, 49);
-      $this$canvas.mn(x_3, y_5 - 1 | 0, 49);
+      $this$canvas.nn(x_3, y_5, 49);
+      $this$canvas.nn(x_3, y_5 - 1 | 0, 49);
     }
      while (inductionVariable_15 <= 58);
-  $this$canvas.on(30.0, 7.5, 3.2, 2.4, 50, 48, 49);
+  $this$canvas.pn(30.0, 7.5, 3.2, 2.4, 50, 48, 49);
   return Unit$instance;
 }
 function IslandArt$IslandArt$fence$lambda($this$canvas) {
@@ -2986,8 +2996,8 @@ function IslandArt$IslandArt$fence$lambda($this$canvas) {
       while (inductionVariable_0 < last) {
         var rail = indexedObject[inductionVariable_0];
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        $this$canvas.mn(x, y + rail | 0, 65);
-        $this$canvas.mn(x, (y + rail | 0) + 1 | 0, 39);
+        $this$canvas.nn(x, y + rail | 0, 65);
+        $this$canvas.nn(x, (y + rail | 0) + 1 | 0, 39);
       }
     }
      while (inductionVariable <= 30);
@@ -2998,41 +3008,41 @@ function IslandArt$IslandArt$fence$lambda($this$canvas) {
       inductionVariable_1 = inductionVariable_1 + 1 | 0;
       var x_0 = 3 + imul(post, 12) | 0;
       var y_0 = 2 + imul(post, 6) | 0;
-      $this$canvas.nn(x_0, y_0, 4, 17, 39);
-      $this$canvas.nn(x_0, y_0, 1, 17, 65);
-      $this$canvas.nn(x_0 + 3 | 0, y_0 + 1 | 0, 1, 16, 19);
-      $this$canvas.nn(x_0, y_0, 4, 1, 65);
+      $this$canvas.on(x_0, y_0, 4, 17, 39);
+      $this$canvas.on(x_0, y_0, 1, 17, 65);
+      $this$canvas.on(x_0 + 3 | 0, y_0 + 1 | 0, 1, 16, 19);
+      $this$canvas.on(x_0, y_0, 4, 1, 65);
     }
      while (inductionVariable_1 <= 2);
   return Unit$instance;
 }
 function IslandArt$IslandArt$campfire$lambda($lean) {
   return function ($this$canvas) {
-    $this$canvas.on(14.0 + $lean, 10.0, 5.4, 8.5, 66, 66, 66);
-    $this$canvas.on(14.0 + $lean * 0.5, 12.5, 3.8, 6.0, 32, 32, 32);
-    $this$canvas.on(14.0, 14.5, 2.2, 3.4, 33, 33, 33);
-    $this$canvas.nn(5, 19, 18, 3, 19);
-    $this$canvas.nn(5, 21, 18, 1, 20);
-    $this$canvas.nn(5, 19, 2, 3, 39);
-    $this$canvas.nn(8, 17, 12, 2, 20);
-    $this$canvas.nn(18, 17, 2, 2, 39);
-    $this$canvas.on(4.5, 22.5, 3.0, 2.4, 42, 34, 35);
-    $this$canvas.on(23.5, 22.5, 3.0, 2.4, 42, 34, 35);
-    $this$canvas.on(10.0, 24.0, 3.2, 2.4, 42, 34, 35);
-    $this$canvas.on(18.0, 24.0, 3.2, 2.4, 42, 34, 35);
+    $this$canvas.pn(14.0 + $lean, 10.0, 5.4, 8.5, 66, 66, 66);
+    $this$canvas.pn(14.0 + $lean * 0.5, 12.5, 3.8, 6.0, 32, 32, 32);
+    $this$canvas.pn(14.0, 14.5, 2.2, 3.4, 33, 33, 33);
+    $this$canvas.on(5, 19, 18, 3, 19);
+    $this$canvas.on(5, 21, 18, 1, 20);
+    $this$canvas.on(5, 19, 2, 3, 39);
+    $this$canvas.on(8, 17, 12, 2, 20);
+    $this$canvas.on(18, 17, 2, 2, 39);
+    $this$canvas.pn(4.5, 22.5, 3.0, 2.4, 42, 34, 35);
+    $this$canvas.pn(23.5, 22.5, 3.0, 2.4, 42, 34, 35);
+    $this$canvas.pn(10.0, 24.0, 3.2, 2.4, 42, 34, 35);
+    $this$canvas.pn(18.0, 24.0, 3.2, 2.4, 42, 34, 35);
     return Unit$instance;
   };
 }
 function IslandArt$IslandArt$stones$lambda($this$canvas) {
-  $this$canvas.on(12.0, 8.0, 9.5, 5.4, 42, 34, 35);
-  $this$canvas.on(25.5, 12.5, 6.5, 3.8, 42, 34, 35);
-  $this$canvas.on(8.0, 15.0, 3.4, 2.2, 42, 34, 35);
+  $this$canvas.pn(12.0, 8.0, 9.5, 5.4, 42, 34, 35);
+  $this$canvas.pn(25.5, 12.5, 6.5, 3.8, 42, 34, 35);
+  $this$canvas.pn(8.0, 15.0, 3.4, 2.2, 42, 34, 35);
   return Unit$instance;
 }
 function IslandArt$IslandArt$pine$lambda($snowy) {
   return function ($this$canvas) {
-    $this$canvas.nn(16, 50, 4, 9, 19);
-    $this$canvas.nn(18, 50, 2, 9, 20);
+    $this$canvas.on(16, 50, 4, 9, 19);
+    $this$canvas.on(18, 50, 2, 9, 20);
     var inductionVariable = 3;
     if (0 <= inductionVariable) {
       do {
@@ -3053,8 +3063,8 @@ function IslandArt$IslandArt$pine$lambda($snowy) {
                 var x = inductionVariable_1;
                 inductionVariable_1 = inductionVariable_1 + 1 | 0;
                 var tip = half - (x < 18 ? 18 - x | 0 : x - 17 | 0) | 0;
-                var tone = dy >= 16 ? 61 : $snowy && (11 <= dy ? dy <= 15 : false) && tip < ((16 - dy | 0) + 4 | 0) ? dy === 15 || x >= (18 + (half / 2 | 0) | 0) ? 75 : 74 : x < (18 - (half / 2 | 0) | 0) ? SpriteCanvas$Companion$instance.hn(x / 2 | 0, (top + dy | 0) / 2 | 0) < 30 ? 60 : 18 : x < 18 ? 16 : x < (18 + (half / 2 | 0) | 0) ? 17 : 61;
-                $this$canvas.mn(x, top + dy | 0, tone);
+                var tone = dy >= 16 ? 61 : $snowy && (11 <= dy ? dy <= 15 : false) && tip < ((16 - dy | 0) + 4 | 0) ? dy === 15 || x >= (18 + (half / 2 | 0) | 0) ? 75 : 74 : x < (18 - (half / 2 | 0) | 0) ? SpriteCanvas$Companion$instance.in(x / 2 | 0, (top + dy | 0) / 2 | 0) < 30 ? 60 : 18 : x < 18 ? 16 : x < (18 + (half / 2 | 0) | 0) ? 17 : 61;
+                $this$canvas.nn(x, top + dy | 0, tone);
               }
                while (!(x === last));
           }
@@ -3066,7 +3076,7 @@ function IslandArt$IslandArt$pine$lambda($snowy) {
   };
 }
 function IslandArt$IslandArt$shrub$lambda($this$canvas) {
-  IslandArt$foliage(IslandArt$getInstance(), $this$canvas, 13.0, 11.0, 11.0, 7.5, IslandArt$getInstance().hr_1, 10, 4.0, 77);
+  IslandArt$foliage(IslandArt$getInstance(), $this$canvas, 13.0, 11.0, 11.0, 7.5, IslandArt$getInstance().ir_1, 10, 4.0, 77);
   return Unit$instance;
 }
 function IslandArt$IslandArt$hedge$lambda($this$canvas) {
@@ -3077,7 +3087,7 @@ function IslandArt$IslandArt$hedge$lambda($this$canvas) {
       inductionVariable = inductionVariable + 1 | 0;
       var x = 6.0 + i * 4.6;
       var y = 9.0 + i * 2.3;
-      $this$canvas.on(x, y + 4.0, 5.0, 6.5, 17, 17, 61);
+      $this$canvas.pn(x, y + 4.0, 5.0, 6.5, 17, 17, 61);
     }
      while (inductionVariable <= 5);
   var inductionVariable_0 = 0;
@@ -3087,7 +3097,7 @@ function IslandArt$IslandArt$hedge$lambda($this$canvas) {
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       var x_0 = 6.0 + i_0 * 4.6;
       var y_0 = 9.0 + i_0 * 2.3;
-      $this$canvas.on(x_0 - 0.5, y_0, 4.0, 3.6, 60, 18, 16);
+      $this$canvas.pn(x_0 - 0.5, y_0, 4.0, 3.6, 60, 18, 16);
     }
      while (inductionVariable_0 <= 5);
   return Unit$instance;
@@ -3107,7 +3117,7 @@ function IslandArt$IslandArt$stoneWall$lambda($this$canvas) {
           var y = 7.0 + i * 2.4 + course * 4.6 + (course === 1 ? 1.1 : 0.0);
           if (x > 30.0)
             continue $l$loop;
-          $this$canvas.on(x, y, 3.1, 2.6, 42, 34, 35);
+          $this$canvas.pn(x, y, 3.1, 2.6, 42, 34, 35);
         }
          while (inductionVariable_0 <= 5);
     }
@@ -3115,16 +3125,16 @@ function IslandArt$IslandArt$stoneWall$lambda($this$canvas) {
   return Unit$instance;
 }
 function IslandArt$IslandArt$stump$lambda($this$canvas) {
-  $this$canvas.nn(4, 5, 12, 9, 19);
-  $this$canvas.nn(11, 5, 5, 9, 20);
-  $this$canvas.nn(2, 12, 16, 2, 20);
-  $this$canvas.on(10.0, 5.0, 6.4, 3.2, 65, 39, 19);
-  $this$canvas.mn(10, 5, 19);
-  $this$canvas.mn(9, 4, 19);
+  $this$canvas.on(4, 5, 12, 9, 19);
+  $this$canvas.on(11, 5, 5, 9, 20);
+  $this$canvas.on(2, 12, 16, 2, 20);
+  $this$canvas.pn(10.0, 5.0, 6.4, 3.2, 65, 39, 19);
+  $this$canvas.nn(10, 5, 19);
+  $this$canvas.nn(9, 4, 19);
   return Unit$instance;
 }
 function IslandArt$IslandArt$hayBale$lambda($this$canvas) {
-  $this$canvas.on(13.0, 11.0, 11.0, 7.5, 64, 50, 48);
+  $this$canvas.pn(13.0, 11.0, 11.0, 7.5, 64, 50, 48);
   var inductionVariable = 4;
   var last = getProgressionLastElement(4, 22, 3);
   if (inductionVariable <= last)
@@ -3136,8 +3146,8 @@ function IslandArt$IslandArt$hayBale$lambda($this$canvas) {
         do {
           var y = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          if (!($this$canvas.ln(x, y) === 0) && SpriteCanvas$Companion$instance.hn(x, y) < 70) {
-            $this$canvas.mn(x, y, 48);
+          if (!($this$canvas.mn(x, y) === 0) && SpriteCanvas$Companion$instance.in(x, y) < 70) {
+            $this$canvas.nn(x, y, 48);
           }
         }
          while (inductionVariable_0 <= 15);
@@ -3148,8 +3158,8 @@ function IslandArt$IslandArt$hayBale$lambda($this$canvas) {
     do {
       var y_0 = inductionVariable_1;
       inductionVariable_1 = inductionVariable_1 + 1 | 0;
-      if (!($this$canvas.ln(9, y_0) === 0)) {
-        $this$canvas.mn(9, y_0, 49);
+      if (!($this$canvas.mn(9, y_0) === 0)) {
+        $this$canvas.nn(9, y_0, 49);
       }
     }
      while (inductionVariable_1 <= 17);
@@ -3158,18 +3168,18 @@ function IslandArt$IslandArt$hayBale$lambda($this$canvas) {
     do {
       var y_1 = inductionVariable_2;
       inductionVariable_2 = inductionVariable_2 + 1 | 0;
-      if (!($this$canvas.ln(17, y_1) === 0)) {
-        $this$canvas.mn(17, y_1, 49);
+      if (!($this$canvas.mn(17, y_1) === 0)) {
+        $this$canvas.nn(17, y_1, 49);
       }
     }
      while (inductionVariable_2 <= 17);
   return Unit$instance;
 }
 function IslandArt$IslandArt$well$lambda($this$canvas) {
-  $this$canvas.nn(5, 10, 2, 16, 19);
-  $this$canvas.nn(23, 10, 2, 16, 20);
-  $this$canvas.nn(6, 12, 18, 1, 20);
-  $this$canvas.nn(14, 13, 1, 8, 50);
+  $this$canvas.on(5, 10, 2, 16, 19);
+  $this$canvas.on(23, 10, 2, 16, 20);
+  $this$canvas.on(6, 12, 18, 1, 20);
+  $this$canvas.on(14, 13, 1, 8, 50);
   // Inline function 'com.luma.launcher.scene.engine.SpriteCanvas.convex' call
   var points = new Int32Array([1, 11, 15, 2, 15, 11]);
   var count = points.length / 2 | 0;
@@ -3233,7 +3243,7 @@ function IslandArt$IslandArt$well$lambda($this$canvas) {
             continue $l$loop;
           var index = (y % 3 | 0) === 0 ? 24 : 23;
           if (!(index === 0)) {
-            $this$canvas.mn(x, y, index);
+            $this$canvas.nn(x, y, index);
           }
         }
          while (!(x === last_0));
@@ -3302,25 +3312,25 @@ function IslandArt$IslandArt$well$lambda($this$canvas) {
             continue $l$loop_0;
           var index_0 = (y_0 % 3 | 0) === 0 ? 28 : 24;
           if (!(index_0 === 0)) {
-            $this$canvas.mn(x_0, y_0, index_0);
+            $this$canvas.nn(x_0, y_0, index_0);
           }
         }
          while (!(x_0 === last_2));
     }
      while (!(y_0 === last_1));
-  $this$canvas.nn(1, 11, 14, 1, 24);
-  $this$canvas.nn(15, 11, 14, 1, 28);
-  $this$canvas.on(15.0, 27.0, 12.0, 6.5, 42, 34, 35);
-  $this$canvas.on(15.0, 24.0, 9.0, 3.6, 55, 55, 55);
-  $this$canvas.on(13.0, 23.5, 4.0, 1.4, 54, 54, 54);
+  $this$canvas.on(1, 11, 14, 1, 24);
+  $this$canvas.on(15, 11, 14, 1, 28);
+  $this$canvas.pn(15.0, 27.0, 12.0, 6.5, 42, 34, 35);
+  $this$canvas.pn(15.0, 24.0, 9.0, 3.6, 55, 55, 55);
+  $this$canvas.pn(13.0, 23.5, 4.0, 1.4, 54, 54, 54);
   var inductionVariable_7 = 4;
   var last_3 = getProgressionLastElement(4, 26, 4);
   if (inductionVariable_7 <= last_3)
     do {
       var x_1 = inductionVariable_7;
       inductionVariable_7 = inductionVariable_7 + 4 | 0;
-      if (!($this$canvas.ln(x_1, 29) === 0)) {
-        $this$canvas.mn(x_1, 29, 35);
+      if (!($this$canvas.mn(x_1, 29) === 0)) {
+        $this$canvas.nn(x_1, 29, 35);
       }
     }
      while (!(x_1 === last_3));
@@ -3396,7 +3406,7 @@ function IslandArt$IslandArt$shed$lambda($half, $eaves, $rise, $wallHeight, $tri
             var doorLeft = (inset + ((mid - inset | 0) / 2 | 0) | 0) - 3 | 0;
             var index = (doorLeft <= tmp0_3 ? tmp0_3 <= (doorLeft + 6 | 0) : false) && down >= ($wallHeight - 9 | 0) ? tmp0_3 === doorLeft || tmp0_3 === (doorLeft + 6 | 0) || down === ($wallHeight - 9 | 0) ? $trim : $door : down <= 1 ? $wall[2] : tmp0_3 === inset || tmp0_3 === mid ? $trim : ((tmp0_3 - inset | 0) % 4 | 0) === 0 ? $wall[1] : $wall[0];
             if (!(index === 0)) {
-              $this$canvas.mn(x, y, index);
+              $this$canvas.nn(x, y, index);
             }
           }
            while (!(x === last_0));
@@ -3468,7 +3478,7 @@ function IslandArt$IslandArt$shed$lambda($half, $eaves, $rise, $wallHeight, $tri
             var windowLeft = (mid + ((mid - inset | 0) / 2 | 0) | 0) - 3 | 0;
             var index_0 = (windowLeft <= tmp0_8 ? tmp0_8 <= (windowLeft + 5 | 0) : false) && (3 <= down_0 ? down_0 <= 7 : false) ? tmp0_8 === windowLeft || tmp0_8 === (windowLeft + 5 | 0) || down_0 === 3 || down_0 === 7 ? $trim : 27 : down_0 <= 1 ? $wall[2] : tmp0_8 === (($across - inset | 0) + 1 | 0) ? $trim : ((tmp0_8 - mid | 0) % 4 | 0) === 0 ? $wall[2] : $wall[1];
             if (!(index_0 === 0)) {
-              $this$canvas.mn(x_0, y_0, index_0);
+              $this$canvas.nn(x_0, y_0, index_0);
             }
           }
            while (!(x_0 === last_2));
@@ -3537,7 +3547,7 @@ function IslandArt$IslandArt$shed$lambda($half, $eaves, $rise, $wallHeight, $tri
               continue $l$loop_1;
             var index_1 = ((y_1 + (x_1 / 2 | 0) | 0) % 4 | 0) === 0 ? $roof[1] : $roof[0];
             if (!(index_1 === 0)) {
-              $this$canvas.mn(x_1, y_1, index_1);
+              $this$canvas.nn(x_1, y_1, index_1);
             }
           }
            while (!(x_1 === last_4));
@@ -3606,7 +3616,7 @@ function IslandArt$IslandArt$shed$lambda($half, $eaves, $rise, $wallHeight, $tri
               continue $l$loop_2;
             var index_2 = ((y_2 - (x_2 / 2 | 0) | 0) % 4 | 0) === 0 ? $roof[2] : $roof[1];
             if (!(index_2 === 0)) {
-              $this$canvas.mn(x_2, y_2, index_2);
+              $this$canvas.nn(x_2, y_2, index_2);
             }
           }
            while (!(x_2 === last_6));
@@ -3619,7 +3629,7 @@ function IslandArt$IslandArt$shed$lambda($half, $eaves, $rise, $wallHeight, $tri
         var x_3 = inductionVariable_15;
         inductionVariable_15 = inductionVariable_15 + 1 | 0;
         var y_3 = x_3 <= mid ? $eaves + (imul(x_3, $rise + 2 | 0) / mid | 0) | 0 : (($eaves + $rise | 0) + 2 | 0) - (imul(x_3 - mid | 0, $rise + 2 | 0) / (($across + 1 | 0) - mid | 0) | 0) | 0;
-        $this$canvas.mn(x_3, y_3, $roof[2]);
+        $this$canvas.nn(x_3, y_3, $roof[2]);
       }
        while (!(x_3 === last_7));
     }
@@ -3693,7 +3703,7 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
             var y_0 = y;
             var index = IslandArt$millStone(IslandArt$getInstance(), tmp0_3, y_0, 42, 34, true);
             if (!(index === 0)) {
-              $this$canvas.mn(x, y, index);
+              $this$canvas.nn(x, y, index);
             }
           }
            while (!(x === last_0));
@@ -3764,17 +3774,17 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
             var y_2 = y_1;
             var index_0 = IslandArt$millStone(IslandArt$getInstance(), tmp0_8, y_2, 35, 13, false);
             if (!(index_0 === 0)) {
-              $this$canvas.mn(x_0, y_1, index_0);
+              $this$canvas.nn(x_0, y_1, index_0);
             }
           }
            while (!(x_0 === last_2));
       }
        while (!(y_1 === last_1));
-    $this$canvas.nn(26, 59, 8, 13, 20);
-    $this$canvas.nn(27, 60, 6, 12, 28);
-    $this$canvas.nn(30, 60, 1, 12, 20);
-    $this$canvas.nn(27, 43, 6, 7, 35);
-    $this$canvas.nn(28, 44, 4, 5, 27);
+    $this$canvas.on(26, 59, 8, 13, 20);
+    $this$canvas.on(27, 60, 6, 12, 28);
+    $this$canvas.on(30, 60, 1, 12, 20);
+    $this$canvas.on(27, 43, 6, 7, 35);
+    $this$canvas.on(28, 44, 4, 5, 27);
     // Inline function 'com.luma.launcher.scene.engine.SpriteCanvas.convex' call
     var points_1 = new Int32Array([19, 35, 30, 24, 30, 35]);
     var count_1 = points_1.length / 2 | 0;
@@ -3838,7 +3848,7 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
               continue $l$loop_1;
             var index_1 = (y_3 % 3 | 0) === 0 ? 24 : 23;
             if (!(index_1 === 0)) {
-              $this$canvas.mn(x_1, y_3, index_1);
+              $this$canvas.nn(x_1, y_3, index_1);
             }
           }
            while (!(x_1 === last_4));
@@ -3907,14 +3917,14 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
               continue $l$loop_2;
             var index_2 = (y_4 % 3 | 0) === 0 ? 28 : 24;
             if (!(index_2 === 0)) {
-              $this$canvas.mn(x_2, y_4, index_2);
+              $this$canvas.nn(x_2, y_4, index_2);
             }
           }
            while (!(x_2 === last_6));
       }
        while (!(y_4 === last_5));
-    $this$canvas.nn(19, 35, 11, 1, 22);
-    $this$canvas.nn(30, 35, 12, 1, 28);
+    $this$canvas.on(19, 35, 11, 1, 22);
+    $this$canvas.on(30, 35, 12, 1, 28);
     var start = 3.141592653589793 / 4 + 3.141592653589793 / 2 * $turn / 6;
     var inductionVariable_15 = 0;
     if (inductionVariable_15 < 4) {
@@ -3948,7 +3958,7 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
                   // Inline function 'kotlin.math.roundToInt' call
                   var this_1 = y_5 + Math.sin(cloth) * across / 2.0;
                   var tmp$ret$29 = roundToInt(this_1);
-                  $this$canvas.mn(tmp, tmp$ret$29, tone);
+                  $this$canvas.nn(tmp, tmp$ret$29, tone);
                 }
                  while (inductionVariable_17 <= 8);
             }
@@ -3956,13 +3966,13 @@ function IslandArt$IslandArt$windmill$lambda($turn) {
             var tmp_0 = roundToInt(x_3);
             // Inline function 'kotlin.math.roundToInt' call
             var tmp$ret$31 = roundToInt(y_5);
-            $this$canvas.mn(tmp_0, tmp$ret$31, 20);
+            $this$canvas.nn(tmp_0, tmp$ret$31, 20);
           }
            while (inductionVariable_16 <= 50);
       }
        while (inductionVariable_15 < 4);
     }
-    $this$canvas.on(30.0, 30.0, 2.4, 2.4, 39, 19, 20);
+    $this$canvas.pn(30.0, 30.0, 2.4, 2.4, 39, 19, 20);
     return Unit$instance;
   };
 }
@@ -3975,46 +3985,46 @@ function IslandArt$IslandArt$snowman$lambda($this$canvas) {
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      $this$canvas.mn(5 - i | 0, 17 - (i / 2 | 0) | 0, 20);
-      $this$canvas.mn(18 + i | 0, 17 - (i / 2 | 0) | 0, 20);
+      $this$canvas.nn(5 - i | 0, 17 - (i / 2 | 0) | 0, 20);
+      $this$canvas.nn(18 + i | 0, 17 - (i / 2 | 0) | 0, 20);
     }
      while (inductionVariable <= 5);
-  $this$canvas.on(12.0, 25.0, 8.5, 7.5, 74, 74, 75);
-  $this$canvas.on(12.0, 15.5, 6.0, 5.5, 74, 74, 75);
-  $this$canvas.on(12.0, 8.5, 4.5, 4.2, 74, 74, 75);
-  $this$canvas.nn(8, 12, 9, 2, 23);
-  $this$canvas.nn(14, 13, 2, 5, 24);
-  $this$canvas.mn(10, 7, 43);
-  $this$canvas.mn(14, 7, 43);
-  $this$canvas.nn(12, 9, 3, 1, 21);
-  $this$canvas.mn(15, 9, 22);
-  $this$canvas.mn(12, 16, 43);
-  $this$canvas.mn(12, 19, 43);
-  $this$canvas.mn(12, 23, 43);
-  $this$canvas.nn(7, 4, 11, 1, 28);
-  $this$canvas.nn(9, 0, 7, 4, 28);
-  $this$canvas.nn(9, 3, 7, 1, 23);
+  $this$canvas.pn(12.0, 25.0, 8.5, 7.5, 74, 74, 75);
+  $this$canvas.pn(12.0, 15.5, 6.0, 5.5, 74, 74, 75);
+  $this$canvas.pn(12.0, 8.5, 4.5, 4.2, 74, 74, 75);
+  $this$canvas.on(8, 12, 9, 2, 23);
+  $this$canvas.on(14, 13, 2, 5, 24);
+  $this$canvas.nn(10, 7, 43);
+  $this$canvas.nn(14, 7, 43);
+  $this$canvas.on(12, 9, 3, 1, 21);
+  $this$canvas.nn(15, 9, 22);
+  $this$canvas.nn(12, 16, 43);
+  $this$canvas.nn(12, 19, 43);
+  $this$canvas.nn(12, 23, 43);
+  $this$canvas.on(7, 4, 11, 1, 28);
+  $this$canvas.on(9, 0, 7, 4, 28);
+  $this$canvas.on(9, 3, 7, 1, 23);
   return Unit$instance;
 }
 function IslandArt$IslandArt$winter$delegate$lambda() {
   var set = HashMap$HashMap_init_$Create$();
-  IslandArt$invoke$snow(set, 10, [IslandArt$getInstance().as_1]);
-  IslandArt$invoke$snow(set, 7, [IslandArt$getInstance().xt_1, IslandArt$getInstance().yt_1]);
-  IslandArt$invoke$snow(set, 6, [IslandArt$getInstance().wr_1, IslandArt$getInstance().xr_1, IslandArt$getInstance().lt_1, IslandArt$getInstance().mt_1, IslandArt$getInstance().yr_1]);
-  IslandArt$invoke$snow(set, 4, [IslandArt$getInstance().ot_1, IslandArt$getInstance().tr_1, IslandArt$getInstance().ur_1, IslandArt$getInstance().pt_1, IslandArt$getInstance().tt_1, IslandArt$getInstance().wt_1]);
-  var tmp2 = IslandArt$getInstance().nt_1;
+  IslandArt$invoke$snow(set, 10, [IslandArt$getInstance().bs_1]);
+  IslandArt$invoke$snow(set, 7, [IslandArt$getInstance().yt_1, IslandArt$getInstance().zt_1]);
+  IslandArt$invoke$snow(set, 6, [IslandArt$getInstance().xr_1, IslandArt$getInstance().yr_1, IslandArt$getInstance().mt_1, IslandArt$getInstance().nt_1, IslandArt$getInstance().zr_1]);
+  IslandArt$invoke$snow(set, 4, [IslandArt$getInstance().pt_1, IslandArt$getInstance().ur_1, IslandArt$getInstance().vr_1, IslandArt$getInstance().qt_1, IslandArt$getInstance().ut_1, IslandArt$getInstance().xt_1]);
+  var tmp2 = IslandArt$getInstance().ot_1;
   // Inline function 'kotlin.collections.set' call
   var value = IslandArt$snowed(IslandArt$getInstance(), IslandArt$pine(IslandArt$getInstance(), true), 3);
   set.o3(tmp2, value);
-  var tmp0 = IslandArt$getInstance().xu_1;
+  var tmp0 = IslandArt$getInstance().yu_1;
   // Inline function 'kotlin.collections.set' call
-  var key = IslandArt$getInstance().nt_1;
+  var key = IslandArt$getInstance().ot_1;
   tmp0.o3(key, 3);
-  IslandArt$invoke$snow(set, 2, arrayConcat([[IslandArt$getInstance().vr_1, IslandArt$getInstance().zr_1, IslandArt$getInstance().ds_1, IslandArt$getInstance().qt_1, IslandArt$getInstance().gs_1, IslandArt$getInstance().st_1, IslandArt$getInstance().vt_1, IslandArt$getInstance().es_1], IslandArt$getInstance().gu_1]));
-  IslandArt$invoke$snow(set, 1, [IslandArt$getInstance().rt_1]);
-  var tmp2_0 = IslandArt$getInstance().ut_1;
+  IslandArt$invoke$snow(set, 2, arrayConcat([[IslandArt$getInstance().wr_1, IslandArt$getInstance().as_1, IslandArt$getInstance().es_1, IslandArt$getInstance().rt_1, IslandArt$getInstance().hs_1, IslandArt$getInstance().tt_1, IslandArt$getInstance().wt_1, IslandArt$getInstance().fs_1], IslandArt$getInstance().hu_1]));
+  IslandArt$invoke$snow(set, 1, [IslandArt$getInstance().st_1]);
+  var tmp2_0 = IslandArt$getInstance().vt_1;
   // Inline function 'kotlin.collections.set' call
-  var value_0 = IslandArt$getInstance().vu_1;
+  var value_0 = IslandArt$getInstance().wu_1;
   set.o3(tmp2_0, value_0);
   return set;
 }
@@ -4029,7 +4039,7 @@ function IslandArt$invoke$snow(set, depth, sprites) {
     var value = IslandArt$snowed(IslandArt$getInstance(), element, depth);
     set.o3(element, value);
     // Inline function 'kotlin.collections.set' call
-    IslandArt$getInstance().xu_1.o3(element, depth);
+    IslandArt$getInstance().yu_1.o3(element, depth);
   }
   return Unit$instance;
 }
@@ -4039,224 +4049,224 @@ function IslandArt$IslandArt$_get_winter_$ref_ybhozj() {
   }, 1, 0, 3);
 }
 function IslandArt$IslandArt$pathIcon$lambda($this$canvas) {
-  $this$canvas.on(9.5, 6.5, 8.0, 5.0, 53, 51, 52);
+  $this$canvas.pn(9.5, 6.5, 8.0, 5.0, 53, 51, 52);
   return Unit$instance;
 }
 function IslandArt$IslandArt$pondIcon$lambda($this$canvas) {
-  $this$canvas.on(9.5, 6.5, 8.0, 5.0, 56, 54, 55);
+  $this$canvas.pn(9.5, 6.5, 8.0, 5.0, 56, 54, 55);
   return Unit$instance;
 }
 function IslandArt$IslandArt$button$lambda($face, $glyph) {
   return function ($this$canvas) {
-    $this$canvas.nn(3, 1, 21, 25, $face);
-    $this$canvas.nn(2, 2, 23, 23, $face);
-    $this$canvas.nn(1, 3, 25, 21, $face);
+    $this$canvas.on(3, 1, 21, 25, $face);
+    $this$canvas.on(2, 2, 23, 23, $face);
+    $this$canvas.on(1, 3, 25, 21, $face);
     var large = IslandArt$doubled(IslandArt$getInstance(), $glyph);
-    $this$canvas.pn(large, (27 - large.og_1 | 0) / 2 | 0, (27 - large.pg_1 | 0) / 2 | 0);
+    $this$canvas.qn(large, (27 - large.og_1 | 0) / 2 | 0, (27 - large.pg_1 | 0) / 2 | 0);
     return Unit$instance;
   };
 }
 function IslandArt$IslandArt$plotIcon$lambda($this$canvas) {
-  $this$canvas.on(9.5, 6.5, 8.0, 5.0, 14, 14, 15);
+  $this$canvas.pn(9.5, 6.5, 8.0, 5.0, 14, 14, 15);
   return Unit$instance;
 }
 function IslandArt() {
   IslandArt$instance = this;
-  this.vn_1 = 1;
-  this.wn_1 = 127;
-  this.xn_1 = 2;
-  this.yn_1 = 3;
-  this.zn_1 = 4;
-  this.ao_1 = 5;
-  this.bo_1 = 27;
-  this.co_1 = 6;
-  this.do_1 = 7;
-  this.eo_1 = 8;
-  this.fo_1 = 9;
-  this.go_1 = 10;
-  this.ho_1 = 11;
-  this.io_1 = 12;
-  this.jo_1 = 13;
-  this.ko_1 = 14;
-  this.lo_1 = 15;
-  this.mo_1 = 16;
-  this.no_1 = 17;
-  this.oo_1 = 18;
-  this.po_1 = 19;
-  this.qo_1 = 20;
-  this.ro_1 = 21;
-  this.so_1 = 22;
-  this.to_1 = 23;
-  this.uo_1 = 24;
-  this.vo_1 = 25;
-  this.wo_1 = 26;
-  this.xo_1 = 28;
-  this.yo_1 = 29;
-  this.zo_1 = 30;
-  this.ap_1 = 31;
-  this.bp_1 = 32;
-  this.cp_1 = 33;
-  this.dp_1 = 34;
-  this.ep_1 = 35;
-  this.fp_1 = 36;
-  this.gp_1 = 37;
-  this.hp_1 = 38;
-  this.ip_1 = 39;
-  this.jp_1 = 40;
-  this.kp_1 = 41;
-  this.lp_1 = 42;
-  this.mp_1 = 43;
-  this.np_1 = 44;
-  this.op_1 = 45;
-  this.pp_1 = 46;
-  this.qp_1 = 47;
-  this.rp_1 = 48;
-  this.sp_1 = 49;
-  this.tp_1 = 50;
-  this.up_1 = 51;
-  this.vp_1 = 52;
-  this.wp_1 = 53;
-  this.xp_1 = 54;
-  this.yp_1 = 55;
-  this.zp_1 = 56;
-  this.aq_1 = 57;
-  this.bq_1 = 58;
-  this.cq_1 = 59;
-  this.dq_1 = 60;
-  this.eq_1 = 61;
-  this.fq_1 = 62;
-  this.gq_1 = 63;
-  this.hq_1 = 64;
-  this.iq_1 = 65;
-  this.jq_1 = 66;
-  this.kq_1 = 67;
-  this.lq_1 = 68;
-  this.mq_1 = 69;
-  this.nq_1 = 70;
-  this.oq_1 = 71;
-  this.pq_1 = 72;
-  this.qq_1 = 73;
-  this.rq_1 = 74;
-  this.sq_1 = 75;
-  this.tq_1 = 37;
-  this.uq_1 = 23;
-  this.vq_1 = 34;
-  this.wq_1 = 35;
-  this.xq_1 = 42;
-  this.yq_1 = mapOf([to('grass', 6), to('grassDark', 7), to('grassLight', 8), to('grassEdge', 44), to('soil', 9), to('soilDark', 10), to('path', 51), to('pathDark', 52)]);
-  this.zq_1 = 7128280;
-  this.ar_1 = 13168884;
-  this.br_1 = 10145254;
-  this.cr_1 = 14874107;
-  this.dr_1 = mapOf([to(new Char(Char$__init__impl__fq95zl(103)), 16), to(new Char(Char$__init__impl__fq95zl(71)), 17), to(new Char(Char$__init__impl__fq95zl(108)), 18), to(new Char(Char$__init__impl__fq95zl(72)), 60), to(new Char(Char$__init__impl__fq95zl(116)), 19), to(new Char(Char$__init__impl__fq95zl(84)), 20), to(new Char(Char$__init__impl__fq95zl(111)), 21), to(new Char(Char$__init__impl__fq95zl(79)), 22), to(new Char(Char$__init__impl__fq95zl(121)), 68), to(new Char(Char$__init__impl__fq95zl(114)), 23), to(new Char(Char$__init__impl__fq95zl(82)), 24), to(new Char(Char$__init__impl__fq95zl(115)), 34), to(new Char(Char$__init__impl__fq95zl(83)), 35), to(new Char(Char$__init__impl__fq95zl(105)), 42), to(new Char(Char$__init__impl__fq95zl(112)), 36), to(new Char(Char$__init__impl__fq95zl(80)), 47), to(new Char(Char$__init__impl__fq95zl(89)), 37), to(new Char(Char$__init__impl__fq95zl(76)), 38), to(new Char(Char$__init__impl__fq95zl(102)), 39), to(new Char(Char$__init__impl__fq95zl(99)), 30), to(new Char(Char$__init__impl__fq95zl(67)), 31), to(new Char(Char$__init__impl__fq95zl(100)), 69), to(new Char(Char$__init__impl__fq95zl(104)), 29), to(new Char(Char$__init__impl__fq95zl(110)), 58), to(new Char(Char$__init__impl__fq95zl(78)), 59), to(new Char(Char$__init__impl__fq95zl(109)), 67), to(new Char(Char$__init__impl__fq95zl(101)), 43), to(new Char(Char$__init__impl__fq95zl(119)), 29), to(new Char(Char$__init__impl__fq95zl(97)), 50), to(new Char(Char$__init__impl__fq95zl(65)), 48), to(new Char(Char$__init__impl__fq95zl(113)), 46), to(new Char(Char$__init__impl__fq95zl(118)), 72), to(new Char(Char$__init__impl__fq95zl(98)), 73)]);
-  this.er_1 = HashMap$HashMap_init_$Create$();
+  this.wn_1 = 1;
+  this.xn_1 = 127;
+  this.yn_1 = 2;
+  this.zn_1 = 3;
+  this.ao_1 = 4;
+  this.bo_1 = 5;
+  this.co_1 = 27;
+  this.do_1 = 6;
+  this.eo_1 = 7;
+  this.fo_1 = 8;
+  this.go_1 = 9;
+  this.ho_1 = 10;
+  this.io_1 = 11;
+  this.jo_1 = 12;
+  this.ko_1 = 13;
+  this.lo_1 = 14;
+  this.mo_1 = 15;
+  this.no_1 = 16;
+  this.oo_1 = 17;
+  this.po_1 = 18;
+  this.qo_1 = 19;
+  this.ro_1 = 20;
+  this.so_1 = 21;
+  this.to_1 = 22;
+  this.uo_1 = 23;
+  this.vo_1 = 24;
+  this.wo_1 = 25;
+  this.xo_1 = 26;
+  this.yo_1 = 28;
+  this.zo_1 = 29;
+  this.ap_1 = 30;
+  this.bp_1 = 31;
+  this.cp_1 = 32;
+  this.dp_1 = 33;
+  this.ep_1 = 34;
+  this.fp_1 = 35;
+  this.gp_1 = 36;
+  this.hp_1 = 37;
+  this.ip_1 = 38;
+  this.jp_1 = 39;
+  this.kp_1 = 40;
+  this.lp_1 = 41;
+  this.mp_1 = 42;
+  this.np_1 = 43;
+  this.op_1 = 44;
+  this.pp_1 = 45;
+  this.qp_1 = 46;
+  this.rp_1 = 47;
+  this.sp_1 = 48;
+  this.tp_1 = 49;
+  this.up_1 = 50;
+  this.vp_1 = 51;
+  this.wp_1 = 52;
+  this.xp_1 = 53;
+  this.yp_1 = 54;
+  this.zp_1 = 55;
+  this.aq_1 = 56;
+  this.bq_1 = 57;
+  this.cq_1 = 58;
+  this.dq_1 = 59;
+  this.eq_1 = 60;
+  this.fq_1 = 61;
+  this.gq_1 = 62;
+  this.hq_1 = 63;
+  this.iq_1 = 64;
+  this.jq_1 = 65;
+  this.kq_1 = 66;
+  this.lq_1 = 67;
+  this.mq_1 = 68;
+  this.nq_1 = 69;
+  this.oq_1 = 70;
+  this.pq_1 = 71;
+  this.qq_1 = 72;
+  this.rq_1 = 73;
+  this.sq_1 = 74;
+  this.tq_1 = 75;
+  this.uq_1 = 37;
+  this.vq_1 = 23;
+  this.wq_1 = 34;
+  this.xq_1 = 35;
+  this.yq_1 = 42;
+  this.zq_1 = mapOf([to('grass', 6), to('grassDark', 7), to('grassLight', 8), to('grassEdge', 44), to('soil', 9), to('soilDark', 10), to('path', 51), to('pathDark', 52)]);
+  this.ar_1 = 7128280;
+  this.br_1 = 13168884;
+  this.cr_1 = 10145254;
+  this.dr_1 = 14874107;
+  this.er_1 = mapOf([to(new Char(Char$__init__impl__fq95zl(103)), 16), to(new Char(Char$__init__impl__fq95zl(71)), 17), to(new Char(Char$__init__impl__fq95zl(108)), 18), to(new Char(Char$__init__impl__fq95zl(72)), 60), to(new Char(Char$__init__impl__fq95zl(116)), 19), to(new Char(Char$__init__impl__fq95zl(84)), 20), to(new Char(Char$__init__impl__fq95zl(111)), 21), to(new Char(Char$__init__impl__fq95zl(79)), 22), to(new Char(Char$__init__impl__fq95zl(121)), 68), to(new Char(Char$__init__impl__fq95zl(114)), 23), to(new Char(Char$__init__impl__fq95zl(82)), 24), to(new Char(Char$__init__impl__fq95zl(115)), 34), to(new Char(Char$__init__impl__fq95zl(83)), 35), to(new Char(Char$__init__impl__fq95zl(105)), 42), to(new Char(Char$__init__impl__fq95zl(112)), 36), to(new Char(Char$__init__impl__fq95zl(80)), 47), to(new Char(Char$__init__impl__fq95zl(89)), 37), to(new Char(Char$__init__impl__fq95zl(76)), 38), to(new Char(Char$__init__impl__fq95zl(102)), 39), to(new Char(Char$__init__impl__fq95zl(99)), 30), to(new Char(Char$__init__impl__fq95zl(67)), 31), to(new Char(Char$__init__impl__fq95zl(100)), 69), to(new Char(Char$__init__impl__fq95zl(104)), 29), to(new Char(Char$__init__impl__fq95zl(110)), 58), to(new Char(Char$__init__impl__fq95zl(78)), 59), to(new Char(Char$__init__impl__fq95zl(109)), 67), to(new Char(Char$__init__impl__fq95zl(101)), 43), to(new Char(Char$__init__impl__fq95zl(119)), 29), to(new Char(Char$__init__impl__fq95zl(97)), 50), to(new Char(Char$__init__impl__fq95zl(65)), 48), to(new Char(Char$__init__impl__fq95zl(113)), 46), to(new Char(Char$__init__impl__fq95zl(118)), 72), to(new Char(Char$__init__impl__fq95zl(98)), 73)]);
   this.fr_1 = HashMap$HashMap_init_$Create$();
-  this.gr_1 = 40;
+  this.gr_1 = HashMap$HashMap_init_$Create$();
+  this.hr_1 = 40;
   // Inline function 'kotlin.intArrayOf' call
-  this.hr_1 = new Int32Array([60, 18, 16, 17, 61]);
+  this.ir_1 = new Int32Array([60, 18, 16, 17, 61]);
   // Inline function 'kotlin.intArrayOf' call
-  this.ir_1 = new Int32Array([62, 47, 36, 46, 63]);
+  this.jr_1 = new Int32Array([62, 47, 36, 46, 63]);
   // Inline function 'kotlin.intArrayOf' call
-  this.jr_1 = new Int32Array([18, 0, 6, 6, 30, 6, 18, 12]);
+  this.kr_1 = new Int32Array([18, 0, 6, 6, 30, 6, 18, 12]);
   // Inline function 'kotlin.intArrayOf' call
-  this.kr_1 = new Int32Array([15, 1, 3, 8, 28, 8]);
-  this.lr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l.l.', 'l.g.l', '..g..']), 43), this.jr_1.slice());
-  this.mr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['a.....a', '.a.a.A.', '.Aa.aA.', '..aAa..', '...A...']), 43), this.jr_1.slice());
-  this.nr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l...l.', '..l.l..', '.lgGgl.', '..gGg..', '...g...']), 43), this.jr_1.slice());
-  this.or_1 = outlined(IslandArt$art(this, ['..H.l.H..', '.l.lgl.l.', 'lgllgllgl', '.lgGgGgl.', '..gGgGg..', '..yoooO..', '..yooOO..', '...oOO...', '...oO....']), 43);
-  this.pr_1 = IslandArt$plot(this, this.or_1, this.jr_1.slice());
-  this.qr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['..g...l..', '.gGg.lg..', '..gggg...', '.gGooGg..', '..goog...']), 43), this.kr_1.slice());
-  this.rr_1 = outlined(IslandArt$art(this, ['....gGg......', '.....t.......', '..ooOooOoo...', '.oyoOooOooO..', 'oyooOooOoooO.', 'oooOoooOoooO.', 'oooOoooOooOO.', '.ooOoooOoOO..', '..OOoOOoOO...']), 43);
-  this.sr_1 = IslandArt$plot(this, this.rr_1, this.kr_1.slice());
-  this.tr_1 = IslandArt$bush(this, false);
-  this.ur_1 = IslandArt$bush(this, true);
-  this.vr_1 = IslandArt$sapling(this, this.hr_1, 5);
-  this.wr_1 = IslandArt$tree(this, this.hr_1, 11);
+  this.lr_1 = new Int32Array([15, 1, 3, 8, 28, 8]);
+  this.mr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l.l.', 'l.g.l', '..g..']), 43), this.kr_1.slice());
+  this.nr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['a.....a', '.a.a.A.', '.Aa.aA.', '..aAa..', '...A...']), 43), this.kr_1.slice());
+  this.or_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l...l.', '..l.l..', '.lgGgl.', '..gGg..', '...g...']), 43), this.kr_1.slice());
+  this.pr_1 = outlined(IslandArt$art(this, ['..H.l.H..', '.l.lgl.l.', 'lgllgllgl', '.lgGgGgl.', '..gGgGg..', '..yoooO..', '..yooOO..', '...oOO...', '...oO....']), 43);
+  this.qr_1 = IslandArt$plot(this, this.pr_1, this.kr_1.slice());
+  this.rr_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['..g...l..', '.gGg.lg..', '..gggg...', '.gGooGg..', '..goog...']), 43), this.lr_1.slice());
+  this.sr_1 = outlined(IslandArt$art(this, ['....gGg......', '.....t.......', '..ooOooOoo...', '.oyoOooOooO..', 'oyooOooOoooO.', 'oooOoooOoooO.', 'oooOoooOooOO.', '.ooOoooOoOO..', '..OOoOOoOO...']), 43);
+  this.tr_1 = IslandArt$plot(this, this.sr_1, this.lr_1.slice());
+  this.ur_1 = IslandArt$bush(this, false);
+  this.vr_1 = IslandArt$bush(this, true);
+  this.wr_1 = IslandArt$sapling(this, this.ir_1, 5);
+  this.xr_1 = IslandArt$tree(this, this.ir_1, 11);
   // Inline function 'kotlin.intArrayOf' call
   var tmp$ret$4 = new Int32Array([47, 23, 24]);
-  this.xr_1 = IslandArt$tree(this, this.hr_1, 11, tmp$ret$4);
-  this.yr_1 = IslandArt$tree(this, this.ir_1, 47);
-  this.zr_1 = IslandArt$sapling(this, this.ir_1, 9);
-  this.as_1 = IslandArt$canvas(this, 60, 66, IslandArt$IslandArt$house$lambda);
-  this.bs_1 = outlined(IslandArt$art(this, ['...p.......Y......r..', '..pYp.....YrY....rYr.', '...p..P....Y......r..', '...g.PYP...g..p...g..', '..lg..P...gl.pYp..gl.', '.lgG..g..lgG..p..lgG.', '..gG.lg...gG..g...gG.']), 43);
-  this.cs_1 = IslandArt$leaning(this, this.bs_1, 4);
-  this.ds_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$fence$lambda);
-  this.es_1 = outlined(IslandArt$art(this, ['.....SSS.....', '....SiisS....', '...SiiissS...', '..SiiiisssS..', '.SiiiissssSS.', '...sLLLLLs...', '...sLLLLLs...', '...sLLLLLs...', '..SiiisssSS..', '....iisS.....', '....iisS.....', '....iisS.....', '....iisS.....', '....iisS.....', '...SiissS....', '..SiiisssS...']), 43);
+  this.yr_1 = IslandArt$tree(this, this.ir_1, 11, tmp$ret$4);
+  this.zr_1 = IslandArt$tree(this, this.jr_1, 47);
+  this.as_1 = IslandArt$sapling(this, this.jr_1, 9);
+  this.bs_1 = IslandArt$canvas(this, 60, 66, IslandArt$IslandArt$house$lambda);
+  this.cs_1 = outlined(IslandArt$art(this, ['...p.......Y......r..', '..pYp.....YrY....rYr.', '...p..P....Y......r..', '...g.PYP...g..p...g..', '..lg..P...gl.pYp..gl.', '.lgG..g..lgG..p..lgG.', '..gG.lg...gG..g...gG.']), 43);
+  this.ds_1 = IslandArt$leaning(this, this.cs_1, 4);
+  this.es_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$fence$lambda);
+  this.fs_1 = outlined(IslandArt$art(this, ['.....SSS.....', '....SiisS....', '...SiiissS...', '..SiiiisssS..', '.SiiiissssSS.', '...sLLLLLs...', '...sLLLLLs...', '...sLLLLLs...', '..SiiisssSS..', '....iisS.....', '....iisS.....', '....iisS.....', '....iisS.....', '....iisS.....', '...SiissS....', '..SiiisssS...']), 43);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  this.fs_1 = [IslandArt$campfire(this, 0), IslandArt$campfire(this, 1)];
-  this.gs_1 = IslandArt$canvas(this, 34, 19, IslandArt$IslandArt$stones$lambda);
-  this.hs_1 = '.nnmmmnnnnnnnn.';
-  this.is_1 = '.nnmmmnnnnnnN..';
-  this.js_1 = '.nnnmnnnnnnNN..';
-  this.ks_1 = '.nNnnnnnnnNNn..';
+  this.gs_1 = [IslandArt$campfire(this, 0), IslandArt$campfire(this, 1)];
+  this.hs_1 = IslandArt$canvas(this, 34, 19, IslandArt$IslandArt$stones$lambda);
+  this.is_1 = '.nnmmmnnnnnnnn.';
+  this.js_1 = '.nnmmmnnnnnnN..';
+  this.ks_1 = '.nnnmnnnnnnNN..';
+  this.ls_1 = '.nNnnnnnnnNNn..';
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  this.ls_1 = [outlined(IslandArt$art(this, ['...........m..m', 'n.........nmnnm', 'n........nnnenn', 'n.......nnnnnnp', '.nnmmmnnnnnnnn.', '.nnmmmnnnnnnN..', '.nnnmnnnnnnNN..', '.nNnnnnnnnNNn..', '.nn.nn...nn.nn.', '.n..n....n..n..']), 43), outlined(IslandArt$art(this, ['...........m..m', '.n........nmnnm', 'n........nnnenn', 'n.......nnnnnnp', '.nnmmmnnnnnnnn.', '.nnmmmnnnnnnN..', '.nnnmnnnnnnNN..', '.nNnnnnnnnNNn..', '..nnn....nnn...', '...nn....nn....']), 43)];
+  this.ms_1 = [outlined(IslandArt$art(this, ['...........m..m', 'n.........nmnnm', 'n........nnnenn', 'n.......nnnnnnp', '.nnmmmnnnnnnnn.', '.nnmmmnnnnnnN..', '.nnnmnnnnnnNN..', '.nNnnnnnnnNNn..', '.nn.nn...nn.nn.', '.n..n....n..n..']), 43), outlined(IslandArt$art(this, ['...........m..m', '.n........nmnnm', 'n........nnnenn', 'n.......nnnnnnp', '.nnmmmnnnnnnnn.', '.nnmmmnnnnnnN..', '.nnnmnnnnnnNN..', '.nNnnnnnnnNNn..', '..nnn....nnn...', '...nn....nn....']), 43)];
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  this.ms_1 = [mirrored(this.ls_1[0]), mirrored(this.ls_1[1])];
-  this.ns_1 = outlined(IslandArt$art(this, ['.....m..m.', '.....nmnnm', '....nnenen', '....nnnnpn', '...nmmnnn.', '..nnmmnNn.', '.nnnnnnNn.', '.nnnnnnNn.', 'nnnnnnnnn.', 'n.nn..nn..']), 43);
-  this.os_1 = mirrored(this.ns_1);
-  this.ps_1 = IslandArt$art(this, ['..rrrr', '.r....', 'RR....', 'RR....']);
-  this.qs_1 = mirrored(this.ps_1);
-  this.rs_1 = outlined(IslandArt$art(this, ['.......m.m.', '..nnnnnnnnn', '.nnmmnnneen', 'nnnmmnnnnnp', 'nnnnnnNnnn.', '.nnnnnNNn..']), 43);
-  this.ss_1 = outlined(IslandArt$art(this, ['.wTTw.', '.wwwww', '.www.w', '.wwww.']), 43);
-  this.ts_1 = outlined(IslandArt$art(this, ['i...i', 'ivvvi', 'ivvvi', '.ivi.', '..i..', '..i..', '.iii.']), 43);
+  this.ns_1 = [mirrored(this.ms_1[0]), mirrored(this.ms_1[1])];
+  this.os_1 = outlined(IslandArt$art(this, ['.....m..m.', '.....nmnnm', '....nnenen', '....nnnnpn', '...nmmnnn.', '..nnmmnNn.', '.nnnnnnNn.', '.nnnnnnNn.', 'nnnnnnnnn.', 'n.nn..nn..']), 43);
+  this.ps_1 = mirrored(this.os_1);
+  this.qs_1 = IslandArt$art(this, ['..rrrr', '.r....', 'RR....', 'RR....']);
+  this.rs_1 = mirrored(this.qs_1);
+  this.ss_1 = outlined(IslandArt$art(this, ['.......m.m.', '..nnnnnnnnn', '.nnmmnnneen', 'nnnmmnnnnnp', 'nnnnnnNnnn.', '.nnnnnNNn..']), 43);
+  this.ts_1 = outlined(IslandArt$art(this, ['.wTTw.', '.wwwww', '.www.w', '.wwww.']), 43);
+  this.us_1 = outlined(IslandArt$art(this, ['i...i', 'ivvvi', 'ivvvi', '.ivi.', '..i..', '..i..', '.iii.']), 43);
   // Inline function 'kotlin.arrayOf' call
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
-  this.us_1 = [outlined(IslandArt$art(this, ['.....bSS.', '.....bSS.', '.....bSS.', '..ssssSS.', 'fffffffff', '.T.....T.', '.T.....T.']), 43), outlined(IslandArt$art(this, ['.....wSS.', '.....bSS.', '.....wSS.', '..ssssSS.', 'fffffffff', '.T.....T.', '.T.....T.']), 43)];
-  this.vs_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l.l.l.', '.l.l.l.', 'lglglgl', '.g.g.g.', '.g.g.g.', '.G.g.G.']), 43), this.jr_1.slice());
-  this.ws_1 = outlined(IslandArt$art(this, ['.Y.Y.Y.', '.Y.Y.Y.', 'YaYaYaY', '.Y.Y.Y.', '.a.a.a.', '.A.a.A.', '.A.a.A.']), 43);
-  this.xs_1 = IslandArt$plot(this, this.ws_1, this.jr_1.slice());
-  this.ys_1 = IslandArt$plot(this, IslandArt$leaning(this, this.ws_1, 3), this.jr_1.slice());
-  this.zs_1 = outlined(IslandArt$art(this, ['..l.g.l..', '.lgglggl.', 'lgrgggrgl', '.grRgrRg.', 'lggrgggl.', '.gRgggrg.', '..gGtGg..', '...GtG...', '....t....']), 43);
-  this.at_1 = IslandArt$plot(this, this.zs_1, this.jr_1.slice());
-  this.bt_1 = outlined(IslandArt$art(this, ['...l...', '..lgl..', 'l.lg.l.', '.lgYgl.', '..gYO..', '.lgYgl.', 'l.gY.gl', '..gGg..', '.lgGgl.', '...G...', '...G...']), 43);
-  this.ct_1 = IslandArt$plot(this, this.bt_1, this.jr_1.slice());
-  this.dt_1 = IslandArt$plot(this, IslandArt$leaning(this, this.bt_1, 5), this.jr_1.slice());
-  this.et_1 = outlined(IslandArt$art(this, ['..YYYYY..', '.YYtttYY.', '.YtTtTtY.', '.YYtttYY.', '..YYYYY..', '....g....', '..l.g.l..', '.lg.g.gl.', '..lggg...', '....g....', '....g....', '....G....']), 43);
-  this.ft_1 = IslandArt$plot(this, this.et_1, this.kr_1.slice());
-  this.gt_1 = IslandArt$plot(this, IslandArt$leaning(this, this.et_1, 6), this.kr_1.slice());
-  this.ht_1 = this.ws_1;
-  this.it_1 = this.zs_1;
-  this.jt_1 = this.bt_1;
-  this.kt_1 = this.et_1;
-  this.lt_1 = IslandArt$tree(this, this.hr_1, 23);
+  this.vs_1 = [outlined(IslandArt$art(this, ['.....bSS.', '.....bSS.', '.....bSS.', '..ssssSS.', 'fffffffff', '.T.....T.', '.T.....T.']), 43), outlined(IslandArt$art(this, ['.....wSS.', '.....bSS.', '.....wSS.', '..ssssSS.', 'fffffffff', '.T.....T.', '.T.....T.']), 43)];
+  this.ws_1 = IslandArt$plot(this, outlined(IslandArt$art(this, ['.l.l.l.', '.l.l.l.', 'lglglgl', '.g.g.g.', '.g.g.g.', '.G.g.G.']), 43), this.kr_1.slice());
+  this.xs_1 = outlined(IslandArt$art(this, ['.Y.Y.Y.', '.Y.Y.Y.', 'YaYaYaY', '.Y.Y.Y.', '.a.a.a.', '.A.a.A.', '.A.a.A.']), 43);
+  this.ys_1 = IslandArt$plot(this, this.xs_1, this.kr_1.slice());
+  this.zs_1 = IslandArt$plot(this, IslandArt$leaning(this, this.xs_1, 3), this.kr_1.slice());
+  this.at_1 = outlined(IslandArt$art(this, ['..l.g.l..', '.lgglggl.', 'lgrgggrgl', '.grRgrRg.', 'lggrgggl.', '.gRgggrg.', '..gGtGg..', '...GtG...', '....t....']), 43);
+  this.bt_1 = IslandArt$plot(this, this.at_1, this.kr_1.slice());
+  this.ct_1 = outlined(IslandArt$art(this, ['...l...', '..lgl..', 'l.lg.l.', '.lgYgl.', '..gYO..', '.lgYgl.', 'l.gY.gl', '..gGg..', '.lgGgl.', '...G...', '...G...']), 43);
+  this.dt_1 = IslandArt$plot(this, this.ct_1, this.kr_1.slice());
+  this.et_1 = IslandArt$plot(this, IslandArt$leaning(this, this.ct_1, 5), this.kr_1.slice());
+  this.ft_1 = outlined(IslandArt$art(this, ['..YYYYY..', '.YYtttYY.', '.YtTtTtY.', '.YYtttYY.', '..YYYYY..', '....g....', '..l.g.l..', '.lg.g.gl.', '..lggg...', '....g....', '....g....', '....G....']), 43);
+  this.gt_1 = IslandArt$plot(this, this.ft_1, this.lr_1.slice());
+  this.ht_1 = IslandArt$plot(this, IslandArt$leaning(this, this.ft_1, 6), this.lr_1.slice());
+  this.it_1 = this.xs_1;
+  this.jt_1 = this.at_1;
+  this.kt_1 = this.ct_1;
+  this.lt_1 = this.ft_1;
+  this.mt_1 = IslandArt$tree(this, this.ir_1, 23);
   // Inline function 'kotlin.intArrayOf' call
   var tmp$ret$17 = new Int32Array([68, 21, 22]);
-  this.mt_1 = IslandArt$tree(this, this.hr_1, 23, tmp$ret$17);
-  this.nt_1 = IslandArt$pine(this, false);
-  this.ot_1 = IslandArt$canvas(this, 26, 20, IslandArt$IslandArt$shrub$lambda);
-  this.pt_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$hedge$lambda);
-  this.qt_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$stoneWall$lambda);
-  this.rt_1 = outlined(IslandArt$art(this, ['..rrr........', '.rwrrr...rr..', 'rrrrwrR.rwrR.', '.RiiiR..RiR..', '..iii....i...', '..iis....i...']), 43);
-  this.st_1 = IslandArt$canvas(this, 20, 16, IslandArt$IslandArt$stump$lambda);
-  this.tt_1 = IslandArt$canvas(this, 26, 20, IslandArt$IslandArt$hayBale$lambda);
-  this.ut_1 = outlined(IslandArt$art(this, ['....aaaaa....', '...aaaaaaa...', '..AAAAAAAAA..', '....nnnnn....', '....nenen....', '....nnnnn....', 'a...rrrrr...a', 'atttrrRrrttta', 'a...rrRrr...a', '....rrRrr....', '....RRRRR....', '......t......', '......t......', '......t......', '......T......', '......T......']), 43);
-  this.vt_1 = outlined(IslandArt$art(this, ['ffffffffffffff', 'fTTTTTTTTTTTTf', 'ffffffffffffff', 't............t', 'ffffffffffffff', 'fffffffffffffT', 'TTTTTTTTTTTTTT', 't............t', 't............t']), 43);
-  this.wt_1 = IslandArt$canvas(this, 30, 36, IslandArt$IslandArt$well$lambda);
+  this.nt_1 = IslandArt$tree(this, this.ir_1, 23, tmp$ret$17);
+  this.ot_1 = IslandArt$pine(this, false);
+  this.pt_1 = IslandArt$canvas(this, 26, 20, IslandArt$IslandArt$shrub$lambda);
+  this.qt_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$hedge$lambda);
+  this.rt_1 = IslandArt$canvas(this, 34, 28, IslandArt$IslandArt$stoneWall$lambda);
+  this.st_1 = outlined(IslandArt$art(this, ['..rrr........', '.rwrrr...rr..', 'rrrrwrR.rwrR.', '.RiiiR..RiR..', '..iii....i...', '..iis....i...']), 43);
+  this.tt_1 = IslandArt$canvas(this, 20, 16, IslandArt$IslandArt$stump$lambda);
+  this.ut_1 = IslandArt$canvas(this, 26, 20, IslandArt$IslandArt$hayBale$lambda);
+  this.vt_1 = outlined(IslandArt$art(this, ['....aaaaa....', '...aaaaaaa...', '..AAAAAAAAA..', '....nnnnn....', '....nenen....', '....nnnnn....', 'a...rrrrr...a', 'atttrrRrrttta', 'a...rrRrr...a', '....rrRrr....', '....RRRRR....', '......t......', '......t......', '......t......', '......T......', '......T......']), 43);
+  this.wt_1 = outlined(IslandArt$art(this, ['ffffffffffffff', 'fTTTTTTTTTTTTf', 'ffffffffffffff', 't............t', 'ffffffffffffff', 'fffffffffffffT', 'TTTTTTTTTTTTTT', 't............t', 't............t']), 43);
+  this.xt_1 = IslandArt$canvas(this, 30, 36, IslandArt$IslandArt$well$lambda);
   // Inline function 'kotlin.intArrayOf' call
   var tmp = new Int32Array([65, 25, 26]);
   // Inline function 'kotlin.intArrayOf' call
   var tmp$ret$19 = new Int32Array([23, 24, 28]);
-  this.xt_1 = IslandArt$shed(this, 42, tmp, tmp$ret$19, 28, 20);
+  this.yt_1 = IslandArt$shed(this, 42, tmp, tmp$ret$19, 28, 20);
   // Inline function 'kotlin.intArrayOf' call
   var tmp_0 = new Int32Array([23, 24, 28]);
   // Inline function 'kotlin.intArrayOf' call
   var tmp$ret$21 = new Int32Array([42, 34, 35]);
-  this.yt_1 = IslandArt$shed(this, 54, tmp_0, tmp$ret$21, 19, 58);
-  this.zt_1 = 6;
-  this.au_1 = 30.0;
+  this.zt_1 = IslandArt$shed(this, 54, tmp_0, tmp$ret$21, 19, 58);
+  this.au_1 = 6;
   this.bu_1 = 30.0;
-  this.cu_1 = 3;
-  this.du_1 = 28;
-  this.eu_1 = 8;
-  this.fu_1 = 4;
+  this.cu_1 = 30.0;
+  this.du_1 = 3;
+  this.eu_1 = 28;
+  this.fu_1 = 8;
+  this.gu_1 = 4;
   var tmp_1 = 0;
   // Inline function 'kotlin.arrayOfNulls' call
   var tmp_2 = Array(6);
@@ -4265,133 +4275,133 @@ function IslandArt() {
     tmp_2[tmp_3] = IslandArt$windmill(IslandArt$getInstance(), tmp_3);
     tmp_1 = tmp_1 + 1 | 0;
   }
-  this.gu_1 = tmp_2;
-  this.hu_1 = this.gu_1[0];
-  this.iu_1 = IslandArt$art(this, ['...wwwwwwww.....', '..wwwwwwwwwwTT..', '.wwwwwwwwwwTTTT.', '.wwwwwwwwwwTeTT.', '.wwwwwwwwwwwTT..', '.iwwwwwwwwwi....', '..iiwwwwwii.....', '...T..T.T..T....', '...T..T.T..T....']);
-  this.ju_1 = outlined(this.iu_1, 43);
-  this.ku_1 = outlined(IslandArt$nodding(this, this.iu_1, 11, 16, 5), 43);
-  this.lu_1 = IslandArt$art(this, ['...........p..p.', '..ppppppppppppp.', '.ppppppppppppep.', 'qppppppppppppPPq', '.ppppppppppppPPq', '.pppppppppppppp.', '..qppppppppppq..', '..qq..qq.qq..qq.']);
-  this.mu_1 = outlined(this.lu_1, 43);
-  this.nu_1 = outlined(IslandArt$nodding(this, this.lu_1, 11, 16, 5), 43);
-  this.ou_1 = IslandArt$art(this, ['..rr........', '.wwww.......', '.wewwo......', '.wwww...ww..', 'wwwwwwwwww..', 'wwwwwwwwwi..', '.wwwwwwwi...', '..wwwwwi....', '...o..o.....', '...o..o.....']);
-  this.pu_1 = outlined(this.ou_1, 43);
-  this.qu_1 = outlined(IslandArt$nodding(this, this.ou_1, 0, 6, 3), 43);
-  this.ru_1 = IslandArt$art(this, ['.i....i...............', '.wwwwww...............', '.wewwew..wwwwwwwwwww..', '.wwwwwwwwwwNNwwwwNNww.', '.ppppppwwwNNNNwwwNNNww', '.pNppNpwwwwNNwwwwwNNww', '..ppppwwwwwwwwwwwwwwww', '....wwwwwwwwwwwwwwwwww', '....wwwwwwwwwwwwwwwww.', '....ww.ww.......ww.ww.', '....ww.ww.......ww.ww.', '....NN.NN.......NN.NN.']);
-  this.su_1 = outlined(this.ru_1, 43);
-  this.tu_1 = outlined(IslandArt$nodding(this, this.ru_1, 0, 7, 6), 43);
-  this.uu_1 = outlined(IslandArt$art(this, ['.rr.rr.', 'rPrrrrr', 'rrrrrrR', '.rrrrR.', '..rrR..', '...R...']), 43);
-  this.vu_1 = IslandArt$canvas(this, 24, 34, IslandArt$IslandArt$snowman$lambda);
-  this.wu_1 = lazy(IslandArt$IslandArt$winter$delegate$lambda);
-  this.xu_1 = HashMap$HashMap_init_$Create$();
-  this.yu_1 = IslandRedraws$Companion$getInstance().zv_1;
-  this.zu_1 = HashMap$HashMap_init_$Create$();
-  this.av_1 = 0;
-  this.bv_1 = new Long(300, 0);
-  this.cv_1 = this.or_1;
-  this.dv_1 = this.rr_1;
-  this.ev_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$pathIcon$lambda);
-  this.fv_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$pondIcon$lambda);
-  this.gv_1 = outlined(IslandArt$art(this, ['ttttttttt', 'tfffffffT', 'tfffffffT', 'tttttttTT', 'tfffffffT', 'tfffffffT', 'tTTTTTTTT']), 40);
-  this.hv_1 = outlined(IslandArt$art(this, ['..d..', '.dcc.', 'dcccC', '.ccC.', '..C..']), 40);
-  this.iv_1 = outlined(IslandArt$art(this, ['....d....', '...dcc...', 'dddcccccC', '.dccccCC.', '..cccCC..', '.ccC.cCC.', '.C.....C.']), 40);
-  this.jv_1 = outlined(IslandArt$art(this, ['..YY.YY..', '.Y..Y..Y.', '..YYYYY..', 'rrrrYrrrr', 'rrrrYrrrR', 'YYYYYYYYY', 'rrrrYrrrR', 'rrrrYrrrR', 'rRRRYRRRR']), 40);
-  this.kv_1 = outlined(IslandArt$art(this, ['..ccccc..', '.cdddccc.', 'cddcCcccC', 'cdccCcccC', 'cdccCcccC', 'cdccCcccC', 'cccCCcccC', '.cccccCC.', '..CCCCC..']), 40);
-  this.lv_1 = outlined(IslandArt$art(this, ['.........tt', '........tT.', '.......tT..', '......tT...', '.....tT....', '..ssstT....', '.siisSS....', 'siissS.....', 'sissS......', '.sSS.......']), 40);
-  this.mv_1 = outlined(IslandArt$art(this, ['.........tt', '........tT.', '.......tT..', '......tT...', '.iis.tT....', 'siiistT....', '.sisST.....', '..sS.......', '...S.......']), 40);
-  this.nv_1 = outlined(IslandArt$art(this, ['....w....', '...www...', '....w....', '.w..w..w.', 'wwwwwwwww', '.w..w..w.', '....w....', '...www...', '....w....']), 40);
-  this.ov_1 = outlined(IslandArt$art(this, ['..wwww...', '.w....w.w', 'w......ww', 'w.....www', '.........', 'www.....w', 'ww......w', 'w.w....w.', '...wwww..']), 40);
-  this.pv_1 = outlined(IslandArt$art(this, ['....w....', '....w....', '..w.w.w..', '...www...', 't...w...T', 'tfffffffT', 'tfffffffT', 'tTTTTTTTT']), 40);
-  this.qv_1 = outlined(IslandArt$art(this, ['...www...', '..w...w..', '..w...w..', 'wwwwwwwww', 'wwwwwwwww', 'wwwcccwww', 'wwwcccwww', 'wwwwwwwww', '.wwwwwww.']), 40);
-  this.rv_1 = IslandArt$art(this, ['.......ww', '......ww.', '.....ww..', 'ww..ww...', '.wwww....', '..ww.....']);
-  this.sv_1 = IslandArt$art(this, ['ww...ww', '.ww.ww.', '..www..', '.ww.ww.', 'ww...ww']);
-  this.tv_1 = 27;
-  this.uv_1 = mapOf([to(IslandAction$MOVE$getInstance(), IslandArt$button(this, 40, this.nv_1)), to(IslandAction$TURN$getInstance(), IslandArt$button(this, 40, this.ov_1)), to(IslandAction$STORE$getInstance(), IslandArt$button(this, 40, this.pv_1)), to(IslandAction$CONFIRM$getInstance(), IslandArt$button(this, 17, this.rv_1)), to(IslandAction$CANCEL$getInstance(), IslandArt$button(this, 23, this.sv_1))]);
-  this.vv_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$plotIcon$lambda);
-  this.wv_1 = outlined(IslandArt$art(this, ['..w.w.w...', '..w.w.w.w.', '..w.w.w.w.', 'w.wwwwwww.', 'wwwwwwwww.', '.wwwwwwww.', '..wwwwww..', '...wwww...']), 40);
+  this.hu_1 = tmp_2;
+  this.iu_1 = this.hu_1[0];
+  this.ju_1 = IslandArt$art(this, ['...wwwwwwww.....', '..wwwwwwwwwwTT..', '.wwwwwwwwwwTTTT.', '.wwwwwwwwwwTeTT.', '.wwwwwwwwwwwTT..', '.iwwwwwwwwwi....', '..iiwwwwwii.....', '...T..T.T..T....', '...T..T.T..T....']);
+  this.ku_1 = outlined(this.ju_1, 43);
+  this.lu_1 = outlined(IslandArt$nodding(this, this.ju_1, 11, 16, 5), 43);
+  this.mu_1 = IslandArt$art(this, ['...........p..p.', '..ppppppppppppp.', '.ppppppppppppep.', 'qppppppppppppPPq', '.ppppppppppppPPq', '.pppppppppppppp.', '..qppppppppppq..', '..qq..qq.qq..qq.']);
+  this.nu_1 = outlined(this.mu_1, 43);
+  this.ou_1 = outlined(IslandArt$nodding(this, this.mu_1, 11, 16, 5), 43);
+  this.pu_1 = IslandArt$art(this, ['..rr........', '.wwww.......', '.wewwo......', '.wwww...ww..', 'wwwwwwwwww..', 'wwwwwwwwwi..', '.wwwwwwwi...', '..wwwwwi....', '...o..o.....', '...o..o.....']);
+  this.qu_1 = outlined(this.pu_1, 43);
+  this.ru_1 = outlined(IslandArt$nodding(this, this.pu_1, 0, 6, 3), 43);
+  this.su_1 = IslandArt$art(this, ['.i....i...............', '.wwwwww...............', '.wewwew..wwwwwwwwwww..', '.wwwwwwwwwwNNwwwwNNww.', '.ppppppwwwNNNNwwwNNNww', '.pNppNpwwwwNNwwwwwNNww', '..ppppwwwwwwwwwwwwwwww', '....wwwwwwwwwwwwwwwwww', '....wwwwwwwwwwwwwwwww.', '....ww.ww.......ww.ww.', '....ww.ww.......ww.ww.', '....NN.NN.......NN.NN.']);
+  this.tu_1 = outlined(this.su_1, 43);
+  this.uu_1 = outlined(IslandArt$nodding(this, this.su_1, 0, 7, 6), 43);
+  this.vu_1 = outlined(IslandArt$art(this, ['.rr.rr.', 'rPrrrrr', 'rrrrrrR', '.rrrrR.', '..rrR..', '...R...']), 43);
+  this.wu_1 = IslandArt$canvas(this, 24, 34, IslandArt$IslandArt$snowman$lambda);
+  this.xu_1 = lazy(IslandArt$IslandArt$winter$delegate$lambda);
+  this.yu_1 = HashMap$HashMap_init_$Create$();
+  this.zu_1 = IslandRedraws$Companion$getInstance().aw_1;
+  this.av_1 = HashMap$HashMap_init_$Create$();
+  this.bv_1 = 0;
+  this.cv_1 = new Long(300, 0);
+  this.dv_1 = this.pr_1;
+  this.ev_1 = this.sr_1;
+  this.fv_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$pathIcon$lambda);
+  this.gv_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$pondIcon$lambda);
+  this.hv_1 = outlined(IslandArt$art(this, ['ttttttttt', 'tfffffffT', 'tfffffffT', 'tttttttTT', 'tfffffffT', 'tfffffffT', 'tTTTTTTTT']), 40);
+  this.iv_1 = outlined(IslandArt$art(this, ['..d..', '.dcc.', 'dcccC', '.ccC.', '..C..']), 40);
+  this.jv_1 = outlined(IslandArt$art(this, ['....d....', '...dcc...', 'dddcccccC', '.dccccCC.', '..cccCC..', '.ccC.cCC.', '.C.....C.']), 40);
+  this.kv_1 = outlined(IslandArt$art(this, ['..YY.YY..', '.Y..Y..Y.', '..YYYYY..', 'rrrrYrrrr', 'rrrrYrrrR', 'YYYYYYYYY', 'rrrrYrrrR', 'rrrrYrrrR', 'rRRRYRRRR']), 40);
+  this.lv_1 = outlined(IslandArt$art(this, ['..ccccc..', '.cdddccc.', 'cddcCcccC', 'cdccCcccC', 'cdccCcccC', 'cdccCcccC', 'cccCCcccC', '.cccccCC.', '..CCCCC..']), 40);
+  this.mv_1 = outlined(IslandArt$art(this, ['.........tt', '........tT.', '.......tT..', '......tT...', '.....tT....', '..ssstT....', '.siisSS....', 'siissS.....', 'sissS......', '.sSS.......']), 40);
+  this.nv_1 = outlined(IslandArt$art(this, ['.........tt', '........tT.', '.......tT..', '......tT...', '.iis.tT....', 'siiistT....', '.sisST.....', '..sS.......', '...S.......']), 40);
+  this.ov_1 = outlined(IslandArt$art(this, ['....w....', '...www...', '....w....', '.w..w..w.', 'wwwwwwwww', '.w..w..w.', '....w....', '...www...', '....w....']), 40);
+  this.pv_1 = outlined(IslandArt$art(this, ['..wwww...', '.w....w.w', 'w......ww', 'w.....www', '.........', 'www.....w', 'ww......w', 'w.w....w.', '...wwww..']), 40);
+  this.qv_1 = outlined(IslandArt$art(this, ['....w....', '....w....', '..w.w.w..', '...www...', 't...w...T', 'tfffffffT', 'tfffffffT', 'tTTTTTTTT']), 40);
+  this.rv_1 = outlined(IslandArt$art(this, ['...www...', '..w...w..', '..w...w..', 'wwwwwwwww', 'wwwwwwwww', 'wwwcccwww', 'wwwcccwww', 'wwwwwwwww', '.wwwwwww.']), 40);
+  this.sv_1 = IslandArt$art(this, ['.......ww', '......ww.', '.....ww..', 'ww..ww...', '.wwww....', '..ww.....']);
+  this.tv_1 = IslandArt$art(this, ['ww...ww', '.ww.ww.', '..www..', '.ww.ww.', 'ww...ww']);
+  this.uv_1 = 27;
+  this.vv_1 = mapOf([to(IslandAction$MOVE$getInstance(), IslandArt$button(this, 40, this.ov_1)), to(IslandAction$TURN$getInstance(), IslandArt$button(this, 40, this.pv_1)), to(IslandAction$STORE$getInstance(), IslandArt$button(this, 40, this.qv_1)), to(IslandAction$CONFIRM$getInstance(), IslandArt$button(this, 17, this.sv_1)), to(IslandAction$CANCEL$getInstance(), IslandArt$button(this, 23, this.tv_1))]);
+  this.wv_1 = IslandArt$canvas(this, 19, 13, IslandArt$IslandArt$plotIcon$lambda);
+  this.xv_1 = outlined(IslandArt$art(this, ['..w.w.w...', '..w.w.w.w.', '..w.w.w.w.', 'w.wwwwwww.', 'wwwwwwwww.', '.wwwwwwww.', '..wwwwww..', '...wwww...']), 40);
   // Inline function 'kotlin.apply' call
   var this_0 = new SpriteCanvas(46, 16);
-  this_0.on(12.0, 10.0, 9.0, 5.0, 4, 4, 4);
-  this_0.on(23.0, 7.0, 10.0, 6.5, 4, 4, 4);
-  this_0.on(34.0, 10.0, 9.0, 5.0, 4, 4, 4);
-  this_0.nn(8, 10, 30, 5, 4);
-  this.xv_1 = this_0.rn();
+  this_0.pn(12.0, 10.0, 9.0, 5.0, 4, 4, 4);
+  this_0.pn(23.0, 7.0, 10.0, 6.5, 4, 4, 4);
+  this_0.pn(34.0, 10.0, 9.0, 5.0, 4, 4, 4);
+  this_0.on(8, 10, 30, 5, 4);
+  this.yv_1 = this_0.sn();
 }
-protoOf(IslandArt).aw = function (palette) {
-  this.bw(palette);
-  this.cw(palette, IslandGround$MEADOW$getInstance());
-  palette.rk(9, 12945480);
-  palette.rk(10, 10447417);
-  palette.rk(45, 8015147);
-  palette.rk(14, 8802862);
-  palette.rk(15, 6634016);
-  palette.rk(60, 11983468);
-  palette.rk(18, 9289294);
-  palette.rk(16, 6265402);
-  palette.rk(17, 4158512);
-  palette.rk(61, 2905640);
-  palette.rk(19, 10117688);
-  palette.rk(20, 7225894);
-  palette.rk(68, 16757850);
-  palette.rk(21, 15762990);
-  palette.rk(22, 12869660);
-  palette.rk(23, 14436942);
-  palette.rk(24, 11023422);
-  palette.rk(65, 15316602);
-  palette.rk(25, 14129758);
-  palette.rk(26, 11169854);
-  palette.rk(28, 6962724);
-  palette.qk(29, 16777215, true);
-  palette.qk(69, 16773280, true);
-  palette.qk(30, 16765514, true);
-  palette.qk(31, 13208094, true);
-  palette.qk(66, 15882282, true);
-  palette.qk(32, 16747050, true);
-  palette.qk(33, 16769658, true);
-  palette.rk(34, 12170678);
-  palette.rk(35, 9209740);
-  palette.rk(42, 14605276);
-  palette.rk(62, 16772081);
-  palette.rk(47, 16635360);
-  palette.rk(36, 16034240);
-  palette.rk(46, 14188447);
-  palette.rk(63, 11820928);
-  palette.rk(37, 16238920);
-  palette.qk(38, 16771488, true);
-  palette.rk(39, 13079382);
-  palette.qk(40, 3810328, true);
-  palette.qk(41, 16774856, true);
-  palette.rk(43, 4072472);
-  palette.rk(64, 15256204);
-  palette.rk(50, 13807216);
-  palette.rk(48, 11832402);
-  palette.rk(49, 9070650);
-  palette.rk(58, 16313556);
-  palette.rk(71, 12899060);
-  palette.rk(72, 9316168);
-  palette.qk(73, 12576511, true);
-  palette.rk(59, 14467738);
-  palette.rk(67, 15243594);
-  palette.rk(74, 16186109);
-  palette.rk(75, 12899042);
+protoOf(IslandArt).bw = function (palette) {
+  this.cw(palette);
+  this.dw(palette, IslandGround$MEADOW$getInstance());
+  palette.sk(9, 12945480);
+  palette.sk(10, 10447417);
+  palette.sk(45, 8015147);
+  palette.sk(14, 8802862);
+  palette.sk(15, 6634016);
+  palette.sk(60, 11983468);
+  palette.sk(18, 9289294);
+  palette.sk(16, 6265402);
+  palette.sk(17, 4158512);
+  palette.sk(61, 2905640);
+  palette.sk(19, 10117688);
+  palette.sk(20, 7225894);
+  palette.sk(68, 16757850);
+  palette.sk(21, 15762990);
+  palette.sk(22, 12869660);
+  palette.sk(23, 14436942);
+  palette.sk(24, 11023422);
+  palette.sk(65, 15316602);
+  palette.sk(25, 14129758);
+  palette.sk(26, 11169854);
+  palette.sk(28, 6962724);
+  palette.rk(29, 16777215, true);
+  palette.rk(69, 16773280, true);
+  palette.rk(30, 16765514, true);
+  palette.rk(31, 13208094, true);
+  palette.rk(66, 15882282, true);
+  palette.rk(32, 16747050, true);
+  palette.rk(33, 16769658, true);
+  palette.sk(34, 12170678);
+  palette.sk(35, 9209740);
+  palette.sk(42, 14605276);
+  palette.sk(62, 16772081);
+  palette.sk(47, 16635360);
+  palette.sk(36, 16034240);
+  palette.sk(46, 14188447);
+  palette.sk(63, 11820928);
+  palette.sk(37, 16238920);
+  palette.rk(38, 16771488, true);
+  palette.sk(39, 13079382);
+  palette.rk(40, 3810328, true);
+  palette.rk(41, 16774856, true);
+  palette.sk(43, 4072472);
+  palette.sk(64, 15256204);
+  palette.sk(50, 13807216);
+  palette.sk(48, 11832402);
+  palette.sk(49, 9070650);
+  palette.sk(58, 16313556);
+  palette.sk(71, 12899060);
+  palette.sk(72, 9316168);
+  palette.rk(73, 12576511, true);
+  palette.sk(59, 14467738);
+  palette.sk(67, 15243594);
+  palette.sk(74, 16186109);
+  palette.sk(75, 12899042);
 };
-protoOf(IslandArt).cw = function (palette, ground) {
+protoOf(IslandArt).dw = function (palette, ground) {
   var snow = ground.equals(IslandGround$SNOW$getInstance());
-  palette.rk(6, snow ? 15134196 : 8367682);
-  palette.rk(7, snow ? 13030368 : 6262582);
-  palette.rk(8, snow ? 16777215 : 10274390);
-  palette.rk(44, snow ? 10465734 : 5143343);
-  palette.rk(11, snow ? 10265520 : 11050904);
-  palette.rk(70, snow ? 12371152 : 12893364);
-  palette.rk(12, snow ? 7634058 : 8550771);
-  palette.rk(13, snow ? 5265254 : 6050896);
-  palette.rk(51, snow ? 9213608 : 14065752);
-  palette.rk(52, snow ? 6252924 : 12158020);
-  palette.rk(53, snow ? 10989760 : 15121016);
-  palette.rk(54, snow ? 10145254 : 7128280);
-  palette.rk(55, snow ? 6266304 : 4167608);
-  this.dw(palette, 0, ground);
+  palette.sk(6, snow ? 15134196 : 8367682);
+  palette.sk(7, snow ? 13030368 : 6262582);
+  palette.sk(8, snow ? 16777215 : 10274390);
+  palette.sk(44, snow ? 10465734 : 5143343);
+  palette.sk(11, snow ? 10265520 : 11050904);
+  palette.sk(70, snow ? 12371152 : 12893364);
+  palette.sk(12, snow ? 7634058 : 8550771);
+  palette.sk(13, snow ? 5265254 : 6050896);
+  palette.sk(51, snow ? 9213608 : 14065752);
+  palette.sk(52, snow ? 6252924 : 12158020);
+  palette.sk(53, snow ? 10989760 : 15121016);
+  palette.sk(54, snow ? 10145254 : 7128280);
+  palette.sk(55, snow ? 6266304 : 4167608);
+  this.ew(palette, 0, ground);
 };
-protoOf(IslandArt).ew = function (palette, colours) {
+protoOf(IslandArt).fw = function (palette, colours) {
   // Inline function 'kotlin.collections.iterator' call
   var _iterator__ex2g4s = colours.x1().i();
   while (_iterator__ex2g4s.j()) {
@@ -4400,29 +4410,29 @@ protoOf(IslandArt).ew = function (palette, colours) {
     var role = _destruct__k2r9zo.q1();
     // Inline function 'kotlin.collections.component2' call
     var rgb = _destruct__k2r9zo.r1();
-    var tmp0_safe_receiver = this.yq_1.u1(role);
+    var tmp0_safe_receiver = this.zq_1.u1(role);
     if (tmp0_safe_receiver == null)
       null;
     else {
       // Inline function 'kotlin.let' call
-      palette.rk(tmp0_safe_receiver, rgb);
+      palette.sk(tmp0_safe_receiver, rgb);
     }
   }
 };
-protoOf(IslandArt).dw = function (palette, phase, ground) {
+protoOf(IslandArt).ew = function (palette, phase, ground) {
   if (ground.equals(IslandGround$SNOW$getInstance())) {
-    palette.rk(56, 14874107);
-    palette.rk(57, 10145254);
+    palette.sk(56, 14874107);
+    palette.sk(57, 10145254);
   } else {
-    palette.rk(56, phase === 0 ? 13168884 : 7128280);
-    palette.rk(57, phase === 0 ? 7128280 : 13168884);
+    palette.sk(56, phase === 0 ? 13168884 : 7128280);
+    palette.sk(57, phase === 0 ? 7128280 : 13168884);
   }
 };
-protoOf(IslandArt).fw = function (sprite) {
+protoOf(IslandArt).gw = function (sprite) {
   // Inline function 'com.luma.launcher.scene.engine.locked' call
-  this.er_1;
+  this.fr_1;
   // Inline function 'kotlin.collections.getOrPut' call
-  var this_0 = IslandArt$getInstance().er_1;
+  var this_0 = IslandArt$getInstance().fr_1;
   var value = this_0.u1(sprite);
   var tmp;
   if (value == null) {
@@ -4434,11 +4444,11 @@ protoOf(IslandArt).fw = function (sprite) {
   }
   return tmp;
 };
-protoOf(IslandArt).gw = function (sprite) {
+protoOf(IslandArt).hw = function (sprite) {
   // Inline function 'com.luma.launcher.scene.engine.locked' call
-  this.fr_1;
+  this.gr_1;
   // Inline function 'kotlin.collections.getOrPut' call
-  var this_0 = IslandArt$getInstance().fr_1;
+  var this_0 = IslandArt$getInstance().gr_1;
   var value = this_0.u1(sprite);
   var tmp;
   if (value == null) {
@@ -4450,10 +4460,10 @@ protoOf(IslandArt).gw = function (sprite) {
   }
   return tmp;
 };
-protoOf(IslandArt).hw = function (sprite, ground, look) {
-  var packs = this.yu_1;
+protoOf(IslandArt).iw = function (sprite, ground, look) {
+  var packs = this.zu_1;
   if (!(look == null)) {
-    var tmp0_safe_receiver = packs.jw_1.u1(look);
+    var tmp0_safe_receiver = packs.kw_1.u1(look);
     var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.u1(sprite);
     if (tmp1_safe_receiver == null)
       null;
@@ -4462,7 +4472,7 @@ protoOf(IslandArt).hw = function (sprite, ground, look) {
       return tmp1_safe_receiver;
     }
   }
-  var redrawn = packs.iw_1.u1(sprite);
+  var redrawn = packs.jw_1.u1(sprite);
   if (ground.equals(IslandGround$SNOW$getInstance())) {
     var tmp2_elvis_lhs = IslandArt$_get_winter__o4cqp0(this).u1(sprite);
     var tmp;
@@ -4474,7 +4484,7 @@ protoOf(IslandArt).hw = function (sprite, ground, look) {
     var ownWinter = tmp;
     if (redrawn == null)
       return ownWinter;
-    var tmp4_elvis_lhs = this.xu_1.u1(sprite);
+    var tmp4_elvis_lhs = this.yu_1.u1(sprite);
     var tmp_0;
     if (tmp4_elvis_lhs == null) {
       return ownWinter;
@@ -4483,9 +4493,9 @@ protoOf(IslandArt).hw = function (sprite, ground, look) {
     }
     var depth = tmp_0;
     // Inline function 'com.luma.launcher.scene.engine.locked' call
-    this.zu_1;
+    this.av_1;
     // Inline function 'kotlin.collections.getOrPut' call
-    var this_0 = IslandArt$getInstance().zu_1;
+    var this_0 = IslandArt$getInstance().av_1;
     var value = this_0.u1(redrawn);
     var tmp_1;
     if (value == null) {
@@ -4499,26 +4509,26 @@ protoOf(IslandArt).hw = function (sprite, ground, look) {
   }
   return redrawn == null ? sprite : redrawn;
 };
-protoOf(IslandArt).ow = function (sprite) {
-  var tmp0_elvis_lhs = this.yu_1.iw_1.u1(sprite);
+protoOf(IslandArt).pw = function (sprite) {
+  var tmp0_elvis_lhs = this.zu_1.jw_1.u1(sprite);
   return tmp0_elvis_lhs == null ? sprite : tmp0_elvis_lhs;
 };
-protoOf(IslandArt).pw = function (packs) {
+protoOf(IslandArt).qw = function (packs) {
   // Inline function 'com.luma.launcher.scene.engine.locked' call
-  this.zu_1;
-  IslandArt$getInstance().zu_1.e4();
+  this.av_1;
+  IslandArt$getInstance().av_1.e4();
+  // Inline function 'com.luma.launcher.scene.engine.locked' call
+  this.gr_1;
+  IslandArt$getInstance().gr_1.e4();
+  IslandArt$getInstance().gr_1.g4(packs.lw_1);
   // Inline function 'com.luma.launcher.scene.engine.locked' call
   this.fr_1;
   IslandArt$getInstance().fr_1.e4();
-  IslandArt$getInstance().fr_1.g4(packs.kw_1);
-  // Inline function 'com.luma.launcher.scene.engine.locked' call
-  this.er_1;
-  IslandArt$getInstance().er_1.e4();
-  this.yu_1 = packs;
-  this.av_1 = this.av_1 + 1 | 0;
+  this.zu_1 = packs;
+  this.bv_1 = this.bv_1 + 1 | 0;
 };
-protoOf(IslandArt).qw = function (key, stage, look, uptime) {
-  var tmp0_elvis_lhs = this.yu_1.nw_1.u1('item:' + key + ':' + stage);
+protoOf(IslandArt).rw = function (key, stage, look, uptime) {
+  var tmp0_elvis_lhs = this.zu_1.ow_1.u1('item:' + key + ':' + stage);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return null;
@@ -4541,33 +4551,33 @@ protoOf(IslandArt).qw = function (key, stage, look, uptime) {
   var tmp$ret$0 = modulo(tmp0, fromInt(other));
   return frames.q(convertToInt(tmp$ret$0));
 };
-protoOf(IslandArt).bw = function (palette) {
+protoOf(IslandArt).cw = function (palette) {
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s = this.yu_1.lw_1.x1().i();
+  var _iterator__ex2g4s = this.zu_1.mw_1.x1().i();
   while (_iterator__ex2g4s.j()) {
     var _destruct__k2r9zo = _iterator__ex2g4s.k();
     // Inline function 'kotlin.collections.component1' call
     var index = _destruct__k2r9zo.q1();
     // Inline function 'kotlin.collections.component2' call
     var colour = _destruct__k2r9zo.r1();
-    palette.qk(index, colour.rw_1, colour.sw_1);
+    palette.rk(index, colour.sw_1, colour.tw_1);
   }
 };
-protoOf(IslandArt).tw = function (action) {
-  return getValue(this.uv_1, action);
+protoOf(IslandArt).uw = function (action) {
+  return getValue(this.vv_1, action);
 };
 function CatalogSlot(name, frames, holds, leanIsComputed) {
   leanIsComputed = leanIsComputed === VOID ? false : leanIsComputed;
-  this.uw_1 = name;
-  this.vw_1 = frames;
-  this.ww_1 = holds;
-  this.xw_1 = leanIsComputed;
+  this.vw_1 = name;
+  this.ww_1 = frames;
+  this.xw_1 = holds;
+  this.yw_1 = leanIsComputed;
 }
-protoOf(CatalogSlot).yw = function () {
-  return this.vw_1.q(0).og_1;
-};
 protoOf(CatalogSlot).zw = function () {
-  return this.vw_1.q(0).pg_1;
+  return this.ww_1.q(0).og_1;
+};
+protoOf(CatalogSlot).ax = function () {
+  return this.ww_1.q(0).pg_1;
 };
 var IslandCatalog$instance;
 function IslandCatalog$getInstance() {
@@ -4596,7 +4606,7 @@ function IslandCatalog$swaying($this, name, rest, leant) {
   leant = leant === VOID ? null : leant;
   var step = new Long(500, 0);
   var gust = multiply(numberToLong(2), step);
-  return new CatalogSlot(name, listOf_0([rest, leant == null ? IslandArt$getInstance().gw(rest) : leant]), listOf_0([subtract(multiply(numberToLong(9), step), gust), gust]), leant == null);
+  return new CatalogSlot(name, listOf_0([rest, leant == null ? IslandArt$getInstance().hw(rest) : leant]), listOf_0([subtract(multiply(numberToLong(9), step), gust), gust]), leant == null);
 }
 function IslandCatalog$nodding($this, name, rest, nodded, every) {
   var step = new Long(500, 0);
@@ -4605,39 +4615,39 @@ function IslandCatalog$nodding($this, name, rest, nodded, every) {
 function IslandCatalog$build($this) {
   // Inline function 'kotlin.with' call
   var $this$with = IslandArt$getInstance();
-  return listOf_0([IslandCatalog$still(IslandCatalog$getInstance(), 'house', $this$with.as_1), IslandCatalog$still(IslandCatalog$getInstance(), 'coop', $this$with.xt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cowShed', $this$with.yt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'well', $this$with.wt_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'windmill', new Long(220, 0), $this$with.gu_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'tree', $this$with.wr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'treeWithFruit', $this$with.xr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cherryTree', $this$with.yr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'orangeTree', $this$with.lt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'orangeTreeWithFruit', $this$with.mt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'pine', $this$with.nt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'sapling', $this$with.vr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cherrySapling', $this$with.zr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stump', $this$with.st_1), IslandCatalog$still(IslandCatalog$getInstance(), 'sprouts', $this$with.lr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'withered', $this$with.mr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotGrowing', $this$with.nr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotRipe', $this$with.pr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinGrowing', $this$with.qr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinRipe', $this$with.sr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'berryGrowing', $this$with.tr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'berryRipe', $this$with.ur_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wheatGrowing', $this$with.vs_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'wheatRipe', $this$with.xs_1, $this$with.ys_1), IslandCatalog$still(IslandCatalog$getInstance(), 'tomatoRipe', $this$with.at_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cornRipe', $this$with.ct_1, $this$with.dt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'sunflowerRipe', $this$with.ft_1, $this$with.gt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'bench', $this$with.vt_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'campfire', new Long(320, 0), $this$with.fs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'fence', $this$with.ds_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hedge', $this$with.pt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stoneWall', $this$with.qt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stones', $this$with.gs_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'flowers', $this$with.bs_1, $this$with.cs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'mushrooms', $this$with.rt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hayBale', $this$with.tt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'lantern', $this$with.es_1), IslandCatalog$still(IslandCatalog$getInstance(), 'scarecrow', $this$with.ut_1), IslandCatalog$still(IslandCatalog$getInstance(), 'shrub', $this$with.ot_1), IslandCatalog$still(IslandCatalog$getInstance(), 'chest', $this$with.pv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'crate', $this$with.gv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cloud', $this$with.xv_1), IslandCatalog$nodding(IslandCatalog$getInstance(), 'chicken', $this$with.pu_1, $this$with.qu_1, 4), IslandCatalog$nodding(IslandCatalog$getInstance(), 'cow', $this$with.su_1, $this$with.tu_1, 11), IslandCatalog$nodding(IslandCatalog$getInstance(), 'sheep', $this$with.ju_1, $this$with.ku_1, 9), IslandCatalog$nodding(IslandCatalog$getInstance(), 'pig', $this$with.mu_1, $this$with.nu_1, 7), IslandCatalog$cycle(IslandCatalog$getInstance(), 'catWalking', new Long(260, 0), $this$with.ls_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'catWalkingLeft', new Long(260, 0), $this$with.ms_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSitting', $this$with.ns_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSittingLeft', $this$with.os_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSleeping', $this$with.rs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'headphones', $this$with.ps_1), IslandCatalog$still(IslandCatalog$getInstance(), 'headphonesLeft', $this$with.qs_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'desk', new Long(520, 0), $this$with.us_1), IslandCatalog$still(IslandCatalog$getInstance(), 'mug', $this$with.ss_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wineGlass', $this$with.ts_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotIcon', $this$with.cv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinIcon', $this$with.dv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wheatIcon', $this$with.ht_1), IslandCatalog$still(IslandCatalog$getInstance(), 'tomatoIcon', $this$with.it_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cornIcon', $this$with.jt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'sunflowerIcon', $this$with.kt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pathIcon', $this$with.ev_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pondIcon', $this$with.fv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'plotIcon', $this$with.vv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'bag', $this$with.qv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'coin', $this$with.kv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hand', $this$with.wv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'heart', $this$with.uu_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hoe', $this$with.mv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'move', $this$with.nv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'turn', $this$with.ov_1), IslandCatalog$still(IslandCatalog$getInstance(), 'ready', $this$with.hv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'shovel', $this$with.lv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'star', $this$with.iv_1)]);
+  return listOf_0([IslandCatalog$still(IslandCatalog$getInstance(), 'house', $this$with.bs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'coop', $this$with.yt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cowShed', $this$with.zt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'well', $this$with.xt_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'windmill', new Long(220, 0), $this$with.hu_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'tree', $this$with.xr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'treeWithFruit', $this$with.yr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cherryTree', $this$with.zr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'orangeTree', $this$with.mt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'orangeTreeWithFruit', $this$with.nt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'pine', $this$with.ot_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'sapling', $this$with.wr_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cherrySapling', $this$with.as_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stump', $this$with.tt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'sprouts', $this$with.mr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'withered', $this$with.nr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotGrowing', $this$with.or_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotRipe', $this$with.qr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinGrowing', $this$with.rr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinRipe', $this$with.tr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'berryGrowing', $this$with.ur_1), IslandCatalog$still(IslandCatalog$getInstance(), 'berryRipe', $this$with.vr_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wheatGrowing', $this$with.ws_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'wheatRipe', $this$with.ys_1, $this$with.zs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'tomatoRipe', $this$with.bt_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'cornRipe', $this$with.dt_1, $this$with.et_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'sunflowerRipe', $this$with.gt_1, $this$with.ht_1), IslandCatalog$still(IslandCatalog$getInstance(), 'bench', $this$with.wt_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'campfire', new Long(320, 0), $this$with.gs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'fence', $this$with.es_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hedge', $this$with.qt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stoneWall', $this$with.rt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'stones', $this$with.hs_1), IslandCatalog$swaying(IslandCatalog$getInstance(), 'flowers', $this$with.cs_1, $this$with.ds_1), IslandCatalog$still(IslandCatalog$getInstance(), 'mushrooms', $this$with.st_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hayBale', $this$with.ut_1), IslandCatalog$still(IslandCatalog$getInstance(), 'lantern', $this$with.fs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'scarecrow', $this$with.vt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'shrub', $this$with.pt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'chest', $this$with.qv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'crate', $this$with.hv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cloud', $this$with.yv_1), IslandCatalog$nodding(IslandCatalog$getInstance(), 'chicken', $this$with.qu_1, $this$with.ru_1, 4), IslandCatalog$nodding(IslandCatalog$getInstance(), 'cow', $this$with.tu_1, $this$with.uu_1, 11), IslandCatalog$nodding(IslandCatalog$getInstance(), 'sheep', $this$with.ku_1, $this$with.lu_1, 9), IslandCatalog$nodding(IslandCatalog$getInstance(), 'pig', $this$with.nu_1, $this$with.ou_1, 7), IslandCatalog$cycle(IslandCatalog$getInstance(), 'catWalking', new Long(260, 0), $this$with.ms_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'catWalkingLeft', new Long(260, 0), $this$with.ns_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSitting', $this$with.os_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSittingLeft', $this$with.ps_1), IslandCatalog$still(IslandCatalog$getInstance(), 'catSleeping', $this$with.ss_1), IslandCatalog$still(IslandCatalog$getInstance(), 'headphones', $this$with.qs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'headphonesLeft', $this$with.rs_1), IslandCatalog$cycle(IslandCatalog$getInstance(), 'desk', new Long(520, 0), $this$with.vs_1), IslandCatalog$still(IslandCatalog$getInstance(), 'mug', $this$with.ts_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wineGlass', $this$with.us_1), IslandCatalog$still(IslandCatalog$getInstance(), 'carrotIcon', $this$with.dv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pumpkinIcon', $this$with.ev_1), IslandCatalog$still(IslandCatalog$getInstance(), 'wheatIcon', $this$with.it_1), IslandCatalog$still(IslandCatalog$getInstance(), 'tomatoIcon', $this$with.jt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'cornIcon', $this$with.kt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'sunflowerIcon', $this$with.lt_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pathIcon', $this$with.fv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'pondIcon', $this$with.gv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'plotIcon', $this$with.wv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'bag', $this$with.rv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'coin', $this$with.lv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hand', $this$with.xv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'heart', $this$with.vu_1), IslandCatalog$still(IslandCatalog$getInstance(), 'hoe', $this$with.nv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'move', $this$with.ov_1), IslandCatalog$still(IslandCatalog$getInstance(), 'turn', $this$with.pv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'ready', $this$with.iv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'shovel', $this$with.mv_1), IslandCatalog$still(IslandCatalog$getInstance(), 'star', $this$with.jv_1)]);
 }
 function IslandCatalog$IslandCatalog$slots$delegate$lambda() {
   return IslandCatalog$build(IslandCatalog$getInstance());
 }
 function IslandCatalog$IslandCatalog$_get_slots_$ref_6bwr85() {
   return constructCallableReference(function (p0) {
-    return p0.ex();
+    return p0.fx();
   }, 1, 0, 4);
 }
 function IslandCatalog() {
   IslandCatalog$instance = this;
-  this.ax_1 = 1;
-  this.bx_1 = new Long(260, 0);
-  this.cx_1 = new Long(520, 0);
-  this.dx_1 = lazy(IslandCatalog$IslandCatalog$slots$delegate$lambda);
+  this.bx_1 = 1;
+  this.cx_1 = new Long(260, 0);
+  this.dx_1 = new Long(520, 0);
+  this.ex_1 = lazy(IslandCatalog$IslandCatalog$slots$delegate$lambda);
 }
-protoOf(IslandCatalog).ex = function () {
-  var tmp0 = this.dx_1;
+protoOf(IslandCatalog).fx = function () {
+  var tmp0 = this.ex_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('slots', 1, tmp, IslandCatalog$IslandCatalog$_get_slots_$ref_6bwr85(), null);
   return tmp0.r1();
 };
-protoOf(IslandCatalog).fx = function (name) {
-  var tmp0 = this.ex();
+protoOf(IslandCatalog).gx = function (name) {
+  var tmp0 = this.fx();
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.firstOrNull' call
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      if (element.uw_1 === name) {
+      if (element.vw_1 === name) {
         tmp$ret$0 = element;
         break $l$block;
       }
@@ -4648,17 +4658,17 @@ protoOf(IslandCatalog).fx = function (name) {
 };
 function IslandDress(name, ground, colours) {
   colours = colours === VOID ? emptyMap() : colours;
-  this.gx_1 = name;
-  this.hx_1 = ground;
-  this.ix_1 = colours;
+  this.hx_1 = name;
+  this.ix_1 = ground;
+  this.jx_1 = colours;
 }
 protoOf(IslandDress).toString = function () {
-  return 'IslandDress(' + 'name=' + this.gx_1 + ', ' + 'ground=' + this.hx_1.toString() + ', ' + 'colours=' + toString(this.ix_1) + ')';
+  return 'IslandDress(' + 'name=' + this.hx_1 + ', ' + 'ground=' + this.ix_1.toString() + ', ' + 'colours=' + toString(this.jx_1) + ')';
 };
 protoOf(IslandDress).hashCode = function () {
-  var result = this.gx_1 == null ? 0 : getStringHashCode(this.gx_1);
-  result = imul(result, 31) + this.hx_1.hashCode() | 0;
-  result = imul(result, 31) + hashCode(this.ix_1) | 0;
+  var result = this.hx_1 == null ? 0 : getStringHashCode(this.hx_1);
+  result = imul(result, 31) + this.ix_1.hashCode() | 0;
+  result = imul(result, 31) + hashCode(this.jx_1) | 0;
   return result;
 };
 protoOf(IslandDress).equals = function (other) {
@@ -4666,11 +4676,11 @@ protoOf(IslandDress).equals = function (other) {
     return true;
   if (!(other instanceof IslandDress))
     return false;
-  if (!(this.gx_1 == other.gx_1))
+  if (!(this.hx_1 == other.hx_1))
     return false;
-  if (!this.hx_1.equals(other.hx_1))
+  if (!this.ix_1.equals(other.ix_1))
     return false;
-  if (!equals(this.ix_1, other.ix_1))
+  if (!equals(this.jx_1, other.jx_1))
     return false;
   return true;
 };
@@ -4695,10 +4705,10 @@ function IslandPackArt$translate($this, pixels, remap) {
 function IslandPackArt$nearest($this, rgb, palette) {
   var best = 43;
   var bestDistance = 2147483647;
-  var _iterator__ex2g4s = $this.ox_1.i();
+  var _iterator__ex2g4s = $this.px_1.i();
   while (_iterator__ex2g4s.j()) {
     var index = _iterator__ex2g4s.k();
-    var other = palette.nk_1[index];
+    var other = palette.ok_1[index];
     var dr = (rgb >> 16 & 255) - (other >> 16 & 255) | 0;
     var dg = (rgb >> 8 & 255) - (other >> 8 & 255) | 0;
     var db = (rgb & 255) - (other & 255) | 0;
@@ -4712,11 +4722,11 @@ function IslandPackArt$nearest($this, rgb, palette) {
 }
 function IslandPackArt() {
   IslandPackArt$instance = this;
-  this.jx_1 = numberRangeToNumber(76, 126);
-  this.kx_1 = 128;
-  this.lx_1 = 48;
-  this.mx_1 = 'item:';
-  this.nx_1 = 'scene:';
+  this.kx_1 = numberRangeToNumber(76, 126);
+  this.lx_1 = 128;
+  this.mx_1 = 48;
+  this.nx_1 = 'item:';
+  this.ox_1 = 'scene:';
   // Inline function 'kotlin.collections.filter' call
   var tmp0 = numberRangeToNumber(6, 74);
   // Inline function 'kotlin.collections.filterTo' call
@@ -4732,19 +4742,19 @@ function IslandPackArt() {
       }
     }
      while (!(element === last));
-  this.ox_1 = destination;
+  this.px_1 = destination;
 }
-protoOf(IslandPackArt).px = function (redraws) {
-  return IslandArt$getInstance().pw(redraws);
+protoOf(IslandPackArt).qx = function (redraws) {
+  return IslandArt$getInstance().qw(redraws);
 };
-protoOf(IslandPackArt).qx = function (packs, palette) {
+protoOf(IslandPackArt).rx = function (packs, palette) {
   var general = HashMap$HashMap_init_$Create$();
   var byLook = HashMap$HashMap_init_$Create$();
   var leans = HashMap$HashMap_init_$Create$();
   var items = HashMap$HashMap_init_$Create$();
   var colours = LinkedHashMap$LinkedHashMap_init_$Create$();
   var skipped = LinkedHashMap$LinkedHashMap_init_$Create$();
-  var places = this.jx_1.i();
+  var places = this.kx_1.i();
   var _iterator__ex2g4s = packs.i();
   while (_iterator__ex2g4s.j()) {
     var pack = _iterator__ex2g4s.k();
@@ -4757,7 +4767,7 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
     var remap = tmp_0;
     // Inline function 'kotlin.collections.forEachIndexed' call
     var index = 0;
-    var _iterator__ex2g4s_0 = take(pack.sx_1, 48).i();
+    var _iterator__ex2g4s_0 = take(pack.tx_1, 48).i();
     while (_iterator__ex2g4s_0.j()) {
       var item = _iterator__ex2g4s_0.k();
       var _unary__edvuaz = index;
@@ -4771,35 +4781,35 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
         colours.o3(this_0, item);
         tmp_1 = this_0;
       } else {
-        tmp_1 = IslandPackArt$nearest(IslandPackArt$getInstance(), item.rw_1, palette);
+        tmp_1 = IslandPackArt$nearest(IslandPackArt$getInstance(), item.sw_1, palette);
       }
       remap[i] = tmp_1;
     }
     var missed = ArrayList$ArrayList_init_$Create$_0();
-    var _iterator__ex2g4s_1 = pack.tx_1.i();
+    var _iterator__ex2g4s_1 = pack.ux_1.i();
     $l$loop_1: while (_iterator__ex2g4s_1.j()) {
       var drawing = _iterator__ex2g4s_1.k();
       // Inline function 'kotlin.collections.map' call
-      var this_1 = drawing.yx_1;
+      var this_1 = drawing.zx_1;
       // Inline function 'kotlin.collections.mapTo' call
       var destination = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_1, 10));
       var _iterator__ex2g4s_2 = this_1.i();
       while (_iterator__ex2g4s_2.j()) {
         var item_0 = _iterator__ex2g4s_2.k();
-        var tmp$ret$10 = new Sprite(drawing.wx_1, drawing.xx_1, IslandPackArt$translate(IslandPackArt$getInstance(), item_0, remap));
+        var tmp$ret$10 = new Sprite(drawing.xx_1, drawing.yx_1, IslandPackArt$translate(IslandPackArt$getInstance(), item_0, remap));
         destination.h(tmp$ret$10);
       }
       var frames = destination;
-      if (startsWith(drawing.ux_1, 'scene:'))
+      if (startsWith(drawing.vx_1, 'scene:'))
         continue $l$loop_1;
-      if (startsWith(drawing.ux_1, 'item:')) {
+      if (startsWith(drawing.vx_1, 'item:')) {
         if (frames.r()) {
           // Inline function 'kotlin.collections.plusAssign' call
-          var element = drawing.ux_1;
+          var element = drawing.vx_1;
           missed.h(element);
         } else {
           // Inline function 'kotlin.collections.getOrPut' call
-          var key = drawing.ux_1;
+          var key = drawing.vx_1;
           var value = items.u1(key);
           var tmp_2;
           if (value == null) {
@@ -4811,19 +4821,19 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
           }
           var tmp0 = tmp_2;
           // Inline function 'kotlin.collections.set' call
-          var key_0 = drawing.vx_1;
+          var key_0 = drawing.wx_1;
           tmp0.o3(key_0, frames);
         }
         continue $l$loop_1;
       }
-      var slot = IslandCatalog$getInstance().fx(drawing.ux_1);
-      if (slot == null || !(slot.yw() === drawing.wx_1) || !(slot.zw() === drawing.xx_1) || !(slot.vw_1.l() === frames.l())) {
+      var slot = IslandCatalog$getInstance().gx(drawing.vx_1);
+      if (slot == null || !(slot.zw() === drawing.xx_1) || !(slot.ax() === drawing.yx_1) || !(slot.ww_1.l() === frames.l())) {
         // Inline function 'kotlin.collections.plusAssign' call
-        var element_0 = drawing.ux_1;
+        var element_0 = drawing.vx_1;
         missed.h(element_0);
         continue $l$loop_1;
       }
-      var tmp0_safe_receiver = drawing.vx_1;
+      var tmp0_safe_receiver = drawing.wx_1;
       var tmp_3;
       if (tmp0_safe_receiver == null) {
         tmp_3 = null;
@@ -4843,8 +4853,8 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
       }
       var tmp1_elvis_lhs = tmp_3;
       var target = tmp1_elvis_lhs == null ? general : tmp1_elvis_lhs;
-      if (slot.xw_1) {
-        var tmp2 = slot.vw_1.q(0);
+      if (slot.yw_1) {
+        var tmp2 = slot.ww_1.q(0);
         // Inline function 'kotlin.collections.set' call
         var value_1 = frames.q(0);
         target.o3(tmp2, value_1);
@@ -4855,7 +4865,7 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
       } else {
         // Inline function 'kotlin.collections.forEachIndexed' call
         var index_0 = 0;
-        var _iterator__ex2g4s_3 = slot.vw_1.i();
+        var _iterator__ex2g4s_3 = slot.ww_1.i();
         while (_iterator__ex2g4s_3.j()) {
           var item_1 = _iterator__ex2g4s_3.k();
           var _unary__edvuaz_0 = index_0;
@@ -4870,27 +4880,27 @@ protoOf(IslandPackArt).qx = function (packs, palette) {
     // Inline function 'kotlin.collections.isNotEmpty' call
     if (!missed.r()) {
       // Inline function 'kotlin.collections.set' call
-      var key_1 = pack.rx_1;
+      var key_1 = pack.sx_1;
       skipped.o3(key_1, missed);
     }
   }
   // Inline function 'kotlin.also' call
   var this_2 = new IslandRedraws(general, byLook, leans, colours, skipped);
-  this_2.nw_1 = items;
+  this_2.ow_1 = items;
   return this_2;
 };
-protoOf(IslandPackArt).zx = function (packs, palette, $super) {
+protoOf(IslandPackArt).ay = function (packs, palette, $super) {
   var tmp;
   if (palette === VOID) {
     var tmp0 = new Palette();
     // Inline function 'kotlin.also' call
-    IslandArt$getInstance().aw(tmp0);
+    IslandArt$getInstance().bw(tmp0);
     tmp = tmp0;
   } else {
     tmp = palette;
   }
   palette = tmp;
-  return $super === VOID ? this.qx(packs, palette) : $super.qx.call(this, packs, palette);
+  return $super === VOID ? this.rx(packs, palette) : $super.rx.call(this, packs, palette);
 };
 var IslandRedraws$Companion$instance;
 function IslandRedraws$Companion$getInstance() {
@@ -4917,29 +4927,29 @@ function IslandRedraws$static_init() {
 }
 function IslandRedraws$Companion() {
   IslandRedraws$Companion$instance = this;
-  this.zv_1 = new IslandRedraws(emptyMap(), emptyMap(), emptyMap(), emptyMap(), emptyMap());
+  this.aw_1 = new IslandRedraws(emptyMap(), emptyMap(), emptyMap(), emptyMap(), emptyMap());
 }
 function IslandRedraws(general, byLook, leans, colours, skipped) {
   IslandRedraws$Companion$getInstance();
   IslandRedraws$static_init();
-  this.iw_1 = general;
-  this.jw_1 = byLook;
-  this.kw_1 = leans;
-  this.lw_1 = colours;
-  this.mw_1 = skipped;
-  this.nw_1 = emptyMap();
+  this.jw_1 = general;
+  this.kw_1 = byLook;
+  this.lw_1 = leans;
+  this.mw_1 = colours;
+  this.nw_1 = skipped;
+  this.ow_1 = emptyMap();
 }
 function PackColour(rgb, glow) {
   glow = glow === VOID ? false : glow;
-  this.rw_1 = rgb;
-  this.sw_1 = glow;
+  this.sw_1 = rgb;
+  this.tw_1 = glow;
 }
 protoOf(PackColour).toString = function () {
-  return 'PackColour(' + 'rgb=' + this.rw_1 + ', ' + 'glow=' + this.sw_1 + ')';
+  return 'PackColour(' + 'rgb=' + this.sw_1 + ', ' + 'glow=' + this.tw_1 + ')';
 };
 protoOf(PackColour).hashCode = function () {
-  var result = this.rw_1;
-  result = imul(result, 31) + getBooleanHashCode(this.sw_1) | 0;
+  var result = this.sw_1;
+  result = imul(result, 31) + getBooleanHashCode(this.tw_1) | 0;
   return result;
 };
 protoOf(PackColour).equals = function (other) {
@@ -4947,16 +4957,16 @@ protoOf(PackColour).equals = function (other) {
     return true;
   if (!(other instanceof PackColour))
     return false;
-  if (!(this.rw_1 === other.rw_1))
-    return false;
   if (!(this.sw_1 === other.sw_1))
+    return false;
+  if (!(this.tw_1 === other.tw_1))
     return false;
   return true;
 };
 function packPixelsToArgb(pixels, colours) {
   var tmp0 = new Palette();
   // Inline function 'kotlin.also' call
-  IslandArt$getInstance().aw(tmp0);
+  IslandArt$getInstance().bw(tmp0);
   var island = tmp0;
   var tmp = 0;
   var tmp_0 = pixels.length;
@@ -4974,12 +4984,12 @@ function packPixelsToArgb(pixels, colours) {
         tmp_4 = null;
       } else {
         // Inline function 'kotlin.let' call
-        tmp_4 = -16777216 | tmp0_safe_receiver.rw_1;
+        tmp_4 = -16777216 | tmp0_safe_receiver.sw_1;
       }
       var tmp1_elvis_lhs = tmp_4;
       tmp_3 = tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
     } else {
-      tmp_3 = -16777216 | island.nk_1[value] & 16777215;
+      tmp_3 = -16777216 | island.ok_1[value] & 16777215;
     }
     tmp_1[tmp_2] = tmp_3;
     tmp = tmp + 1 | 0;
@@ -4987,16 +4997,16 @@ function packPixelsToArgb(pixels, colours) {
   return tmp_1;
 }
 function PackArt(id, colours, drawings) {
-  this.rx_1 = id;
-  this.sx_1 = colours;
-  this.tx_1 = drawings;
+  this.sx_1 = id;
+  this.tx_1 = colours;
+  this.ux_1 = drawings;
 }
 function PackDrawing(slot, look, width, height, frames) {
-  this.ux_1 = slot;
-  this.vx_1 = look;
-  this.wx_1 = width;
-  this.xx_1 = height;
-  this.yx_1 = frames;
+  this.vx_1 = slot;
+  this.wx_1 = look;
+  this.xx_1 = width;
+  this.yx_1 = height;
+  this.zx_1 = frames;
 }
 var IslandPet$Companion$instance;
 function IslandPet$Companion$getInstance() {
@@ -5022,10 +5032,10 @@ function IslandPet$static_init() {
   }
 }
 function IslandPet$lerp($this, from, to) {
-  return $this.ly_1 ? from + numberToInt((to - from | 0) * $this.ry_1) | 0 : from;
+  return $this.my_1 ? from + numberToInt((to - from | 0) * $this.sy_1) | 0 : from;
 }
 function IslandPet$settleNear($this, size, ground) {
-  if ($this.cy_1 < 0)
+  if ($this.dy_1 < 0)
     return false;
   var inductionVariable = 0;
   if (inductionVariable <= 2)
@@ -5054,18 +5064,18 @@ function IslandPet$settleNear($this, size, ground) {
                   var b = abs(dr);
                   if (!(Math.max(tmp0, b) === reach))
                     continue $l$loop_2;
-                  var c = $this.cy_1 + dc | 0;
-                  var r = $this.dy_1 + dr | 0;
+                  var c = $this.dy_1 + dc | 0;
+                  var r = $this.ey_1 + dr | 0;
                   if (!(0 <= c ? c < size : false) || !(0 <= r ? r < size : false))
                     continue $l$loop_2;
                   if (ground(c, r) > (pass === 2 ? 1 : 0))
                     continue $l$loop_2;
                   if (pass === 0 && !(IslandPet$settleNear$clear(size, ground, c + 1 | 0, r) && IslandPet$settleNear$clear(size, ground, c, r + 1 | 0) && IslandPet$settleNear$clear(size, ground, c + 1 | 0, r + 1 | 0)))
                     continue $l$loop_2;
-                  $this.hy_1 = c;
-                  $this.iy_1 = r;
-                  $this.jy_1 = c;
-                  $this.ky_1 = r;
+                  $this.iy_1 = c;
+                  $this.jy_1 = r;
+                  $this.ky_1 = c;
+                  $this.ly_1 = r;
                   return true;
                 }
                  while (!(dc === last_0));
@@ -5100,10 +5110,10 @@ function IslandPet$settle($this, size, ground) {
               inductionVariable_1 = inductionVariable_1 + 1 | 0;
               if (ground(c, depth - c | 0) > allowed)
                 continue $l$loop;
-              $this.hy_1 = c;
-              $this.iy_1 = depth - c | 0;
-              $this.jy_1 = $this.hy_1;
+              $this.iy_1 = c;
+              $this.jy_1 = depth - c | 0;
               $this.ky_1 = $this.iy_1;
+              $this.ly_1 = $this.jy_1;
               return Unit$instance;
             }
              while (!(c === last));
@@ -5113,27 +5123,27 @@ function IslandPet$settle($this, size, ground) {
      while (inductionVariable <= 2);
 }
 function IslandPet$random($this, bound) {
-  $this.qy_1 = imul($this.qy_1, 1103515245) + 12345 | 0;
-  return (($this.qy_1 >>> 16 | 0) & 32767) % bound | 0;
+  $this.ry_1 = imul($this.ry_1, 1103515245) + 12345 | 0;
+  return (($this.ry_1 >>> 16 | 0) & 32767) % bound | 0;
 }
 function IslandPet$Companion() {
   IslandPet$Companion$instance = this;
-  this.wy_1 = 0;
-  this.xy_1 = 1;
-  this.yy_1 = 2;
-  this.zy_1 = new Long(1800, 0);
-  this.az_1 = new Long(260, 0);
-  this.bz_1 = new Long(1500, 0);
-  this.cz_1 = new Long(6000, 0);
-  this.dz_1 = new Long(400, 0);
-  this.ez_1 = 3;
-  this.fz_1 = new Long(900, 0);
-  this.gz_1 = 9;
+  this.xy_1 = 0;
+  this.yy_1 = 1;
+  this.zy_1 = 2;
+  this.az_1 = new Long(1800, 0);
+  this.bz_1 = new Long(260, 0);
+  this.cz_1 = new Long(1500, 0);
+  this.dz_1 = new Long(6000, 0);
+  this.ez_1 = new Long(400, 0);
+  this.fz_1 = 3;
+  this.gz_1 = new Long(900, 0);
+  this.hz_1 = 9;
   // Inline function 'kotlin.intArrayOf' call
-  this.hz_1 = new Int32Array([1, 0, -1, 0]);
+  this.iz_1 = new Int32Array([1, 0, -1, 0]);
   // Inline function 'kotlin.intArrayOf' call
-  this.iz_1 = new Int32Array([0, 1, 0, -1]);
-  this.jz_1 = new Long(520, 0);
+  this.jz_1 = new Int32Array([0, 1, 0, -1]);
+  this.kz_1 = new Long(520, 0);
 }
 function IslandPet$settleNear$clear($size, $ground, c, r) {
   IslandPet$static_init();
@@ -5142,107 +5152,107 @@ function IslandPet$settleNear$clear($size, $ground, c, r) {
 function IslandPet() {
   IslandPet$Companion$getInstance();
   IslandPet$static_init();
-  this.ay_1 = DayRoutine$WANDER$getInstance();
-  this.by_1 = 0;
-  this.cy_1 = -1;
+  this.by_1 = DayRoutine$WANDER$getInstance();
+  this.cy_1 = 0;
   this.dy_1 = -1;
-  this.ey_1 = false;
-  this.fy_1 = 0;
-  this.gy_1 = false;
-  this.hy_1 = 0;
+  this.ey_1 = -1;
+  this.fy_1 = false;
+  this.gy_1 = 0;
+  this.hy_1 = false;
   this.iy_1 = 0;
   this.jy_1 = 0;
   this.ky_1 = 0;
-  this.ly_1 = false;
-  this.my_1 = true;
-  this.ny_1 = new Long(0, 0);
+  this.ly_1 = 0;
+  this.my_1 = false;
+  this.ny_1 = true;
   this.oy_1 = new Long(0, 0);
-  this.py_1 = new Long(-1, -1);
-  this.qy_1 = 49734321;
-  this.ry_1 = 0.0;
-  this.sy_1 = 0;
-  this.ty_1 = -2147483648;
-  this.uy_1 = 0;
-  this.vy_1 = -1;
+  this.py_1 = new Long(0, 0);
+  this.qy_1 = new Long(-1, -1);
+  this.ry_1 = 49734321;
+  this.sy_1 = 0.0;
+  this.ty_1 = 0;
+  this.uy_1 = -2147483648;
+  this.vy_1 = 0;
+  this.wy_1 = -1;
 }
-protoOf(IslandPet).kz = function (routine, nearCol, nearRow) {
-  this.cy_1 = nearCol;
-  this.dy_1 = nearRow;
-  if (routine.equals(this.ay_1))
+protoOf(IslandPet).lz = function (routine, nearCol, nearRow) {
+  this.dy_1 = nearCol;
+  this.ey_1 = nearRow;
+  if (routine.equals(this.by_1))
     return Unit$instance;
-  this.ay_1 = routine;
-  this.ey_1 = !routine.equals(DayRoutine$WANDER$getInstance());
+  this.by_1 = routine;
+  this.fy_1 = !routine.equals(DayRoutine$WANDER$getInstance());
 };
-protoOf(IslandPet).lz = function () {
+protoOf(IslandPet).mz = function () {
   var tmp;
-  if (this.ly_1) {
-    var tmp0 = this.hy_1 + this.iy_1 | 0;
+  if (this.my_1) {
+    var tmp0 = this.iy_1 + this.jy_1 | 0;
     // Inline function 'kotlin.comparisons.maxOf' call
-    var b = this.jy_1 + this.ky_1 | 0;
+    var b = this.ky_1 + this.ly_1 | 0;
     tmp = Math.max(tmp0, b);
   } else {
-    tmp = this.hy_1 + this.iy_1 | 0;
+    tmp = this.iy_1 + this.jy_1 | 0;
   }
   return tmp;
 };
-protoOf(IslandPet).mz = function (grid) {
-  return IslandPet$lerp(this, grid.rh(this.hy_1, this.iy_1), grid.rh(this.jy_1, this.ky_1));
-};
 protoOf(IslandPet).nz = function (grid) {
-  return IslandPet$lerp(this, grid.sh(this.hy_1, this.iy_1), grid.sh(this.jy_1, this.ky_1));
+  return IslandPet$lerp(this, grid.rh(this.iy_1, this.jy_1), grid.rh(this.ky_1, this.ly_1));
 };
-protoOf(IslandPet).oz = function () {
-  return this.ay_1.equals(DayRoutine$SLEEP$getInstance()) ? IslandArt$getInstance().rs_1 : !this.ly_1 ? this.my_1 ? IslandArt$getInstance().ns_1 : IslandArt$getInstance().os_1 : this.my_1 ? IslandArt$getInstance().ls_1[this.sy_1] : IslandArt$getInstance().ms_1[this.sy_1];
+protoOf(IslandPet).oz = function (grid) {
+  return IslandPet$lerp(this, grid.sh(this.iy_1, this.jy_1), grid.sh(this.ky_1, this.ly_1));
 };
-protoOf(IslandPet).pz = function (uptime) {
+protoOf(IslandPet).pz = function () {
+  return this.by_1.equals(DayRoutine$SLEEP$getInstance()) ? IslandArt$getInstance().ss_1 : !this.my_1 ? this.ny_1 ? IslandArt$getInstance().os_1 : IslandArt$getInstance().ps_1 : this.ny_1 ? IslandArt$getInstance().ms_1[this.ty_1] : IslandArt$getInstance().ns_1[this.ty_1];
+};
+protoOf(IslandPet).qz = function (uptime) {
   var tmp;
-  if (compare(this.py_1, new Long(0, 0)) < 0) {
+  if (compare(this.qy_1, new Long(0, 0)) < 0) {
     tmp = -1;
   } else {
     // Inline function 'kotlin.Long.times' call
-    var this_0 = subtract(uptime, this.py_1);
+    var this_0 = subtract(uptime, this.qy_1);
     var tmp$ret$0 = multiply(this_0, fromInt(9));
     tmp = convertToInt(divide(tmp$ret$0, new Long(900, 0)));
   }
   return tmp;
 };
-protoOf(IslandPet).qz = function (uptime) {
-  this.py_1 = uptime;
-  if (!this.ly_1)
-    this.oy_1 = add(uptime, new Long(6000, 0));
+protoOf(IslandPet).rz = function (uptime) {
+  this.qy_1 = uptime;
+  if (!this.my_1)
+    this.py_1 = add(uptime, new Long(6000, 0));
 };
-protoOf(IslandPet).rz = function (uptime, size, grid, ground) {
+protoOf(IslandPet).sz = function (uptime, size, grid, ground) {
   var changed = false;
-  var lost = this.hy_1 >= size || this.iy_1 >= size || this.jy_1 >= size || this.ky_1 >= size;
-  var crowded = !lost && !this.ay_1.equals(DayRoutine$WANDER$getInstance()) && !this.ly_1 && ground(this.hy_1, this.iy_1) > this.fy_1;
-  if (!this.gy_1 || lost || crowded || this.ey_1) {
-    if (this.ay_1.equals(DayRoutine$WANDER$getInstance()) || !IslandPet$settleNear(this, size, ground)) {
+  var lost = this.iy_1 >= size || this.jy_1 >= size || this.ky_1 >= size || this.ly_1 >= size;
+  var crowded = !lost && !this.by_1.equals(DayRoutine$WANDER$getInstance()) && !this.my_1 && ground(this.iy_1, this.jy_1) > this.gy_1;
+  if (!this.hy_1 || lost || crowded || this.fy_1) {
+    if (this.by_1.equals(DayRoutine$WANDER$getInstance()) || !IslandPet$settleNear(this, size, ground)) {
       IslandPet$settle(this, size, ground);
     }
-    this.fy_1 = ground(this.hy_1, this.iy_1);
-    this.gy_1 = true;
-    this.ey_1 = false;
-    if (!this.ay_1.equals(DayRoutine$WANDER$getInstance()))
-      this.my_1 = true;
-    this.ly_1 = false;
-    this.oy_1 = add(uptime, new Long(1500, 0));
+    this.gy_1 = ground(this.iy_1, this.jy_1);
+    this.hy_1 = true;
+    this.fy_1 = false;
+    if (!this.by_1.equals(DayRoutine$WANDER$getInstance()))
+      this.ny_1 = true;
+    this.my_1 = false;
+    this.py_1 = add(uptime, new Long(1500, 0));
     changed = true;
   }
-  if (this.ly_1) {
-    var tmp0 = subtract(uptime, this.ny_1);
+  if (this.my_1) {
+    var tmp0 = subtract(uptime, this.oy_1);
     // Inline function 'kotlin.Long.div' call
     var other = toNumber(new Long(1800, 0));
-    this.ry_1 = toNumber(tmp0) / other;
+    this.sy_1 = toNumber(tmp0) / other;
     // Inline function 'kotlin.Long.rem' call
     var this_0 = divide(uptime, new Long(260, 0));
     var tmp$ret$1 = modulo(this_0, fromInt(2));
-    this.sy_1 = convertToInt(tmp$ret$1);
-    if (this.ry_1 >= 1.0) {
-      this.hy_1 = this.jy_1;
+    this.ty_1 = convertToInt(tmp$ret$1);
+    if (this.sy_1 >= 1.0) {
       this.iy_1 = this.ky_1;
-      this.ly_1 = false;
+      this.jy_1 = this.ly_1;
+      this.my_1 = false;
       var tmp;
-      if (!(ground(this.hy_1, this.iy_1) === 0)) {
+      if (!(ground(this.iy_1, this.jy_1) === 0)) {
         tmp = new Long(400, 0);
       } else if (IslandPet$random(this, 3) === 0) {
         tmp = new Long(0, 0);
@@ -5252,9 +5262,9 @@ protoOf(IslandPet).rz = function (uptime, size, grid, ground) {
         var other_0 = IslandPet$random(this, 6000);
         tmp = add(tmp0_0, fromInt(other_0));
       }
-      this.oy_1 = add(uptime, tmp);
+      this.py_1 = add(uptime, tmp);
     }
-  } else if (this.ay_1.equals(DayRoutine$WANDER$getInstance()) && compare(uptime, this.oy_1) >= 0) {
+  } else if (this.by_1.equals(DayRoutine$WANDER$getInstance()) && compare(uptime, this.py_1) >= 0) {
     var first = IslandPet$random(this, 4);
     var daring = IslandPet$random(this, 3) === 0 ? 1 : 0;
     var inductionVariable = daring;
@@ -5268,33 +5278,33 @@ protoOf(IslandPet).rz = function (uptime, size, grid, ground) {
             var turn = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
             var direction = (first + turn | 0) % 4 | 0;
-            var nextCol = this.hy_1 + IslandPet$Companion$getInstance().hz_1[direction] | 0;
-            var nextRow = this.iy_1 + IslandPet$Companion$getInstance().iz_1[direction] | 0;
+            var nextCol = this.iy_1 + IslandPet$Companion$getInstance().iz_1[direction] | 0;
+            var nextRow = this.jy_1 + IslandPet$Companion$getInstance().jz_1[direction] | 0;
             if (!(0 <= nextCol ? nextCol < size : false) || !(0 <= nextRow ? nextRow < size : false) || ground(nextCol, nextRow) > allowed)
               continue $l$loop;
-            this.jy_1 = nextCol;
-            this.ky_1 = nextRow;
-            this.my_1 = (IslandPet$Companion$getInstance().hz_1[direction] - IslandPet$Companion$getInstance().iz_1[direction] | 0) > 0;
-            this.ly_1 = true;
-            this.ry_1 = 0.0;
-            this.ny_1 = uptime;
+            this.ky_1 = nextCol;
+            this.ly_1 = nextRow;
+            this.ny_1 = (IslandPet$Companion$getInstance().iz_1[direction] - IslandPet$Companion$getInstance().jz_1[direction] | 0) > 0;
+            this.my_1 = true;
+            this.sy_1 = 0.0;
+            this.oy_1 = uptime;
             break search;
           }
            while (inductionVariable_0 < 4);
       }
        while (inductionVariable <= 2);
-    if (!this.ly_1)
-      this.oy_1 = add(uptime, new Long(6000, 0));
+    if (!this.my_1)
+      this.py_1 = add(uptime, new Long(6000, 0));
   }
-  if (compare(this.py_1, new Long(0, 0)) >= 0) {
-    if (compare(subtract(uptime, this.py_1), new Long(900, 0)) > 0)
-      this.py_1 = new Long(-1, -1);
+  if (compare(this.qy_1, new Long(0, 0)) >= 0) {
+    if (compare(subtract(uptime, this.qy_1), new Long(900, 0)) > 0)
+      this.qy_1 = new Long(-1, -1);
     changed = true;
   }
-  var x = this.mz(grid);
-  var y = this.nz(grid);
+  var x = this.nz(grid);
+  var y = this.oz(grid);
   var tmp_0;
-  if (this.ay_1.equals(DayRoutine$WANDER$getInstance())) {
+  if (this.by_1.equals(DayRoutine$WANDER$getInstance())) {
     tmp_0 = 0;
   } else {
     // Inline function 'kotlin.Long.rem' call
@@ -5302,12 +5312,12 @@ protoOf(IslandPet).rz = function (uptime, size, grid, ground) {
     var tmp$ret$3 = modulo(this_1, fromInt(2));
     tmp_0 = convertToInt(tmp$ret$3);
   }
-  this.by_1 = tmp_0;
-  var shown = ((this.ly_1 ? this.sy_1 : 2) + imul(this.by_1, 4) | 0) + imul(this.ay_1.z1_1, 8) | 0;
-  if (!(x === this.ty_1) || !(y === this.uy_1) || !(shown === this.vy_1)) {
-    this.ty_1 = x;
-    this.uy_1 = y;
-    this.vy_1 = shown;
+  this.cy_1 = tmp_0;
+  var shown = ((this.my_1 ? this.ty_1 : 2) + imul(this.cy_1, 4) | 0) + imul(this.by_1.z1_1, 8) | 0;
+  if (!(x === this.uy_1) || !(y === this.vy_1) || !(shown === this.wy_1)) {
+    this.uy_1 = x;
+    this.vy_1 = y;
+    this.wy_1 = shown;
     changed = true;
   }
   return changed;
@@ -5339,18 +5349,18 @@ function IslandScene$static_init() {
   }
 }
 function IslandScene$layout($this) {
-  var size = $this.n10_1.sz_1;
-  var clear = ($this.w10_1 - $this.x10_1 | 0) - $this.y10_1 | 0;
-  var tmp = $this.x10_1;
+  var size = $this.o10_1.tz_1;
+  var clear = ($this.x10_1 - $this.y10_1 | 0) - $this.z10_1 | 0;
+  var tmp = $this.y10_1;
   // Inline function 'kotlin.math.roundToInt' call
   var this_0 = clear * 0.4;
   var middle = tmp + roundToInt(this_0) | 0;
-  $this.r10_1.nh_1 = ($this.v10_1 / 2 | 0) + $this.z11_1 | 0;
-  $this.r10_1.oh_1 = (middle - (imul(size - 1 | 0, 24) / 2 | 0) | 0) + $this.a12_1 | 0;
+  $this.s10_1.nh_1 = ($this.w10_1 / 2 | 0) + $this.a12_1 | 0;
+  $this.s10_1.oh_1 = (middle - (imul(size - 1 | 0, 24) / 2 | 0) | 0) + $this.b12_1 | 0;
 }
 function IslandScene$placePet($this) {
-  var wanted = $this.i12_1.equals(DayRoutine$WINE$getInstance()) && $this.n11_1 ? IslandObject$CAMPFIRE$getInstance() : IslandObject$HOUSE$getInstance();
-  var tmp0 = $this.n10_1.uz_1;
+  var wanted = $this.j12_1.equals(DayRoutine$WINE$getInstance()) && $this.o11_1 ? IslandObject$CAMPFIRE$getInstance() : IslandObject$HOUSE$getInstance();
+  var tmp0 = $this.o10_1.vz_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.indexOfFirst' call
@@ -5361,7 +5371,7 @@ function IslandScene$placePet($this) {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var tmp0_safe_receiver = tmp0[index];
-        if (equals(tmp0_safe_receiver == null ? null : tmp0_safe_receiver.w12_1, wanted)) {
+        if (equals(tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x12_1, wanted)) {
           tmp$ret$0 = index;
           break $l$block;
         }
@@ -5371,17 +5381,17 @@ function IslandScene$placePet($this) {
   }
   var at = tmp$ret$0;
   if (at < 0) {
-    $this.f12_1.kz($this.i12_1, -1, -1);
+    $this.g12_1.lz($this.j12_1, -1, -1);
   } else {
-    $this.f12_1.kz($this.i12_1, at % $this.n10_1.sz_1 | 0, at / $this.n10_1.sz_1 | 0);
+    $this.g12_1.lz($this.j12_1, at % $this.o10_1.tz_1 | 0, at / $this.o10_1.tz_1 | 0);
   }
 }
 function IslandScene$groundFor($this, col, row) {
-  var tmp0_safe_receiver = $this.n10_1.f13(col, row);
-  var tmp1_subject = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.w12_1;
+  var tmp0_safe_receiver = $this.o10_1.g13(col, row);
+  var tmp1_subject = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x12_1;
   switch (tmp1_subject == null ? -1 : tmp1_subject.z1_1) {
     case -1:
-      return $this.n10_1.g13(col, row) == null ? 0 : 1;
+      return $this.o10_1.h13(col, row) == null ? 0 : 1;
     case 10:
     case 9:
       return 0;
@@ -5399,22 +5409,22 @@ function IslandScene$groundFor($this, col, row) {
 function IslandScene$stageSignature($this) {
   var signature = 0;
   var ready = false;
-  var indexedObject = $this.n10_1.uz_1;
+  var indexedObject = $this.o10_1.vz_1;
   var inductionVariable = 0;
   var last = indexedObject.length;
   while (inductionVariable < last) {
     var cell = indexedObject[inductionVariable];
     inductionVariable = inductionVariable + 1 | 0;
-    var tmp1_elvis_lhs = cell == null ? null : cell.h13($this.g11_1);
+    var tmp1_elvis_lhs = cell == null ? null : cell.i13($this.h11_1);
     signature = imul(signature, 4) + (tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs) | 0;
-    if ((cell == null ? null : cell.i13($this.g11_1)) === true)
+    if ((cell == null ? null : cell.j13($this.h11_1)) === true)
       ready = true;
   }
-  $this.x11_1 = ready;
+  $this.y11_1 = ready;
   return signature;
 }
 function IslandScene$applySky($this, hour) {
-  var tmp0 = IslandScene$Companion$getInstance().n17_1;
+  var tmp0 = IslandScene$Companion$getInstance().o17_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.indexOfFirst' call
@@ -5422,7 +5432,7 @@ function IslandScene$applySky($this, hour) {
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var item = _iterator__ex2g4s.k();
-      if (item.o17_1 > hour) {
+      if (item.p17_1 > hour) {
         tmp$ret$0 = index;
         break $l$block;
       }
@@ -5432,12 +5442,12 @@ function IslandScene$applySky($this, hour) {
   }
   var next = tmp$ret$0;
   if (next <= 0)
-    next = get_lastIndex(IslandScene$Companion$getInstance().n17_1);
-  var from = IslandScene$Companion$getInstance().n17_1.q(next - 1 | 0);
-  var to = IslandScene$Companion$getInstance().n17_1.q(next);
-  var t = coerceIn((hour - from.o17_1) / (to.o17_1 - from.o17_1), 0.0, 1.0);
-  var clear = from.s17_1 + (to.s17_1 - from.s17_1) * t;
-  var tmp0_subject = $this.h12_1;
+    next = get_lastIndex(IslandScene$Companion$getInstance().o17_1);
+  var from = IslandScene$Companion$getInstance().o17_1.q(next - 1 | 0);
+  var to = IslandScene$Companion$getInstance().o17_1.q(next);
+  var t = coerceIn((hour - from.p17_1) / (to.p17_1 - from.p17_1), 0.0, 1.0);
+  var clear = from.t17_1 + (to.t17_1 - from.t17_1) * t;
+  var tmp0_subject = $this.i12_1;
   switch (tmp0_subject.z1_1) {
     case 0:
       var tmp = 0.0;
@@ -5455,16 +5465,16 @@ function IslandScene$applySky($this, hour) {
       throwNoWhenBranchMatchedException(tmp0_subject);
       break;
   }
-  $this.j12_1 = tmp;
-  $this.h11_1 = clear * (1.0 - $this.j12_1 * 0.3);
+  $this.k12_1 = tmp;
+  $this.i11_1 = clear * (1.0 - $this.k12_1 * 0.3);
   var grey = IslandScene$mix($this, 2303546, 9937331, clear);
-  $this.o10_1.qk(1, IslandScene$mix($this, IslandScene$mix($this, from.p17_1, to.p17_1, t), grey, $this.j12_1), true);
-  $this.o10_1.qk(2, IslandScene$mix($this, IslandScene$mix($this, from.q17_1, to.q17_1, t), grey, $this.j12_1), true);
-  $this.o10_1.qk(3, IslandScene$mix($this, IslandScene$mix($this, from.r17_1, to.r17_1, t), grey, $this.j12_1 * 0.8), true);
-  $this.o10_1.qk(4, IslandScene$mix($this, IslandScene$mix($this, 4870022, 16777215, clear), IslandScene$mix($this, 4870022, 11844296, clear), $this.j12_1), true);
-  $this.o10_1.qk(5, IslandScene$mix($this, 16774352, from.p17_1, coerceAtMost_0($this.h11_1 * 2.0, 1.0)), true);
-  var lit = $this.h11_1 < 0.7;
-  $this.o10_1.qk(27, lit ? 16768890 : 8369880, lit);
+  $this.p10_1.rk(1, IslandScene$mix($this, IslandScene$mix($this, from.q17_1, to.q17_1, t), grey, $this.k12_1), true);
+  $this.p10_1.rk(2, IslandScene$mix($this, IslandScene$mix($this, from.r17_1, to.r17_1, t), grey, $this.k12_1), true);
+  $this.p10_1.rk(3, IslandScene$mix($this, IslandScene$mix($this, from.s17_1, to.s17_1, t), grey, $this.k12_1 * 0.8), true);
+  $this.p10_1.rk(4, IslandScene$mix($this, IslandScene$mix($this, 4870022, 16777215, clear), IslandScene$mix($this, 4870022, 11844296, clear), $this.k12_1), true);
+  $this.p10_1.rk(5, IslandScene$mix($this, 16774352, from.q17_1, coerceAtMost_0($this.i11_1 * 2.0, 1.0)), true);
+  var lit = $this.i11_1 < 0.7;
+  $this.p10_1.rk(27, lit ? 16768890 : 8369880, lit);
 }
 function IslandScene$mix($this, from, to, t) {
   var red = (from >> 16 & 255) + ((to >> 16 & 255) - (from >> 16 & 255) | 0) * t;
@@ -5473,11 +5483,11 @@ function IslandScene$mix($this, from, to, t) {
   return numberToInt(red) << 16 | numberToInt(green) << 8 | numberToInt(blue);
 }
 function IslandScene$drawSky($this, frame) {
-  var firstBand = imul($this.w10_1, 35) / 100 | 0;
-  var secondBand = imul($this.w10_1, 70) / 100 | 0;
-  var blend = coerceAtLeast($this.w10_1 / 5 | 0, 2);
+  var firstBand = imul($this.x10_1, 35) / 100 | 0;
+  var secondBand = imul($this.x10_1, 70) / 100 | 0;
+  var blend = coerceAtLeast($this.x10_1 / 5 | 0, 2);
   var inductionVariable = 0;
-  var last = $this.w10_1;
+  var last = $this.x10_1;
   if (inductionVariable < last)
     do {
       var y = inductionVariable;
@@ -5506,34 +5516,34 @@ function IslandScene$drawSky($this, frame) {
         lower = upper;
         share = 0;
       }
-      var offset = imul(y, $this.v10_1);
+      var offset = imul(y, $this.w10_1);
       var pattern = imul(y & 3, 4);
       var inductionVariable_0 = 0;
-      var last_0 = $this.v10_1;
+      var last_0 = $this.w10_1;
       if (inductionVariable_0 < last_0)
         do {
           var x = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          frame.jg_1[offset + x | 0] = toByte(IslandScene$Companion$getInstance().l15_1[pattern + (x & 3) | 0] < share ? lower : upper);
+          frame.jg_1[offset + x | 0] = toByte(IslandScene$Companion$getInstance().m15_1[pattern + (x & 3) | 0] < share ? lower : upper);
         }
          while (inductionVariable_0 < last_0);
     }
      while (inductionVariable < last);
-  if ($this.h11_1 < 0.4 && $this.h12_1.equals(SceneWeather$CLEAR$getInstance())) {
+  if ($this.i11_1 < 0.4 && $this.i12_1.equals(SceneWeather$CLEAR$getInstance())) {
     var inductionVariable_1 = 0;
     if (inductionVariable_1 < 26)
       do {
         var i = inductionVariable_1;
         inductionVariable_1 = inductionVariable_1 + 1 | 0;
-        var x_0 = IslandScene$hash($this, imul(i, 2) + 1 | 0) % $this.v10_1 | 0;
-        var y_0 = IslandScene$hash($this, imul(i, 2) + 2 | 0) % coerceAtLeast(imul($this.w10_1, 6) / 10 | 0, 1) | 0;
+        var x_0 = IslandScene$hash($this, imul(i, 2) + 1 | 0) % $this.w10_1 | 0;
+        var y_0 = IslandScene$hash($this, imul(i, 2) + 2 | 0) % coerceAtLeast(imul($this.x10_1, 6) / 10 | 0, 1) | 0;
         frame.mg(x_0, y_0, 5);
       }
        while (inductionVariable_1 < 26);
   }
-  var cloud = IslandArt$getInstance().xv_1;
-  var span = $this.v10_1 + cloud.og_1 | 0;
-  var tmp0_subject = $this.h12_1;
+  var cloud = IslandArt$getInstance().yv_1;
+  var span = $this.w10_1 + cloud.og_1 | 0;
+  var tmp0_subject = $this.i12_1;
   switch (tmp0_subject.z1_1) {
     case 0:
       var tmp = 3;
@@ -5557,7 +5567,7 @@ function IslandScene$drawSky($this, frame) {
     do {
       var i_0 = inductionVariable_2;
       inductionVariable_2 = inductionVariable_2 + 1 | 0;
-      var tmp0 = $this.k11_1;
+      var tmp0 = $this.l11_1;
       // Inline function 'kotlin.Long.div' call
       var other = (i_0 % 3 | 0) + 1 | 0;
       var drift = divide(tmp0, fromInt(other));
@@ -5567,9 +5577,9 @@ function IslandScene$drawSky($this, frame) {
       var x_1 = convertToInt(tmp$ret$1) - cloud.og_1 | 0;
       var tmp_0;
       if (i_0 < 3) {
-        tmp_0 = ($this.x10_1 + 18 | 0) + (imul(i_0, $this.w10_1 - $this.x10_1 | 0) / 5 | 0) | 0;
+        tmp_0 = ($this.y10_1 + 18 | 0) + (imul(i_0, $this.x10_1 - $this.y10_1 | 0) / 5 | 0) | 0;
       } else {
-        tmp_0 = ($this.x10_1 + 8 | 0) + (IslandScene$hash($this, i_0 + 90 | 0) % coerceAtLeast(imul($this.w10_1 - $this.x10_1 | 0, 6) / 10 | 0, 1) | 0) | 0;
+        tmp_0 = ($this.y10_1 + 8 | 0) + (IslandScene$hash($this, i_0 + 90 | 0) % coerceAtLeast(imul($this.x10_1 - $this.y10_1 | 0, 6) / 10 | 0, 1) | 0) | 0;
       }
       var y_1 = tmp_0;
       IslandScene$draw($this, frame, cloud, x_1, y_1);
@@ -5583,29 +5593,29 @@ function IslandScene$hash($this, seed) {
   return (value ^ (value >>> 12 | 0)) & 2147483647;
 }
 function IslandScene$drawUnderside($this, frame) {
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var reach = imul(size, 48) / 2 | 0;
   var deepest = imul(size, 7) + 12 | 0;
-  var inductionVariable = $this.r10_1.nh_1 - reach | 0;
-  var last = $this.r10_1.nh_1 + reach | 0;
+  var inductionVariable = $this.s10_1.nh_1 - reach | 0;
+  var last = $this.s10_1.nh_1 + reach | 0;
   if (inductionVariable < last)
     do {
       var x = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var fromMiddle = x >= $this.r10_1.nh_1 ? x - $this.r10_1.nh_1 | 0 : ($this.r10_1.nh_1 - 1 | 0) - x | 0;
-      var top = $this.r10_1.zh(x, size) + 1 | 0;
+      var fromMiddle = x >= $this.s10_1.nh_1 ? x - $this.s10_1.nh_1 | 0 : ($this.s10_1.nh_1 - 1 | 0) - x | 0;
+      var top = $this.s10_1.zh(x, size) + 1 | 0;
       var towardsEdge = fromMiddle / reach;
       var own = IslandScene$ownX($this, x);
       var rock = numberToInt(deepest * (1.0 - towardsEdge * towardsEdge)) + (IslandScene$hash($this, own / 3 | 0) % 5 | 0) | 0;
       var lip = 3 + (IslandScene$hash($this, (own / 2 | 0) + 900 | 0) % 4 | 0) | 0;
-      var rightFace = x >= $this.r10_1.nh_1;
+      var rightFace = x >= $this.s10_1.nh_1;
       var total = (lip + 9 | 0) + rock | 0;
       var inductionVariable_0 = 0;
       if (inductionVariable_0 < total)
         do {
           var depth = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var index = depth < lip ? rightFace ? 44 : 7 : depth === lip ? rightFace ? 45 : 10 : depth < (lip + 9 | 0) ? SpriteCanvas$Companion$instance.hn(own / 3 | 0, (depth / 2 | 0) + 20 | 0) < 8 ? 12 : SpriteCanvas$Companion$instance.hn(own / 2 | 0, depth / 2 | 0) < 9 ? rightFace ? 45 : 10 : rightFace ? 10 : 9 : depth === (lip + 9 | 0) ? 45 : IslandScene$rockAt($this, own, depth, rightFace);
+          var index = depth < lip ? rightFace ? 44 : 7 : depth === lip ? rightFace ? 45 : 10 : depth < (lip + 9 | 0) ? SpriteCanvas$Companion$instance.in(own / 3 | 0, (depth / 2 | 0) + 20 | 0) < 8 ? 12 : SpriteCanvas$Companion$instance.in(own / 2 | 0, depth / 2 | 0) < 9 ? rightFace ? 45 : 10 : rightFace ? 10 : 9 : depth === (lip + 9 | 0) ? 45 : IslandScene$rockAt($this, own, depth, rightFace);
           frame.mg(x, top + depth | 0, index);
         }
          while (inductionVariable_0 < total);
@@ -5631,7 +5641,7 @@ function IslandScene$rockAt($this, own, depth, rightFace) {
   return within === 0 && !ledgeBroken ? rightFace ? 11 : 70 : within === (thick - 1 | 0) ? 13 : cracked && within > 1 ? 13 : rightFace ? (block % 5 | 0) === 0 ? 11 : 12 : (block % 6 | 0) === 0 ? 12 : (block % 4 | 0) === 0 ? 70 : 11;
 }
 function IslandScene$drawGround($this, frame) {
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var inductionVariable = 0;
   if (inductionVariable < size)
     do {
@@ -5642,10 +5652,10 @@ function IslandScene$drawGround($this, frame) {
         do {
           var col = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var tmp0_safe_receiver = $this.n10_1.f13(col, row);
-          var obj = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.w12_1;
-          var cx = $this.r10_1.rh(col, row);
-          var cy = $this.r10_1.sh(col, row);
+          var tmp0_safe_receiver = $this.o10_1.g13(col, row);
+          var obj = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x12_1;
+          var cx = $this.s10_1.rh(col, row);
+          var cy = $this.s10_1.sh(col, row);
           switch (obj == null ? -1 : obj.z1_1) {
             case 1:
             case 2:
@@ -5657,7 +5667,7 @@ function IslandScene$drawGround($this, frame) {
             case 19:
               // Inline function 'com.luma.launcher.scene.engine.IsoGrid.paintTile' call
 
-              var this_0 = $this.r10_1;
+              var this_0 = $this.s10_1;
               var cx_0 = this_0.rh(col, row);
               var top = this_0.sh(col, row) - (this_0.mh_1 / 2 | 0) | 0;
               var inductionVariable_1 = 0;
@@ -5704,7 +5714,7 @@ function IslandScene$drawGround($this, frame) {
               var pond = equals(obj, IslandObject$POND$getInstance());
               // Inline function 'com.luma.launcher.scene.engine.IsoGrid.paintTile' call
 
-              var this_1 = $this.r10_1;
+              var this_1 = $this.s10_1;
               var cx_1 = this_1.rh(col, row);
               var top_0 = this_1.sh(col, row) - (this_1.mh_1 / 2 | 0) | 0;
               var inductionVariable_3 = 0;
@@ -5749,7 +5759,7 @@ function IslandScene$drawGround($this, frame) {
                         var b_2 = 0.5 + down;
                         inset = Math.min(tmp0_2, b_2);
                       }
-                      inset = inset + (SpriteCanvas$Companion$instance.hn(IslandScene$ownX($this, x_0) / 2 | 0, IslandScene$ownY($this, y_0) / 2 | 0) - 50 | 0) / 700.0;
+                      inset = inset + (SpriteCanvas$Companion$instance.in(IslandScene$ownX($this, x_0) / 2 | 0, IslandScene$ownY($this, y_0) / 2 | 0) - 50 | 0) / 700.0;
                       var tmp$ret$4 = pond ? IslandScene$pondAt($this, x_0, y_0, inset) : IslandScene$pathAt($this, x_0, y_0, inset);
                       frame.mg(x_0, tmp_1, tmp$ret$4);
                     }
@@ -5760,7 +5770,7 @@ function IslandScene$drawGround($this, frame) {
             default:
               // Inline function 'com.luma.launcher.scene.engine.IsoGrid.paintTile' call
 
-              var this_2 = $this.r10_1;
+              var this_2 = $this.s10_1;
               var cx_2 = this_2.rh(col, row);
               var top_1 = this_2.sh(col, row) - (this_2.mh_1 / 2 | 0) | 0;
               var inductionVariable_5 = 0;
@@ -5793,31 +5803,31 @@ function IslandScene$drawGround($this, frame) {
 }
 function IslandScene$groundAt($this, col, row) {
   var tmp;
-  if ((0 <= col ? col < $this.n10_1.sz_1 : false) && (0 <= row ? row < $this.n10_1.sz_1 : false)) {
-    var tmp0_safe_receiver = $this.n10_1.f13(col, row);
-    tmp = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.w12_1;
+  if ((0 <= col ? col < $this.o10_1.tz_1 : false) && (0 <= row ? row < $this.o10_1.tz_1 : false)) {
+    var tmp0_safe_receiver = $this.o10_1.g13(col, row);
+    tmp = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x12_1;
   } else {
     tmp = null;
   }
   return tmp;
 }
 function IslandScene$ownX($this, x) {
-  return (x - $this.r10_1.nh_1 | 0) + 16384 | 0;
+  return (x - $this.s10_1.nh_1 | 0) + 16384 | 0;
 }
 function IslandScene$ownY($this, y) {
-  return (y - $this.r10_1.oh_1 | 0) + 16384 | 0;
+  return (y - $this.s10_1.oh_1 | 0) + 16384 | 0;
 }
 function IslandScene$grassAt($this, screenX, screenY) {
   var x = IslandScene$ownX($this, screenX);
   var y = IslandScene$ownY($this, screenY);
-  return SpriteCanvas$Companion$instance.hn(x / 2 | 0, y) < 6 ? 7 : SpriteCanvas$Companion$instance.hn(x / 2 | 0, y + 1 | 0) < 6 ? 8 : SpriteCanvas$Companion$instance.hn(x / 6 | 0, y / 4 | 0) < 14 && SpriteCanvas$Companion$instance.hn(x / 2 | 0, y / 2 | 0) < 55 ? 7 : SpriteCanvas$Companion$instance.hn((x / 8 | 0) + 40 | 0, y / 4 | 0) < 12 && SpriteCanvas$Companion$instance.hn(x / 2 | 0, (y / 2 | 0) + 9 | 0) < 45 ? 8 : 6;
+  return SpriteCanvas$Companion$instance.in(x / 2 | 0, y) < 6 ? 7 : SpriteCanvas$Companion$instance.in(x / 2 | 0, y + 1 | 0) < 6 ? 8 : SpriteCanvas$Companion$instance.in(x / 6 | 0, y / 4 | 0) < 14 && SpriteCanvas$Companion$instance.in(x / 2 | 0, y / 2 | 0) < 55 ? 7 : SpriteCanvas$Companion$instance.in((x / 8 | 0) + 40 | 0, y / 4 | 0) < 12 && SpriteCanvas$Companion$instance.in(x / 2 | 0, (y / 2 | 0) + 9 | 0) < 45 ? 8 : 6;
 }
 function IslandScene$pathAt($this, x, y, inset) {
   if (inset < 0.1)
     return IslandScene$grassAt($this, x, y);
-  if ($this.j10_1.equals(IslandGround$SNOW$getInstance()))
+  if ($this.k10_1.equals(IslandGround$SNOW$getInstance()))
     return IslandScene$flagstoneAt($this, IslandScene$ownX($this, x), IslandScene$ownY($this, y), inset);
-  var grain = SpriteCanvas$Companion$instance.hn(IslandScene$ownX($this, x), IslandScene$ownY($this, y));
+  var grain = SpriteCanvas$Companion$instance.in(IslandScene$ownX($this, x), IslandScene$ownY($this, y));
   return inset < 0.14 || grain < 7 ? 52 : grain < 12 ? 53 : 51;
 }
 function IslandScene$flagstoneAt($this, x, y, inset) {
@@ -5852,7 +5862,7 @@ function IslandScene$flagstoneAt($this, x, y, inset) {
     q_0 = q_0 - 1 | 0;
   }
   var tmp$ret$3 = q_0;
-  if (SpriteCanvas$Companion$instance.hn(tmp$ret$3, course) < 40) {
+  if (SpriteCanvas$Companion$instance.in(tmp$ret$3, course) < 40) {
     tmp_0 = 53;
   } else {
     tmp_0 = 51;
@@ -5865,22 +5875,22 @@ function IslandScene$pondAt($this, screenX, screenY, inset) {
   var x = IslandScene$ownX($this, screenX);
   var y = IslandScene$ownY($this, screenY);
   if (inset < 0.2) {
-    var stone = SpriteCanvas$Companion$instance.hn(x / 4 | 0, y / 3 | 0);
+    var stone = SpriteCanvas$Companion$instance.in(x / 4 | 0, y / 3 | 0);
     return stone < 30 ? 35 : stone > 75 ? 42 : 34;
   }
   if (inset < 0.25)
     return 55;
-  var glint = SpriteCanvas$Companion$instance.hn(x / 4 | 0, y);
+  var glint = SpriteCanvas$Companion$instance.in(x / 4 | 0, y);
   return glint < 9 ? 56 : glint < 18 ? 57 : 54;
 }
 function IslandScene$drawShadows($this, frame) {
   // Inline function 'kotlin.math.roundToInt' call
-  var this_0 = 11 * $this.h11_1 * (1.0 - $this.j12_1 * 0.6);
+  var this_0 = 11 * $this.i11_1 * (1.0 - $this.k12_1 * 0.6);
   var levels = roundToInt(this_0);
   if (levels < 2)
     return Unit$instance;
   // Inline function 'com.luma.launcher.scene.scenes.IslandScene.eachCell' call
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var inductionVariable = 0;
   var last = imul(2, size - 1 | 0);
   if (inductionVariable <= last)
@@ -5899,14 +5909,14 @@ function IslandScene$drawShadows($this, frame) {
           var col = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var row = depth - col | 0;
-          var tmp0_safe_receiver = $this.n10_1.f13(col, row);
+          var tmp0_safe_receiver = $this.o10_1.g13(col, row);
           if (tmp0_safe_receiver == null)
             null;
           else {
             // Inline function 'kotlin.let' call
             var tmp2 = col;
             $l$block_0: {
-              if (IslandScene$Companion$getInstance().e16_1.s(tmp0_safe_receiver.w12_1)) {
+              if (IslandScene$Companion$getInstance().f16_1.s(tmp0_safe_receiver.x12_1)) {
                 break $l$block_0;
               }
               var tmp0_elvis_lhs = IslandScene$spriteOf($this, tmp0_safe_receiver, tmp2, row);
@@ -5917,7 +5927,7 @@ function IslandScene$drawShadows($this, frame) {
                 tmp = tmp0_elvis_lhs;
               }
               var sprite = tmp;
-              switch (tmp0_safe_receiver.w12_1.z1_1) {
+              switch (tmp0_safe_receiver.x12_1.z1_1) {
                 case 7:
                 case 29:
                 case 31:
@@ -5942,7 +5952,7 @@ function IslandScene$drawShadows($this, frame) {
               IslandScene$castShadow($this, frame, IslandScene$anchorX($this, tmp0_safe_receiver, tmp2, row), IslandScene$anchorY($this, tmp0_safe_receiver, tmp2, row), girth, reach, levels);
             }
           }
-          var tmp1_safe_receiver = $this.n10_1.g13(col, row);
+          var tmp1_safe_receiver = $this.o10_1.h13(col, row);
           if (tmp1_safe_receiver == null)
             null;
           else {
@@ -5952,7 +5962,7 @@ function IslandScene$drawShadows($this, frame) {
               var element = _iterator__ex2g4s.k();
               var tmp2_0 = col;
               $l$block_2: {
-                if (IslandScene$Companion$getInstance().e16_1.s(element.w12_1)) {
+                if (IslandScene$Companion$getInstance().f16_1.s(element.x12_1)) {
                   break $l$block_2;
                 }
                 var tmp0_elvis_lhs_0 = IslandScene$spriteOf($this, element, tmp2_0, row);
@@ -5963,7 +5973,7 @@ function IslandScene$drawShadows($this, frame) {
                   tmp_1 = tmp0_elvis_lhs_0;
                 }
                 var sprite_0 = tmp_1;
-                switch (element.w12_1.z1_1) {
+                switch (element.x12_1.z1_1) {
                   case 7:
                   case 29:
                   case 31:
@@ -5993,12 +6003,12 @@ function IslandScene$drawShadows($this, frame) {
          while (!(col === last_0));
     }
      while (!(depth === last));
-  if ($this.f12_1.gy_1) {
-    IslandScene$castShadow($this, frame, $this.f12_1.mz($this.r10_1), ($this.f12_1.nz($this.r10_1) + 6 | 0) - 2 | 0, 4, 1, levels);
+  if ($this.g12_1.hy_1) {
+    IslandScene$castShadow($this, frame, $this.g12_1.nz($this.s10_1), ($this.g12_1.oz($this.s10_1) + 6 | 0) - 2 | 0, 4, 1, levels);
   }
 }
 function IslandScene$castShadow($this, frame, cx, cy, girth, reach, levels) {
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var long = girth + reach | 0;
   var inductionVariable = -long | 0;
   var last = long + reach | 0;
@@ -6020,11 +6030,11 @@ function IslandScene$castShadow($this, frame, cx, cy, girth, reach, levels) {
           var x = cx + dx | 0;
           var y = cy + dy | 0;
           var tmp;
-          var containsArg = $this.r10_1.th(x, y);
+          var containsArg = $this.s10_1.th(x, y);
           if (!(0 <= containsArg ? containsArg < size : false)) {
             tmp = true;
           } else {
-            var containsArg_0 = $this.r10_1.uh(x, y);
+            var containsArg_0 = $this.s10_1.uh(x, y);
             tmp = !(0 <= containsArg_0 ? containsArg_0 < size : false);
           }
           if (tmp)
@@ -6036,7 +6046,7 @@ function IslandScene$castShadow($this, frame, cx, cy, girth, reach, levels) {
      while (!(dy === last));
 }
 function IslandScene$drawObjects($this, frame) {
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var inductionVariable = 0;
   var last = imul(2, size - 1 | 0);
   if (inductionVariable <= last)
@@ -6055,14 +6065,14 @@ function IslandScene$drawObjects($this, frame) {
           var col = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var row = depth - col | 0;
-          var tmp0_safe_receiver = $this.n10_1.f13(col, row);
+          var tmp0_safe_receiver = $this.o10_1.g13(col, row);
           if (tmp0_safe_receiver == null)
             null;
           else {
             // Inline function 'kotlin.let' call
             IslandScene$drawCell($this, frame, tmp0_safe_receiver, col, row);
           }
-          var tmp1_safe_receiver = $this.n10_1.g13(col, row);
+          var tmp1_safe_receiver = $this.o10_1.h13(col, row);
           if (tmp1_safe_receiver == null)
             null;
           else {
@@ -6075,7 +6085,7 @@ function IslandScene$drawObjects($this, frame) {
           }
         }
          while (!(col === last_0));
-      if ($this.f12_1.gy_1 && $this.f12_1.lz() === depth) {
+      if ($this.g12_1.hy_1 && $this.g12_1.mz() === depth) {
         IslandScene$drawPet($this, frame);
       }
     }
@@ -6090,11 +6100,11 @@ function IslandScene$drawCell($this, frame, cell, col, row) {
     tmp = tmp0_elvis_lhs;
   }
   var sprite = tmp;
-  IslandScene$draw_0($this, frame, sprite, IslandScene$spriteLeft($this, sprite, cell, col, row), IslandScene$spriteTop($this, sprite, cell, col, row), $this.i11_1);
+  IslandScene$draw_0($this, frame, sprite, IslandScene$spriteLeft($this, sprite, cell, col, row), IslandScene$spriteTop($this, sprite, cell, col, row), $this.j11_1);
 }
 function IslandScene$drawLights($this, frame) {
   // Inline function 'com.luma.launcher.scene.scenes.IslandScene.eachCell' call
-  var size = $this.n10_1.sz_1;
+  var size = $this.o10_1.tz_1;
   var inductionVariable = 0;
   var last = imul(2, size - 1 | 0);
   if (inductionVariable <= last)
@@ -6113,7 +6123,7 @@ function IslandScene$drawLights($this, frame) {
           var col = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var row = depth - col | 0;
-          var tmp0_safe_receiver = $this.n10_1.f13(col, row);
+          var tmp0_safe_receiver = $this.o10_1.g13(col, row);
           if (tmp0_safe_receiver == null)
             null;
           else {
@@ -6121,21 +6131,21 @@ function IslandScene$drawLights($this, frame) {
             var col_0 = col;
             var x = IslandScene$anchorX($this, tmp0_safe_receiver, col_0, row);
             var y = IslandScene$anchorY($this, tmp0_safe_receiver, col_0, row);
-            switch (tmp0_safe_receiver.w12_1.z1_1) {
+            switch (tmp0_safe_receiver.x12_1.z1_1) {
               case 13:
-                frame.tg($this.s10_1, x, y - 6 | 0);
+                frame.tg($this.t10_1, x, y - 6 | 0);
                 break;
               case 8:
-                frame.tg($this.t10_1, x, y - 12 | 0);
+                frame.tg($this.u10_1, x, y - 12 | 0);
                 break;
               case 0:
-                frame.tg($this.u10_1, x + (tmp0_safe_receiver.b13_1 ? -12 : 12) | 0, y - 6 | 0);
+                frame.tg($this.v10_1, x + (tmp0_safe_receiver.c13_1 ? -12 : 12) | 0, y - 6 | 0);
                 break;
               default:
                 break;
             }
           }
-          var tmp1_safe_receiver = $this.n10_1.g13(col, row);
+          var tmp1_safe_receiver = $this.o10_1.h13(col, row);
           if (tmp1_safe_receiver == null)
             null;
           else {
@@ -6146,15 +6156,15 @@ function IslandScene$drawLights($this, frame) {
               var col_1 = col;
               var x_0 = IslandScene$anchorX($this, element, col_1, row);
               var y_0 = IslandScene$anchorY($this, element, col_1, row);
-              switch (element.w12_1.z1_1) {
+              switch (element.x12_1.z1_1) {
                 case 13:
-                  frame.tg($this.s10_1, x_0, y_0 - 6 | 0);
+                  frame.tg($this.t10_1, x_0, y_0 - 6 | 0);
                   break;
                 case 8:
-                  frame.tg($this.t10_1, x_0, y_0 - 12 | 0);
+                  frame.tg($this.u10_1, x_0, y_0 - 12 | 0);
                   break;
                 case 0:
-                  frame.tg($this.u10_1, x_0 + (element.b13_1 ? -12 : 12) | 0, y_0 - 6 | 0);
+                  frame.tg($this.v10_1, x_0 + (element.c13_1 ? -12 : 12) | 0, y_0 - 6 | 0);
                   break;
                 default:
                   break;
@@ -6167,55 +6177,55 @@ function IslandScene$drawLights($this, frame) {
      while (!(depth === last));
 }
 function IslandScene$anchorX($this, cell, col, row) {
-  return $this.r10_1.rh(col, row) + (imul(cell.c13_1 - cell.d13_1 | 0, 48) / 8 | 0) | 0;
+  return $this.s10_1.rh(col, row) + (imul(cell.d13_1 - cell.e13_1 | 0, 48) / 8 | 0) | 0;
 }
 function IslandScene$anchorY($this, cell, col, row) {
-  return $this.r10_1.sh(col, row) + (imul(cell.c13_1 + cell.d13_1 | 0, 24) / 8 | 0) | 0;
+  return $this.s10_1.sh(col, row) + (imul(cell.d13_1 + cell.e13_1 | 0, 24) / 8 | 0) | 0;
 }
 function IslandScene$drawPet($this, frame) {
-  var sprite = $this.f12_1.oz();
-  var left = $this.f12_1.mz($this.r10_1) - (sprite.og_1 / 2 | 0) | 0;
-  var top = ($this.f12_1.nz($this.r10_1) + 6 | 0) - sprite.pg_1 | 0;
-  IslandScene$draw_0($this, frame, sprite, left, top, $this.i11_1);
+  var sprite = $this.g12_1.pz();
+  var left = $this.g12_1.nz($this.s10_1) - (sprite.og_1 / 2 | 0) | 0;
+  var top = ($this.g12_1.oz($this.s10_1) + 6 | 0) - sprite.pg_1 | 0;
+  IslandScene$draw_0($this, frame, sprite, left, top, $this.j11_1);
   IslandScene$drawPetProp($this, frame);
-  if (!$this.h10_1.equals(SceneMusic$OFF$getInstance()) && !$this.f12_1.ay_1.equals(DayRoutine$SLEEP$getInstance())) {
-    var phones = $this.f12_1.my_1 ? IslandArt$getInstance().ps_1 : IslandArt$getInstance().qs_1;
-    var phonesLeft = $this.f12_1.my_1 ? ((left + sprite.og_1 | 0) - 7 | 0) - 2 | 0 : ((left + 7 | 0) + 2 | 0) - phones.og_1 | 0;
+  if (!$this.i10_1.equals(SceneMusic$OFF$getInstance()) && !$this.g12_1.by_1.equals(DayRoutine$SLEEP$getInstance())) {
+    var phones = $this.g12_1.ny_1 ? IslandArt$getInstance().qs_1 : IslandArt$getInstance().rs_1;
+    var phonesLeft = $this.g12_1.ny_1 ? ((left + sprite.og_1 | 0) - 7 | 0) - 2 | 0 : ((left + 7 | 0) + 2 | 0) - phones.og_1 | 0;
     IslandScene$draw($this, frame, phones, phonesLeft, top);
   }
-  var rise = $this.f12_1.pz($this.f11_1);
+  var rise = $this.g12_1.qz($this.g11_1);
   if (rise >= 0) {
-    IslandScene$draw($this, frame, IslandArt$getInstance().uu_1, $this.f12_1.mz($this.r10_1) - (IslandArt$getInstance().uu_1.og_1 / 2 | 0) | 0, (top - 10 | 0) - rise | 0);
+    IslandScene$draw($this, frame, IslandArt$getInstance().vu_1, $this.g12_1.nz($this.s10_1) - (IslandArt$getInstance().vu_1.og_1 / 2 | 0) | 0, (top - 10 | 0) - rise | 0);
   }
 }
 function IslandScene$drawPetProp($this, frame) {
-  var x = $this.f12_1.mz($this.r10_1);
-  var foot = $this.f12_1.nz($this.r10_1) + 6 | 0;
-  var tmp0_subject = $this.f12_1.ay_1;
+  var x = $this.g12_1.nz($this.s10_1);
+  var foot = $this.g12_1.oz($this.s10_1) + 6 | 0;
+  var tmp0_subject = $this.g12_1.by_1;
   switch (tmp0_subject.z1_1) {
     case 0:
       break;
     case 1:
-      var mug = IslandArt$getInstance().ss_1;
+      var mug = IslandArt$getInstance().ts_1;
       var left = x + 6 | 0;
       IslandScene$draw($this, frame, mug, left, foot - mug.pg_1 | 0);
-      frame.mg((left + 2 | 0) + $this.f12_1.by_1 | 0, (foot - mug.pg_1 | 0) - 2 | 0, 29);
-      frame.mg((left + 3 | 0) - $this.f12_1.by_1 | 0, (foot - mug.pg_1 | 0) - 4 | 0, 29);
+      frame.mg((left + 2 | 0) + $this.g12_1.cy_1 | 0, (foot - mug.pg_1 | 0) - 2 | 0, 29);
+      frame.mg((left + 3 | 0) - $this.g12_1.cy_1 | 0, (foot - mug.pg_1 | 0) - 4 | 0, 29);
       break;
     case 2:
-      var desk = IslandArt$getInstance().us_1[$this.f12_1.by_1];
+      var desk = IslandArt$getInstance().vs_1[$this.g12_1.cy_1];
       IslandScene$draw($this, frame, desk, (x + 6 | 0) - 2 | 0, foot - desk.pg_1 | 0);
       break;
     case 3:
-      IslandScene$draw($this, frame, IslandArt$getInstance().ts_1, x + 6 | 0, foot - IslandArt$getInstance().ts_1.pg_1 | 0);
+      IslandScene$draw($this, frame, IslandArt$getInstance().us_1, x + 6 | 0, foot - IslandArt$getInstance().us_1.pg_1 | 0);
       break;
     case 4:
       // Inline function 'kotlin.Long.rem' call
 
-      var this_0 = divide($this.f11_1, new Long(520, 0));
+      var this_0 = divide($this.g11_1, new Long(520, 0));
       var tmp$ret$0 = modulo(this_0, fromInt(4));
       var rise = convertToInt(tmp$ret$0);
-      PixelFont$getInstance().vk(frame, 'Z', (x + 5 | 0) + (rise / 2 | 0) | 0, (foot - 14 | 0) - imul(rise, 2) | 0, 29);
+      PixelFont$getInstance().wk(frame, 'Z', (x + 5 | 0) + (rise / 2 | 0) | 0, (foot - 14 | 0) - imul(rise, 2) | 0, 29);
       break;
     default:
       throwNoWhenBranchMatchedException(tmp0_subject);
@@ -6223,12 +6233,12 @@ function IslandScene$drawPetProp($this, frame) {
   }
 }
 function IslandScene$drawMusic($this, frame) {
-  if ($this.f12_1.gy_1 && !$this.f12_1.ay_1.equals(DayRoutine$SLEEP$getInstance())) {
-    MusicArt$getInstance().ik(frame, $this.f12_1.mz($this.r10_1) + 2 | 0, $this.f12_1.nz($this.r10_1) - 12 | 0, $this.i10_1, 29);
+  if ($this.g12_1.hy_1 && !$this.g12_1.by_1.equals(DayRoutine$SLEEP$getInstance())) {
+    MusicArt$getInstance().jk(frame, $this.g12_1.nz($this.s10_1) + 2 | 0, $this.g12_1.oz($this.s10_1) - 12 | 0, $this.j10_1, 29);
   }
-  if (!$this.h10_1.equals(SceneMusic$PARTY$getInstance()))
+  if (!$this.i10_1.equals(SceneMusic$PARTY$getInstance()))
     return Unit$instance;
-  var tmp0 = $this.n10_1.uz_1;
+  var tmp0 = $this.o10_1.vz_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.indexOfFirst' call
@@ -6239,7 +6249,7 @@ function IslandScene$drawMusic($this, frame) {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var tmp0_safe_receiver = tmp0[index];
-        if (equals(tmp0_safe_receiver == null ? null : tmp0_safe_receiver.w12_1, IslandObject$HOUSE$getInstance())) {
+        if (equals(tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x12_1, IslandObject$HOUSE$getInstance())) {
           tmp$ret$0 = index;
           break $l$block;
         }
@@ -6250,46 +6260,46 @@ function IslandScene$drawMusic($this, frame) {
   var house = tmp$ret$0;
   if (house < 0)
     return Unit$instance;
-  var col = house % $this.n10_1.sz_1 | 0;
-  var row = house / $this.n10_1.sz_1 | 0;
-  frame.tg($this.u10_1, $this.r10_1.rh(col, row) + 12 | 0, $this.r10_1.sh(col, row) - 6 | 0);
-  MusicArt$getInstance().ik(frame, $this.r10_1.rh(col, row) + 14 | 0, $this.r10_1.sh(col, row) - 30 | 0, $this.i10_1 + 5 | 0, 29);
+  var col = house % $this.o10_1.tz_1 | 0;
+  var row = house / $this.o10_1.tz_1 | 0;
+  frame.tg($this.v10_1, $this.s10_1.rh(col, row) + 12 | 0, $this.s10_1.sh(col, row) - 6 | 0);
+  MusicArt$getInstance().jk(frame, $this.s10_1.rh(col, row) + 14 | 0, $this.s10_1.sh(col, row) - 30 | 0, $this.j10_1 + 5 | 0, 29);
 }
 function IslandScene$drawSnow($this, frame) {
-  var step = coerceAtLeast_1($this.k12_1, new Long(0, 0));
+  var step = coerceAtLeast_1($this.l12_1, new Long(0, 0));
   var inductionVariable = 0;
   if (inductionVariable < 90)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var speed = 1 + (IslandScene$hash($this, i + 300 | 0) % 2 | 0) | 0;
-      var tmp = IslandScene$hash($this, i + 500 | 0) % $this.w10_1 | 0;
+      var tmp = IslandScene$hash($this, i + 500 | 0) % $this.x10_1 | 0;
       // Inline function 'kotlin.Long.times' call
       var tmp$ret$0 = multiply(step, fromInt(speed));
       var tmp0 = add(numberToLong(tmp), tmp$ret$0);
       // Inline function 'kotlin.Long.rem' call
-      var other = $this.w10_1;
+      var other = $this.x10_1;
       var tmp$ret$1 = modulo(tmp0, fromInt(other));
       var y = convertToInt(tmp$ret$1);
-      var tmp_0 = IslandScene$Companion$getInstance().w14_1;
+      var tmp_0 = IslandScene$Companion$getInstance().x14_1;
       // Inline function 'kotlin.Long.div' call
       // Inline function 'kotlin.Long.plus' call
       var this_0 = divide(step, fromInt(3));
       var tmp0_0 = add(this_0, fromInt(i));
       // Inline function 'kotlin.Long.rem' call
-      var other_0 = IslandScene$Companion$getInstance().w14_1.length;
+      var other_0 = IslandScene$Companion$getInstance().x14_1.length;
       var tmp$ret$4 = modulo(tmp0_0, fromInt(other_0));
       var sway = tmp_0[convertToInt(tmp$ret$4)];
-      var tmp0_1 = (IslandScene$hash($this, i + 700 | 0) % $this.v10_1 | 0) + sway | 0;
+      var tmp0_1 = (IslandScene$hash($this, i + 700 | 0) % $this.w10_1 | 0) + sway | 0;
       // Inline function 'kotlin.mod' call
-      var other_1 = $this.v10_1;
+      var other_1 = $this.w10_1;
       var r = tmp0_1 % other_1 | 0;
       var x = r + (other_1 & ((r ^ other_1) & (r | (-r | 0))) >> 31) | 0;
       frame.mg(x, y, 29);
       if ((i % 4 | 0) === 0) {
         var tmp0_2 = x + 1 | 0;
         // Inline function 'kotlin.mod' call
-        var other_2 = $this.v10_1;
+        var other_2 = $this.w10_1;
         var r_0 = tmp0_2 % other_2 | 0;
         var tmp$ret$6 = r_0 + (other_2 & ((r_0 ^ other_2) & (r_0 | (-r_0 | 0))) >> 31) | 0;
         frame.mg(tmp$ret$6, y, 29);
@@ -6298,29 +6308,29 @@ function IslandScene$drawSnow($this, frame) {
      while (inductionVariable < 90);
 }
 function IslandScene$drawRain($this, frame) {
-  var step = coerceAtLeast_1($this.k12_1, new Long(0, 0));
+  var step = coerceAtLeast_1($this.l12_1, new Long(0, 0));
   var inductionVariable = 0;
   if (inductionVariable < 70)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var speed = 3 + (IslandScene$hash($this, i + 300 | 0) % 3 | 0) | 0;
-      var tmp = IslandScene$hash($this, i + 500 | 0) % $this.w10_1 | 0;
+      var tmp = IslandScene$hash($this, i + 500 | 0) % $this.x10_1 | 0;
       // Inline function 'kotlin.Long.times' call
       var tmp$ret$0 = multiply(step, fromInt(speed));
       var tmp0 = add(numberToLong(tmp), tmp$ret$0);
       // Inline function 'kotlin.Long.rem' call
-      var other = $this.w10_1;
+      var other = $this.x10_1;
       var tmp$ret$1 = modulo(tmp0, fromInt(other));
       var fall = convertToInt(tmp$ret$1);
-      var tmp_0 = IslandScene$hash($this, i + 700 | 0) % $this.v10_1 | 0;
+      var tmp_0 = IslandScene$hash($this, i + 700 | 0) % $this.w10_1 | 0;
       // Inline function 'kotlin.Long.times' call
       // Inline function 'kotlin.Long.div' call
       var this_0 = multiply(step, fromInt(speed));
       var tmp$ret$3 = divide(this_0, fromInt(3));
       var tmp0_0 = subtract(numberToLong(tmp_0), tmp$ret$3);
       // Inline function 'kotlin.mod' call
-      var other_0 = fromInt($this.v10_1);
+      var other_0 = fromInt($this.w10_1);
       var r = modulo(tmp0_0, other_0);
       var tmp$ret$4 = add(r, bitwiseAnd(other_0, shiftRight(bitwiseAnd(bitwiseXor(r, other_0), bitwiseOr(r, negate(r))), 63)));
       var lean = convertToInt(tmp$ret$4);
@@ -6331,26 +6341,26 @@ function IslandScene$drawRain($this, frame) {
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var tmp0_1 = lean - (segment / 2 | 0) | 0;
           // Inline function 'kotlin.mod' call
-          var other_1 = $this.v10_1;
+          var other_1 = $this.w10_1;
           var r_0 = tmp0_1 % other_1 | 0;
           var tmp$ret$5 = r_0 + (other_1 & ((r_0 ^ other_1) & (r_0 | (-r_0 | 0))) >> 31) | 0;
-          frame.mg(tmp$ret$5, (fall + segment | 0) % $this.w10_1 | 0, 71);
+          frame.mg(tmp$ret$5, (fall + segment | 0) % $this.x10_1 | 0, 71);
         }
          while (inductionVariable_0 < 4);
     }
      while (inductionVariable < 70);
 }
 function IslandScene$drawSpeech($this, frame) {
-  var anchorX = $this.f12_1.gy_1 ? $this.f12_1.mz($this.r10_1) : $this.r10_1.nh_1;
-  var feet = $this.f12_1.gy_1 ? $this.f12_1.nz($this.r10_1) + 6 | 0 : $this.r10_1.sh(0, 0);
-  $this.l12_1.cn(frame, anchorX, feet - 15 | 0, feet + 1 | 0, $this.x10_1 + 1 | 0);
+  var anchorX = $this.g12_1.hy_1 ? $this.g12_1.nz($this.s10_1) : $this.s10_1.nh_1;
+  var feet = $this.g12_1.hy_1 ? $this.g12_1.oz($this.s10_1) + 6 | 0 : $this.s10_1.sh(0, 0);
+  $this.m12_1.dn(frame, anchorX, feet - 15 | 0, feet + 1 | 0, $this.y10_1 + 1 | 0);
 }
 function IslandScene$spriteLeft($this, sprite, cell, col, row) {
   return IslandScene$anchorX($this, cell, col, row) - (sprite.og_1 / 2 | 0) | 0;
 }
 function IslandScene$spriteTop($this, sprite, cell, col, row) {
   var foot;
-  switch (cell.w12_1.z1_1) {
+  switch (cell.x12_1.z1_1) {
     case 0:
     case 23:
     case 24:
@@ -6378,7 +6388,7 @@ function IslandScene$spriteTop($this, sprite, cell, col, row) {
       foot = 3;
       break;
     case 2:
-      foot = sprite === IslandScene$dressed($this, IslandArt$getInstance().tr_1) || sprite === IslandScene$dressed($this, IslandArt$getInstance().ur_1) ? 6 : 13;
+      foot = sprite === IslandScene$dressed($this, IslandArt$getInstance().ur_1) || sprite === IslandScene$dressed($this, IslandArt$getInstance().vr_1) ? 6 : 13;
       break;
     case 9:
       foot = 9;
@@ -6391,26 +6401,26 @@ function IslandScene$spriteTop($this, sprite, cell, col, row) {
 }
 function IslandScene$dressed($this, sprite) {
   var tmp = IslandArt$getInstance();
-  var tmp_0 = $this.j10_1;
-  var tmp0_elvis_lhs = $this.k10_1;
+  var tmp_0 = $this.k10_1;
+  var tmp0_elvis_lhs = $this.l10_1;
   var tmp_1;
   if (tmp0_elvis_lhs == null) {
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    tmp_1 = $this.j10_1.y1_1.toLowerCase();
+    tmp_1 = $this.k10_1.y1_1.toLowerCase();
   } else {
     tmp_1 = tmp0_elvis_lhs;
   }
-  return tmp.hw(sprite, tmp_0, tmp_1);
+  return tmp.iw(sprite, tmp_0, tmp_1);
 }
 function IslandScene$draw($this, $receiver, sprite, x, y) {
-  return $receiver.ng(IslandArt$getInstance().ow(sprite), x, y);
+  return $receiver.ng(IslandArt$getInstance().pw(sprite), x, y);
 }
 function IslandScene$draw_0($this, $receiver, sprite, x, y, light) {
-  return $receiver.rg(IslandArt$getInstance().ow(sprite), x, y, light);
+  return $receiver.rg(IslandArt$getInstance().pw(sprite), x, y, light);
 }
 function IslandScene$spriteOf($this, cell, col, row) {
-  var seed = ((imul(col, 31) + imul(row, 17) | 0) + imul(cell.c13_1, 7) | 0) + imul(cell.d13_1, 3) | 0;
+  var seed = ((imul(col, 31) + imul(row, 17) | 0) + imul(cell.d13_1, 7) | 0) + imul(cell.e13_1, 3) | 0;
   var tmp0_elvis_lhs = IslandScene$plainSpriteOf($this, cell, seed);
   var tmp;
   if (tmp0_elvis_lhs == null) {
@@ -6419,12 +6429,12 @@ function IslandScene$spriteOf($this, cell, col, row) {
     tmp = tmp0_elvis_lhs;
   }
   var sprite = IslandScene$dressed($this, tmp);
-  if (IslandScene$Companion$getInstance().c16_1.s(cell.w12_1) && IslandScene$gust($this, seed))
-    sprite = IslandArt$getInstance().gw(sprite);
-  return cell.b13_1 ? IslandArt$getInstance().fw(sprite) : sprite;
+  if (IslandScene$Companion$getInstance().d16_1.s(cell.x12_1) && IslandScene$gust($this, seed))
+    sprite = IslandArt$getInstance().hw(sprite);
+  return cell.c13_1 ? IslandArt$getInstance().gw(sprite) : sprite;
 }
 function IslandScene$gust($this, seed) {
-  var tmp0 = $this.r11_1;
+  var tmp0 = $this.s11_1;
   // Inline function 'kotlin.Long.plus' call
   var other = IslandScene$hash($this, seed) % 9 | 0;
   // Inline function 'kotlin.Long.rem' call
@@ -6433,7 +6443,7 @@ function IslandScene$gust($this, seed) {
   return compare(tmp$ret$1, new Long(2, 0)) < 0;
 }
 function IslandScene$nods($this, seed, every) {
-  var tmp0 = $this.r11_1;
+  var tmp0 = $this.s11_1;
   // Inline function 'kotlin.Long.plus' call
   var other = IslandScene$hash($this, seed + 5 | 0) % every | 0;
   // Inline function 'kotlin.Long.rem' call
@@ -6442,62 +6452,62 @@ function IslandScene$nods($this, seed, every) {
   return equalsLong(tmp$ret$1, new Long(0, 0));
 }
 function IslandScene$plainSpriteOf($this, cell, seed) {
-  var stage = cell.h13($this.g11_1);
-  switch (cell.w12_1.z1_1) {
+  var stage = cell.i13($this.h11_1);
+  switch (cell.x12_1.z1_1) {
     case 0:
-      return IslandArt$getInstance().as_1;
+      return IslandArt$getInstance().bs_1;
     case 1:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().nr_1, IslandArt$getInstance().pr_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().or_1, IslandArt$getInstance().qr_1);
     case 2:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().tr_1, IslandArt$getInstance().ur_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().ur_1, IslandArt$getInstance().vr_1);
     case 3:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().qr_1, IslandArt$getInstance().sr_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().rr_1, IslandArt$getInstance().tr_1);
     case 4:
-      return stage === 2 ? IslandArt$getInstance().xr_1 : cell.z12_1 || stage === 1 ? IslandArt$getInstance().wr_1 : IslandArt$getInstance().vr_1;
+      return stage === 2 ? IslandArt$getInstance().yr_1 : cell.a13_1 || stage === 1 ? IslandArt$getInstance().xr_1 : IslandArt$getInstance().wr_1;
     case 5:
-      return IslandArt$getInstance().yr_1;
+      return IslandArt$getInstance().zr_1;
     case 6:
-      return IslandScene$gust($this, seed) ? IslandArt$getInstance().cs_1 : IslandArt$getInstance().bs_1;
+      return IslandScene$gust($this, seed) ? IslandArt$getInstance().ds_1 : IslandArt$getInstance().cs_1;
     case 7:
-      return IslandArt$getInstance().ds_1;
-    case 8:
       return IslandArt$getInstance().es_1;
+    case 8:
+      return IslandArt$getInstance().fs_1;
     case 9:
-      return IslandArt$getInstance().gs_1;
+      return IslandArt$getInstance().hs_1;
     case 10:
     case 11:
     case 12:
       return null;
     case 13:
-      return IslandArt$getInstance().fs_1[$this.l11_1];
+      return IslandArt$getInstance().gs_1[$this.m11_1];
     case 14:
-      return IslandScene$nods($this, seed, 4) ? IslandArt$getInstance().qu_1 : IslandArt$getInstance().pu_1;
+      return IslandScene$nods($this, seed, 4) ? IslandArt$getInstance().ru_1 : IslandArt$getInstance().qu_1;
     case 15:
-      return IslandScene$nods($this, seed, 11) ? IslandArt$getInstance().tu_1 : IslandArt$getInstance().su_1;
+      return IslandScene$nods($this, seed, 11) ? IslandArt$getInstance().uu_1 : IslandArt$getInstance().tu_1;
     case 21:
-      return IslandScene$nods($this, seed, 9) ? IslandArt$getInstance().ku_1 : IslandArt$getInstance().ju_1;
+      return IslandScene$nods($this, seed, 9) ? IslandArt$getInstance().lu_1 : IslandArt$getInstance().ku_1;
     case 22:
-      return IslandScene$nods($this, seed, 7) ? IslandArt$getInstance().nu_1 : IslandArt$getInstance().mu_1;
+      return IslandScene$nods($this, seed, 7) ? IslandArt$getInstance().ou_1 : IslandArt$getInstance().nu_1;
     case 35:
-      return IslandArt$getInstance().gu_1[$this.s11_1];
+      return IslandArt$getInstance().hu_1[$this.t11_1];
     case 16:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().vs_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().ys_1 : IslandArt$getInstance().xs_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().ws_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().zs_1 : IslandArt$getInstance().ys_1);
     case 17:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().nr_1, IslandArt$getInstance().at_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().or_1, IslandArt$getInstance().bt_1);
     case 18:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().nr_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().dt_1 : IslandArt$getInstance().ct_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().or_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().et_1 : IslandArt$getInstance().dt_1);
     case 19:
-      return IslandScene$grown($this, stage, IslandArt$getInstance().nr_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().gt_1 : IslandArt$getInstance().ft_1);
+      return IslandScene$grown($this, stage, IslandArt$getInstance().or_1, IslandScene$gust($this, seed) ? IslandArt$getInstance().ht_1 : IslandArt$getInstance().gt_1);
     case 20:
-      return stage === 2 ? IslandArt$getInstance().mt_1 : cell.z12_1 || stage === 1 ? IslandArt$getInstance().lt_1 : IslandArt$getInstance().vr_1;
+      return stage === 2 ? IslandArt$getInstance().nt_1 : cell.a13_1 || stage === 1 ? IslandArt$getInstance().mt_1 : IslandArt$getInstance().wr_1;
     case 36:
       return IslandScene$packSpriteOf($this, cell, stage);
     default:
-      return IslandScene$still($this, cell.w12_1);
+      return IslandScene$still($this, cell.x12_1);
   }
 }
 function IslandScene$packSpriteOf($this, cell, stage) {
-  var tmp0_elvis_lhs = cell.e13_1;
+  var tmp0_elvis_lhs = cell.f13_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return null;
@@ -6505,26 +6515,26 @@ function IslandScene$packSpriteOf($this, cell, stage) {
     tmp = tmp0_elvis_lhs;
   }
   var key = tmp;
-  var tmp1_elvis_lhs = $this.k10_1;
+  var tmp1_elvis_lhs = $this.l10_1;
   var tmp_0;
   if (tmp1_elvis_lhs == null) {
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    tmp_0 = $this.j10_1.y1_1.toLowerCase();
+    tmp_0 = $this.k10_1.y1_1.toLowerCase();
   } else {
     tmp_0 = tmp1_elvis_lhs;
   }
   var look = tmp_0;
   switch (stage) {
     case 3:
-      var tmp_1 = IslandArt$getInstance().mr_1;
+      var tmp_1 = IslandArt$getInstance().nr_1;
       break;
     case 2:
-      tmp_1 = IslandArt$getInstance().qw(key, 'ripe', look, $this.f11_1);
+      tmp_1 = IslandArt$getInstance().rw(key, 'ripe', look, $this.g11_1);
       break;
     default:
-      var tmp3_elvis_lhs = IslandArt$getInstance().qw(key, 'growing', look, $this.f11_1);
-      tmp_1 = tmp3_elvis_lhs == null ? IslandArt$getInstance().lr_1 : tmp3_elvis_lhs;
+      var tmp3_elvis_lhs = IslandArt$getInstance().rw(key, 'growing', look, $this.g11_1);
+      tmp_1 = tmp3_elvis_lhs == null ? IslandArt$getInstance().mr_1 : tmp3_elvis_lhs;
       break;
   }
   return tmp_1;
@@ -6532,35 +6542,35 @@ function IslandScene$packSpriteOf($this, cell, stage) {
 function IslandScene$still($this, obj) {
   switch (obj.z1_1) {
     case 21:
-      return IslandArt$getInstance().ju_1;
+      return IslandArt$getInstance().ku_1;
     case 22:
-      return IslandArt$getInstance().mu_1;
+      return IslandArt$getInstance().nu_1;
     case 23:
-      return IslandArt$getInstance().xt_1;
-    case 24:
       return IslandArt$getInstance().yt_1;
+    case 24:
+      return IslandArt$getInstance().zt_1;
     case 25:
-      return IslandArt$getInstance().nt_1;
-    case 26:
       return IslandArt$getInstance().ot_1;
-    case 27:
-      return IslandArt$getInstance().rt_1;
-    case 28:
-      return IslandArt$getInstance().st_1;
-    case 29:
+    case 26:
       return IslandArt$getInstance().pt_1;
-    case 30:
+    case 27:
+      return IslandArt$getInstance().st_1;
+    case 28:
       return IslandArt$getInstance().tt_1;
-    case 31:
+    case 29:
       return IslandArt$getInstance().qt_1;
-    case 32:
+    case 30:
       return IslandArt$getInstance().ut_1;
-    case 33:
+    case 31:
+      return IslandArt$getInstance().rt_1;
+    case 32:
       return IslandArt$getInstance().vt_1;
-    case 34:
+    case 33:
       return IslandArt$getInstance().wt_1;
+    case 34:
+      return IslandArt$getInstance().xt_1;
     case 35:
-      return IslandArt$getInstance().hu_1;
+      return IslandArt$getInstance().iu_1;
     default:
       return null;
   }
@@ -6568,18 +6578,18 @@ function IslandScene$still($this, obj) {
 function IslandScene$grown($this, stage, growing, ripe) {
   switch (stage) {
     case 0:
-      return IslandArt$getInstance().lr_1;
+      return IslandArt$getInstance().mr_1;
     case 1:
       return growing;
     case 3:
-      return IslandArt$getInstance().mr_1;
+      return IslandArt$getInstance().nr_1;
     default:
       return ripe;
   }
 }
 function IslandScene$drawMarks($this, frame) {
-  if ($this.x11_1) {
-    var size = $this.n10_1.sz_1;
+  if ($this.y11_1) {
+    var size = $this.o10_1.tz_1;
     var inductionVariable = 0;
     if (inductionVariable < size)
       do {
@@ -6590,7 +6600,7 @@ function IslandScene$drawMarks($this, frame) {
           $l$loop_1: do {
             var col = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            var tmp0_elvis_lhs = $this.n10_1.f13(col, row);
+            var tmp0_elvis_lhs = $this.o10_1.g13(col, row);
             var tmp;
             if (tmp0_elvis_lhs == null) {
               continue $l$loop_1;
@@ -6598,7 +6608,7 @@ function IslandScene$drawMarks($this, frame) {
               tmp = tmp0_elvis_lhs;
             }
             var cell = tmp;
-            if (!cell.i13($this.g11_1))
+            if (!cell.j13($this.h11_1))
               continue $l$loop_1;
             var tmp1_elvis_lhs = IslandScene$spriteOf($this, cell, col, row);
             var tmp_0;
@@ -6608,42 +6618,42 @@ function IslandScene$drawMarks($this, frame) {
               tmp_0 = tmp1_elvis_lhs;
             }
             var sprite = tmp_0;
-            IslandScene$draw($this, frame, IslandArt$getInstance().hv_1, $this.r10_1.rh(col, row) - (IslandArt$getInstance().hv_1.og_1 / 2 | 0) | 0, ((IslandScene$spriteTop($this, sprite, cell, col, row) - IslandArt$getInstance().hv_1.pg_1 | 0) - 1 | 0) - $this.y11_1 | 0);
+            IslandScene$draw($this, frame, IslandArt$getInstance().iv_1, $this.s10_1.rh(col, row) - (IslandArt$getInstance().iv_1.og_1 / 2 | 0) | 0, ((IslandScene$spriteTop($this, sprite, cell, col, row) - IslandArt$getInstance().iv_1.pg_1 | 0) - 1 | 0) - $this.z11_1 | 0);
           }
            while (inductionVariable_0 < size);
       }
        while (inductionVariable < size);
   }
-  if ($this.q12_1 && $this.n12_1 < $this.n10_1.sz_1 && $this.o12_1 < $this.n10_1.sz_1) {
-    $this.r10_1.xh(frame, $this.n12_1, $this.o12_1, 41);
+  if ($this.r12_1 && $this.o12_1 < $this.o10_1.tz_1 && $this.p12_1 < $this.o10_1.tz_1) {
+    $this.s10_1.xh(frame, $this.o12_1, $this.p12_1, 41);
   }
   var tmp_1;
-  var containsUpper = $this.n10_1.sz_1;
-  var containsArg = $this.d12_1;
+  var containsUpper = $this.o10_1.tz_1;
+  var containsArg = $this.e12_1;
   if (0 <= containsArg ? containsArg < containsUpper : false) {
-    var containsUpper_0 = $this.n10_1.sz_1;
-    var containsArg_0 = $this.e12_1;
+    var containsUpper_0 = $this.o10_1.tz_1;
+    var containsArg_0 = $this.f12_1;
     tmp_1 = 0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false;
   } else {
     tmp_1 = false;
   }
   if (tmp_1) {
-    $this.r10_1.xh(frame, $this.d12_1, $this.e12_1, 41);
+    $this.s10_1.xh(frame, $this.e12_1, $this.f12_1, 41);
   }
   IslandScene$drawGhost($this, frame);
   IslandScene$drawButtons($this, frame);
-  if ($this.r12_1 > 0) {
+  if ($this.s12_1 > 0) {
     // Inline function 'kotlin.Long.times' call
-    var this_0 = subtract($this.f11_1, $this.u12_1);
+    var this_0 = subtract($this.g11_1, $this.v12_1);
     var tmp$ret$0 = multiply(this_0, fromInt(14));
     var rise = convertToInt(divide(tmp$ret$0, new Long(900, 0)));
-    var x = $this.r10_1.rh($this.s12_1, $this.t12_1) - (PixelFont$getInstance().wk($this.r12_1, true, 2) / 2 | 0) | 0;
-    var y = ($this.r10_1.sh($this.s12_1, $this.t12_1) - 32 | 0) - rise | 0;
-    PixelFont$getInstance().xk(frame, $this.r12_1, x, y, 29, 40, true, 2);
+    var x = $this.s10_1.rh($this.t12_1, $this.u12_1) - (PixelFont$getInstance().xk($this.s12_1, true, 2) / 2 | 0) | 0;
+    var y = ($this.s10_1.sh($this.t12_1, $this.u12_1) - 32 | 0) - rise | 0;
+    PixelFont$getInstance().yk(frame, $this.s12_1, x, y, 29, 40, true, 2);
   }
 }
 function IslandScene$drawGhost($this, frame) {
-  var tmp0_elvis_lhs = $this.d10_1;
+  var tmp0_elvis_lhs = $this.e10_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return Unit$instance;
@@ -6652,22 +6662,22 @@ function IslandScene$drawGhost($this, frame) {
   }
   var ghost = tmp;
   var tmp_0;
-  var containsUpper = $this.n10_1.sz_1;
-  var containsArg = ghost.u17_1;
+  var containsUpper = $this.o10_1.tz_1;
+  var containsArg = ghost.v17_1;
   if (!(0 <= containsArg ? containsArg < containsUpper : false)) {
     tmp_0 = true;
   } else {
-    var containsUpper_0 = $this.n10_1.sz_1;
-    var containsArg_0 = ghost.v17_1;
+    var containsUpper_0 = $this.o10_1.tz_1;
+    var containsArg_0 = ghost.w17_1;
     tmp_0 = !(0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false);
   }
   if (tmp_0)
     return Unit$instance;
-  $this.r10_1.xh(frame, ghost.u17_1, ghost.v17_1, ghost.w17_1 ? 23 : 41);
+  $this.s10_1.xh(frame, ghost.v17_1, ghost.w17_1, ghost.x17_1 ? 23 : 41);
   var sprite = IslandScene$ghostSprite($this, ghost);
-  var left = IslandScene$spriteLeft($this, sprite, ghost.t17_1, ghost.u17_1, ghost.v17_1);
-  var top = IslandScene$spriteTop($this, sprite, ghost.t17_1, ghost.u17_1, ghost.v17_1);
-  var wash = ghost.w17_1 ? 23 : 41;
+  var left = IslandScene$spriteLeft($this, sprite, ghost.u17_1, ghost.v17_1, ghost.w17_1);
+  var top = IslandScene$spriteTop($this, sprite, ghost.u17_1, ghost.v17_1, ghost.w17_1);
+  var wash = ghost.x17_1 ? 23 : 41;
   var inductionVariable = 0;
   var last = sprite.pg_1;
   if (inductionVariable < last)
@@ -6690,30 +6700,30 @@ function IslandScene$drawGhost($this, frame) {
      while (inductionVariable < last);
 }
 function IslandScene$ghostSprite($this, ghost) {
-  var tmp0_elvis_lhs = IslandScene$spriteOf($this, ghost.t17_1, ghost.u17_1, ghost.v17_1);
-  return tmp0_elvis_lhs == null ? IslandScene$dressed($this, IslandScene$iconSprite($this, ghost.t17_1.w12_1)) : tmp0_elvis_lhs;
+  var tmp0_elvis_lhs = IslandScene$spriteOf($this, ghost.u17_1, ghost.v17_1, ghost.w17_1);
+  return tmp0_elvis_lhs == null ? IslandScene$dressed($this, IslandScene$iconSprite($this, ghost.u17_1.x12_1)) : tmp0_elvis_lhs;
 }
 function IslandScene$shownActions($this) {
-  var tmp0_elvis_lhs = $this.d10_1;
+  var tmp0_elvis_lhs = $this.e10_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
-    return $this.t11_1;
+    return $this.u11_1;
   } else {
     tmp = tmp0_elvis_lhs;
   }
   var ghost = tmp;
-  return ghost.x17_1 ? IslandScene$Companion$getInstance().h16_1 : IslandScene$Companion$getInstance().g16_1;
+  return ghost.y17_1 ? IslandScene$Companion$getInstance().i16_1 : IslandScene$Companion$getInstance().h16_1;
 }
 function IslandScene$buttonsLeft($this, count) {
-  var ghost = $this.d10_1;
-  var middle = !(ghost == null) ? IslandScene$anchorX($this, ghost.t17_1, ghost.u17_1, ghost.v17_1) : $this.r10_1.rh($this.d12_1, $this.e12_1);
+  var ghost = $this.e10_1;
+  var middle = !(ghost == null) ? IslandScene$anchorX($this, ghost.u17_1, ghost.v17_1, ghost.w17_1) : $this.s10_1.rh($this.e12_1, $this.f12_1);
   var span = imul(count, 27) + imul(count - 1 | 0, 5) | 0;
-  return coerceIn_0(middle - (span / 2 | 0) | 0, 1, coerceAtLeast(($this.v10_1 - span | 0) - 1 | 0, 1));
+  return coerceIn_0(middle - (span / 2 | 0) | 0, 1, coerceAtLeast(($this.w10_1 - span | 0) - 1 | 0, 1));
 }
 function IslandScene$buttonsTop($this) {
-  var ghost = $this.d10_1;
-  var under = !(ghost == null) ? $this.r10_1.sh(ghost.u17_1, ghost.v17_1) : $this.r10_1.sh($this.d12_1, $this.e12_1);
-  var lowest = coerceAtLeast((($this.w10_1 - $this.y10_1 | 0) - 27 | 0) - 1 | 0, 0);
+  var ghost = $this.e10_1;
+  var under = !(ghost == null) ? $this.s10_1.sh(ghost.v17_1, ghost.w17_1) : $this.s10_1.sh($this.e12_1, $this.f12_1);
+  var lowest = coerceAtLeast((($this.x10_1 - $this.z10_1 | 0) - 27 | 0) - 1 | 0, 0);
   return coerceAtMost((under + 12 | 0) + 5 | 0, lowest);
 }
 function IslandScene$drawButtons($this, frame) {
@@ -6730,7 +6740,7 @@ function IslandScene$drawButtons($this, frame) {
     var _unary__edvuaz = index;
     index = _unary__edvuaz + 1 | 0;
     var i = checkIndexOverflow(_unary__edvuaz);
-    IslandScene$draw($this, frame, IslandArt$getInstance().tw(item), left + imul(i, 32) | 0, top);
+    IslandScene$draw($this, frame, IslandArt$getInstance().uw(item), left + imul(i, 32) | 0, top);
   }
 }
 function IslandScene$actionAt($this, x, y) {
@@ -6761,32 +6771,32 @@ function IslandScene$actionAt($this, x, y) {
   return tmp;
 }
 function IslandScene$pointGhost($this, x, y) {
-  var col = $this.r10_1.th(x, y);
-  var row = $this.r10_1.uh(x, y);
-  if (!(0 <= col ? col < $this.n10_1.sz_1 : false) || !(0 <= row ? row < $this.n10_1.sz_1 : false))
+  var col = $this.s10_1.th(x, y);
+  var row = $this.s10_1.uh(x, y);
+  if (!(0 <= col ? col < $this.o10_1.tz_1 : false) || !(0 <= row ? row < $this.o10_1.tz_1 : false))
     return Unit$instance;
-  var tmp0_safe_receiver = $this.b10_1;
+  var tmp0_safe_receiver = $this.c10_1;
   if (tmp0_safe_receiver == null)
     null;
   else
-    tmp0_safe_receiver(col, row, imul($this.r10_1.wh(x, y), 2) + $this.r10_1.vh(x, y) | 0);
+    tmp0_safe_receiver(col, row, imul($this.s10_1.wh(x, y), 2) + $this.s10_1.vh(x, y) | 0);
 }
 function IslandScene$drawHud($this, frame) {
-  if (!$this.a11_1)
+  if (!$this.b11_1)
     return Unit$instance;
-  var top = $this.x10_1 + 3 | 0;
+  var top = $this.y10_1 + 3 | 0;
   var left = IslandScene$hudLeft($this);
-  IslandScene$draw($this, frame, IslandArt$getInstance().kv_1, left, top);
-  PixelFont$getInstance().yk(frame, $this.n10_1.tz_1, (left + IslandArt$getInstance().kv_1.og_1 | 0) + 3 | 0, top + 1 | 0, 29, 40, VOID, 2);
-  var crate = (((left + IslandArt$getInstance().kv_1.og_1 | 0) + 3 | 0) + PixelFont$getInstance().wk($this.n10_1.tz_1, false, 2) | 0) + 8 | 0;
-  IslandScene$draw($this, frame, IslandArt$getInstance().gv_1, crate, top + 1 | 0);
-  PixelFont$getInstance().yk(frame, $this.n10_1.xz_1, (crate + IslandArt$getInstance().gv_1.og_1 | 0) + 3 | 0, top + 1 | 0, 29, 40, VOID, 2);
-  var row = (top + IslandArt$getInstance().kv_1.pg_1 | 0) + 3 | 0;
-  IslandScene$draw($this, frame, IslandArt$getInstance().iv_1, left, row);
-  var digits = (left + IslandArt$getInstance().iv_1.og_1 | 0) + 3 | 0;
-  PixelFont$getInstance().yk(frame, $this.n10_1.vz_1, digits, row, 29, 40, VOID, 2);
-  var bar = (digits + PixelFont$getInstance().wk($this.n10_1.vz_1, false, 2) | 0) + 4 | 0;
-  var filled = imul(34, $this.n10_1.wz_1) / 100 | 0;
+  IslandScene$draw($this, frame, IslandArt$getInstance().lv_1, left, top);
+  PixelFont$getInstance().zk(frame, $this.o10_1.uz_1, (left + IslandArt$getInstance().lv_1.og_1 | 0) + 3 | 0, top + 1 | 0, 29, 40, VOID, 2);
+  var crate = (((left + IslandArt$getInstance().lv_1.og_1 | 0) + 3 | 0) + PixelFont$getInstance().xk($this.o10_1.uz_1, false, 2) | 0) + 8 | 0;
+  IslandScene$draw($this, frame, IslandArt$getInstance().hv_1, crate, top + 1 | 0);
+  PixelFont$getInstance().zk(frame, $this.o10_1.yz_1, (crate + IslandArt$getInstance().hv_1.og_1 | 0) + 3 | 0, top + 1 | 0, 29, 40, VOID, 2);
+  var row = (top + IslandArt$getInstance().lv_1.pg_1 | 0) + 3 | 0;
+  IslandScene$draw($this, frame, IslandArt$getInstance().jv_1, left, row);
+  var digits = (left + IslandArt$getInstance().jv_1.og_1 | 0) + 3 | 0;
+  PixelFont$getInstance().zk(frame, $this.o10_1.wz_1, digits, row, 29, 40, VOID, 2);
+  var bar = (digits + PixelFont$getInstance().xk($this.o10_1.wz_1, false, 2) | 0) + 4 | 0;
+  var filled = imul(34, $this.o10_1.xz_1) / 100 | 0;
   var inductionVariable = 0;
   if (inductionVariable < 6)
     do {
@@ -6804,91 +6814,91 @@ function IslandScene$drawHud($this, frame) {
          while (inductionVariable_0 < 36);
     }
      while (inductionVariable < 6);
-  if ($this.b11_1) {
-    $this.d11_1 = left;
-    $this.e11_1 = (row + IslandArt$getInstance().iv_1.pg_1 | 0) + 4 | 0;
-    var stirred = coerceAtLeast($this.c11_1, 0);
-    IslandScene$draw($this, frame, IslandArt$getInstance().jv_1, $this.d11_1 + IslandScene$Companion$getInstance().y16_1[stirred] | 0, $this.e11_1 + IslandScene$Companion$getInstance().z16_1[stirred] | 0);
+  if ($this.c11_1) {
+    $this.e11_1 = left;
+    $this.f11_1 = (row + IslandArt$getInstance().jv_1.pg_1 | 0) + 4 | 0;
+    var stirred = coerceAtLeast($this.d11_1, 0);
+    IslandScene$draw($this, frame, IslandArt$getInstance().kv_1, $this.e11_1 + IslandScene$Companion$getInstance().z16_1[stirred] | 0, $this.f11_1 + IslandScene$Companion$getInstance().a17_1[stirred] | 0);
   }
 }
 function IslandScene$hudLeft($this) {
   return 8;
 }
 function IslandScene$takePackColours($this) {
-  if ($this.m10_1 === IslandArt$getInstance().av_1)
+  if ($this.n10_1 === IslandArt$getInstance().bv_1)
     return false;
-  $this.m10_1 = IslandArt$getInstance().av_1;
-  IslandArt$getInstance().bw($this.o10_1);
+  $this.n10_1 = IslandArt$getInstance().bv_1;
+  IslandArt$getInstance().cw($this.p10_1);
   return true;
 }
 function IslandScene$iconSprite($this, obj) {
   switch (obj.z1_1) {
     case 0:
-      var tmp = IslandArt$getInstance().as_1;
+      var tmp = IslandArt$getInstance().bs_1;
       break;
     case 1:
-      tmp = IslandArt$getInstance().cv_1;
-      break;
-    case 2:
-      tmp = IslandArt$getInstance().ur_1;
-      break;
-    case 3:
       tmp = IslandArt$getInstance().dv_1;
       break;
-    case 4:
-      tmp = IslandArt$getInstance().xr_1;
+    case 2:
+      tmp = IslandArt$getInstance().vr_1;
       break;
-    case 5:
-      tmp = IslandArt$getInstance().yr_1;
-      break;
-    case 6:
-      tmp = IslandArt$getInstance().bs_1;
-      break;
-    case 7:
-      tmp = IslandArt$getInstance().ds_1;
-      break;
-    case 8:
-      tmp = IslandArt$getInstance().es_1;
-      break;
-    case 9:
-      tmp = IslandArt$getInstance().gs_1;
-      break;
-    case 10:
+    case 3:
       tmp = IslandArt$getInstance().ev_1;
       break;
-    case 11:
+    case 4:
+      tmp = IslandArt$getInstance().yr_1;
+      break;
+    case 5:
+      tmp = IslandArt$getInstance().zr_1;
+      break;
+    case 6:
+      tmp = IslandArt$getInstance().cs_1;
+      break;
+    case 7:
+      tmp = IslandArt$getInstance().es_1;
+      break;
+    case 8:
+      tmp = IslandArt$getInstance().fs_1;
+      break;
+    case 9:
+      tmp = IslandArt$getInstance().hs_1;
+      break;
+    case 10:
       tmp = IslandArt$getInstance().fv_1;
       break;
+    case 11:
+      tmp = IslandArt$getInstance().gv_1;
+      break;
     case 12:
-      tmp = IslandArt$getInstance().vv_1;
+      tmp = IslandArt$getInstance().wv_1;
       break;
     case 13:
-      tmp = IslandArt$getInstance().fs_1[0];
+      tmp = IslandArt$getInstance().gs_1[0];
       break;
     case 14:
-      tmp = IslandArt$getInstance().pu_1;
+      tmp = IslandArt$getInstance().qu_1;
       break;
     case 15:
-      tmp = IslandArt$getInstance().su_1;
+      tmp = IslandArt$getInstance().tu_1;
       break;
     case 16:
-      tmp = IslandArt$getInstance().ht_1;
-      break;
-    case 17:
       tmp = IslandArt$getInstance().it_1;
       break;
-    case 18:
+    case 17:
       tmp = IslandArt$getInstance().jt_1;
       break;
-    case 19:
+    case 18:
       tmp = IslandArt$getInstance().kt_1;
       break;
+    case 19:
+      tmp = IslandArt$getInstance().lt_1;
+      break;
     case 20:
-      tmp = IslandArt$getInstance().mt_1;
+      tmp = IslandArt$getInstance().nt_1;
       break;
     default:
       var tmp1_elvis_lhs = IslandScene$still($this, obj);
-      tmp = tmp1_elvis_lhs == null ? IslandArt$getInstance().vv_1 : tmp1_elvis_lhs;
+      tmp = tmp1_elvis_lhs == null ? IslandArt$getInstance().wv_1 : tmp1_elvis_lhs;
       break;
   }
   return tmp;
@@ -6907,134 +6917,134 @@ function IslandScene$covers($this, cell, col, row, x, y) {
   return (0 <= sx ? sx < sprite.og_1 : false) && (0 <= sy ? sy < sprite.pg_1 : false) && !(sprite.qg_1[imul(sy, sprite.og_1) + sx | 0] === 0);
 }
 function IslandScene$SkyKey(hour, high, mid, low, daylight) {
-  this.o17_1 = hour;
-  this.p17_1 = high;
-  this.q17_1 = mid;
-  this.r17_1 = low;
-  this.s17_1 = daylight;
+  this.p17_1 = hour;
+  this.q17_1 = high;
+  this.r17_1 = mid;
+  this.s17_1 = low;
+  this.t17_1 = daylight;
 }
 function IslandScene$Companion() {
   IslandScene$Companion$instance = this;
-  this.j13_1 = 16384;
-  this.k13_1 = 48;
-  this.l13_1 = 24;
-  this.m13_1 = 0.4;
-  this.n13_1 = 9;
-  this.o13_1 = 7;
-  this.p13_1 = 12;
-  this.q13_1 = 11;
-  this.r13_1 = 0.7;
-  this.s13_1 = 14;
-  this.t13_1 = 2;
-  this.u13_1 = 11;
-  this.v13_1 = 0.6;
-  this.w13_1 = 0.55;
-  this.x13_1 = 0.2;
+  this.k13_1 = 16384;
+  this.l13_1 = 48;
+  this.m13_1 = 24;
+  this.n13_1 = 0.4;
+  this.o13_1 = 9;
+  this.p13_1 = 7;
+  this.q13_1 = 12;
+  this.r13_1 = 11;
+  this.s13_1 = 0.7;
+  this.t13_1 = 14;
+  this.u13_1 = 2;
+  this.v13_1 = 11;
+  this.w13_1 = 0.6;
+  this.x13_1 = 0.55;
   this.y13_1 = 0.2;
-  this.z13_1 = 2;
-  this.a14_1 = 12;
-  this.b14_1 = 1;
-  this.c14_1 = 13;
-  this.d14_1 = 4;
-  this.e14_1 = 8;
-  this.f14_1 = 4;
-  this.g14_1 = 6;
-  this.h14_1 = 9;
-  this.i14_1 = 13;
-  this.j14_1 = 22;
-  this.k14_1 = 7;
-  this.l14_1 = 5;
-  this.m14_1 = 0.4;
-  this.n14_1 = 26;
-  this.o14_1 = 3;
-  this.p14_1 = 8;
-  this.q14_1 = 11;
-  this.r14_1 = 0.45;
-  this.s14_1 = 0.8;
-  this.t14_1 = 0.55;
-  this.u14_1 = new Long(140, 0);
-  this.v14_1 = 90;
+  this.z13_1 = 0.2;
+  this.a14_1 = 2;
+  this.b14_1 = 12;
+  this.c14_1 = 1;
+  this.d14_1 = 13;
+  this.e14_1 = 4;
+  this.f14_1 = 8;
+  this.g14_1 = 4;
+  this.h14_1 = 6;
+  this.i14_1 = 9;
+  this.j14_1 = 13;
+  this.k14_1 = 22;
+  this.l14_1 = 7;
+  this.m14_1 = 5;
+  this.n14_1 = 0.4;
+  this.o14_1 = 26;
+  this.p14_1 = 3;
+  this.q14_1 = 8;
+  this.r14_1 = 11;
+  this.s14_1 = 0.45;
+  this.t14_1 = 0.8;
+  this.u14_1 = 0.55;
+  this.v14_1 = new Long(140, 0);
+  this.w14_1 = 90;
   // Inline function 'kotlin.intArrayOf' call
-  this.w14_1 = new Int32Array([0, 1, 1, 0, -1, -1]);
-  this.x14_1 = 0.3;
-  this.y14_1 = new Long(70, 0);
-  this.z14_1 = 70;
-  this.a15_1 = 4;
-  this.b15_1 = 15;
-  this.c15_1 = 6;
-  this.d15_1 = 7;
-  this.e15_1 = 12;
-  this.f15_1 = 30;
-  this.g15_1 = 2;
-  this.h15_1 = new Long(520, 0);
-  this.i15_1 = 4;
-  this.j15_1 = 2;
-  this.k15_1 = 5;
+  this.x14_1 = new Int32Array([0, 1, 1, 0, -1, -1]);
+  this.y14_1 = 0.3;
+  this.z14_1 = new Long(70, 0);
+  this.a15_1 = 70;
+  this.b15_1 = 4;
+  this.c15_1 = 15;
+  this.d15_1 = 6;
+  this.e15_1 = 7;
+  this.f15_1 = 12;
+  this.g15_1 = 30;
+  this.h15_1 = 2;
+  this.i15_1 = new Long(520, 0);
+  this.j15_1 = 4;
+  this.k15_1 = 2;
+  this.l15_1 = 5;
   // Inline function 'kotlin.intArrayOf' call
-  this.l15_1 = new Int32Array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
-  this.m15_1 = 30;
-  this.n15_1 = new Long(2000, 0);
-  this.o15_1 = new Long(320, 0);
-  this.p15_1 = new Long(260, 0);
-  this.q15_1 = new Long(900, 0);
-  this.r15_1 = new Long(3000, 0);
-  this.s15_1 = 14;
-  this.t15_1 = new Long(700, 0);
-  this.u15_1 = new Long(500, 0);
-  this.v15_1 = 9;
-  this.w15_1 = 2;
-  this.x15_1 = 4;
-  this.y15_1 = 9;
-  this.z15_1 = 11;
-  this.a16_1 = 7;
-  this.b16_1 = new Long(220, 0);
-  this.c16_1 = setOf([IslandObject$APPLE_TREE$getInstance(), IslandObject$ORANGE_TREE$getInstance(), IslandObject$CHERRY_TREE$getInstance(), IslandObject$PINE$getInstance()]);
-  this.d16_1 = setOf_0(IslandObject$WINDMILL$getInstance());
-  this.e16_1 = setOf([IslandObject$PATH$getInstance(), IslandObject$POND$getInstance(), IslandObject$PLOT$getInstance(), IslandObject$CAMPFIRE$getInstance(), IslandObject$CARROT$getInstance(), IslandObject$PUMPKIN$getInstance(), IslandObject$WHEAT$getInstance(), IslandObject$TOMATO$getInstance(), IslandObject$CORN$getInstance(), IslandObject$SUNFLOWER$getInstance(), IslandObject$FLOWERS$getInstance(), IslandObject$MUSHROOMS$getInstance()]);
-  this.f16_1 = plus(this.c16_1, setOf([IslandObject$FLOWERS$getInstance(), IslandObject$WHEAT$getInstance(), IslandObject$CORN$getInstance(), IslandObject$SUNFLOWER$getInstance(), IslandObject$CHICKEN$getInstance(), IslandObject$COW$getInstance(), IslandObject$SHEEP$getInstance(), IslandObject$PIG$getInstance()]));
-  this.g16_1 = listOf_0([IslandAction$CANCEL$getInstance(), IslandAction$CONFIRM$getInstance()]);
-  this.h16_1 = listOf_0([IslandAction$CANCEL$getInstance(), IslandAction$TURN$getInstance(), IslandAction$CONFIRM$getInstance()]);
-  this.i16_1 = 5;
+  this.m15_1 = new Int32Array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
+  this.n15_1 = 30;
+  this.o15_1 = new Long(2000, 0);
+  this.p15_1 = new Long(320, 0);
+  this.q15_1 = new Long(260, 0);
+  this.r15_1 = new Long(900, 0);
+  this.s15_1 = new Long(3000, 0);
+  this.t15_1 = 14;
+  this.u15_1 = new Long(700, 0);
+  this.v15_1 = new Long(500, 0);
+  this.w15_1 = 9;
+  this.x15_1 = 2;
+  this.y15_1 = 4;
+  this.z15_1 = 9;
+  this.a16_1 = 11;
+  this.b16_1 = 7;
+  this.c16_1 = new Long(220, 0);
+  this.d16_1 = setOf([IslandObject$APPLE_TREE$getInstance(), IslandObject$ORANGE_TREE$getInstance(), IslandObject$CHERRY_TREE$getInstance(), IslandObject$PINE$getInstance()]);
+  this.e16_1 = setOf_0(IslandObject$WINDMILL$getInstance());
+  this.f16_1 = setOf([IslandObject$PATH$getInstance(), IslandObject$POND$getInstance(), IslandObject$PLOT$getInstance(), IslandObject$CAMPFIRE$getInstance(), IslandObject$CARROT$getInstance(), IslandObject$PUMPKIN$getInstance(), IslandObject$WHEAT$getInstance(), IslandObject$TOMATO$getInstance(), IslandObject$CORN$getInstance(), IslandObject$SUNFLOWER$getInstance(), IslandObject$FLOWERS$getInstance(), IslandObject$MUSHROOMS$getInstance()]);
+  this.g16_1 = plus(this.d16_1, setOf([IslandObject$FLOWERS$getInstance(), IslandObject$WHEAT$getInstance(), IslandObject$CORN$getInstance(), IslandObject$SUNFLOWER$getInstance(), IslandObject$CHICKEN$getInstance(), IslandObject$COW$getInstance(), IslandObject$SHEEP$getInstance(), IslandObject$PIG$getInstance()]));
+  this.h16_1 = listOf_0([IslandAction$CANCEL$getInstance(), IslandAction$CONFIRM$getInstance()]);
+  this.i16_1 = listOf_0([IslandAction$CANCEL$getInstance(), IslandAction$TURN$getInstance(), IslandAction$CONFIRM$getInstance()]);
   this.j16_1 = 5;
-  this.k16_1 = 3;
-  this.l16_1 = 16;
-  this.m16_1 = new Long(600, 0);
-  this.n16_1 = 34;
-  this.o16_1 = 4;
-  this.p16_1 = 6;
-  this.q16_1 = 12;
-  this.r16_1 = 3;
-  this.s16_1 = 8;
-  this.t16_1 = new Long(3600, 0);
-  this.u16_1 = new Long(110, 0);
-  this.v16_1 = 4;
-  this.w16_1 = 5;
-  this.x16_1 = -1;
+  this.k16_1 = 5;
+  this.l16_1 = 3;
+  this.m16_1 = 16;
+  this.n16_1 = new Long(600, 0);
+  this.o16_1 = 34;
+  this.p16_1 = 4;
+  this.q16_1 = 6;
+  this.r16_1 = 12;
+  this.s16_1 = 3;
+  this.t16_1 = 8;
+  this.u16_1 = new Long(3600, 0);
+  this.v16_1 = new Long(110, 0);
+  this.w16_1 = 4;
+  this.x16_1 = 5;
+  this.y16_1 = -1;
   // Inline function 'kotlin.intArrayOf' call
-  this.y16_1 = new Int32Array([0, -1, 1, -1, 1, 0]);
+  this.z16_1 = new Int32Array([0, -1, 1, -1, 1, 0]);
   // Inline function 'kotlin.intArrayOf' call
-  this.z16_1 = new Int32Array([-1, -1, -2, -1, -1, 0]);
-  this.a17_1 = 2;
-  this.b17_1 = 4870022;
-  this.c17_1 = 11844296;
-  this.d17_1 = 2303546;
-  this.e17_1 = 9937331;
-  this.f17_1 = 16777215;
-  this.g17_1 = 16774352;
-  this.h17_1 = 16768890;
-  this.i17_1 = 8369880;
+  this.a17_1 = new Int32Array([-1, -1, -2, -1, -1, 0]);
+  this.b17_1 = 2;
+  this.c17_1 = 4870022;
+  this.d17_1 = 11844296;
+  this.e17_1 = 2303546;
+  this.f17_1 = 9937331;
+  this.g17_1 = 16777215;
+  this.h17_1 = 16774352;
+  this.i17_1 = 16768890;
+  this.j17_1 = 8369880;
   // Inline function 'kotlin.intArrayOf' call
-  this.j17_1 = new Int32Array([1316403, 2040656, 3422830]);
+  this.k17_1 = new Int32Array([1316403, 2040656, 3422830]);
   // Inline function 'kotlin.intArrayOf' call
-  this.k17_1 = new Int32Array([4870031, 14256762, 16238730]);
+  this.l17_1 = new Int32Array([4870031, 14256762, 16238730]);
   // Inline function 'kotlin.intArrayOf' call
-  this.l17_1 = new Int32Array([5810408, 9226482, 13166840]);
+  this.m17_1 = new Int32Array([5810408, 9226482, 13166840]);
   // Inline function 'kotlin.intArrayOf' call
-  this.m17_1 = new Int32Array([4865920, 13660255, 15904880]);
-  this.n17_1 = listOf_0([IslandScene$Companion$key(this, 0.0, this.j17_1, 0.0), IslandScene$Companion$key(this, 5.0, this.j17_1, 0.0), IslandScene$Companion$key(this, 6.5, this.k17_1, 0.5), IslandScene$Companion$key(this, 8.0, this.l17_1, 1.0), IslandScene$Companion$key(this, 17.0, this.l17_1, 1.0), IslandScene$Companion$key(this, 19.0, this.m17_1, 0.5), IslandScene$Companion$key(this, 20.5, this.j17_1, 0.0), IslandScene$Companion$key(this, 24.0, this.j17_1, 0.0)]);
+  this.n17_1 = new Int32Array([4865920, 13660255, 15904880]);
+  this.o17_1 = listOf_0([IslandScene$Companion$key(this, 0.0, this.k17_1, 0.0), IslandScene$Companion$key(this, 5.0, this.k17_1, 0.0), IslandScene$Companion$key(this, 6.5, this.l17_1, 0.5), IslandScene$Companion$key(this, 8.0, this.m17_1, 1.0), IslandScene$Companion$key(this, 17.0, this.m17_1, 1.0), IslandScene$Companion$key(this, 19.0, this.n17_1, 0.5), IslandScene$Companion$key(this, 20.5, this.k17_1, 0.0), IslandScene$Companion$key(this, 24.0, this.k17_1, 0.0)]);
 }
-protoOf(IslandScene$Companion).y17 = function (uptimeMillis) {
-  var since = subtract(modulo(uptimeMillis, new Long(3600, 0)), subtract(new Long(3600, 0), multiply(numberToLong(this.y16_1.length), new Long(110, 0))));
+protoOf(IslandScene$Companion).z17 = function (uptimeMillis) {
+  var since = subtract(modulo(uptimeMillis, new Long(3600, 0)), subtract(new Long(3600, 0), multiply(numberToLong(this.z16_1.length), new Long(110, 0))));
   return compare(since, new Long(0, 0)) < 0 ? -1 : convertToInt(divide(since, new Long(110, 0)));
 };
 function IslandScene$IslandScene$groundFor$ref(p0) {
@@ -7046,129 +7056,129 @@ function IslandScene$IslandScene$groundFor$ref(p0) {
 function IslandScene() {
   IslandScene$Companion$getInstance();
   IslandScene$static_init();
-  this.a10_1 = null;
   this.b10_1 = null;
   this.c10_1 = null;
   this.d10_1 = null;
   this.e10_1 = null;
   this.f10_1 = null;
   this.g10_1 = null;
-  this.h10_1 = SceneMusic$OFF$getInstance();
-  this.i10_1 = 0;
-  this.j10_1 = IslandGround$MEADOW$getInstance();
-  this.k10_1 = null;
-  this.l10_1 = emptyMap();
-  this.m10_1 = -1;
+  this.h10_1 = null;
+  this.i10_1 = SceneMusic$OFF$getInstance();
+  this.j10_1 = 0;
+  this.k10_1 = IslandGround$MEADOW$getInstance();
+  this.l10_1 = null;
+  this.m10_1 = emptyMap();
+  this.n10_1 = -1;
   // Inline function 'kotlin.arrayOfNulls' call
   var tmp$ret$0 = Array(16);
-  this.n10_1 = new IslandBoard(4, 0, tmp$ret$0);
-  this.o10_1 = new Palette();
-  this.p10_1 = 2763864;
-  this.q10_1 = 16777215;
-  this.r10_1 = new IsoGrid(48, 24);
-  this.s10_1 = new LightMask(70, 20);
-  this.t10_1 = new LightMask(46, 16);
-  this.u10_1 = new LightMask(36, 10);
-  this.v10_1 = 0;
+  this.o10_1 = new IslandBoard(4, 0, tmp$ret$0);
+  this.p10_1 = new Palette();
+  this.q10_1 = 2763864;
+  this.r10_1 = 16777215;
+  this.s10_1 = new IsoGrid(48, 24);
+  this.t10_1 = new LightMask(70, 20);
+  this.u10_1 = new LightMask(46, 16);
+  this.v10_1 = new LightMask(36, 10);
   this.w10_1 = 0;
   this.x10_1 = 0;
   this.y10_1 = 0;
-  this.z10_1 = true;
+  this.z10_1 = 0;
   this.a11_1 = true;
-  this.b11_1 = false;
-  this.c11_1 = -1;
-  this.d11_1 = 0;
+  this.b11_1 = true;
+  this.c11_1 = false;
+  this.d11_1 = -1;
   this.e11_1 = 0;
-  this.f11_1 = new Long(0, 0);
+  this.f11_1 = 0;
   this.g11_1 = new Long(0, 0);
-  this.h11_1 = 1.0;
-  this.i11_1 = 31;
-  this.j11_1 = -1;
-  this.k11_1 = new Long(-1, -1);
-  this.l11_1 = 0;
+  this.h11_1 = new Long(0, 0);
+  this.i11_1 = 1.0;
+  this.j11_1 = 31;
+  this.k11_1 = -1;
+  this.l11_1 = new Long(-1, -1);
   this.m11_1 = 0;
-  this.n11_1 = false;
+  this.n11_1 = 0;
   this.o11_1 = false;
   this.p11_1 = false;
   this.q11_1 = false;
-  this.r11_1 = new Long(0, 0);
-  this.s11_1 = 0;
-  this.t11_1 = emptyList();
-  this.u11_1 = 0;
+  this.r11_1 = false;
+  this.s11_1 = new Long(0, 0);
+  this.t11_1 = 0;
+  this.u11_1 = emptyList();
   this.v11_1 = 0;
   this.w11_1 = 0;
-  this.x11_1 = false;
-  this.y11_1 = 0;
+  this.x11_1 = 0;
+  this.y11_1 = false;
   this.z11_1 = 0;
   this.a12_1 = 0;
   this.b12_1 = 0;
   this.c12_1 = 0;
-  this.d12_1 = -1;
+  this.d12_1 = 0;
   this.e12_1 = -1;
-  this.f12_1 = new IslandPet();
-  this.g12_1 = false;
-  this.h12_1 = SceneWeather$CLEAR$getInstance();
-  this.i12_1 = DayRoutine$WANDER$getInstance();
-  this.j12_1 = 0.0;
-  this.k12_1 = new Long(-1, -1);
-  this.l12_1 = new SpeechBubble(29, 43);
-  var tmp0 = this.l12_1;
+  this.f12_1 = -1;
+  this.g12_1 = new IslandPet();
+  this.h12_1 = false;
+  this.i12_1 = SceneWeather$CLEAR$getInstance();
+  this.j12_1 = DayRoutine$WANDER$getInstance();
+  this.k12_1 = 0.0;
+  this.l12_1 = new Long(-1, -1);
+  this.m12_1 = new SpeechBubble(29, 43);
+  var tmp0 = this.m12_1;
   var tmp = KMutableProperty0;
   var tmp_0 = IslandScene$SpeechBubble$_get_lettering_$ref_djz3wb(tmp0);
-  this.m12_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
-  this.n12_1 = -1;
+  this.n12_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
   this.o12_1 = -1;
-  this.p12_1 = new Long(0, 0);
-  this.q12_1 = false;
-  this.r12_1 = 0;
+  this.p12_1 = -1;
+  this.q12_1 = new Long(0, 0);
+  this.r12_1 = false;
   this.s12_1 = 0;
   this.t12_1 = 0;
-  this.u12_1 = new Long(0, 0);
-  IslandArt$getInstance().aw(this.o10_1);
-  this.o10_1.sk(127);
-  this.v12_1 = false;
+  this.u12_1 = 0;
+  this.v12_1 = new Long(0, 0);
+  IslandArt$getInstance().bw(this.p10_1);
+  this.p10_1.tk(127);
+  this.w12_1 = false;
 }
-protoOf(IslandScene).z17 = function (value) {
-  this.d10_1 = value;
-  this.z10_1 = true;
-};
 protoOf(IslandScene).a18 = function (value) {
-  this.g10_1 = value;
-  this.sn();
-};
-protoOf(IslandScene).sn = function () {
-  this.j11_1 = -1;
+  this.e10_1 = value;
+  this.a11_1 = true;
 };
 protoOf(IslandScene).b18 = function (value) {
-  if (this.j10_1.equals(value))
-    return Unit$instance;
-  this.j10_1 = value;
-  IslandArt$getInstance().cw(this.o10_1, value);
-  IslandArt$getInstance().ew(this.o10_1, this.l10_1);
-  this.j11_1 = -1;
-  this.z10_1 = true;
+  this.h10_1 = value;
+  this.tn();
+};
+protoOf(IslandScene).tn = function () {
+  this.k11_1 = -1;
 };
 protoOf(IslandScene).c18 = function (value) {
-  if (this.k10_1 == value)
+  if (this.k10_1.equals(value))
     return Unit$instance;
   this.k10_1 = value;
-  this.z10_1 = true;
+  IslandArt$getInstance().dw(this.p10_1, value);
+  IslandArt$getInstance().fw(this.p10_1, this.m10_1);
+  this.k11_1 = -1;
+  this.a11_1 = true;
 };
-protoOf(IslandScene).d18 = function (dress) {
-  this.c18(dress.gx_1);
-  if (dress.hx_1.equals(this.j10_1) && equals(dress.ix_1, this.l10_1))
+protoOf(IslandScene).d18 = function (value) {
+  if (this.l10_1 == value)
     return Unit$instance;
-  this.l10_1 = dress.ix_1;
-  IslandArt$getInstance().cw(this.o10_1, dress.hx_1);
-  IslandArt$getInstance().ew(this.o10_1, dress.ix_1);
-  if (!this.j10_1.equals(dress.hx_1)) {
-    this.b18(dress.hx_1);
-  }
-  this.z10_1 = true;
+  this.l10_1 = value;
+  this.a11_1 = true;
 };
-protoOf(IslandScene).e18 = function (value) {
+protoOf(IslandScene).e18 = function (dress) {
+  this.d18(dress.hx_1);
+  if (dress.ix_1.equals(this.k10_1) && equals(dress.jx_1, this.m10_1))
+    return Unit$instance;
+  this.m10_1 = dress.jx_1;
+  IslandArt$getInstance().dw(this.p10_1, dress.ix_1);
+  IslandArt$getInstance().fw(this.p10_1, dress.jx_1);
+  if (!this.k10_1.equals(dress.ix_1)) {
+    this.c18(dress.ix_1);
+  }
+  this.a11_1 = true;
+};
+protoOf(IslandScene).f18 = function (value) {
   // Inline function 'kotlin.takeIf' call
-  var this_0 = value.tz_1 - this.n10_1.tz_1 | 0;
+  var this_0 = value.uz_1 - this.o10_1.uz_1 | 0;
   var tmp;
   if (this_0 > 0) {
     tmp = this_0;
@@ -7176,10 +7186,10 @@ protoOf(IslandScene).e18 = function (value) {
     tmp = null;
   }
   var tmp0_elvis_lhs = tmp;
-  var gained = tmp0_elvis_lhs == null ? value.xz_1 - this.n10_1.xz_1 | 0 : tmp0_elvis_lhs;
-  var grew = !(value.sz_1 === this.n10_1.sz_1);
-  this.n10_1 = value;
-  var tmp0 = value.uz_1;
+  var gained = tmp0_elvis_lhs == null ? value.yz_1 - this.o10_1.yz_1 | 0 : tmp0_elvis_lhs;
+  var grew = !(value.tz_1 === this.o10_1.tz_1);
+  this.o10_1 = value;
+  var tmp0 = value.vz_1;
   var tmp$ret$2;
   $l$block: {
     // Inline function 'kotlin.collections.any' call
@@ -7188,15 +7198,15 @@ protoOf(IslandScene).e18 = function (value) {
     while (inductionVariable < last) {
       var element = tmp0[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      if (equals(element == null ? null : element.w12_1, IslandObject$CAMPFIRE$getInstance())) {
+      if (equals(element == null ? null : element.x12_1, IslandObject$CAMPFIRE$getInstance())) {
         tmp$ret$2 = true;
         break $l$block;
       }
     }
     tmp$ret$2 = false;
   }
-  this.n11_1 = tmp$ret$2;
-  var tmp0_0 = value.uz_1;
+  this.o11_1 = tmp$ret$2;
+  var tmp0_0 = value.vz_1;
   var tmp$ret$4;
   $l$block_0: {
     // Inline function 'kotlin.collections.any' call
@@ -7205,30 +7215,27 @@ protoOf(IslandScene).e18 = function (value) {
     while (inductionVariable_0 < last_0) {
       var element_0 = tmp0_0[inductionVariable_0];
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      if (equals(element_0 == null ? null : element_0.w12_1, IslandObject$POND$getInstance())) {
+      if (equals(element_0 == null ? null : element_0.x12_1, IslandObject$POND$getInstance())) {
         tmp$ret$4 = true;
         break $l$block_0;
       }
     }
     tmp$ret$4 = false;
   }
-  this.o11_1 = tmp$ret$4;
-  this.p11_1 = value.f18(IslandScene$Companion$getInstance().f16_1);
-  this.q11_1 = value.f18(IslandScene$Companion$getInstance().d16_1);
+  this.p11_1 = tmp$ret$4;
+  this.q11_1 = value.g18(IslandScene$Companion$getInstance().g16_1);
+  this.r11_1 = value.g18(IslandScene$Companion$getInstance().e16_1);
   if (grew) {
     IslandScene$layout(this);
   }
-  this.g12_1 = true;
-  if (gained > 0 && this.n12_1 >= 0 && compare(subtract(this.f11_1, this.p12_1), new Long(3000, 0)) < 0) {
-    this.r12_1 = gained;
-    this.s12_1 = this.n12_1;
+  this.h12_1 = true;
+  if (gained > 0 && this.o12_1 >= 0 && compare(subtract(this.g11_1, this.q12_1), new Long(3000, 0)) < 0) {
+    this.s12_1 = gained;
     this.t12_1 = this.o12_1;
-    this.u12_1 = this.f11_1;
+    this.u12_1 = this.p12_1;
+    this.v12_1 = this.g11_1;
   }
-  this.z10_1 = true;
-};
-protoOf(IslandScene).zk = function () {
-  return this.o10_1;
+  this.a11_1 = true;
 };
 protoOf(IslandScene).al = function () {
   return this.p10_1;
@@ -7236,190 +7243,193 @@ protoOf(IslandScene).al = function () {
 protoOf(IslandScene).bl = function () {
   return this.q10_1;
 };
-protoOf(IslandScene).dl = function (width, height, topInset, bottomInset) {
-  this.v10_1 = width;
-  this.w10_1 = height;
-  this.x10_1 = topInset;
-  this.y10_1 = bottomInset;
-  var before = this.r10_1.oh_1;
-  var sameScale = width === this.b12_1;
-  this.b12_1 = width;
+protoOf(IslandScene).cl = function () {
+  return this.r10_1;
+};
+protoOf(IslandScene).el = function (width, height, topInset, bottomInset) {
+  this.w10_1 = width;
+  this.x10_1 = height;
+  this.y10_1 = topInset;
+  this.z10_1 = bottomInset;
+  var before = this.s10_1.oh_1;
+  var sameScale = width === this.c12_1;
+  this.c12_1 = width;
   IslandScene$layout(this);
   if (sameScale)
-    this.c12_1 = this.c12_1 + (before - this.r10_1.oh_1 | 0) | 0;
-  this.z10_1 = true;
+    this.d12_1 = this.d12_1 + (before - this.s10_1.oh_1 | 0) | 0;
+  this.a11_1 = true;
 };
-protoOf(IslandScene).kl = function () {
+protoOf(IslandScene).ll = function () {
   // Inline function 'kotlin.also' call
-  var this_0 = this.c12_1;
-  this.c12_1 = 0;
+  var this_0 = this.d12_1;
+  this.d12_1 = 0;
   return this_0;
 };
-protoOf(IslandScene).g18 = function (col, row, actions) {
-  this.d12_1 = col;
-  this.e12_1 = row;
-  this.t11_1 = actions;
-  this.z10_1 = true;
+protoOf(IslandScene).h18 = function (col, row, actions) {
+  this.e12_1 = col;
+  this.f12_1 = row;
+  this.u11_1 = actions;
+  this.a11_1 = true;
 };
-protoOf(IslandScene).h18 = function (col, row, actions, $super) {
+protoOf(IslandScene).i18 = function (col, row, actions, $super) {
   actions = actions === VOID ? emptyList() : actions;
   var tmp;
   if ($super === VOID) {
-    this.g18(col, row, actions);
+    this.h18(col, row, actions);
     tmp = Unit$instance;
   } else {
-    tmp = $super.g18.call(this, col, row, actions);
+    tmp = $super.h18.call(this, col, row, actions);
   }
   return tmp;
 };
-protoOf(IslandScene).i18 = function () {
-  if (this.d12_1 < 0)
+protoOf(IslandScene).j18 = function () {
+  if (this.e12_1 < 0)
     return Unit$instance;
-  this.d12_1 = -1;
-  this.t11_1 = emptyList();
-  this.z10_1 = true;
+  this.e12_1 = -1;
+  this.u11_1 = emptyList();
+  this.a11_1 = true;
 };
-protoOf(IslandScene).el = function (uptimeMillis, context) {
-  this.f11_1 = uptimeMillis;
-  this.g11_1 = context.pl_1;
-  var changed = this.z10_1;
-  this.z10_1 = false;
+protoOf(IslandScene).fl = function (uptimeMillis, context) {
+  this.g11_1 = uptimeMillis;
+  this.h11_1 = context.ql_1;
+  var changed = this.a11_1;
+  this.a11_1 = false;
   if (IslandScene$takePackColours(this))
     changed = true;
-  var step = numberToInt(context.ll_1 * 30);
-  if (!(step === this.j11_1)) {
-    this.j11_1 = step;
-    var tmp0_safe_receiver = this.g10_1;
-    var moment = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.ql_1, context.rl_1, context.ll_1);
-    var tmp2_elvis_lhs = moment == null ? null : moment.tn_1;
-    this.h12_1 = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
-    if (this.j10_1.equals(IslandGround$SNOW$getInstance()) && this.h12_1.equals(SceneWeather$RAIN$getInstance()))
-      this.h12_1 = SceneWeather$SNOW$getInstance();
-    var tmp4_elvis_lhs = moment == null ? null : moment.un_1;
-    this.i12_1 = tmp4_elvis_lhs == null ? DayRoutine$WANDER$getInstance() : tmp4_elvis_lhs;
-    this.g12_1 = true;
-    IslandScene$applySky(this, context.ml_1);
+  var step = numberToInt(context.ml_1 * 30);
+  if (!(step === this.k11_1)) {
+    this.k11_1 = step;
+    var tmp0_safe_receiver = this.h10_1;
+    var moment = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.rl_1, context.sl_1, context.ml_1);
+    var tmp2_elvis_lhs = moment == null ? null : moment.un_1;
+    this.i12_1 = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
+    if (this.k10_1.equals(IslandGround$SNOW$getInstance()) && this.i12_1.equals(SceneWeather$RAIN$getInstance()))
+      this.i12_1 = SceneWeather$SNOW$getInstance();
+    var tmp4_elvis_lhs = moment == null ? null : moment.vn_1;
+    this.j12_1 = tmp4_elvis_lhs == null ? DayRoutine$WANDER$getInstance() : tmp4_elvis_lhs;
+    this.h12_1 = true;
+    IslandScene$applySky(this, context.nl_1);
     changed = true;
   }
-  if (this.g12_1) {
-    this.g12_1 = false;
+  if (this.h12_1) {
+    this.h12_1 = false;
     IslandScene$placePet(this);
   }
-  if (this.h12_1.equals(SceneWeather$RAIN$getInstance()) || this.h12_1.equals(SceneWeather$SNOW$getInstance())) {
-    var rain = divide(uptimeMillis, this.h12_1.equals(SceneWeather$SNOW$getInstance()) ? new Long(140, 0) : new Long(70, 0));
-    if (!equalsLong(rain, this.k12_1)) {
-      this.k12_1 = rain;
+  if (this.i12_1.equals(SceneWeather$RAIN$getInstance()) || this.i12_1.equals(SceneWeather$SNOW$getInstance())) {
+    var rain = divide(uptimeMillis, this.i12_1.equals(SceneWeather$SNOW$getInstance()) ? new Long(140, 0) : new Long(70, 0));
+    if (!equalsLong(rain, this.l12_1)) {
+      this.l12_1 = rain;
       changed = true;
     }
   }
-  if (this.l12_1.bn(uptimeMillis))
+  if (this.m12_1.cn(uptimeMillis))
     changed = true;
-  if (!this.h10_1.equals(SceneMusic$OFF$getInstance())) {
-    var beat = MusicArt$getInstance().hk(uptimeMillis);
-    if (!(beat === this.i10_1)) {
-      this.i10_1 = beat;
+  if (!this.i10_1.equals(SceneMusic$OFF$getInstance())) {
+    var beat = MusicArt$getInstance().ik(uptimeMillis);
+    if (!(beat === this.j10_1)) {
+      this.j10_1 = beat;
       changed = true;
     }
-    if (this.h10_1.equals(SceneMusic$PARTY$getInstance())) {
-      var colour = MusicArt$getInstance().ij_1[(this.i10_1 / 2 | 0) % MusicArt$getInstance().ij_1.length | 0];
-      this.o10_1.qk(27, colour, true);
+    if (this.i10_1.equals(SceneMusic$PARTY$getInstance())) {
+      var colour = MusicArt$getInstance().jj_1[(this.j10_1 / 2 | 0) % MusicArt$getInstance().jj_1.length | 0];
+      this.p10_1.rk(27, colour, true);
     }
   }
   var clouds = divide(uptimeMillis, new Long(2000, 0));
-  if (!equalsLong(clouds, this.k11_1)) {
-    this.k11_1 = clouds;
+  if (!equalsLong(clouds, this.l11_1)) {
+    this.l11_1 = clouds;
     changed = true;
   }
   var signature = IslandScene$stageSignature(this);
-  if (!(signature === this.m11_1)) {
-    this.m11_1 = signature;
+  if (!(signature === this.n11_1)) {
+    this.n11_1 = signature;
     changed = true;
   }
-  if (this.n11_1) {
+  if (this.o11_1) {
     // Inline function 'kotlin.Long.rem' call
     var this_0 = divide(uptimeMillis, new Long(320, 0));
     var tmp$ret$0 = modulo(this_0, fromInt(2));
     var frame = convertToInt(tmp$ret$0);
-    if (!(frame === this.l11_1)) {
-      this.l11_1 = frame;
-      changed = true;
-    }
-  }
-  if (this.p11_1) {
-    var step_0 = divide(uptimeMillis, new Long(500, 0));
-    if (!equalsLong(step_0, this.r11_1)) {
-      this.r11_1 = step_0;
+    if (!(frame === this.m11_1)) {
+      this.m11_1 = frame;
       changed = true;
     }
   }
   if (this.q11_1) {
+    var step_0 = divide(uptimeMillis, new Long(500, 0));
+    if (!equalsLong(step_0, this.s11_1)) {
+      this.s11_1 = step_0;
+      changed = true;
+    }
+  }
+  if (this.r11_1) {
     // Inline function 'kotlin.Long.rem' call
     var this_1 = divide(uptimeMillis, new Long(220, 0));
     var tmp$ret$1 = modulo(this_1, fromInt(6));
     var frame_0 = convertToInt(tmp$ret$1);
-    if (!(frame_0 === this.s11_1)) {
-      this.s11_1 = frame_0;
+    if (!(frame_0 === this.t11_1)) {
+      this.t11_1 = frame_0;
       changed = true;
     }
   }
-  var gift = this.a11_1 && compare(this.g11_1, this.n10_1.zz_1) >= 0;
-  var stir = gift ? IslandScene$Companion$getInstance().y17(uptimeMillis) : -1;
-  if (!(gift === this.b11_1) || !(stir === this.c11_1)) {
-    this.b11_1 = gift;
-    this.c11_1 = stir;
+  var gift = this.b11_1 && compare(this.h11_1, this.o10_1.a10_1) >= 0;
+  var stir = gift ? IslandScene$Companion$getInstance().z17(uptimeMillis) : -1;
+  if (!(gift === this.c11_1) || !(stir === this.d11_1)) {
+    this.c11_1 = gift;
+    this.d11_1 = stir;
     changed = true;
   }
-  if (this.x11_1) {
+  if (this.y11_1) {
     // Inline function 'kotlin.Long.rem' call
     var this_2 = divide(uptimeMillis, new Long(600, 0));
     var tmp$ret$2 = modulo(this_2, fromInt(2));
     var frame_1 = convertToInt(tmp$ret$2);
-    if (!(frame_1 === this.y11_1)) {
-      this.y11_1 = frame_1;
+    if (!(frame_1 === this.z11_1)) {
+      this.z11_1 = frame_1;
       changed = true;
     }
   }
-  if (this.o11_1) {
+  if (this.p11_1) {
     // Inline function 'kotlin.Long.rem' call
     var this_3 = divide(uptimeMillis, new Long(700, 0));
     var tmp$ret$3 = modulo(this_3, fromInt(2));
     var phase = convertToInt(tmp$ret$3);
-    if (!(phase === this.w11_1)) {
-      this.w11_1 = phase;
-      IslandArt$getInstance().dw(this.o10_1, phase, this.j10_1);
+    if (!(phase === this.x11_1)) {
+      this.x11_1 = phase;
+      IslandArt$getInstance().ew(this.p10_1, phase, this.k10_1);
       changed = true;
     }
   }
-  var tmp = this.n10_1.sz_1;
-  if (this.f12_1.rz(uptimeMillis, tmp, this.r10_1, IslandScene$IslandScene$groundFor$ref(this)))
+  var tmp = this.o10_1.tz_1;
+  if (this.g12_1.sz(uptimeMillis, tmp, this.s10_1, IslandScene$IslandScene$groundFor$ref(this)))
     changed = true;
-  if (this.q12_1 && compare(subtract(uptimeMillis, this.p12_1), new Long(260, 0)) > 0) {
-    this.q12_1 = false;
+  if (this.r12_1 && compare(subtract(uptimeMillis, this.q12_1), new Long(260, 0)) > 0) {
+    this.r12_1 = false;
     changed = true;
   }
-  if (this.r12_1 > 0) {
-    if (compare(subtract(uptimeMillis, this.u12_1), new Long(900, 0)) > 0)
-      this.r12_1 = 0;
+  if (this.s12_1 > 0) {
+    if (compare(subtract(uptimeMillis, this.v12_1), new Long(900, 0)) > 0)
+      this.s12_1 = 0;
     changed = true;
   }
   return changed;
 };
-protoOf(IslandScene).hl = function (dx, dy) {
-  var x = coerceIn_0(this.z11_1 + dx | 0, (-this.v10_1 | 0) / 3 | 0, this.v10_1 / 3 | 0);
-  var y = coerceIn_0(this.a12_1 + dy | 0, (-this.w10_1 | 0) / 4 | 0, this.w10_1 / 4 | 0);
-  if (x === this.z11_1 && y === this.a12_1)
+protoOf(IslandScene).il = function (dx, dy) {
+  var x = coerceIn_0(this.a12_1 + dx | 0, (-this.w10_1 | 0) / 3 | 0, this.w10_1 / 3 | 0);
+  var y = coerceIn_0(this.b12_1 + dy | 0, (-this.x10_1 | 0) / 4 | 0, this.x10_1 / 4 | 0);
+  if (x === this.a12_1 && y === this.b12_1)
     return false;
-  this.z11_1 = x;
-  this.a12_1 = y;
+  this.a12_1 = x;
+  this.b12_1 = y;
   IslandScene$layout(this);
   return true;
 };
-protoOf(IslandScene).fl = function (frame) {
+protoOf(IslandScene).gl = function (frame) {
   // Inline function 'kotlin.math.roundToInt' call
-  var this_0 = 11 + 20 * this.h11_1;
+  var this_0 = 11 + 20 * this.i11_1;
   var ambient = roundToInt(this_0);
-  this.i11_1 = ambient;
-  if (this.v12_1) {
+  this.j11_1 = ambient;
+  if (this.w12_1) {
     frame.lg(127, ambient);
   } else {
     frame.lg(1, ambient);
@@ -7429,24 +7439,24 @@ protoOf(IslandScene).fl = function (frame) {
   IslandScene$drawGround(this, frame);
   IslandScene$drawShadows(this, frame);
   IslandScene$drawObjects(this, frame);
-  if (this.h11_1 < 0.7) {
+  if (this.i11_1 < 0.7) {
     IslandScene$drawLights(this, frame);
   }
-  if (!this.h10_1.equals(SceneMusic$OFF$getInstance())) {
+  if (!this.i10_1.equals(SceneMusic$OFF$getInstance())) {
     IslandScene$drawMusic(this, frame);
   }
-  if (this.h12_1.equals(SceneWeather$RAIN$getInstance())) {
+  if (this.i12_1.equals(SceneWeather$RAIN$getInstance())) {
     IslandScene$drawRain(this, frame);
   }
-  if (this.h12_1.equals(SceneWeather$SNOW$getInstance())) {
+  if (this.i12_1.equals(SceneWeather$SNOW$getInstance())) {
     IslandScene$drawSnow(this, frame);
   }
   IslandScene$drawMarks(this, frame);
   IslandScene$drawHud(this, frame);
   IslandScene$drawSpeech(this, frame);
 };
-protoOf(IslandScene).il = function (x, y) {
-  var tmp0_elvis_lhs = this.d10_1;
+protoOf(IslandScene).jl = function (x, y) {
+  var tmp0_elvis_lhs = this.e10_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return false;
@@ -7454,10 +7464,10 @@ protoOf(IslandScene).il = function (x, y) {
     tmp = tmp0_elvis_lhs;
   }
   var ghost = tmp;
-  var ax = IslandScene$anchorX(this, ghost.t17_1, ghost.u17_1, ghost.v17_1);
-  var ay = IslandScene$anchorY(this, ghost.t17_1, ghost.u17_1, ghost.v17_1);
+  var ax = IslandScene$anchorX(this, ghost.u17_1, ghost.v17_1, ghost.w17_1);
+  var ay = IslandScene$anchorY(this, ghost.u17_1, ghost.v17_1, ghost.w17_1);
   var sprite = IslandScene$ghostSprite(this, ghost);
-  var top = IslandScene$spriteTop(this, sprite, ghost.t17_1, ghost.u17_1, ghost.v17_1);
+  var top = IslandScene$spriteTop(this, sprite, ghost.u17_1, ghost.v17_1, ghost.w17_1);
   var tmp_0;
   var tmp_1 = abs(x - ax | 0);
   // Inline function 'kotlin.comparisons.maxOf' call
@@ -7470,61 +7480,61 @@ protoOf(IslandScene).il = function (x, y) {
   }
   if (tmp_0)
     return false;
-  this.u11_1 = x - ax | 0;
-  this.v11_1 = y - ay | 0;
+  this.v11_1 = x - ax | 0;
+  this.w11_1 = y - ay | 0;
   return true;
 };
-protoOf(IslandScene).jl = function (x, y) {
-  IslandScene$pointGhost(this, x - this.u11_1 | 0, y - this.v11_1 | 0);
-  return this.z10_1;
+protoOf(IslandScene).kl = function (x, y) {
+  IslandScene$pointGhost(this, x - this.v11_1 | 0, y - this.w11_1 | 0);
+  return this.a11_1;
 };
-protoOf(IslandScene).j18 = function (obj) {
+protoOf(IslandScene).k18 = function (obj) {
   IslandScene$takePackColours(this);
-  return toPicture(IslandScene$dressed(this, IslandScene$iconSprite(this, obj)), this.o10_1);
+  return toPicture(IslandScene$dressed(this, IslandScene$iconSprite(this, obj)), this.p10_1);
 };
-protoOf(IslandScene).k18 = function (obj, pack) {
+protoOf(IslandScene).l18 = function (obj, pack) {
   if (!obj.equals(IslandObject$PACK$getInstance()) || pack == null)
-    return this.j18(obj);
+    return this.k18(obj);
   IslandScene$takePackColours(this);
   var tmp = IslandArt$getInstance();
-  var tmp0_elvis_lhs = this.k10_1;
+  var tmp0_elvis_lhs = this.l10_1;
   var tmp_0;
   if (tmp0_elvis_lhs == null) {
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    tmp_0 = this.j10_1.y1_1.toLowerCase();
+    tmp_0 = this.k10_1.y1_1.toLowerCase();
   } else {
     tmp_0 = tmp0_elvis_lhs;
   }
-  var tmp1_elvis_lhs = tmp.qw(pack, 'icon', tmp_0, new Long(0, 0));
-  var sprite = tmp1_elvis_lhs == null ? IslandArt$getInstance().vv_1 : tmp1_elvis_lhs;
-  return toPicture(sprite, this.o10_1);
+  var tmp1_elvis_lhs = tmp.rw(pack, 'icon', tmp_0, new Long(0, 0));
+  var sprite = tmp1_elvis_lhs == null ? IslandArt$getInstance().wv_1 : tmp1_elvis_lhs;
+  return toPicture(sprite, this.p10_1);
 };
-protoOf(IslandScene).gl = function (x, y) {
+protoOf(IslandScene).hl = function (x, y) {
   var tmp;
   var tmp_0;
-  if (this.b11_1) {
-    var containsLower = this.d11_1 - 5 | 0;
-    tmp_0 = x < ((this.d11_1 + IslandArt$getInstance().jv_1.og_1 | 0) + 5 | 0) ? containsLower <= x : false;
+  if (this.c11_1) {
+    var containsLower = this.e11_1 - 5 | 0;
+    tmp_0 = x < ((this.e11_1 + IslandArt$getInstance().kv_1.og_1 | 0) + 5 | 0) ? containsLower <= x : false;
   } else {
     tmp_0 = false;
   }
   if (tmp_0) {
-    var containsLower_0 = this.e11_1 - 5 | 0;
-    tmp = y < ((this.e11_1 + IslandArt$getInstance().jv_1.pg_1 | 0) + 5 | 0) ? containsLower_0 <= y : false;
+    var containsLower_0 = this.f11_1 - 5 | 0;
+    tmp = y < ((this.f11_1 + IslandArt$getInstance().kv_1.pg_1 | 0) + 5 | 0) ? containsLower_0 <= y : false;
   } else {
     tmp = false;
   }
   if (tmp) {
-    var tmp0_safe_receiver = this.f10_1;
+    var tmp0_safe_receiver = this.g10_1;
     if (tmp0_safe_receiver == null)
       null;
     else
       tmp0_safe_receiver();
     return true;
   }
-  if (this.f12_1.gy_1 && abs(x - this.f12_1.mz(this.r10_1) | 0) <= 12 && abs(y - (this.f12_1.nz(this.r10_1) - 5 | 0) | 0) <= 12) {
-    this.f12_1.qz(this.f11_1);
+  if (this.g12_1.hy_1 && abs(x - this.g12_1.nz(this.s10_1) | 0) <= 12 && abs(y - (this.g12_1.oz(this.s10_1) - 5 | 0) | 0) <= 12) {
+    this.g12_1.rz(this.g11_1);
     return true;
   }
   var tmp1_safe_receiver = IslandScene$actionAt(this, x, y);
@@ -7532,18 +7542,18 @@ protoOf(IslandScene).gl = function (x, y) {
     null;
   else {
     // Inline function 'kotlin.let' call
-    var tmp0_safe_receiver_0 = this.c10_1;
+    var tmp0_safe_receiver_0 = this.d10_1;
     if (tmp0_safe_receiver_0 == null)
       null;
     else
       tmp0_safe_receiver_0(tmp1_safe_receiver);
     return true;
   }
-  if (!(this.d10_1 == null)) {
+  if (!(this.e10_1 == null)) {
     IslandScene$pointGhost(this, x, y);
     return true;
   }
-  var size = this.n10_1.sz_1;
+  var size = this.o10_1.tz_1;
   var col = -1;
   var row = -1;
   var quarter = 0;
@@ -7563,7 +7573,7 @@ protoOf(IslandScene).gl = function (x, y) {
           var c = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var r = depth - c | 0;
-          var tmp2_safe_receiver = this.n10_1.g13(c, r);
+          var tmp2_safe_receiver = this.o10_1.h13(c, r);
           var tmp_1;
           if (tmp2_safe_receiver == null) {
             tmp_1 = null;
@@ -7586,7 +7596,7 @@ protoOf(IslandScene).gl = function (x, y) {
           var tmp3_elvis_lhs = tmp_1;
           var tmp_2;
           if (tmp3_elvis_lhs == null) {
-            var tmp4_safe_receiver = this.n10_1.f13(c, r);
+            var tmp4_safe_receiver = this.o10_1.g13(c, r);
             var tmp_3;
             if (tmp4_safe_receiver == null) {
               tmp_3 = null;
@@ -7614,33 +7624,33 @@ protoOf(IslandScene).gl = function (x, y) {
           var hit = tmp_5;
           col = c;
           row = r;
-          quarter = (hit.d13_1 > 0 ? 2 : 0) + (hit.c13_1 > 0 ? 1 : 0) | 0;
+          quarter = (hit.e13_1 > 0 ? 2 : 0) + (hit.d13_1 > 0 ? 1 : 0) | 0;
           break search;
         }
          while (!(c === last));
     }
      while (0 <= inductionVariable);
   if (col < 0) {
-    col = this.r10_1.th(x, y);
-    row = this.r10_1.uh(x, y);
-    quarter = imul(this.r10_1.wh(x, y), 2) + this.r10_1.vh(x, y) | 0;
+    col = this.s10_1.th(x, y);
+    row = this.s10_1.uh(x, y);
+    quarter = imul(this.s10_1.wh(x, y), 2) + this.s10_1.vh(x, y) | 0;
   }
   if (!(0 <= col ? col < size : false) || !(0 <= row ? row < size : false))
     return false;
-  var tmp7_safe_receiver = this.n10_1.f13(col, row);
-  if (equals(tmp7_safe_receiver == null ? null : tmp7_safe_receiver.w12_1, IslandObject$HOUSE$getInstance())) {
-    var tmp6_safe_receiver = this.e10_1;
+  var tmp7_safe_receiver = this.o10_1.g13(col, row);
+  if (equals(tmp7_safe_receiver == null ? null : tmp7_safe_receiver.x12_1, IslandObject$HOUSE$getInstance())) {
+    var tmp6_safe_receiver = this.f10_1;
     if (tmp6_safe_receiver == null)
       null;
     else
       tmp6_safe_receiver(col, row);
     return false;
   }
-  this.n12_1 = col;
-  this.o12_1 = row;
-  this.p12_1 = this.f11_1;
-  this.q12_1 = true;
-  var tmp8_safe_receiver = this.a10_1;
+  this.o12_1 = col;
+  this.p12_1 = row;
+  this.q12_1 = this.g11_1;
+  this.r12_1 = true;
+  var tmp8_safe_receiver = this.b10_1;
   if (tmp8_safe_receiver == null)
     null;
   else
@@ -8033,24 +8043,24 @@ function IslandBoard(size, coins, cells, level, progress, stored, smalls, giftRe
   }
   smalls = tmp;
   giftReadyAt = giftReadyAt === VOID ? new Long(-1, 2147483647) : giftReadyAt;
-  this.sz_1 = size;
-  this.tz_1 = coins;
-  this.uz_1 = cells;
-  this.vz_1 = level;
-  this.wz_1 = progress;
-  this.xz_1 = stored;
-  this.yz_1 = smalls;
-  this.zz_1 = giftReadyAt;
+  this.tz_1 = size;
+  this.uz_1 = coins;
+  this.vz_1 = cells;
+  this.wz_1 = level;
+  this.xz_1 = progress;
+  this.yz_1 = stored;
+  this.zz_1 = smalls;
+  this.a10_1 = giftReadyAt;
 }
-protoOf(IslandBoard).f13 = function (col, row) {
-  return this.uz_1[imul(row, this.sz_1) + col | 0];
-};
 protoOf(IslandBoard).g13 = function (col, row) {
-  return this.yz_1[imul(row, this.sz_1) + col | 0];
+  return this.vz_1[imul(row, this.tz_1) + col | 0];
 };
-protoOf(IslandBoard).f18 = function (objects) {
+protoOf(IslandBoard).h13 = function (col, row) {
+  return this.zz_1[imul(row, this.tz_1) + col | 0];
+};
+protoOf(IslandBoard).g18 = function (objects) {
   var tmp;
-  var tmp0 = this.uz_1;
+  var tmp0 = this.vz_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.any' call
@@ -8059,7 +8069,7 @@ protoOf(IslandBoard).f18 = function (objects) {
     while (inductionVariable < last) {
       var element = tmp0[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      if (contains_0(objects, element == null ? null : element.w12_1)) {
+      if (contains_0(objects, element == null ? null : element.x12_1)) {
         tmp$ret$0 = true;
         break $l$block;
       }
@@ -8069,7 +8079,7 @@ protoOf(IslandBoard).f18 = function (objects) {
   if (tmp$ret$0) {
     tmp = true;
   } else {
-    var tmp0_0 = this.yz_1;
+    var tmp0_0 = this.zz_1;
     var tmp$ret$2;
     $l$block_2: {
       // Inline function 'kotlin.collections.any' call
@@ -8098,7 +8108,7 @@ protoOf(IslandBoard).f18 = function (objects) {
             var _iterator__ex2g4s = element_0.i();
             while (_iterator__ex2g4s.j()) {
               var element_1 = _iterator__ex2g4s.k();
-              if (objects.s(element_1.w12_1)) {
+              if (objects.s(element_1.x12_1)) {
                 tmp$ret$4 = true;
                 break $l$block_1;
               }
@@ -8120,18 +8130,18 @@ protoOf(IslandBoard).f18 = function (objects) {
 };
 function IslandGhost(cell, col, row, blocked, turns) {
   turns = turns === VOID ? false : turns;
-  this.t17_1 = cell;
-  this.u17_1 = col;
-  this.v17_1 = row;
-  this.w17_1 = blocked;
-  this.x17_1 = turns;
+  this.u17_1 = cell;
+  this.v17_1 = col;
+  this.w17_1 = row;
+  this.x17_1 = blocked;
+  this.y17_1 = turns;
 }
 var IslandCell$Companion$instance;
 var IslandCell$static_init_state;
 function IslandCell$Companion() {
-  this.l18_1 = 2;
-  this.m18_1 = 3;
-  this.n18_1 = 4;
+  this.m18_1 = 2;
+  this.n18_1 = 3;
+  this.o18_1 = 4;
 }
 function IslandCell(obj, since, duration, mature, witherAt, mirrored, colShift, rowShift, pack) {
   since = since === VOID ? new Long(0, 0) : since;
@@ -8142,30 +8152,30 @@ function IslandCell(obj, since, duration, mature, witherAt, mirrored, colShift, 
   colShift = colShift === VOID ? 0 : colShift;
   rowShift = rowShift === VOID ? 0 : rowShift;
   pack = pack === VOID ? null : pack;
-  this.w12_1 = obj;
-  this.x12_1 = since;
-  this.y12_1 = duration;
-  this.z12_1 = mature;
-  this.a13_1 = witherAt;
-  this.b13_1 = mirrored;
-  this.c13_1 = colShift;
-  this.d13_1 = rowShift;
-  this.e13_1 = pack;
+  this.x12_1 = obj;
+  this.y12_1 = since;
+  this.z12_1 = duration;
+  this.a13_1 = mature;
+  this.b13_1 = witherAt;
+  this.c13_1 = mirrored;
+  this.d13_1 = colShift;
+  this.e13_1 = rowShift;
+  this.f13_1 = pack;
 }
-protoOf(IslandCell).h13 = function (now) {
+protoOf(IslandCell).i13 = function (now) {
   var tmp;
-  var containsArg = this.a13_1;
+  var containsArg = this.b13_1;
   if (compare(new Long(1, 0), containsArg) <= 0 ? compare(containsArg, now) <= 0 : false) {
     tmp = 3;
   } else {
-    if (compare(this.y12_1, new Long(0, 0)) <= 0 || compare(subtract(now, this.x12_1), this.y12_1) >= 0) {
+    if (compare(this.z12_1, new Long(0, 0)) <= 0 || compare(subtract(now, this.y12_1), this.z12_1) >= 0) {
       tmp = 2;
     } else {
       // Inline function 'kotlin.Long.times' call
-      var this_0 = subtract(now, this.x12_1);
+      var this_0 = subtract(now, this.y12_1);
       var tmp_0 = multiply(this_0, fromInt(5));
       // Inline function 'kotlin.Long.times' call
-      var this_1 = this.y12_1;
+      var this_1 = this.z12_1;
       var tmp$ret$1 = multiply(this_1, fromInt(2));
       if (compare(tmp_0, tmp$ret$1) < 0) {
         tmp = 0;
@@ -8176,8 +8186,8 @@ protoOf(IslandCell).h13 = function (now) {
   }
   return tmp;
 };
-protoOf(IslandCell).i13 = function (now) {
-  return compare(this.y12_1, new Long(0, 0)) > 0 && this.h13(now) === 2;
+protoOf(IslandCell).j13 = function (now) {
+  return compare(this.z12_1, new Long(0, 0)) > 0 && this.i13(now) === 2;
 };
 var IslandGround$static_init_state;
 function IslandGround$static_init() {
@@ -8212,17 +8222,17 @@ function IslandGround(name, ordinal) {
 }
 var IslandGlyph$static_init_state;
 function SceneRecipe(width, height, argb, artTop, artHeight, glow, windowColours, windowArea, lamps, actors, rain) {
-  this.o18_1 = width;
-  this.p18_1 = height;
-  this.q18_1 = argb;
-  this.r18_1 = artTop;
-  this.s18_1 = artHeight;
-  this.t18_1 = glow;
-  this.u18_1 = windowColours;
-  this.v18_1 = windowArea;
-  this.w18_1 = lamps;
-  this.x18_1 = actors;
-  this.y18_1 = rain;
+  this.p18_1 = width;
+  this.q18_1 = height;
+  this.r18_1 = argb;
+  this.s18_1 = artTop;
+  this.t18_1 = artHeight;
+  this.u18_1 = glow;
+  this.v18_1 = windowColours;
+  this.w18_1 = windowArea;
+  this.x18_1 = lamps;
+  this.y18_1 = actors;
+  this.z18_1 = rain;
 }
 var PackScene$Companion$instance;
 function PackScene$Companion$getInstance() {
@@ -8268,16 +8278,16 @@ function PackScene$Companion$mix($this, from, to, t) {
   return PackScene$Companion$mix$channel(from, to, t, 16) << 16 | PackScene$Companion$mix$channel(from, to, t, 8) << 8 | PackScene$Companion$mix$channel(from, to, t, 0);
 }
 function PackScene$Companion$sam$kotlin_Comparator$0(function_0) {
-  this.z18_1 = function_0;
+  this.a19_1 = function_0;
 }
 protoOf(PackScene$Companion$sam$kotlin_Comparator$0).w9 = function (a, b) {
-  return this.z18_1(a, b);
+  return this.a19_1(a, b);
 };
 protoOf(PackScene$Companion$sam$kotlin_Comparator$0).compare = function (a, b) {
   return this.w9(a, b);
 };
 protoOf(PackScene$Companion$sam$kotlin_Comparator$0).i2 = function () {
-  return this.z18_1;
+  return this.a19_1;
 };
 protoOf(PackScene$Companion$sam$kotlin_Comparator$0).equals = function (other) {
   var tmp;
@@ -8330,22 +8340,22 @@ function PackScene$shows($this, cue) {
       var tmp = true;
       break;
     case 1:
-      tmp = !$this.j1a_1;
+      tmp = !$this.k1a_1;
       break;
     case 2:
-      tmp = $this.j1a_1;
+      tmp = $this.k1a_1;
       break;
     case 3:
-      tmp = $this.h1a_1.equals(SceneWeather$RAIN$getInstance());
+      tmp = $this.i1a_1.equals(SceneWeather$RAIN$getInstance());
       break;
     case 4:
-      tmp = !$this.l19_1.equals(SceneMusic$OFF$getInstance());
+      tmp = !$this.m19_1.equals(SceneMusic$OFF$getInstance());
       break;
     case 5:
-      tmp = $this.o1a_1;
+      tmp = $this.p1a_1;
       break;
     case 6:
-      tmp = $this.n1a_1;
+      tmp = $this.o1a_1;
       break;
     default:
       throwNoWhenBranchMatchedException(cue);
@@ -8354,19 +8364,19 @@ function PackScene$shows($this, cue) {
   return tmp;
 }
 function PackScene$shadeRow($this, frame, y, steps) {
-  var row = imul(y, $this.y19_1);
+  var row = imul(y, $this.z19_1);
   var inductionVariable = 0;
-  var last = $this.y19_1;
+  var last = $this.z19_1;
   if (inductionVariable < last)
     do {
       var x = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      frame.kg_1[row + x | 0] = toByte(coerceAtLeast($this.i1a_1 - OrderedDither$getInstance().gn(steps, x, y) | 0, 0));
+      frame.kg_1[row + x | 0] = toByte(coerceAtLeast($this.j1a_1 - OrderedDither$getInstance().hn(steps, x, y) | 0, 0));
     }
      while (inductionVariable < last);
 }
 function PackScene$drawFall($this, frame, streak) {
-  var tmp0_elvis_lhs = $this.u19_1;
+  var tmp0_elvis_lhs = $this.v19_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return Unit$instance;
@@ -8384,15 +8394,15 @@ function PackScene$drawFall($this, frame, streak) {
   var wh = area[3];
   if (ww <= 0 || wh <= 0)
     return Unit$instance;
-  var step = coerceAtLeast_1($this.k1a_1, new Long(0, 0));
-  var canvasTop = $this.c1a_1 - $this.b19_1 | 0;
+  var step = coerceAtLeast_1($this.l1a_1, new Long(0, 0));
+  var canvasTop = $this.d1a_1 - $this.c19_1 | 0;
   var inductionVariable = 0;
   if (inductionVariable < 36)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var speed = streak ? $this.r1a_1[i] : $this.r1a_1[i] / 2 | 0;
-      var tmp_0 = $this.q1a_1[i];
+      var speed = streak ? $this.s1a_1[i] : $this.s1a_1[i] / 2 | 0;
+      var tmp_0 = $this.r1a_1[i];
       // Inline function 'kotlin.Long.times' call
       var tmp$ret$4 = multiply(step, fromInt(speed));
       var tmp0 = add(numberToLong(tmp_0), tmp$ret$4);
@@ -8401,11 +8411,11 @@ function PackScene$drawFall($this, frame, streak) {
       var r = modulo(tmp0, other);
       var tmp$ret$5 = add(r, bitwiseAnd(other, shiftRight(bitwiseAnd(bitwiseXor(r, other), bitwiseOr(r, negate(r))), 63)));
       var fall = convertToInt(tmp$ret$5);
-      var tmp_1 = $this.p1a_1[i];
+      var tmp_1 = $this.q1a_1[i];
       var tmp_2;
       if (streak) {
         // Inline function 'kotlin.Long.times' call
-        var other_0 = $this.r1a_1[i];
+        var other_0 = $this.s1a_1[i];
         // Inline function 'kotlin.Long.div' call
         var this_0 = multiply(step, fromInt(other_0));
         tmp_2 = divide(this_0, fromInt(3));
@@ -8430,8 +8440,8 @@ function PackScene$drawFall($this, frame, streak) {
           // Inline function 'kotlin.mod' call
           var r_2 = (fall + segment | 0) % wh | 0;
           var y = wy + (r_2 + (wh & ((r_2 ^ wh) & (r_2 | (-r_2 | 0))) >> 31) | 0) | 0;
-          if (y < $this.a19_1.dh_1 && x < $this.a19_1.ch_1 && $this.t19_1[imul(y, $this.a19_1.ch_1) + x | 0]) {
-            frame.mg($this.b1a_1 + x | 0, canvasTop + y | 0, streak ? 1 : 2);
+          if (y < $this.b19_1.dh_1 && x < $this.b19_1.ch_1 && $this.u19_1[imul(y, $this.b19_1.ch_1) + x | 0]) {
+            frame.mg($this.c1a_1 + x | 0, canvasTop + y | 0, streak ? 1 : 2);
           }
         }
          while (inductionVariable_0 < last);
@@ -8440,7 +8450,7 @@ function PackScene$drawFall($this, frame, streak) {
 }
 function PackScene$applyMood($this, hour) {
   var tmp = PackScene$daylightAt($this, hour);
-  var tmp0_subject = $this.h1a_1;
+  var tmp0_subject = $this.i1a_1;
   switch (tmp0_subject.z1_1) {
     case 0:
       var tmp_0 = 1.0;
@@ -8459,14 +8469,14 @@ function PackScene$applyMood($this, hour) {
       break;
   }
   var daylight = tmp * tmp_0;
-  $this.j1a_1 = daylight < 0.45;
-  var tint = PackScene$Companion$getInstance().u1b_1.bj(PackScene$Companion$getInstance().v1b_1, daylight);
+  $this.k1a_1 = daylight < 0.45;
+  var tint = PackScene$Companion$getInstance().v1b_1.bj(PackScene$Companion$getInstance().w1b_1, daylight);
   var inductionVariable = 0;
   if (inductionVariable <= 18)
     do {
       var level = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      $this.j19_1.gj(level, PackScene$Companion$getInstance().t1b_1.bj(tint, level / 18));
+      $this.k19_1.hj(level, PackScene$Companion$getInstance().u1b_1.bj(tint, level / 18));
     }
      while (inductionVariable <= 18);
   var inductionVariable_0 = 19;
@@ -8474,16 +8484,16 @@ function PackScene$applyMood($this, hour) {
     do {
       var level_0 = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      $this.j19_1.gj(level_0, tint.bj($this.x19_1, (level_0 - 18 | 0) / 13));
+      $this.k19_1.hj(level_0, tint.bj($this.y19_1, (level_0 - 18 | 0) / 13));
     }
      while (inductionVariable_0 <= 31);
   var inductionVariable_1 = 0;
-  var last = $this.o19_1.length - 1 | 0;
+  var last = $this.p19_1.length - 1 | 0;
   if (inductionVariable_1 <= last)
     do {
       var i = inductionVariable_1;
       inductionVariable_1 = inductionVariable_1 + 1 | 0;
-      $this.g19_1.qk($this.o19_1[i], $this.p19_1[i], $this.j1a_1);
+      $this.h19_1.rk($this.p19_1[i], $this.q19_1[i], $this.k1a_1);
     }
      while (inductionVariable_1 <= last);
 }
@@ -8494,16 +8504,16 @@ function PackScene$applySky($this, hour) {
   var tmp$ret$0 = Math.abs(x);
   var warmth = coerceIn(1.0 - tmp$ret$0 * 2.0, 0.0, 1.0) * 0.5;
   var inductionVariable = 0;
-  var last = $this.r19_1.length - 1 | 0;
+  var last = $this.s19_1.length - 1 | 0;
   if (inductionVariable <= last)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var drawn = $this.s19_1[i];
+      var drawn = $this.t19_1[i];
       var night = PackScene$Companion$mix(PackScene$Companion$getInstance(), drawn, 1711940, 0.75);
       var lit = PackScene$Companion$mix(PackScene$Companion$getInstance(), PackScene$Companion$mix(PackScene$Companion$getInstance(), night, drawn, daylight), 15768170, warmth * (1.0 - daylight));
-      var overcast = $this.h1a_1.equals(SceneWeather$CLEAR$getInstance()) ? lit : PackScene$Companion$mix(PackScene$Companion$getInstance(), lit, 9212840, 0.4);
-      $this.g19_1.qk($this.r19_1[i], overcast, daylight > 0.3);
+      var overcast = $this.i1a_1.equals(SceneWeather$CLEAR$getInstance()) ? lit : PackScene$Companion$mix(PackScene$Companion$getInstance(), lit, 9212840, 0.4);
+      $this.h19_1.rk($this.s19_1[i], overcast, daylight > 0.3);
     }
      while (inductionVariable <= last);
 }
@@ -8513,12 +8523,12 @@ function PackScene$daylightAt($this, hour) {
 function PackScene$commonIndex($this, row) {
   var counts = new Int32Array(256);
   var inductionVariable = 0;
-  var last = $this.a19_1.ch_1;
+  var last = $this.b19_1.ch_1;
   if (inductionVariable < last)
     do {
       var x = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var _index_0__fvwizt = $this.a19_1.eh_1[imul(row, $this.a19_1.ch_1) + x | 0] & 255;
+      var _index_0__fvwizt = $this.b19_1.eh_1[imul(row, $this.b19_1.ch_1) + x | 0] & 255;
       counts[_index_0__fvwizt] = counts[_index_0__fvwizt] + 1 | 0;
     }
      while (inductionVariable < last);
@@ -8549,11 +8559,11 @@ function PackScene$commonIndex($this, row) {
   return toByte(tmp$ret$0);
 }
 function PackScene$nearest($this, rgb) {
-  var best = $this.a19_1.fh_1;
+  var best = $this.b19_1.fh_1;
   var distance = 2147483647;
   // Inline function 'kotlin.collections.forEachIndexed' call
   var index = 0;
-  var indexedObject = $this.a19_1.gh_1;
+  var indexedObject = $this.b19_1.gh_1;
   var inductionVariable = 0;
   var last = indexedObject.length;
   while (inductionVariable < last) {
@@ -8564,45 +8574,45 @@ function PackScene$nearest($this, rgb) {
     var d = PackScene$Companion$distanceOf(PackScene$Companion$getInstance(), rgb, item);
     if (d < distance) {
       distance = d;
-      best = $this.a19_1.fh_1 + _unary__edvuaz | 0;
+      best = $this.b19_1.fh_1 + _unary__edvuaz | 0;
     }
   }
   return best;
 }
 function PackScene$Companion() {
   PackScene$Companion$instance = this;
-  this.s1a_1 = 1;
-  this.t1a_1 = 2;
-  this.u1a_1 = 3;
-  this.v1a_1 = 8;
-  this.w1a_1 = 100;
-  this.x1a_1 = 128;
-  this.y1a_1 = 18;
-  this.z1a_1 = 12;
-  this.a1b_1 = 0.95;
-  this.b1b_1 = 0.45;
-  this.c1b_1 = 16763274;
-  this.d1b_1 = 0.45;
-  this.e1b_1 = 15;
-  this.f1b_1 = 12;
-  this.g1b_1 = new Long(70, 0);
-  this.h1b_1 = new Long(300, 0);
-  this.i1b_1 = 36;
-  this.j1b_1 = 3;
-  this.k1b_1 = 10;
-  this.l1b_1 = 6;
-  this.m1b_1 = 7;
-  this.n1b_1 = 5.5;
-  this.o1b_1 = 18.0;
-  this.p1b_1 = 2.0;
-  this.q1b_1 = 1711940;
-  this.r1b_1 = 15768170;
-  this.s1b_1 = 9212840;
-  this.t1b_1 = LightRamp$Tint$Companion$getInstance().ui(3025490);
-  this.u1b_1 = new LightRamp$Tint(0.66, 0.66, 0.8);
-  this.v1b_1 = new LightRamp$Tint(1.08, 1.06, 1.04);
+  this.t1a_1 = 1;
+  this.u1a_1 = 2;
+  this.v1a_1 = 3;
+  this.w1a_1 = 8;
+  this.x1a_1 = 100;
+  this.y1a_1 = 128;
+  this.z1a_1 = 18;
+  this.a1b_1 = 12;
+  this.b1b_1 = 0.95;
+  this.c1b_1 = 0.45;
+  this.d1b_1 = 16763274;
+  this.e1b_1 = 0.45;
+  this.f1b_1 = 15;
+  this.g1b_1 = 12;
+  this.h1b_1 = new Long(70, 0);
+  this.i1b_1 = new Long(300, 0);
+  this.j1b_1 = 36;
+  this.k1b_1 = 3;
+  this.l1b_1 = 10;
+  this.m1b_1 = 6;
+  this.n1b_1 = 7;
+  this.o1b_1 = 5.5;
+  this.p1b_1 = 18.0;
+  this.q1b_1 = 2.0;
+  this.r1b_1 = 1711940;
+  this.s1b_1 = 15768170;
+  this.t1b_1 = 9212840;
+  this.u1b_1 = LightRamp$Tint$Companion$getInstance().ui(3025490);
+  this.v1b_1 = new LightRamp$Tint(0.66, 0.66, 0.8);
+  this.w1b_1 = new LightRamp$Tint(1.08, 1.06, 1.04);
 }
-protoOf(PackScene$Companion).w1b = function (argb, max) {
+protoOf(PackScene$Companion).x1b = function (argb, max) {
   var counts = HashMap$HashMap_init_$Create$();
   var inductionVariable = 0;
   var last = argb.length;
@@ -8690,51 +8700,51 @@ protoOf(PackScene$Companion).w1b = function (argb, max) {
 function PackScene(recipe) {
   PackScene$Companion$getInstance();
   PackScene$static_init();
-  this.b19_1 = coerceIn_0(recipe.r18_1, 0, recipe.p18_1 - 1 | 0);
-  this.d19_1 = recipe.x18_1;
-  this.f19_1 = recipe.y18_1;
-  this.g19_1 = new Palette();
-  this.h19_1 = 3025490;
-  this.i19_1 = 16777215;
-  this.j19_1 = new LightRamp();
-  this.k19_1 = null;
-  this.l19_1 = SceneMusic$OFF$getInstance();
-  this.m19_1 = new SpeechBubble(2, 3);
-  var tmp0 = this.m19_1;
+  this.c19_1 = coerceIn_0(recipe.s18_1, 0, recipe.q18_1 - 1 | 0);
+  this.e19_1 = recipe.y18_1;
+  this.g19_1 = recipe.z18_1;
+  this.h19_1 = new Palette();
+  this.i19_1 = 3025490;
+  this.j19_1 = 16777215;
+  this.k19_1 = new LightRamp();
+  this.l19_1 = null;
+  this.m19_1 = SceneMusic$OFF$getInstance();
+  this.n19_1 = new SpeechBubble(2, 3);
+  var tmp0 = this.n19_1;
   var tmp = KMutableProperty0;
   var tmp_0 = IslandScene$SpeechBubble$_get_lettering_$ref_djz3wb(tmp0);
-  this.n19_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
-  this.y19_1 = 0;
+  this.o19_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
   this.z19_1 = 0;
   this.a1a_1 = 0;
   this.b1a_1 = 0;
   this.c1a_1 = 0;
-  this.d1a_1 = new Int8Array(0);
-  this.e1a_1 = 0;
+  this.d1a_1 = 0;
+  this.e1a_1 = new Int8Array(0);
   this.f1a_1 = 0;
-  this.g1a_1 = -1;
-  this.h1a_1 = SceneWeather$CLEAR$getInstance();
-  this.i1a_1 = 18;
-  this.j1a_1 = false;
-  this.k1a_1 = new Long(-1, -1);
+  this.g1a_1 = 0;
+  this.h1a_1 = -1;
+  this.i1a_1 = SceneWeather$CLEAR$getInstance();
+  this.j1a_1 = 18;
+  this.k1a_1 = false;
   this.l1a_1 = new Long(-1, -1);
-  this.m1a_1 = -1;
-  this.n1a_1 = false;
+  this.m1a_1 = new Long(-1, -1);
+  this.n1a_1 = -1;
   this.o1a_1 = false;
-  this.p1a_1 = new Int32Array(36);
+  this.p1a_1 = false;
   this.q1a_1 = new Int32Array(36);
   this.r1a_1 = new Int32Array(36);
-  this.g19_1.rk(1, 12175602);
-  this.g19_1.qk(2, 16777215, true);
-  this.g19_1.rk(3, 2761536);
-  var reduced = PackScene$Companion$getInstance().w1b(recipe.q18_1, 100);
-  this.a19_1 = IndexedImage$Companion$instance.ah(recipe.o18_1, recipe.p18_1, reduced, 8);
-  var artHeight = coerceIn_0(recipe.s18_1, 1, recipe.p18_1 - this.b19_1 | 0);
-  this.c19_1 = this.a19_1.jh(this.b19_1, artHeight);
+  this.s1a_1 = new Int32Array(36);
+  this.h19_1.sk(1, 12175602);
+  this.h19_1.rk(2, 16777215, true);
+  this.h19_1.sk(3, 2761536);
+  var reduced = PackScene$Companion$getInstance().x1b(recipe.r18_1, 100);
+  this.b19_1 = IndexedImage$Companion$instance.ah(recipe.p18_1, recipe.q18_1, reduced, 8);
+  var artHeight = coerceIn_0(recipe.t18_1, 1, recipe.q18_1 - this.c19_1 | 0);
+  this.d19_1 = this.b19_1.jh(this.c19_1, artHeight);
   var glow = ArrayList$ArrayList_init_$Create$_0();
   // Inline function 'kotlin.collections.forEachIndexed' call
   var index = 0;
-  var indexedObject = this.a19_1.gh_1;
+  var indexedObject = this.b19_1.gh_1;
   var inductionVariable = 0;
   var last = indexedObject.length;
   while (inductionVariable < last) {
@@ -8742,38 +8752,38 @@ function PackScene(recipe) {
     inductionVariable = inductionVariable + 1 | 0;
     var _unary__edvuaz = index;
     index = _unary__edvuaz + 1 | 0;
-    var glows = recipe.t18_1.s(item);
-    this.g19_1.qk(this.a19_1.fh_1 + _unary__edvuaz | 0, item, glows);
+    var glows = recipe.u18_1.s(item);
+    this.h19_1.rk(this.b19_1.fh_1 + _unary__edvuaz | 0, item, glows);
     if (glows) {
       // Inline function 'kotlin.collections.plusAssign' call
-      var element = this.a19_1.fh_1 + _unary__edvuaz | 0;
+      var element = this.b19_1.fh_1 + _unary__edvuaz | 0;
       glow.h(element);
     }
   }
-  this.o19_1 = toIntArray(glow);
+  this.p19_1 = toIntArray(glow);
   var tmp_1 = 0;
-  var tmp_2 = this.o19_1.length;
+  var tmp_2 = this.p19_1.length;
   var tmp_3 = new Int32Array(tmp_2);
   while (tmp_1 < tmp_2) {
     var tmp_4 = tmp_1;
-    tmp_3[tmp_4] = this.a19_1.gh_1[this.o19_1[tmp_4] - this.a19_1.fh_1 | 0];
+    tmp_3[tmp_4] = this.b19_1.gh_1[this.p19_1[tmp_4] - this.b19_1.fh_1 | 0];
     tmp_1 = tmp_1 + 1 | 0;
   }
-  this.p19_1 = tmp_3;
-  this.u19_1 = recipe.v18_1;
-  this.t19_1 = booleanArray(imul(this.a19_1.ch_1, this.a19_1.dh_1));
+  this.q19_1 = tmp_3;
+  this.v19_1 = recipe.w18_1;
+  this.u19_1 = booleanArray(imul(this.b19_1.ch_1, this.b19_1.dh_1));
   var tmp_5 = 0;
-  var tmp_6 = this.a19_1.gh_1.length;
+  var tmp_6 = this.b19_1.gh_1.length;
   var tmp_7 = new Int32Array(tmp_6);
   while (tmp_5 < tmp_6) {
     tmp_7[tmp_5] = -1;
     tmp_5 = tmp_5 + 1 | 0;
   }
-  this.q19_1 = tmp_7;
-  var next = {_v: this.a19_1.fh_1 + this.a19_1.gh_1.length | 0};
+  this.r19_1 = tmp_7;
+  var next = {_v: this.b19_1.fh_1 + this.b19_1.gh_1.length | 0};
   var twins = ArrayList$ArrayList_init_$Create$_0();
   var colours = ArrayList$ArrayList_init_$Create$_0();
-  var tmp0_safe_receiver = this.u19_1;
+  var tmp0_safe_receiver = this.v19_1;
   if (tmp0_safe_receiver == null)
     null;
   else {
@@ -8789,7 +8799,7 @@ function PackScene(recipe) {
     var inductionVariable_0 = wy;
     var tmp0_0 = wy + wh | 0;
     // Inline function 'kotlin.comparisons.minOf' call
-    var b = this.a19_1.dh_1;
+    var b = this.b19_1.dh_1;
     var last_0 = Math.min(tmp0_0, b);
     if (inductionVariable_0 < last_0)
       do {
@@ -8798,45 +8808,45 @@ function PackScene(recipe) {
         var inductionVariable_1 = wx;
         var tmp0_1 = wx + ww | 0;
         // Inline function 'kotlin.comparisons.minOf' call
-        var b_0 = this.a19_1.ch_1;
+        var b_0 = this.b19_1.ch_1;
         var last_1 = Math.min(tmp0_1, b_0);
         if (inductionVariable_1 < last_1)
           $l$loop: do {
             var x = inductionVariable_1;
             inductionVariable_1 = inductionVariable_1 + 1 | 0;
-            var colour = this.a19_1.ih(x, y);
-            if (!recipe.u18_1.s(colour))
+            var colour = this.b19_1.ih(x, y);
+            if (!recipe.v18_1.s(colour))
               continue $l$loop;
-            this.t19_1[imul(y, this.a19_1.ch_1) + x | 0] = true;
-            var offset = this.a19_1.hh(x, y) - this.a19_1.fh_1 | 0;
-            if (this.q19_1[offset] < 0 && next._v < 256) {
+            this.u19_1[imul(y, this.b19_1.ch_1) + x | 0] = true;
+            var offset = this.b19_1.hh(x, y) - this.b19_1.fh_1 | 0;
+            if (this.r19_1[offset] < 0 && next._v < 256) {
               var _unary__edvuaz_0 = next._v;
               next._v = _unary__edvuaz_0 + 1 | 0;
-              this.q19_1[offset] = _unary__edvuaz_0;
+              this.r19_1[offset] = _unary__edvuaz_0;
               // Inline function 'kotlin.collections.plusAssign' call
-              var element_0 = this.q19_1[offset];
+              var element_0 = this.r19_1[offset];
               twins.h(element_0);
               // Inline function 'kotlin.collections.plusAssign' call
               colours.h(colour);
-              this.g19_1.rk(this.q19_1[offset], colour);
+              this.h19_1.sk(this.r19_1[offset], colour);
             }
           }
            while (inductionVariable_1 < last_1);
       }
        while (inductionVariable_0 < last_0);
   }
-  this.r19_1 = toIntArray(twins);
-  this.s19_1 = toIntArray(colours);
+  this.s19_1 = toIntArray(twins);
+  this.t19_1 = toIntArray(colours);
   var actorIndex = HashMap$HashMap_init_$Create$();
   // Inline function 'kotlin.collections.map' call
-  var this_0 = this.d19_1;
+  var this_0 = this.e19_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.i();
   while (_iterator__ex2g4s.j()) {
     var item_0 = _iterator__ex2g4s.k();
     // Inline function 'kotlin.collections.map' call
-    var this_1 = item_0.z1b_1;
+    var this_1 = item_0.a1c_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination_0 = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_1, 10));
     var _iterator__ex2g4s_0 = this_1.i();
@@ -8864,7 +8874,7 @@ function PackScene(recipe) {
               var _unary__edvuaz_1 = next._v;
               next._v = _unary__edvuaz_1 + 1 | 0;
               // Inline function 'kotlin.also' call
-              this.g19_1.qk(_unary__edvuaz_1, rgb, recipe.t18_1.s(rgb));
+              this.h19_1.rk(_unary__edvuaz_1, rgb, recipe.u18_1.s(rgb));
               tmp_13 = _unary__edvuaz_1;
             } else {
               tmp_13 = PackScene$nearest(this, rgb);
@@ -8881,54 +8891,51 @@ function PackScene(recipe) {
         tmp_10[tmp_11] = tmp$ret$21;
         tmp_8 = tmp_8 + 1 | 0;
       }
-      var tmp$ret$20 = new Sprite(item_0.x1b_1, item_0.y1b_1, tmp_10);
+      var tmp$ret$20 = new Sprite(item_0.y1b_1, item_0.z1b_1, tmp_10);
       destination_0.h(tmp$ret$20);
     }
     destination.h(destination_0);
   }
-  this.e19_1 = destination;
-  this.w19_1 = recipe.w18_1;
+  this.f19_1 = destination;
+  this.x19_1 = recipe.x18_1;
   // Inline function 'kotlin.collections.map' call
-  var this_2 = recipe.w18_1;
+  var this_2 = recipe.x18_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination_1 = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_2, 10));
   var _iterator__ex2g4s_1 = this_2.i();
   while (_iterator__ex2g4s_1.j()) {
     var item_2 = _iterator__ex2g4s_1.k();
-    var tmp$ret$28 = new LightMask(item_2.f1c_1, 12, item_2.h1c_1, true);
+    var tmp$ret$28 = new LightMask(item_2.g1c_1, 12, item_2.i1c_1, true);
     destination_1.h(tmp$ret$28);
   }
-  this.v19_1 = destination_1;
+  this.w19_1 = destination_1;
   var tmp_14 = PackScene$Companion$getInstance();
   // Inline function 'kotlin.collections.map' call
-  var this_3 = recipe.w18_1;
+  var this_3 = recipe.x18_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination_2 = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_3, 10));
   var _iterator__ex2g4s_2 = this_3.i();
   while (_iterator__ex2g4s_2.j()) {
     var item_3 = _iterator__ex2g4s_2.k();
-    var tmp$ret$31 = item_3.g1c_1;
+    var tmp$ret$31 = item_3.h1c_1;
     destination_2.h(tmp$ret$31);
   }
   var tmp1_elvis_lhs = PackScene$Companion$averageOf(tmp_14, destination_2);
   var lampColour = tmp1_elvis_lhs == null ? 16763274 : tmp1_elvis_lhs;
-  this.x19_1 = new LightRamp$Tint(0.95 + (lampColour >> 16 & 255) / 255.0 * 0.45, 0.95 + (lampColour >> 8 & 255) / 255.0 * 0.45, 0.95 + (lampColour & 255) / 255.0 * 0.45);
+  this.y19_1 = new LightRamp$Tint(0.95 + (lampColour >> 16 & 255) / 255.0 * 0.45, 0.95 + (lampColour >> 8 & 255) / 255.0 * 0.45, 0.95 + (lampColour & 255) / 255.0 * 0.45);
   var random = Random(7);
   var inductionVariable_2 = 0;
   if (inductionVariable_2 < 36)
     do {
       var i = inductionVariable_2;
       inductionVariable_2 = inductionVariable_2 + 1 | 0;
-      this.p1a_1[i] = random.nb(4096);
       this.q1a_1[i] = random.nb(4096);
-      this.r1a_1[i] = random.ob(2, 5);
+      this.r1a_1[i] = random.nb(4096);
+      this.s1a_1[i] = random.ob(2, 5);
     }
      while (inductionVariable_2 < 36);
   PackScene$applyMood(this, 12.0);
 }
-protoOf(PackScene).zk = function () {
-  return this.g19_1;
-};
 protoOf(PackScene).al = function () {
   return this.h19_1;
 };
@@ -8938,40 +8945,43 @@ protoOf(PackScene).bl = function () {
 protoOf(PackScene).cl = function () {
   return this.j19_1;
 };
-protoOf(PackScene).a18 = function (value) {
-  this.k19_1 = value;
-  this.sn();
+protoOf(PackScene).dl = function () {
+  return this.k19_1;
 };
-protoOf(PackScene).sn = function () {
-  this.g1a_1 = -1;
+protoOf(PackScene).b18 = function (value) {
+  this.l19_1 = value;
+  this.tn();
 };
-protoOf(PackScene).j1c = function () {
-  return new SceneFocus(this.b1a_1, this.c1a_1, this.c19_1.ch_1, this.c19_1.dh_1);
+protoOf(PackScene).tn = function () {
+  this.h1a_1 = -1;
 };
-protoOf(PackScene).dl = function (width, height, topInset, bottomInset) {
-  this.y19_1 = width;
-  this.z19_1 = height;
-  this.a1a_1 = topInset;
-  this.b1a_1 = (width - this.c19_1.ch_1 | 0) / 2 | 0;
-  var tall = this.b19_1 > 0 && height >= (this.c19_1.dh_1 + (this.b19_1 / 2 | 0) | 0);
-  var firstRow = tall ? 0 : this.b19_1;
-  var rows = tall ? this.a19_1.dh_1 : this.c19_1.dh_1;
-  var backdropTop = tall ? height - this.a19_1.dh_1 | 0 : (height - bottomInset | 0) - this.c19_1.dh_1 | 0;
-  this.c1a_1 = (backdropTop + this.b19_1 | 0) - firstRow | 0;
-  this.e1a_1 = backdropTop > 0 ? backdropTop : 0;
-  this.f1a_1 = backdropTop + rows | 0;
+protoOf(PackScene).k1c = function () {
+  return new SceneFocus(this.c1a_1, this.d1a_1, this.d19_1.ch_1, this.d19_1.dh_1);
+};
+protoOf(PackScene).el = function (width, height, topInset, bottomInset) {
+  this.z19_1 = width;
+  this.a1a_1 = height;
+  this.b1a_1 = topInset;
+  this.c1a_1 = (width - this.d19_1.ch_1 | 0) / 2 | 0;
+  var tall = this.c19_1 > 0 && height >= (this.d19_1.dh_1 + (this.c19_1 / 2 | 0) | 0);
+  var firstRow = tall ? 0 : this.c19_1;
+  var rows = tall ? this.b19_1.dh_1 : this.d19_1.dh_1;
+  var backdropTop = tall ? height - this.b19_1.dh_1 | 0 : (height - bottomInset | 0) - this.d19_1.dh_1 | 0;
+  this.d1a_1 = (backdropTop + this.c19_1 | 0) - firstRow | 0;
+  this.f1a_1 = backdropTop > 0 ? backdropTop : 0;
+  this.g1a_1 = backdropTop + rows | 0;
   var wall = PackScene$commonIndex(this, firstRow);
   var floor = PackScene$commonIndex(this, (firstRow + rows | 0) - 1 | 0);
-  this.d1a_1 = new Int8Array(imul(width, height));
+  this.e1a_1 = new Int8Array(imul(width, height));
   var inductionVariable = 0;
   if (inductionVariable < height)
     do {
       var y = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      if (y < this.e1a_1) {
-        fill(this.d1a_1, wall, imul(y, width), imul(y + 1 | 0, width));
-      } else if (y >= this.f1a_1) {
-        fill(this.d1a_1, floor, imul(y, width), imul(y + 1 | 0, width));
+      if (y < this.f1a_1) {
+        fill(this.e1a_1, wall, imul(y, width), imul(y + 1 | 0, width));
+      } else if (y >= this.g1a_1) {
+        fill(this.e1a_1, floor, imul(y, width), imul(y + 1 | 0, width));
       } else {
         var canvasY = firstRow + coerceIn_0(y - backdropTop | 0, 0, rows - 1 | 0) | 0;
         var inductionVariable_0 = 0;
@@ -8979,52 +8989,52 @@ protoOf(PackScene).dl = function (width, height, topInset, bottomInset) {
           do {
             var x = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            var canvasX = coerceIn_0((x - this.b1a_1 | 0) + 0 | 0, 0, this.a19_1.ch_1 - 1 | 0);
-            var index = this.a19_1.eh_1[imul(canvasY, this.a19_1.ch_1) + canvasX | 0];
-            var offset = (index & 255) - this.a19_1.fh_1 | 0;
-            this.d1a_1[imul(y, width) + x | 0] = this.t19_1[imul(canvasY, this.a19_1.ch_1) + canvasX | 0] && this.q19_1[offset] >= 0 ? toByte(this.q19_1[offset]) : index;
+            var canvasX = coerceIn_0((x - this.c1a_1 | 0) + 0 | 0, 0, this.b19_1.ch_1 - 1 | 0);
+            var index = this.b19_1.eh_1[imul(canvasY, this.b19_1.ch_1) + canvasX | 0];
+            var offset = (index & 255) - this.b19_1.fh_1 | 0;
+            this.e1a_1[imul(y, width) + x | 0] = this.u19_1[imul(canvasY, this.b19_1.ch_1) + canvasX | 0] && this.r19_1[offset] >= 0 ? toByte(this.r19_1[offset]) : index;
           }
            while (inductionVariable_0 < width);
       }
     }
      while (inductionVariable < height);
 };
-protoOf(PackScene).el = function (uptimeMillis, context) {
-  var changed = this.m19_1.bn(uptimeMillis);
-  var step = numberToInt(context.ll_1 * 12);
-  if (!(step === this.g1a_1)) {
-    this.g1a_1 = step;
-    var tmp0_safe_receiver = this.k19_1;
-    var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.ql_1, context.rl_1, context.ll_1);
-    var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.tn_1;
-    this.h1a_1 = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
-    PackScene$applyMood(this, context.ml_1);
-    PackScene$applySky(this, context.ml_1);
+protoOf(PackScene).fl = function (uptimeMillis, context) {
+  var changed = this.n19_1.cn(uptimeMillis);
+  var step = numberToInt(context.ml_1 * 12);
+  if (!(step === this.h1a_1)) {
+    this.h1a_1 = step;
+    var tmp0_safe_receiver = this.l19_1;
+    var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.rl_1, context.sl_1, context.ml_1);
+    var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.un_1;
+    this.i1a_1 = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
+    PackScene$applyMood(this, context.nl_1);
+    PackScene$applySky(this, context.nl_1);
     changed = true;
   }
-  var newLow = context.nl_1 <= 15 && !context.ol_1;
-  if (!(newLow === this.n1a_1) || !(context.ol_1 === this.o1a_1)) {
-    this.n1a_1 = newLow;
-    this.o1a_1 = context.ol_1;
+  var newLow = context.ol_1 <= 15 && !context.pl_1;
+  if (!(newLow === this.o1a_1) || !(context.pl_1 === this.p1a_1)) {
+    this.o1a_1 = newLow;
+    this.p1a_1 = context.pl_1;
     changed = true;
   }
   var tmp;
-  if (this.f19_1 && (this.h1a_1.equals(SceneWeather$RAIN$getInstance()) || this.h1a_1.equals(SceneWeather$SNOW$getInstance())) && !this.n1a_1) {
+  if (this.g19_1 && (this.i1a_1.equals(SceneWeather$RAIN$getInstance()) || this.i1a_1.equals(SceneWeather$SNOW$getInstance())) && !this.o1a_1) {
     tmp = divide(uptimeMillis, new Long(70, 0));
   } else {
-    tmp = this.k1a_1;
+    tmp = this.l1a_1;
   }
   var newRainStep = tmp;
-  var newActorStep = this.n1a_1 ? this.l1a_1 : divide(uptimeMillis, new Long(300, 0));
-  if (!equalsLong(newRainStep, this.k1a_1) || !equalsLong(newActorStep, this.l1a_1) || !(this.j19_1.xi_1 === this.m1a_1))
+  var newActorStep = this.o1a_1 ? this.m1a_1 : divide(uptimeMillis, new Long(300, 0));
+  if (!equalsLong(newRainStep, this.l1a_1) || !equalsLong(newActorStep, this.m1a_1) || !(this.k19_1.xi_1 === this.n1a_1))
     changed = true;
-  this.k1a_1 = newRainStep;
-  this.l1a_1 = newActorStep;
-  this.m1a_1 = this.j19_1.xi_1;
+  this.l1a_1 = newRainStep;
+  this.m1a_1 = newActorStep;
+  this.n1a_1 = this.k19_1.xi_1;
   return changed;
 };
-protoOf(PackScene).fl = function (frame) {
-  var tmp0 = this.d1a_1;
+protoOf(PackScene).gl = function (frame) {
+  var tmp0 = this.e1a_1;
   // Inline function 'kotlin.collections.copyInto' call
   var destination = frame.jg_1;
   var endIndex = tmp0.length;
@@ -9033,79 +9043,79 @@ protoOf(PackScene).fl = function (frame) {
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   arrayCopy(tmp0, destination, 0, 0, endIndex);
-  fill(frame.kg_1, toByte(this.i1a_1));
+  fill(frame.kg_1, toByte(this.j1a_1));
   var inductionVariable = 0;
-  var last = this.e1a_1;
+  var last = this.f1a_1;
   if (inductionVariable < last)
     do {
       var y = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       // Inline function 'kotlin.comparisons.minOf' call
-      var a = (this.e1a_1 - y | 0) / 10;
+      var a = (this.f1a_1 - y | 0) / 10;
       var tmp$ret$5 = Math.min(a, 6);
       PackScene$shadeRow(this, frame, y, tmp$ret$5);
     }
      while (inductionVariable < last);
-  var inductionVariable_0 = coerceAtLeast(this.f1a_1, 0);
-  var last_0 = this.z19_1;
+  var inductionVariable_0 = coerceAtLeast(this.g1a_1, 0);
+  var last_0 = this.a1a_1;
   if (inductionVariable_0 < last_0)
     do {
       var y_0 = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       // Inline function 'kotlin.comparisons.minOf' call
-      var a_0 = 1.0 + (y_0 - this.f1a_1 | 0) / 10;
+      var a_0 = 1.0 + (y_0 - this.g1a_1 | 0) / 10;
       var tmp$ret$6 = Math.min(a_0, 6);
       PackScene$shadeRow(this, frame, y_0, tmp$ret$6);
     }
      while (inductionVariable_0 < last_0);
   // Inline function 'kotlin.collections.forEachIndexed' call
   var index = 0;
-  var _iterator__ex2g4s = this.w19_1.i();
+  var _iterator__ex2g4s = this.x19_1.i();
   while (_iterator__ex2g4s.j()) {
     var item = _iterator__ex2g4s.k();
     var _unary__edvuaz = index;
     index = _unary__edvuaz + 1 | 0;
     var i = checkIndexOverflow(_unary__edvuaz);
-    if (this.j1a_1 || !item.i1c_1) {
-      frame.tg(this.v19_1.q(i), this.b1a_1 + item.d1c_1 | 0, (this.c1a_1 - this.b19_1 | 0) + item.e1c_1 | 0);
+    if (this.k1a_1 || !item.j1c_1) {
+      frame.tg(this.w19_1.q(i), this.c1a_1 + item.e1c_1 | 0, (this.d1a_1 - this.c19_1 | 0) + item.f1c_1 | 0);
     }
   }
-  if (compare(this.k1a_1, new Long(0, 0)) >= 0 && this.h1a_1.equals(SceneWeather$RAIN$getInstance()) && this.f19_1) {
+  if (compare(this.l1a_1, new Long(0, 0)) >= 0 && this.i1a_1.equals(SceneWeather$RAIN$getInstance()) && this.g19_1) {
     PackScene$drawFall(this, frame, true);
   }
-  if (compare(this.k1a_1, new Long(0, 0)) >= 0 && this.h1a_1.equals(SceneWeather$SNOW$getInstance()) && this.f19_1) {
+  if (compare(this.l1a_1, new Long(0, 0)) >= 0 && this.i1a_1.equals(SceneWeather$SNOW$getInstance()) && this.g19_1) {
     PackScene$drawFall(this, frame, false);
   }
   // Inline function 'kotlin.collections.forEachIndexed' call
   var index_0 = 0;
-  var _iterator__ex2g4s_0 = this.d19_1.i();
+  var _iterator__ex2g4s_0 = this.e19_1.i();
   while (_iterator__ex2g4s_0.j()) {
     var item_0 = _iterator__ex2g4s_0.k();
     var _unary__edvuaz_0 = index_0;
     index_0 = _unary__edvuaz_0 + 1 | 0;
     var tmp0_0 = checkIndexOverflow(_unary__edvuaz_0);
     $l$block: {
-      if (!PackScene$shows(this, item_0.c1c_1)) {
+      if (!PackScene$shows(this, item_0.d1c_1)) {
         break $l$block;
       }
-      var frames = this.e19_1.q(tmp0_0);
-      var tmp0_1 = coerceAtLeast_1(this.l1a_1, new Long(0, 0));
+      var frames = this.f19_1.q(tmp0_0);
+      var tmp0_1 = coerceAtLeast_1(this.m1a_1, new Long(0, 0));
       // Inline function 'kotlin.Long.rem' call
       var other = frames.l();
       var tmp$ret$11 = modulo(tmp0_1, fromInt(other));
       var sprite = frames.q(convertToInt(tmp$ret$11));
-      frame.ng(sprite, this.b1a_1 + item_0.a1c_1 | 0, this.c1a_1 + item_0.b1c_1 | 0);
+      frame.ng(sprite, this.c1a_1 + item_0.b1c_1 | 0, this.d1a_1 + item_0.c1c_1 | 0);
     }
   }
-  this.m19_1.cn(frame, this.b1a_1 + (this.c19_1.ch_1 / 2 | 0) | 0, this.c1a_1 + (this.c19_1.dh_1 / 3 | 0) | 0, this.c1a_1 + this.c19_1.dh_1 | 0, this.a1a_1 + 1 | 0);
+  this.n19_1.dn(frame, this.c1a_1 + (this.d19_1.ch_1 / 2 | 0) | 0, this.d1a_1 + (this.d19_1.dh_1 / 3 | 0) | 0, this.d1a_1 + this.d19_1.dh_1 | 0, this.b1a_1 + 1 | 0);
 };
 function SceneActor(width, height, frames, x, y, cue) {
-  this.x1b_1 = width;
-  this.y1b_1 = height;
-  this.z1b_1 = frames;
-  this.a1c_1 = x;
-  this.b1c_1 = y;
-  this.c1c_1 = cue;
+  this.y1b_1 = width;
+  this.z1b_1 = height;
+  this.a1c_1 = frames;
+  this.b1c_1 = x;
+  this.c1c_1 = y;
+  this.d1c_1 = cue;
 }
 var ActorCue$static_init_state;
 function ActorCue$static_init() {
@@ -9169,12 +9179,12 @@ function ActorCue(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
 function SceneLamp(x, y, radius, rgb, upward, nightOnly) {
-  this.d1c_1 = x;
-  this.e1c_1 = y;
-  this.f1c_1 = radius;
-  this.g1c_1 = rgb;
-  this.h1c_1 = upward;
-  this.i1c_1 = nightOnly;
+  this.e1c_1 = x;
+  this.f1c_1 = y;
+  this.g1c_1 = radius;
+  this.h1c_1 = rgb;
+  this.i1c_1 = upward;
+  this.j1c_1 = nightOnly;
 }
 var PovAir$Companion$instance;
 function PovAir$Companion$getInstance() {
@@ -9186,17 +9196,17 @@ function PovAir$Companion$mixed($this, from, to, share) {
 }
 function PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw() {
   return constructCallableReference(function (p0) {
-    return p0.l1c_1;
+    return p0.m1c_1;
   }, 1, 0, 6);
 }
 function PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m() {
   return constructCallableReference(function (p0) {
-    return p0.m1c_1;
+    return p0.n1c_1;
   }, 1, 0, 7);
 }
 function PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3() {
   return constructCallableReference(function (p0) {
-    return p0.n1c_1;
+    return p0.o1c_1;
   }, 1, 0, 8);
 }
 function PovAir$Companion$mixed$tint($byDay, mist) {
@@ -9226,83 +9236,43 @@ function PovAir$static_init() {
   }
 }
 function PovAir$Tint(cloud, far, middle, near) {
-  this.k1c_1 = cloud;
-  this.l1c_1 = far;
-  this.m1c_1 = middle;
-  this.n1c_1 = near;
+  this.l1c_1 = cloud;
+  this.m1c_1 = far;
+  this.n1c_1 = middle;
+  this.o1c_1 = near;
 }
 function PovAir$Bank(reach, tint, density, from, fullest, until, patch, drift) {
-  this.o1c_1 = reach;
-  this.p1c_1 = tint;
-  this.q1c_1 = density;
-  this.r1c_1 = from;
-  this.s1c_1 = fullest;
-  this.t1c_1 = until;
-  this.u1c_1 = patch;
-  this.v1c_1 = drift;
+  this.p1c_1 = reach;
+  this.q1c_1 = tint;
+  this.r1c_1 = density;
+  this.s1c_1 = from;
+  this.t1c_1 = fullest;
+  this.u1c_1 = until;
+  this.v1c_1 = patch;
+  this.w1c_1 = drift;
 }
 function PovAir$Halo(at, radius, rgb, strength, sun) {
   sun = sun === VOID ? false : sun;
-  this.w1c_1 = at;
-  this.x1c_1 = radius;
-  this.y1c_1 = rgb;
-  this.z1c_1 = strength;
-  this.a1d_1 = sun;
+  this.x1c_1 = at;
+  this.y1c_1 = radius;
+  this.z1c_1 = rgb;
+  this.a1d_1 = strength;
+  this.b1d_1 = sun;
 }
 function PovAir$Framing(originX, originY, foot, moon) {
   moon = moon === VOID ? null : moon;
-  this.b1d_1 = originX;
-  this.c1d_1 = originY;
-  this.d1d_1 = foot;
-  this.e1d_1 = moon;
+  this.c1d_1 = originX;
+  this.d1d_1 = originY;
+  this.e1d_1 = foot;
+  this.f1d_1 = moon;
 }
 function PovAir$Moon(x, y, radius, glow) {
-  this.f1d_1 = x;
-  this.g1d_1 = y;
-  this.h1d_1 = radius;
-  this.i1d_1 = glow;
+  this.g1d_1 = x;
+  this.h1d_1 = y;
+  this.i1d_1 = radius;
+  this.j1d_1 = glow;
 }
-function PovAir$fog($this, weather, top, foot) {
-  var tint = getValue($this.j1d_1, weather);
-  var mood = getValue(PovAir$Companion$getInstance().v1d_1, weather);
-  var tmp = listOfNotNull([mood.g1e_1 > 0.0 ? new FogBank(1, tint.k1c_1, mood.g1e_1, top - 900.0, top + 120.0, top + 420.0, 460.0, 5.0) : null, mood.g1e_1 > 0.0 ? new FogBank(0, tint.k1c_1, mood.g1e_1, top - 900.0, top + 60.0, top + 380.0, 310.0, -3.4) : null]);
-  // Inline function 'kotlin.collections.map' call
-  var this_0 = $this.k1d_1;
-  // Inline function 'kotlin.collections.mapTo' call
-  var destination = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_0, 10));
-  var _iterator__ex2g4s = this_0.i();
-  while (_iterator__ex2g4s.j()) {
-    var item = _iterator__ex2g4s.k();
-    var tmp0 = top + item.t1c_1 | 0;
-    // Inline function 'kotlin.comparisons.minOf' call
-    var b = foot - 6 | 0;
-    var end = Math.min(tmp0, b);
-    var tmp0_0 = top + item.s1c_1 | 0;
-    // Inline function 'kotlin.comparisons.minOf' call
-    var b_0 = end - 46 | 0;
-    var heart = Math.min(tmp0_0, b_0);
-    var tmp_0 = item.p1c_1(tint);
-    var tmp_1 = coerceAtMost_0(item.q1c_1 * mood.f1e_1, 0.82);
-    // Inline function 'kotlin.comparisons.minOf' call
-    var a = top + item.r1c_1 | 0;
-    var tmp$ret$5 = Math.min(a, heart);
-    var tmp$ret$2 = new FogBank(item.o1c_1, tmp_0, tmp_1, tmp$ret$5, heart, end, item.u1c_1, item.v1c_1);
-    destination.h(tmp$ret$2);
-  }
-  return plus_0(tmp, destination);
-}
-function PovAir$glows($this, weather, framing) {
-  var mood = getValue(PovAir$Companion$getInstance().v1d_1, weather);
-  var haze = mood.h1e_1;
-  var tmp0_safe_receiver = framing.e1d_1;
-  var tmp;
-  if (tmp0_safe_receiver == null) {
-    tmp = null;
-  } else {
-    // Inline function 'kotlin.let' call
-    tmp = new Glow(1, tmp0_safe_receiver.f1d_1, tmp0_safe_receiver.g1d_1, tmp0_safe_receiver.h1d_1 * 2.6, tmp0_safe_receiver.i1d_1, 0.26 * haze);
-  }
-  var tmp_0 = listOfNotNull_0(tmp);
+function PovAir$at($this, tints, thickness, halos) {
   // Inline function 'kotlin.collections.map' call
   var this_0 = $this.l1d_1;
   // Inline function 'kotlin.collections.mapTo' call
@@ -9310,15 +9280,68 @@ function PovAir$glows($this, weather, framing) {
   var _iterator__ex2g4s = this_0.i();
   while (_iterator__ex2g4s.j()) {
     var item = _iterator__ex2g4s.k();
-    var tmp$ret$4 = new Glow(5, framing.b1d_1 + item.w1c_1.i1e_1 | 0, framing.c1d_1 + item.w1c_1.j1e_1 | 0, item.x1c_1, item.y1c_1, item.z1c_1 * (item.a1d_1 ? 1.0 - mood.g1e_1 : haze));
+    var tmp$ret$2 = new PovAir$Bank(item.p1c_1, item.q1c_1, item.r1c_1 * thickness, item.s1c_1, item.t1c_1, item.u1c_1, item.v1c_1, item.w1c_1);
+    destination.h(tmp$ret$2);
+  }
+  return new PovAir(tints, destination, halos);
+}
+function PovAir$fog($this, weather, top, foot) {
+  var tint = getValue($this.k1d_1, weather);
+  var mood = getValue(PovAir$Companion$getInstance().d1e_1, weather);
+  var tmp = listOfNotNull([mood.o1e_1 > 0.0 ? new FogBank(1, tint.l1c_1, mood.o1e_1, top - 900.0, top + 120.0, top + 420.0, 460.0, 5.0) : null, mood.o1e_1 > 0.0 ? new FogBank(0, tint.l1c_1, mood.o1e_1, top - 900.0, top + 60.0, top + 380.0, 310.0, -3.4) : null]);
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = $this.l1d_1;
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp0 = top + item.u1c_1 | 0;
+    // Inline function 'kotlin.comparisons.minOf' call
+    var b = foot - 6 | 0;
+    var end = Math.min(tmp0, b);
+    var tmp0_0 = top + item.t1c_1 | 0;
+    // Inline function 'kotlin.comparisons.minOf' call
+    var b_0 = end - 46 | 0;
+    var heart = Math.min(tmp0_0, b_0);
+    var tmp_0 = item.q1c_1(tint);
+    var tmp_1 = coerceAtMost_0(item.r1c_1 * mood.n1e_1, 0.82);
+    // Inline function 'kotlin.comparisons.minOf' call
+    var a = top + item.s1c_1 | 0;
+    var tmp$ret$5 = Math.min(a, heart);
+    var tmp$ret$2 = new FogBank(item.p1c_1, tmp_0, tmp_1, tmp$ret$5, heart, end, item.v1c_1, item.w1c_1);
+    destination.h(tmp$ret$2);
+  }
+  return plus_0(tmp, destination);
+}
+function PovAir$glows($this, weather, framing) {
+  var mood = getValue(PovAir$Companion$getInstance().d1e_1, weather);
+  var haze = mood.p1e_1;
+  var tmp0_safe_receiver = framing.f1d_1;
+  var tmp;
+  if (tmp0_safe_receiver == null) {
+    tmp = null;
+  } else {
+    // Inline function 'kotlin.let' call
+    tmp = new Glow(1, tmp0_safe_receiver.g1d_1, tmp0_safe_receiver.h1d_1, tmp0_safe_receiver.i1d_1 * 2.6, tmp0_safe_receiver.j1d_1, 0.26 * haze);
+  }
+  var tmp_0 = listOfNotNull_0(tmp);
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = $this.m1d_1;
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList$ArrayList_init_$Create$(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp$ret$4 = new Glow(5, framing.c1d_1 + item.x1c_1.q1e_1 | 0, framing.d1d_1 + item.x1c_1.r1e_1 | 0, item.y1c_1, item.z1c_1, item.a1d_1 * (item.b1d_1 ? 1.0 - mood.o1e_1 : haze));
     destination.h(tmp$ret$4);
   }
   return plus_0(tmp_0, destination);
 }
 function PovAir$Mood(thickness, overcast, haze) {
-  this.f1e_1 = thickness;
-  this.g1e_1 = overcast;
-  this.h1e_1 = haze;
+  this.n1e_1 = thickness;
+  this.o1e_1 = overcast;
+  this.p1e_1 = haze;
 }
 function PovAir$Companion() {
   PovAir$Companion$instance = this;
@@ -9330,7 +9353,8 @@ function PovAir$Companion() {
   var tmp_4 = KProperty1;
   var tmp_5 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_4, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.56, 225, 385, 495, 420.0, 4.5);
   var tmp_6 = KProperty1;
-  this.m1d_1 = new PovAir(tmp, listOf_0([tmp_1, tmp_3, tmp_5, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_6, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.56, 320, 435, 508, 520.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(22, 246), 74.0, 14692426, 0.22), new PovAir$Halo(new PovSpot(214, 377), 92.0, 16751164, 0.26)]));
+  this.n1d_1 = new PovAir(tmp, listOf_0([tmp_1, tmp_3, tmp_5, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_6, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.56, 320, 435, 508, 520.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(22, 246), 74.0, 14692426, 0.22), new PovAir$Halo(new PovSpot(214, 377), 92.0, 16751164, 0.26)]));
+  this.o1d_1 = PovAir$at(this.n1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(13153480, 15520972, 14468300, 12099768)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(10261164, 12366016, 11313332, 9208476)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7632016, 9474216, 8421530, 6842498)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11579592, 13948128, 12632274, 10526904))]), 0.7, listOf(new PovAir$Halo(new PovSpot(316, 62), 130.0, 16771264, 0.24, true)));
   var tmp_7 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(2303578, 6054576, 5001884, 3949186)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(3027554, 5594264, 4870282, 3949172)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(2633298, 5134982, 4476538, 3686506)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(4541564, 8029368, 6976680, 5660308))]);
   var tmp_8 = KProperty1;
   var tmp_9 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_8, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.5, 190, 300, 400, 380.0, 2.2);
@@ -9339,7 +9363,8 @@ function PovAir$Companion() {
   var tmp_12 = KProperty1;
   var tmp_13 = new PovAir$Bank(3, getPropertyCallableRef('far', 1, tmp_12, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.64, 316, 384, 456, 300.0, 5.5);
   var tmp_14 = KProperty1;
-  this.n1d_1 = new PovAir(tmp_7, listOf_0([tmp_9, tmp_11, tmp_13, new PovAir$Bank(4, getPropertyCallableRef('middle', 1, tmp_14, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.54, 350, 418, 500, 440.0, -8.0)]), listOf_0([new PovAir$Halo(new PovSpot(218, 374), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(168, 284), 56.0, 11121919, 0.3)]));
+  this.p1d_1 = new PovAir(tmp_7, listOf_0([tmp_9, tmp_11, tmp_13, new PovAir$Bank(4, getPropertyCallableRef('middle', 1, tmp_14, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.54, 350, 418, 500, 440.0, -8.0)]), listOf_0([new PovAir$Halo(new PovSpot(218, 374), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(168, 284), 56.0, 11121919, 0.3)]));
+  this.q1d_1 = PovAir$at(this.p1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(9210500, 12893352, 11314580, 9078136)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(7632506, 10789530, 9473672, 7631726)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(5659750, 8159366, 7238264, 5922404)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(10133158, 13290702, 11974844, 9869468))]), 0.8, listOf_0([new PovAir$Halo(new PovSpot(296, 84), 110.0, 16773324, 0.2, true), new PovAir$Halo(new PovSpot(168, 284), 56.0, 16773324, 0.22, true)]));
   var tmp_15 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(1715272, 7113908, 5798562, 4219530)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(2767956, 6586012, 5533324, 4217464)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(2504266, 5927560, 5006460, 3953258)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(4610158, 9085628, 7901096, 6322319))]);
   var tmp_16 = KProperty1;
   var tmp_17 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_16, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.4, 200, 320, 420, 380.0, 2.2);
@@ -9348,7 +9373,8 @@ function PovAir$Companion() {
   var tmp_20 = KProperty1;
   var tmp_21 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_20, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.42, 300, 378, 440, 260.0, 5.0);
   var tmp_22 = KProperty1;
-  this.o1d_1 = new PovAir(tmp_15, listOf_0([tmp_17, tmp_19, tmp_21, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_22, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 372, 426, 500, 440.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(214, 387), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(116, 362), 70.0, 13165823, 0.2)]));
+  this.r1d_1 = new PovAir(tmp_15, listOf_0([tmp_17, tmp_19, tmp_21, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_22, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 372, 426, 500, 440.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(214, 387), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(116, 362), 70.0, 13165823, 0.2)]));
+  this.s1d_1 = PovAir$at(this.r1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(11848916, 14478568, 12901596, 10271932)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(9742512, 11846856, 10532024, 8689820)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7110796, 9215656, 8163482, 6584446)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11583690, 13950692, 12635862, 10531002))]), 0.7, listOf_0([new PovAir$Halo(new PovSpot(330, 150), 150.0, 16774348, 0.16, true), new PovAir$Halo(new PovSpot(116, 362), 70.0, 16777215, 0.2)]));
   var tmp_23 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(2371656, 6981792, 5534856, 3955308)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(3161168, 6190728, 5138040, 3953250)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(2766406, 5401210, 4611180, 3689564)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(4872300, 9084594, 7768734, 6189702))]);
   var tmp_24 = KProperty1;
   var tmp_25 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_24, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.36, 210, 330, 420, 380.0, 2.2);
@@ -9357,7 +9383,8 @@ function PovAir$Companion() {
   var tmp_28 = KProperty1;
   var tmp_29 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_28, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.4, 340, 388, 450, 300.0, 4.5);
   var tmp_30 = KProperty1;
-  this.p1d_1 = new PovAir(tmp_23, listOf_0([tmp_25, tmp_27, tmp_29, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_30, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 372, 428, 500, 460.0, -6.0)]), listOf_0([new PovAir$Halo(new PovSpot(208, 387), 80.0, 16751164, 0.22), new PovAir$Halo(new PovSpot(118, 328), 56.0, 16760928, 0.24)]));
+  this.t1d_1 = new PovAir(tmp_23, listOf_0([tmp_25, tmp_27, tmp_29, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_30, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 372, 428, 500, 460.0, -6.0)]), listOf_0([new PovAir$Halo(new PovSpot(208, 387), 80.0, 16751164, 0.22), new PovAir$Halo(new PovSpot(118, 328), 56.0, 16760928, 0.24)]));
+  this.u1d_1 = PovAir$at(this.t1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(12637396, 15265496, 13688008, 10795168)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(10004652, 12108992, 10793646, 8951440)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7373450, 9477794, 8425620, 6846584)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11846344, 14081760, 12766416, 10661554))]), 0.7, listOf(new PovAir$Halo(new PovSpot(300, 170), 150.0, 16774348, 0.18, true)));
   var tmp_31 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(13164756, 14216400, 12639432, 9220248)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(10269880, 11585220, 10269876, 8165520)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7638168, 9217192, 8164508, 6322304)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11846860, 13424860, 12110032, 10005684))]);
   var tmp_32 = KProperty1;
   var tmp_33 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_32, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.3, 220, 310, 350, 380.0, 2.2);
@@ -9366,7 +9393,8 @@ function PovAir$Companion() {
   var tmp_36 = KProperty1;
   var tmp_37 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_36, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.24, 320, 360, 420, 340.0, 4.5);
   var tmp_38 = KProperty1;
-  this.q1d_1 = new PovAir(tmp_31, listOf_0([tmp_33, tmp_35, tmp_37, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_38, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.12, 340, 396, 460, 460.0, -6.0)]), listOf_0([new PovAir$Halo(new PovSpot(40, 130), 150.0, 16774328, 0.2, true), new PovAir$Halo(new PovSpot(98, 376), 60.0, 16777215, 0.14, true)]));
+  this.v1d_1 = new PovAir(tmp_31, listOf_0([tmp_33, tmp_35, tmp_37, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_38, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.12, 340, 396, 460, 460.0, -6.0)]), listOf_0([new PovAir$Halo(new PovSpot(40, 130), 150.0, 16774328, 0.2, true), new PovAir$Halo(new PovSpot(98, 376), 60.0, 16777215, 0.14, true)]));
+  this.w1d_1 = PovAir$at(this.v1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(1847368, 6063772, 4747402, 3167338)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(2899024, 5796998, 4744308, 3427934)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(2503748, 5006966, 4216934, 3163730)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(4610154, 8427690, 7111830, 5532282))]), 1.1, listOf(new PovAir$Halo(new PovSpot(190, 376), 60.0, 12640496, 0.16, true)));
   var tmp_39 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(3414616, 10503312, 8008832, 5516400)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(4400735, 9193096, 7355516, 5386860)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(3679824, 8013438, 6569076, 4862564)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(5784692, 10777768, 9069720, 7099524))]);
   var tmp_40 = KProperty1;
   var tmp_41 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_40, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.4, 190, 310, 420, 380.0, 2.2);
@@ -9375,7 +9403,8 @@ function PovAir$Companion() {
   var tmp_44 = KProperty1;
   var tmp_45 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_44, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.4, 290, 384, 450, 420.0, 4.5);
   var tmp_46 = KProperty1;
-  this.r1d_1 = new PovAir(tmp_39, listOf_0([tmp_41, tmp_43, tmp_45, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_46, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 350, 420, 500, 520.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(212, 387), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(146, 290), 78.0, 16727972, 0.28), new PovAir$Halo(new PovSpot(334, 282), 62.0, 16727972, 0.2), new PovAir$Halo(new PovSpot(261, 280), 58.0, 3725567, 0.2)]));
+  this.x1d_1 = new PovAir(tmp_39, listOf_0([tmp_41, tmp_43, tmp_45, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_46, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.4, 350, 420, 500, 520.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(212, 387), 84.0, 16751164, 0.24), new PovAir$Halo(new PovSpot(146, 290), 78.0, 16727972, 0.28), new PovAir$Halo(new PovSpot(334, 282), 62.0, 16727972, 0.2), new PovAir$Halo(new PovSpot(261, 280), 58.0, 3725567, 0.2)]));
+  this.y1d_1 = PovAir$at(this.x1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(12890320, 16045260, 14729420, 12098744)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(9998512, 12366016, 11051188, 8945820)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7368848, 9211048, 8158362, 6579330)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11579594, 13948130, 12632276, 10526906))]), 0.7, listOf(new PovAir$Halo(new PovSpot(176, 330), 90.0, 16770248, 0.18, true)));
   var tmp_47 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(11836596, 16045252, 14991548, 12098724)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(9734824, 13153468, 11838640, 9734296)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(7630988, 9998500, 8946328, 7367812)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(11052220, 14472412, 13157072, 11052212))]);
   var tmp_48 = KProperty1;
   var tmp_49 = new PovAir$Bank(1, getPropertyCallableRef('far', 1, tmp_48, PovAir$Companion$PovAir$Tint$_get_far_$ref_scg6aw(), null), 0.36, 210, 320, 380, 380.0, 2.2);
@@ -9384,21 +9413,22 @@ function PovAir$Companion() {
   var tmp_52 = KProperty1;
   var tmp_53 = new PovAir$Bank(3, getPropertyCallableRef('middle', 1, tmp_52, PovAir$Companion$PovAir$Tint$_get_middle_$ref_kgba4m(), null), 0.4, 312, 362, 420, 280.0, 5.0);
   var tmp_54 = KProperty1;
-  this.s1d_1 = new PovAir(tmp_47, listOf_0([tmp_49, tmp_51, tmp_53, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_54, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.3, 344, 400, 470, 420.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(186, 268), 120.0, 16771264, 0.14, true), new PovAir$Halo(new PovSpot(212, 387), 60.0, 16751164, 0.26)]));
-  this.t1d_1 = 16777215;
-  this.u1d_1 = 0;
-  this.v1d_1 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Mood(1.0, 0.0, 0.8)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Mood(1.25, 0.66, 1.0)), to(SceneWeather$RAIN$getInstance(), new PovAir$Mood(1.4, 0.9, 1.25)), to(SceneWeather$SNOW$getInstance(), new PovAir$Mood(1.3, 0.82, 1.15))]);
-  this.w1d_1 = 0.82;
-  this.x1d_1 = 6;
-  this.y1d_1 = 46;
-  this.z1d_1 = 12174578;
-  this.a1e_1 = 13884415;
-  this.b1e_1 = 22;
-  this.c1e_1 = listOf_0([new Fall(FallKind$RAIN$getInstance(), 2, 12174578, 0.3, 7.0, 0.34, 210.0, -0.16, 150, 190, 190), new Fall(FallKind$RAIN$getInstance(), 4, 12174578, 0.34, 15.0, 0.5, 390.0, -0.16, 220, 300, 130), new Fall(FallKind$RAIN$getInstance(), 5, 12174578, 0.36, 34.0, 0.75, 720.0, -0.18, 360, 470, 62), new Fall(FallKind$RAIN$getInstance(), 5, 12174578, 0.17, 90.0, 2.6, 1250.0, -0.2, 420, 700, 13, 1.1)]);
-  this.d1e_1 = 15593471;
-  this.e1e_1 = listOf_0([new Fall(FallKind$SNOW$getInstance(), 2, 15593471, 0.55, 0.0, 0.9, 13.0, -0.22, 150, 190, 120, VOID, 2.0), new Fall(FallKind$SNOW$getInstance(), 4, 15593471, 0.65, 0.0, 1.5, 23.0, -0.26, 220, 300, 90, VOID, 4.0), new Fall(FallKind$SNOW$getInstance(), 5, 15593471, 0.7, 0.0, 2.7, 41.0, -0.3, 360, 470, 46, 0.4, 7.0), new Fall(FallKind$SNOW$getInstance(), 5, 15593471, 0.26, 0.0, 9.0, 78.0, -0.34, 420, 700, 11, 2.6, 12.0)]);
+  this.z1d_1 = new PovAir(tmp_47, listOf_0([tmp_49, tmp_51, tmp_53, new PovAir$Bank(4, getPropertyCallableRef('near', 1, tmp_54, PovAir$Companion$PovAir$Tint$_get_near_$ref_x49ec3(), null), 0.3, 344, 400, 470, 420.0, -7.0)]), listOf_0([new PovAir$Halo(new PovSpot(186, 268), 120.0, 16771264, 0.14, true), new PovAir$Halo(new PovSpot(212, 387), 60.0, 16751164, 0.26)]));
+  this.a1e_1 = PovAir$at(this.z1d_1, mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Tint(2238538, 6715548, 5399688, 3951212)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Tint(3159634, 6188170, 5135480, 3950688)), to(SceneWeather$RAIN$getInstance(), new PovAir$Tint(2764872, 5267066, 4477034, 3555158)), to(SceneWeather$SNOW$getInstance(), new PovAir$Tint(4870768, 8687790, 7371930, 5792640))]), 1.1, listOf_0([new PovAir$Halo(new PovSpot(212, 387), 84.0, 16751164, 0.28), new PovAir$Halo(new PovSpot(64, 364), 44.0, 16760928, 0.2)]));
+  this.b1e_1 = 16777215;
+  this.c1e_1 = 0;
+  this.d1e_1 = mapOf([to(SceneWeather$CLEAR$getInstance(), new PovAir$Mood(1.0, 0.0, 0.8)), to(SceneWeather$CLOUDY$getInstance(), new PovAir$Mood(1.25, 0.66, 1.0)), to(SceneWeather$RAIN$getInstance(), new PovAir$Mood(1.4, 0.9, 1.25)), to(SceneWeather$SNOW$getInstance(), new PovAir$Mood(1.3, 0.82, 1.15))]);
+  this.e1e_1 = 0.82;
+  this.f1e_1 = 6;
+  this.g1e_1 = 46;
+  this.h1e_1 = 12174578;
+  this.i1e_1 = 13884415;
+  this.j1e_1 = 22;
+  this.k1e_1 = listOf_0([new Fall(FallKind$RAIN$getInstance(), 2, 12174578, 0.3, 7.0, 0.34, 210.0, -0.16, 150, 190, 190), new Fall(FallKind$RAIN$getInstance(), 4, 12174578, 0.34, 15.0, 0.5, 390.0, -0.16, 220, 300, 130), new Fall(FallKind$RAIN$getInstance(), 5, 12174578, 0.36, 34.0, 0.75, 720.0, -0.18, 360, 470, 62), new Fall(FallKind$RAIN$getInstance(), 5, 12174578, 0.17, 90.0, 2.6, 1250.0, -0.2, 420, 700, 13, 1.1)]);
+  this.l1e_1 = 15593471;
+  this.m1e_1 = listOf_0([new Fall(FallKind$SNOW$getInstance(), 2, 15593471, 0.55, 0.0, 0.9, 13.0, -0.22, 150, 190, 120, VOID, 2.0), new Fall(FallKind$SNOW$getInstance(), 4, 15593471, 0.65, 0.0, 1.5, 23.0, -0.26, 220, 300, 90, VOID, 4.0), new Fall(FallKind$SNOW$getInstance(), 5, 15593471, 0.7, 0.0, 2.7, 41.0, -0.3, 360, 470, 46, 0.4, 7.0), new Fall(FallKind$SNOW$getInstance(), 5, 15593471, 0.26, 0.0, 9.0, 78.0, -0.34, 420, 700, 11, 2.6, 12.0)]);
 }
-protoOf(PovAir$Companion).k1e = function (rgb, thickness, byDay, lamp) {
+protoOf(PovAir$Companion).s1e = function (rgb, thickness, byDay, lamp) {
   var grey = imul(((imul(rgb >> 16 & 255, 3) + imul(rgb >> 8 & 255, 6) | 0) + (rgb & 255) | 0) / 10 | 0, 65793);
   var tmp = mapOf([to(SceneWeather$CLEAR$getInstance(), PovAir$Companion$mixed$tint(byDay, rgb)), to(SceneWeather$CLOUDY$getInstance(), PovAir$Companion$mixed$tint(byDay, PovAir$Companion$mixed(this, rgb, grey, 0.35))), to(SceneWeather$RAIN$getInstance(), PovAir$Companion$mixed$tint(byDay, PovAir$Companion$mixed(this, PovAir$Companion$mixed(this, rgb, grey, 0.45), 0, 0.16))), to(SceneWeather$SNOW$getInstance(), PovAir$Companion$mixed$tint(byDay, PovAir$Companion$mixed(this, PovAir$Companion$mixed(this, rgb, grey, 0.3), 16777215, 0.24)))]);
   var tmp_0 = KProperty1;
@@ -9421,24 +9451,139 @@ protoOf(PovAir$Companion).k1e = function (rgb, thickness, byDay, lamp) {
 function PovAir(tints, banks, halos) {
   PovAir$Companion$getInstance();
   PovAir$static_init();
-  this.j1d_1 = tints;
-  this.k1d_1 = banks;
-  this.l1d_1 = halos;
+  this.k1d_1 = tints;
+  this.l1d_1 = banks;
+  this.m1d_1 = halos;
 }
-protoOf(PovAir).l1e = function (weather, framing, edges) {
-  var tmp = PovAir$fog(this, weather, framing.c1d_1, framing.d1d_1);
+protoOf(PovAir).t1e = function (weather, framing, edges) {
+  var tmp = PovAir$fog(this, weather, framing.d1d_1, framing.e1d_1);
   var tmp0 = weather.z1_1;
-  return new Atmosphere(tmp, tmp0 === 2 ? PovAir$Companion$getInstance().c1e_1 : tmp0 === 3 ? PovAir$Companion$getInstance().e1e_1 : emptyList(), PovAir$glows(this, weather, framing), weather.equals(SceneWeather$RAIN$getInstance()), weather.equals(SceneWeather$RAIN$getInstance()) ? new Splashes(edges(), 13884415, 22) : null);
+  return new Atmosphere(tmp, tmp0 === 2 ? PovAir$Companion$getInstance().k1e_1 : tmp0 === 3 ? PovAir$Companion$getInstance().m1e_1 : emptyList(), PovAir$glows(this, weather, framing), weather.equals(SceneWeather$RAIN$getInstance()), weather.equals(SceneWeather$RAIN$getInstance()) ? new Splashes(edges(), 13884415, 22) : null);
+};
+var PovLookout$Companion$instance;
+function PovLookout$Companion$PovLookout$Companion$load$lambda($recipes, $read) {
+  return function (place) {
+    return PovScene$Companion$getInstance().j1h($recipes.x1e(place), $read);
+  };
+}
+var PovLookout$static_init_state;
+function PovLookout$Layout(width, height, topInset, bottomInset) {
+  this.k1h_1 = width;
+  this.l1h_1 = height;
+  this.m1h_1 = topInset;
+  this.n1h_1 = bottomInset;
+}
+function PovLookout$placeAt($this, lightHour) {
+  return lightHour >= 6.5 && lightHour < 18.5 ? $this.q1h_1.o1h_1 : $this.q1h_1.p1h_1;
+}
+function PovLookout$sunkAt($this, lightHour) {
+  if ($this.q1h_1.o1h_1 === $this.q1h_1.p1h_1)
+    return 0;
+  var tmp0 = lightHour - 6.5;
+  // Inline function 'kotlin.comparisons.minOf' call
+  var b = 18.5 - lightHour;
+  var height = Math.min(tmp0, b) / 1.25;
+  // Inline function 'kotlin.math.roundToInt' call
+  var this_0 = 10 * coerceIn(1.0 - height, 0.0, 1.0);
+  return roundToInt(this_0);
+}
+function PovLookout$follow($this, lightHour) {
+  var now = PovLookout$placeAt($this, lightHour);
+  var turned = !($this.t1h_1.x1h_1 === now);
+  if (turned)
+    $this.t1h_1 = PovLookout$dressed($this, $this.r1h_1(now));
+  $this.t1h_1.k1j(PovLookout$sunkAt($this, lightHour));
+  return turned;
+}
+function PovLookout$dressed($this, next) {
+  // Inline function 'kotlin.also' call
+  next.z1h_1 = $this.u1h_1;
+  next.a1i_1 = $this.v1h_1;
+  next.an($this.w1h_1);
+  var tmp0_safe_receiver = $this.s1h_1;
+  if (tmp0_safe_receiver == null)
+    null;
+  else {
+    // Inline function 'kotlin.run' call
+    next.el(tmp0_safe_receiver.k1h_1, tmp0_safe_receiver.l1h_1, tmp0_safe_receiver.m1h_1, tmp0_safe_receiver.n1h_1);
+  }
+  return next;
+}
+function PovLookout$Companion() {
+  this.l1j_1 = 6.5;
+  this.m1j_1 = 18.5;
+  this.n1j_1 = 1.25;
+  this.o1j_1 = 12.0;
+}
+protoOf(PovLookout$Companion).p1j = function (recipes, lightHour, read) {
+  return new PovLookout(recipes.w1e_1, lightHour, PovLookout$Companion$PovLookout$Companion$load$lambda(recipes, read));
+};
+function PovLookout(vista, lightHour, sceneOf) {
+  this.q1h_1 = vista;
+  this.r1h_1 = sceneOf;
+  this.s1h_1 = null;
+  // Inline function 'kotlin.apply' call
+  var this_0 = this.r1h_1(PovLookout$placeAt(this, lightHour));
+  this_0.k1j(PovLookout$sunkAt(this, lightHour));
+  this.t1h_1 = this_0;
+  this.u1h_1 = null;
+  this.v1h_1 = SceneMusic$OFF$getInstance();
+  this.w1h_1 = TinyLettering$instance;
+}
+protoOf(PovLookout).b18 = function (value) {
+  this.u1h_1 = value;
+  this.t1h_1.z1h_1 = value;
+};
+protoOf(PovLookout).tn = function () {
+  return this.t1h_1.tn();
+};
+protoOf(PovLookout).al = function () {
+  return this.t1h_1.b1i_1;
+};
+protoOf(PovLookout).bl = function () {
+  return this.t1h_1.c1i_1;
+};
+protoOf(PovLookout).cl = function () {
+  return this.t1h_1.d1i_1;
+};
+protoOf(PovLookout).dl = function () {
+  return this.t1h_1.e1i_1;
+};
+protoOf(PovLookout).be = function () {
+  return this.t1h_1.c1j_1;
+};
+protoOf(PovLookout).ce = function () {
+  return this.t1h_1.ce();
+};
+protoOf(PovLookout).de = function (x, y) {
+  return this.t1h_1.de(x, y);
+};
+protoOf(PovLookout).el = function (width, height, topInset, bottomInset) {
+  this.s1h_1 = new PovLookout$Layout(width, height, topInset, bottomInset);
+  this.t1h_1.el(width, height, topInset, bottomInset);
+};
+protoOf(PovLookout).k1c = function () {
+  return this.t1h_1.k1c();
+};
+protoOf(PovLookout).ll = function () {
+  return this.t1h_1.ll();
+};
+protoOf(PovLookout).fl = function (uptimeMillis, context) {
+  var turned = PovLookout$follow(this, context.nl_1);
+  return this.t1h_1.fl(uptimeMillis, context) || turned;
+};
+protoOf(PovLookout).gl = function (frame) {
+  return this.t1h_1.gl(frame);
 };
 function PovMoon(high, low, style) {
   style = style === VOID ? PovMoonStyle$VIOLET$getInstance() : style;
-  this.m1e_1 = high;
-  this.n1e_1 = low;
-  this.o1e_1 = style;
+  this.q1j_1 = high;
+  this.r1j_1 = low;
+  this.s1j_1 = style;
 }
 function PovSpot(x, y) {
-  this.i1e_1 = x;
-  this.j1e_1 = y;
+  this.q1e_1 = x;
+  this.r1e_1 = y;
 }
 var PovMoonStyle$static_init_state;
 function PovMoonStyle$static_init() {
@@ -9487,8 +9632,8 @@ function PovMoonStyle$AMBER$getInstance() {
 var PovMoonStyle$ENTRIES;
 function PovMoonStyle(name, ordinal, sheet, glow) {
   Enum.call(this, name, ordinal);
-  this.r1e_1 = sheet;
-  this.s1e_1 = glow;
+  this.v1j_1 = sheet;
+  this.w1j_1 = glow;
 }
 var PovPlace$Companion$instance;
 function PovPlace$Companion$getInstance() {
@@ -9515,16 +9660,24 @@ function PovPlace$static_init() {
 }
 function PovPlace$Companion() {
   PovPlace$Companion$instance = this;
-  this.t1e_1 = new PovPlace('city', PovAir$Companion$getInstance().m1d_1, new PovMoon(new PovSpot(316, 62), new PovSpot(222, 262)), VOID, new PovSpot(214, 377));
-  this.u1e_1 = new PovPlace('swords', PovAir$Companion$getInstance().n1d_1, new PovMoon(new PovSpot(296, 84), new PovSpot(322, 246)), VOID, new PovSpot(218, 374), new PovSpot(166, 247));
-  this.v1e_1 = new PovPlace('waterfall', PovAir$Companion$getInstance().o1d_1, new PovMoon(new PovSpot(272, 76), new PovSpot(300, 252), PovMoonStyle$SILVER$getInstance()), VOID, new PovSpot(214, 387));
-  this.w1e_1 = new PovPlace('treehouse', PovAir$Companion$getInstance().p1d_1, new PovMoon(new PovSpot(252, 182), new PovSpot(300, 282), PovMoonStyle$AMBER$getInstance()), VOID, new PovSpot(208, 387), VOID, 1);
-  this.x1e_1 = new PovPlace('lake', PovAir$Companion$getInstance().q1d_1, VOID, true, VOID, VOID, 2);
-  this.y1e_1 = new PovPlace('neon', PovAir$Companion$getInstance().r1d_1, VOID, VOID, new PovSpot(212, 387));
-  this.z1e_1 = new PovPlace('valley', PovAir$Companion$getInstance().s1d_1, VOID, true, new PovSpot(212, 397), new PovSpot(200, 370), 4);
-  this.a1f_1 = listOf_0([this.t1e_1, this.u1e_1, this.v1e_1, this.w1e_1, this.x1e_1, this.y1e_1, this.z1e_1]);
+  this.x1j_1 = new PovMover('swords', new PovSpot(166, 247));
+  this.y1j_1 = new PovMover('valley', new PovSpot(200, 370));
+  this.z1j_1 = new PovPlace('city', PovAir$Companion$getInstance().n1d_1, new PovMoon(new PovSpot(316, 62), new PovSpot(222, 262)), VOID, new PovSpot(214, 377));
+  this.a1k_1 = new PovPlace('city_day', PovAir$Companion$getInstance().o1d_1, VOID, true);
+  this.b1k_1 = new PovPlace('swords', PovAir$Companion$getInstance().p1d_1, new PovMoon(new PovSpot(296, 84), new PovSpot(322, 246)), VOID, new PovSpot(218, 374), this.x1j_1);
+  this.c1k_1 = new PovPlace('swords_day', PovAir$Companion$getInstance().q1d_1, VOID, true, VOID, this.x1j_1);
+  this.d1k_1 = new PovPlace('waterfall', PovAir$Companion$getInstance().r1d_1, new PovMoon(new PovSpot(272, 76), new PovSpot(300, 252), PovMoonStyle$SILVER$getInstance()), VOID, new PovSpot(214, 387));
+  this.e1k_1 = new PovPlace('waterfall_day', PovAir$Companion$getInstance().s1d_1, VOID, true);
+  this.f1k_1 = new PovPlace('treehouse', PovAir$Companion$getInstance().t1d_1, new PovMoon(new PovSpot(252, 182), new PovSpot(300, 282), PovMoonStyle$AMBER$getInstance()), VOID, new PovSpot(208, 387), VOID, 1);
+  this.g1k_1 = new PovPlace('treehouse_day', PovAir$Companion$getInstance().u1d_1, VOID, true, VOID, VOID, 1);
+  this.h1k_1 = new PovPlace('lake', PovAir$Companion$getInstance().v1d_1, VOID, true, VOID, VOID, 2);
+  this.i1k_1 = new PovPlace('lake_night', PovAir$Companion$getInstance().w1d_1, new PovMoon(new PovSpot(188, 182), new PovSpot(188, 214), PovMoonStyle$SILVER$getInstance()), VOID, VOID, VOID, 2);
+  this.j1k_1 = new PovPlace('neon', PovAir$Companion$getInstance().x1d_1, VOID, VOID, new PovSpot(212, 387));
+  this.k1k_1 = new PovPlace('neon_day', PovAir$Companion$getInstance().y1d_1, VOID, true);
+  this.l1k_1 = new PovPlace('valley', PovAir$Companion$getInstance().z1d_1, VOID, true, new PovSpot(212, 397), this.y1j_1, 4);
+  this.m1k_1 = new PovPlace('valley_night', PovAir$Companion$getInstance().a1e_1, new PovMoon(new PovSpot(188, 214), new PovSpot(188, 262), PovMoonStyle$SILVER$getInstance()), VOID, new PovSpot(212, 397), this.y1j_1, 4);
 }
-protoOf(PovPlace$Companion).b1f = function (name, air, moon, byDay, lamp, shed) {
+protoOf(PovPlace$Companion).n1k = function (name, air, moon, byDay, lamp, shed) {
   return new PovPlace(name, air, moon, byDay, lamp, null, shed);
 };
 function PovPlace(name, air, moon, byDay, lamp, mover, shed) {
@@ -9535,26 +9688,79 @@ function PovPlace(name, air, moon, byDay, lamp, mover, shed) {
   mover = mover === VOID ? null : mover;
   shed = shed === VOID ? 0 : shed;
   PovPlace$static_init();
-  this.c1f_1 = name;
-  this.d1f_1 = air;
-  this.e1f_1 = moon;
-  this.f1f_1 = byDay;
-  this.g1f_1 = lamp;
-  this.h1f_1 = mover;
-  this.i1f_1 = shed;
+  this.o1k_1 = name;
+  this.p1k_1 = air;
+  this.q1k_1 = moon;
+  this.r1k_1 = byDay;
+  this.s1k_1 = lamp;
+  this.t1k_1 = mover;
+  this.u1k_1 = shed;
 }
+function PovMover(picture, at) {
+  this.v1k_1 = picture;
+  this.w1k_1 = at;
+}
+var PovVista$Companion$instance;
+function PovVista$Companion$getInstance() {
+  PovVista$static_init();
+  return PovVista$Companion$instance;
+}
+var PovVista$static_init_state;
+function PovVista$static_init() {
+  var state = PovVista$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(PovVista);
+  }
+  PovVista$static_init_state = 0;
+  try {
+    if (PovVista$Companion$instance == null)
+      new PovVista$Companion();
+  } catch ($p) {
+    var reason = $p;
+    PovVista$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+function PovVista$Companion() {
+  PovVista$Companion$instance = this;
+  this.x1k_1 = new PovVista(PovPlace$Companion$getInstance().a1k_1, PovPlace$Companion$getInstance().z1j_1);
+  this.y1k_1 = new PovVista(PovPlace$Companion$getInstance().c1k_1, PovPlace$Companion$getInstance().b1k_1);
+  this.z1k_1 = new PovVista(PovPlace$Companion$getInstance().e1k_1, PovPlace$Companion$getInstance().d1k_1);
+  this.a1l_1 = new PovVista(PovPlace$Companion$getInstance().g1k_1, PovPlace$Companion$getInstance().f1k_1);
+  this.b1l_1 = new PovVista(PovPlace$Companion$getInstance().h1k_1, PovPlace$Companion$getInstance().i1k_1);
+  this.c1l_1 = new PovVista(PovPlace$Companion$getInstance().k1k_1, PovPlace$Companion$getInstance().j1k_1);
+  this.d1l_1 = new PovVista(PovPlace$Companion$getInstance().l1k_1, PovPlace$Companion$getInstance().m1k_1);
+  this.e1l_1 = listOf_0([this.x1k_1, this.y1k_1, this.z1k_1, this.a1l_1, this.b1l_1, this.c1l_1, this.d1l_1]);
+}
+function PovVista(day, night) {
+  PovVista$Companion$getInstance();
+  PovVista$static_init();
+  this.o1h_1 = day;
+  this.p1h_1 = night;
+}
+function PovRecipes(day, night) {
+  night = night === VOID ? day : night;
+  this.u1e_1 = day;
+  this.v1e_1 = night;
+  this.w1e_1 = new PovVista(this.u1e_1.g1l_1, this.v1e_1.g1l_1);
+}
+protoOf(PovRecipes).x1e = function (place) {
+  return place === this.u1e_1.g1l_1 ? this.u1e_1 : this.v1e_1;
+};
 var PovRecipe$Companion$instance;
 function PovRecipe$Companion$getInstance() {
   PovRecipe$static_init();
   return PovRecipe$Companion$instance;
 }
 function PovRecipe$Companion$planeOf($this, colour) {
-  return PovArt$Companion$instance.c1g(colour);
+  return PovArt$Companion$instance.c1m(colour);
 }
 function PovRecipe$Companion$markOf($this, colour) {
   // Inline function 'kotlin.let' call
-  var it = PovArt$Companion$instance.d1g(colour);
-  return PovRecipe$Companion$getInstance().o1g_1.s(it) ? it.z1_1 : PovMark$NONE$getInstance().z1_1;
+  var it = PovArt$Companion$instance.d1m(colour);
+  return PovRecipe$Companion$getInstance().o1m_1.s(it) ? it.z1_1 : PovMark$NONE$getInstance().z1_1;
 }
 var PovRecipe$static_init_state;
 function PovRecipe$static_init() {
@@ -9611,7 +9817,7 @@ function PovRecipe$sunk($this, argb) {
     var tmp_2 = tmp_0;
     var y = tmp_2 / 360 | 0;
     var share = ((y - 418 | 0) + 1 | 0) / 80;
-    tmp_1[tmp_2] = share > (PovRecipe$Companion$getInstance().n1g_1[imul(y % 4 | 0, 4) + ((tmp_2 % 360 | 0) % 4 | 0) | 0] + 0.5) / 16 ? 1051686 : argb[tmp_2];
+    tmp_1[tmp_2] = share > (PovRecipe$Companion$getInstance().n1m_1[imul(y % 4 | 0, 4) + ((tmp_2 % 360 | 0) % 4 | 0) | 0] + 0.5) / 16 ? 1051686 : argb[tmp_2];
     tmp_0 = tmp_0 + 1 | 0;
   }
   return tmp_1;
@@ -9764,20 +9970,20 @@ function PovRecipe$reaches($this, marks) {
 }
 function PovRecipe$Companion() {
   PovRecipe$Companion$instance = this;
-  this.e1g_1 = 360;
-  this.f1g_1 = 540;
-  this.g1g_1 = 194400;
-  this.h1g_1 = 16777215;
-  this.i1g_1 = -1;
-  this.j1g_1 = 160;
-  this.k1g_1 = 12;
-  this.l1g_1 = 2;
-  this.m1g_1 = 7;
+  this.e1m_1 = 360;
+  this.f1m_1 = 540;
+  this.g1m_1 = 194400;
+  this.h1m_1 = 16777215;
+  this.i1m_1 = -1;
+  this.j1m_1 = 160;
+  this.k1m_1 = 12;
+  this.l1m_1 = 2;
+  this.m1m_1 = 7;
   // Inline function 'kotlin.intArrayOf' call
-  this.n1g_1 = new Int32Array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
-  this.o1g_1 = setOf([PovMark$STAR$getInstance(), PovMark$WINDOW$getInstance(), PovMark$FALL$getInstance(), PovMark$WATER$getInstance(), PovMark$LEAF$getInstance()]);
+  this.n1m_1 = new Int32Array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
+  this.o1m_1 = setOf([PovMark$STAR$getInstance(), PovMark$WINDOW$getInstance(), PovMark$FALL$getInstance(), PovMark$WATER$getInstance(), PovMark$LEAF$getInstance()]);
 }
-protoOf(PovRecipe$Companion).p1g = function (picture) {
+protoOf(PovRecipe$Companion).p1m = function (picture) {
   return picture.cg_1 === 360 && picture.dg_1 === 540;
 };
 function PovRecipe(name, picture, map, moon, byDay, lamp, mistRgb, mistPercent, leaves) {
@@ -9789,10 +9995,10 @@ function PovRecipe(name, picture, map, moon, byDay, lamp, mistRgb, mistPercent, 
   mistPercent = mistPercent === VOID ? 100 : mistPercent;
   leaves = leaves === VOID ? 0 : leaves;
   PovRecipe$static_init();
-  this.q1g_1 = name;
-  this.r1g_1 = PovPlace$Companion$getInstance().b1f(this.q1g_1, PovAir$Companion$getInstance().k1e(mistRgb, mistPercent / 100.0, byDay, lamp), moon, byDay, lamp, leaves);
+  this.f1l_1 = name;
+  this.g1l_1 = PovPlace$Companion$getInstance().n1k(this.f1l_1, PovAir$Companion$getInstance().s1e(mistRgb, mistPercent / 100.0, byDay, lamp), moon, byDay, lamp, leaves);
   // Inline function 'kotlin.require' call
-  if (!(PovRecipe$Companion$getInstance().p1g(picture) && PovRecipe$Companion$getInstance().p1g(map))) {
+  if (!(PovRecipe$Companion$getInstance().p1m(picture) && PovRecipe$Companion$getInstance().p1m(map))) {
     var message = 'A place is painted on 360 by 540 pixels';
     throw IllegalArgumentException$IllegalArgumentException_init_$Create$(toString(message));
   }
@@ -9812,7 +10018,7 @@ function PovRecipe(name, picture, map, moon, byDay, lamp, mistRgb, mistPercent, 
     tmp_2 = tmp_2 + 1 | 0;
   }
   var planes = tmp_3;
-  var colours = PackScene$Companion$getInstance().w1b(PovRecipe$sunk(this, picture.eg_1), 160);
+  var colours = PackScene$Companion$getInstance().x1b(PovRecipe$sunk(this, picture.eg_1), 160);
   var painted = PovRecipe$looped(this, colours, marks);
   if (contains(marks, PovMark$LEAF$getInstance().z1_1)) {
     var behind = PovRecipe$behindLeaves(this, marks);
@@ -9826,43 +10032,43 @@ function PovRecipe(name, picture, map, moon, byDay, lamp, mistRgb, mistPercent, 
     }
     // Inline function 'kotlin.collections.plus' call
     var tmp$ret$5 = primitiveArrayConcat([painted, tmp_6]);
-    this.s1g_1 = new ArgbPicture(360, 1080, tmp$ret$5);
+    this.h1l_1 = new ArgbPicture(360, 1080, tmp$ret$5);
     var tmp_8 = 0;
     var tmp_9 = new Int32Array(194400);
     while (tmp_8 < 194400) {
       var tmp_10 = tmp_8;
-      tmp_9[tmp_10] = PovArt$Companion$instance.u1g(planes[tmp_10], marks[tmp_10], reaches[tmp_10]);
+      tmp_9[tmp_10] = PovArt$Companion$instance.q1m(planes[tmp_10], marks[tmp_10], reaches[tmp_10]);
       tmp_8 = tmp_8 + 1 | 0;
     }
     var tmp_11 = 0;
     var tmp_12 = new Int32Array(194400);
     while (tmp_11 < 194400) {
       var tmp_13 = tmp_11;
-      tmp_12[tmp_13] = PovArt$Companion$instance.u1g(planes[behind[tmp_13]], 0, 0);
+      tmp_12[tmp_13] = PovArt$Companion$instance.q1m(planes[behind[tmp_13]], 0, 0);
       tmp_11 = tmp_11 + 1 | 0;
     }
     // Inline function 'kotlin.collections.plus' call
     var tmp$ret$8 = primitiveArrayConcat([tmp_9, tmp_12]);
-    this.t1g_1 = new ArgbPicture(360, 1080, tmp$ret$8);
+    this.i1l_1 = new ArgbPicture(360, 1080, tmp$ret$8);
   } else {
-    this.s1g_1 = new ArgbPicture(360, 540, painted);
+    this.h1l_1 = new ArgbPicture(360, 540, painted);
     var tmp_14 = 0;
     var tmp_15 = new Int32Array(194400);
     while (tmp_14 < 194400) {
       var tmp_16 = tmp_14;
-      tmp_15[tmp_16] = PovArt$Companion$instance.u1g(planes[tmp_16], marks[tmp_16], 0);
+      tmp_15[tmp_16] = PovArt$Companion$instance.q1m(planes[tmp_16], marks[tmp_16], 0);
       tmp_14 = tmp_14 + 1 | 0;
     }
-    this.t1g_1 = new ArgbPicture(360, 540, tmp_15);
+    this.i1l_1 = new ArgbPicture(360, 540, tmp_15);
   }
 }
 var PovArt$Companion$instance;
 function PovArt$Companion$moonOf($this, style) {
-  return 'scenes/pov_' + style.r1e_1 + '.png';
+  return 'scenes/pov_' + style.v1j_1 + '.png';
 }
 function PovArt$Companion$moonOf_0($this, place) {
-  var tmp0_safe_receiver = place.e1f_1;
-  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.o1e_1;
+  var tmp0_safe_receiver = place.q1k_1;
+  var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.s1j_1;
   return PovArt$Companion$moonOf($this, tmp1_elvis_lhs == null ? PovMoonStyle$VIOLET$getInstance() : tmp1_elvis_lhs);
 }
 function PovArt$Companion$load$take(next, image) {
@@ -9872,37 +10078,37 @@ function PovArt$Companion$load$take(next, image) {
 }
 var PovArt$static_init_state;
 function PovArt$_get_bodies__sk41tv($this) {
-  var tmp0 = $this.h1h_1;
+  var tmp0 = $this.d1n_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('bodies', 1, tmp, PovArt$PovArt$_get_bodies_$ref_qn9o3q(), null);
   return tmp0.r1();
 }
 function PovArt$Companion() {
-  this.j1f_1 = 0;
-  this.k1f_1 = 1;
-  this.l1f_1 = 5;
-  this.m1f_1 = 12;
-  this.n1f_1 = 80;
-  this.o1f_1 = 78;
-  this.p1f_1 = 34;
-  this.q1f_1 = 72;
-  this.r1f_1 = 4;
-  this.s1f_1 = 76;
-  this.t1f_1 = 16711935;
-  this.u1f_1 = 51;
-  this.v1f_1 = 28;
-  this.w1f_1 = 8;
-  this.x1f_1 = 4;
-  this.y1f_1 = 10;
-  this.z1f_1 = 540;
-  this.a1g_1 = 48;
-  this.b1g_1 = 'scenes/pov_sitters.png';
+  this.j1l_1 = 0;
+  this.k1l_1 = 1;
+  this.l1l_1 = 5;
+  this.m1l_1 = 12;
+  this.n1l_1 = 80;
+  this.o1l_1 = 78;
+  this.p1l_1 = 34;
+  this.q1l_1 = 72;
+  this.r1l_1 = 4;
+  this.s1l_1 = 76;
+  this.t1l_1 = 16711935;
+  this.u1l_1 = 51;
+  this.v1l_1 = 28;
+  this.w1l_1 = 8;
+  this.x1l_1 = 4;
+  this.y1l_1 = 10;
+  this.z1l_1 = 540;
+  this.a1m_1 = 48;
+  this.b1m_1 = 'scenes/pov_sitters.png';
 }
-protoOf(PovArt$Companion).c1g = function (rgb) {
+protoOf(PovArt$Companion).c1m = function (rgb) {
   return coerceAtMost((rgb >> 16 & 255) / 51 | 0, 5);
 };
-protoOf(PovArt$Companion).d1g = function (rgb) {
+protoOf(PovArt$Companion).d1m = function (rgb) {
   var tmp0 = get_entries_1();
   // Inline function 'kotlin.collections.getOrElse' call
   var index = (rgb >> 8 & 255) / 28 | 0;
@@ -9914,14 +10120,14 @@ protoOf(PovArt$Companion).d1g = function (rgb) {
   }
   return tmp;
 };
-protoOf(PovArt$Companion).u1g = function (plane, mark, reach) {
+protoOf(PovArt$Companion).q1m = function (plane, mark, reach) {
   return imul(plane, 51) << 16 | imul(mark, 28) << 8 | imul(reach, 8);
 };
-protoOf(PovArt$Companion).i1h = function (recipe, firstIndex, read) {
+protoOf(PovArt$Companion).e1n = function (recipe, firstIndex, read) {
   var next = {_v: firstIndex};
-  return new PovArt(PovArt$Companion$load$take(next, IndexedImage$Companion$instance.bh(recipe.s1g_1, next._v)), IndexedImage$Companion$instance.bh(recipe.t1g_1, 1), PovArt$Companion$load$take(next, read(PovArt$Companion$moonOf_0(this, recipe.r1g_1), next._v)), PovArt$Companion$load$take(next, read('scenes/pov_sitters.png', next._v)));
+  return new PovArt(PovArt$Companion$load$take(next, IndexedImage$Companion$instance.bh(recipe.h1l_1, next._v)), IndexedImage$Companion$instance.bh(recipe.i1l_1, 1), PovArt$Companion$load$take(next, read(PovArt$Companion$moonOf_0(this, recipe.g1l_1), next._v)), PovArt$Companion$load$take(next, read('scenes/pov_sitters.png', next._v)));
 };
-protoOf(PovArt$Companion).j1h = function () {
+protoOf(PovArt$Companion).f1n = function () {
   // Inline function 'kotlin.collections.map' call
   var this_0 = get_entries();
   // Inline function 'kotlin.collections.mapTo' call
@@ -9935,25 +10141,25 @@ protoOf(PovArt$Companion).j1h = function () {
   return plus_1(destination, 'scenes/pov_sitters.png');
 };
 function PovArt$invoke$near(width, height, this$0, x, y) {
-  return (0 <= x ? x < width : false) && (0 <= y ? y < height : false) && this$0.y1g_1[imul(y, width) + x | 0] === 5;
+  return (0 <= x ? x < width : false) && (0 <= y ? y < height : false) && this$0.u1m_1[imul(y, width) + x | 0] === 5;
 }
 function PovArt$PovArt$bodies$delegate$lambda(this$0) {
   return function () {
-    var width = this$0.w1g_1.ch_1;
-    var height = this$0.w1g_1.dh_1;
+    var width = this$0.s1m_1.ch_1;
+    var height = this$0.s1m_1.dh_1;
     var tmp = 0;
-    var tmp_0 = this$0.y1g_1.length;
+    var tmp_0 = this$0.u1m_1.length;
     var tmp_1 = new Int8Array(tmp_0);
     while (tmp < tmp_0) {
       var tmp_2 = tmp;
       var tmp$ret$0;
       $l$block_5: {
-        if (this$0.b1h_1[tmp_2] === PovMark$LEAF$getInstance().z1_1 && this$0.a1h_1[tmp_2] > 10) {
-          tmp$ret$0 = this$0.z1g_1[tmp_2];
+        if (this$0.x1m_1[tmp_2] === PovMark$LEAF$getInstance().z1_1 && this$0.w1m_1[tmp_2] > 10) {
+          tmp$ret$0 = this$0.v1m_1[tmp_2];
           break $l$block_5;
         }
-        if (!(this$0.y1g_1[tmp_2] === 5)) {
-          tmp$ret$0 = this$0.y1g_1[tmp_2];
+        if (!(this$0.u1m_1[tmp_2] === 5)) {
+          tmp$ret$0 = this$0.u1m_1[tmp_2];
           break $l$block_5;
         }
         var x = tmp_2 % width | 0;
@@ -10018,7 +10224,7 @@ function PovArt$PovArt$bodies$delegate$lambda(this$0) {
         }
         var solid = tmp$ret$1;
         if (solid) {
-          tmp$ret$0 = this$0.y1g_1[tmp_2];
+          tmp$ret$0 = this$0.u1m_1[tmp_2];
           break $l$block_5;
         }
         var tmp0_1 = numberRangeToNumber(1, 12);
@@ -10053,7 +10259,7 @@ function PovArt$PovArt$bodies$delegate$lambda(this$0) {
               var _iterator__ex2g4s = destination.i();
               while (_iterator__ex2g4s.j()) {
                 var item = _iterator__ex2g4s.k();
-                var tmp$ret$13 = this$0.y1g_1[tmp_2 + item | 0];
+                var tmp$ret$13 = this$0.u1m_1[tmp_2 + item | 0];
                 destination_0.h(tmp$ret$13);
               }
               // Inline function 'kotlin.collections.filter' call
@@ -10076,7 +10282,7 @@ function PovArt$PovArt$bodies$delegate$lambda(this$0) {
           tmp$ret$5 = null;
         }
         var tmp0_elvis_lhs = tmp$ret$5;
-        tmp$ret$0 = tmp0_elvis_lhs == null ? this$0.y1g_1[tmp_2] : tmp0_elvis_lhs;
+        tmp$ret$0 = tmp0_elvis_lhs == null ? this$0.u1m_1[tmp_2] : tmp0_elvis_lhs;
       }
       tmp_1[tmp_2] = tmp$ret$0;
       tmp = tmp + 1 | 0;
@@ -10091,16 +10297,16 @@ function PovArt$PovArt$_get_bodies_$ref_qn9o3q() {
 }
 function PovArt(picture, map, moon, sitters, movers) {
   movers = movers === VOID ? null : movers;
-  this.v1g_1 = movers;
-  this.w1g_1 = picture.jh(0, 540);
-  this.x1g_1 = picture.dh_1 > 540 ? picture.jh(540, 540) : null;
-  this.y1g_1 = new Int8Array(this.w1g_1.eh_1.length);
-  this.z1g_1 = new Int8Array(this.x1g_1 == null ? 0 : this.y1g_1.length);
-  this.a1h_1 = new Int8Array(this.y1g_1.length);
-  this.b1h_1 = new Int8Array(this.w1g_1.eh_1.length);
-  this.c1h_1 = listOfNotNull([this.w1g_1, moon, sitters, this.v1g_1]);
-  this.d1h_1 = moon.kh(0, 0, 76, 76, 16711935);
-  this.e1h_1 = moon.kh(76, 0, moon.ch_1 - 76 | 0, moon.dh_1, 16711935);
+  this.r1m_1 = movers;
+  this.s1m_1 = picture.jh(0, 540);
+  this.t1m_1 = picture.dh_1 > 540 ? picture.jh(540, 540) : null;
+  this.u1m_1 = new Int8Array(this.s1m_1.eh_1.length);
+  this.v1m_1 = new Int8Array(this.t1m_1 == null ? 0 : this.u1m_1.length);
+  this.w1m_1 = new Int8Array(this.u1m_1.length);
+  this.x1m_1 = new Int8Array(this.s1m_1.eh_1.length);
+  this.y1m_1 = listOfNotNull([this.s1m_1, moon, sitters, this.r1m_1]);
+  this.z1m_1 = moon.kh(0, 0, 76, 76, 16711935);
+  this.a1n_1 = moon.kh(76, 0, moon.ch_1 - 76 | 0, moon.dh_1, 16711935);
   // Inline function 'kotlin.collections.associateWith' call
   var this_0 = get_entries_0();
   var result = LinkedHashMap$LinkedHashMap_init_$Create$_0(coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16));
@@ -10124,8 +10330,8 @@ function PovArt(picture, map, moon, sitters, movers) {
        while (inductionVariable < size);
     result.o3(element, list);
   }
-  this.f1h_1 = result;
-  var tmp0_safe_receiver = this.v1g_1;
+  this.b1n_1 = result;
+  var tmp0_safe_receiver = this.r1m_1;
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
@@ -10147,7 +10353,7 @@ function PovArt(picture, map, moon, sitters, movers) {
        while (inductionVariable_0 < 4);
     tmp = list_0;
   }
-  this.g1h_1 = tmp;
+  this.c1n_1 = tmp;
   // Inline function 'kotlin.require' call
   if (!(map.ch_1 === picture.ch_1 && map.dh_1 === picture.dh_1)) {
     var message = 'The map is not the size of the backdrop';
@@ -10166,36 +10372,36 @@ function PovArt(picture, map, moon, sitters, movers) {
           inductionVariable_2 = inductionVariable_2 + 1 | 0;
           var rgb = map.ih(x, y);
           var offset = imul(y, map.ch_1) + x | 0;
-          this.y1g_1[offset] = toByte(PovArt$Companion$instance.c1g(rgb));
-          this.b1h_1[offset] = toByte(PovArt$Companion$instance.d1g(rgb).z1_1);
-          this.a1h_1[offset] = toByte((rgb & 255) / 8 | 0);
-          if (!(this.x1g_1 == null)) {
-            this.z1g_1[offset] = toByte(PovArt$Companion$instance.c1g(map.ih(x, y + 540 | 0)));
+          this.u1m_1[offset] = toByte(PovArt$Companion$instance.c1m(rgb));
+          this.x1m_1[offset] = toByte(PovArt$Companion$instance.d1m(rgb).z1_1);
+          this.w1m_1[offset] = toByte((rgb & 255) / 8 | 0);
+          if (!(this.t1m_1 == null)) {
+            this.v1m_1[offset] = toByte(PovArt$Companion$instance.c1m(map.ih(x, y + 540 | 0)));
           }
         }
          while (inductionVariable_2 < last);
     }
      while (inductionVariable_1 < 540);
-  this.h1h_1 = lazy(PovArt$PovArt$bodies$delegate$lambda(this));
+  this.d1n_1 = lazy(PovArt$PovArt$bodies$delegate$lambda(this));
 }
-protoOf(PovArt).k1h = function (offset) {
-  return this.y1g_1[offset];
+protoOf(PovArt).g1n = function (offset) {
+  return this.u1m_1[offset];
 };
-protoOf(PovArt).l1h = function (offset) {
-  return this.z1g_1[offset];
+protoOf(PovArt).h1n = function (offset) {
+  return this.v1m_1[offset];
 };
-protoOf(PovArt).m1h = function (offset) {
-  return this.a1h_1[offset];
+protoOf(PovArt).i1n = function (offset) {
+  return this.w1m_1[offset];
 };
-protoOf(PovArt).n1h = function (offset) {
+protoOf(PovArt).j1n = function (offset) {
   return PovArt$_get_bodies__sk41tv(this)[offset];
 };
-protoOf(PovArt).o1h = function (offset) {
-  return get_entries_1().q(this.b1h_1[offset]);
+protoOf(PovArt).k1n = function (offset) {
+  return get_entries_1().q(this.x1m_1[offset]);
 };
-protoOf(PovArt).p1h = function (mark) {
+protoOf(PovArt).l1n = function (mark) {
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = get_indices_0(this.b1h_1);
+  var tmp0 = get_indices_0(this.x1m_1);
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList$ArrayList_init_$Create$_0();
   var inductionVariable = tmp0.y_1;
@@ -10205,1169 +10411,12 @@ protoOf(PovArt).p1h = function (mark) {
       var element = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var it = element;
-      if (this.b1h_1[it] === mark.z1_1) {
+      if (this.x1m_1[it] === mark.z1_1) {
         destination.h(element);
       }
     }
      while (!(element === last));
   return destination;
-};
-var PovScene$Companion$instance;
-function PovScene$Companion$getInstance() {
-  PovScene$static_init();
-  return PovScene$Companion$instance;
-}
-function PovScene$Companion$isLit($this, rgb) {
-  return (((imul(rgb >> 16 & 255, 299) + imul(rgb >> 8 & 255, 587) | 0) + imul(rgb & 255, 114) | 0) / 1000 | 0) > 150;
-}
-function PovScene$Companion$hash($this, a, b) {
-  var h = imul(a, 374761393) + imul(b, 668265263) | 0;
-  h = imul(h ^ (h >>> 13 | 0), 1274126177);
-  return (h ^ (h >>> 16 | 0)) & 2147483647;
-}
-var PovScene$static_init_state;
-function PovScene$static_init() {
-  var state = PovScene$static_init_state;
-  if (!state)
-    return Unit$instance;
-  if (state === 2) {
-    staticInitializationFailureWithClassName(PovScene);
-  }
-  PovScene$static_init_state = 0;
-  try {
-    if (PovScene$Companion$instance == null)
-      new PovScene$Companion();
-  } catch ($p) {
-    var reason = $p;
-    PovScene$static_init_state = 2;
-    staticInitializationFailure(reason);
-  }
-}
-function PovScene$Lights(offsets, dark) {
-  this.q1h_1 = offsets;
-  this.r1h_1 = dark;
-}
-function PovScene$Flow(offsets, steps, colour) {
-  this.s1h_1 = offsets;
-  var tmp;
-  // Inline function 'kotlin.collections.isEmpty' call
-  if (this.s1h_1.length === 0) {
-    tmp = emptyList();
-  } else {
-    // Inline function 'kotlin.collections.List' call
-    // Inline function 'kotlin.collections.MutableList' call
-    var list = ArrayList$ArrayList_init_$Create$(steps);
-    // Inline function 'kotlin.repeat' call
-    var inductionVariable = 0;
-    if (inductionVariable < steps)
-      do {
-        var index = inductionVariable;
-        inductionVariable = inductionVariable + 1 | 0;
-        var tmp_0 = 0;
-        var tmp_1 = this.s1h_1.length;
-        var tmp_2 = new Int8Array(tmp_1);
-        while (tmp_0 < tmp_1) {
-          var tmp_3 = tmp_0;
-          tmp_2[tmp_3] = colour(this.s1h_1[tmp_3], index);
-          tmp_0 = tmp_0 + 1 | 0;
-        }
-        list.h(tmp_2);
-      }
-       while (inductionVariable < steps);
-    tmp = list;
-  }
-  this.t1h_1 = tmp;
-}
-protoOf(PovScene$Flow).u1h = function (uptime, stepMillis) {
-  var tmp;
-  if (this.t1h_1.r()) {
-    tmp = 0;
-  } else {
-    var tmp0 = divide(uptime, stepMillis);
-    // Inline function 'kotlin.Long.rem' call
-    var other = this.t1h_1.l();
-    var tmp$ret$0 = modulo(tmp0, fromInt(other));
-    tmp = convertToInt(tmp$ret$0);
-  }
-  return tmp;
-};
-function PovScene$Figure(frames, left, top) {
-  this.v1h_1 = frames;
-  this.w1h_1 = left;
-  this.x1h_1 = top;
-  this.y1h_1 = first(this.v1h_1).og_1;
-  this.z1h_1 = first(this.v1h_1).pg_1;
-  var tmp = 0;
-  var tmp_0 = imul(this.y1h_1, this.z1h_1);
-  var tmp_1 = booleanArray(tmp_0);
-  while (tmp < tmp_0) {
-    var tmp_2 = tmp;
-    var tmp0 = this.v1h_1;
-    var tmp$ret$1;
-    $l$block: {
-      // Inline function 'kotlin.collections.count' call
-      var tmp_3;
-      if (isInterface(tmp0, Collection)) {
-        tmp_3 = tmp0.r();
-      } else {
-        tmp_3 = false;
-      }
-      if (tmp_3) {
-        tmp$ret$1 = 0;
-        break $l$block;
-      }
-      var count = 0;
-      var _iterator__ex2g4s = tmp0.i();
-      while (_iterator__ex2g4s.j()) {
-        var element = _iterator__ex2g4s.k();
-        if (!(element.qg_1[tmp_2] === 0)) {
-          count = count + 1 | 0;
-          checkCountOverflow(count);
-        }
-      }
-      tmp$ret$1 = count;
-    }
-    tmp_1[tmp_2] = imul(tmp$ret$1, 2) > this.v1h_1.l();
-    tmp = tmp + 1 | 0;
-  }
-  this.a1i_1 = tmp_1;
-}
-protoOf(PovScene$Figure).b1i = function (x, y) {
-  var tmp;
-  var tmp_0;
-  var containsUpper = this.y1h_1;
-  var containsArg = x - this.w1h_1 | 0;
-  if (0 <= containsArg ? containsArg < containsUpper : false) {
-    var containsUpper_0 = this.z1h_1;
-    var containsArg_0 = y - this.x1h_1 | 0;
-    tmp_0 = 0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false;
-  } else {
-    tmp_0 = false;
-  }
-  if (tmp_0) {
-    tmp = this.a1i_1[(imul(y - this.x1h_1 | 0, this.y1h_1) + x | 0) - this.w1h_1 | 0];
-  } else {
-    tmp = false;
-  }
-  return tmp;
-};
-function PovScene$Pose(twinkle, flicker, beaconOn, neonOn, sitterFrame, moverFrame, fall, ripple, wind, lantern, meteor) {
-  twinkle = twinkle === VOID ? 0 : twinkle;
-  flicker = flicker === VOID ? 0 : flicker;
-  beaconOn = beaconOn === VOID ? true : beaconOn;
-  neonOn = neonOn === VOID ? true : neonOn;
-  sitterFrame = sitterFrame === VOID ? 0 : sitterFrame;
-  moverFrame = moverFrame === VOID ? 0 : moverFrame;
-  fall = fall === VOID ? 0 : fall;
-  ripple = ripple === VOID ? 0 : ripple;
-  wind = wind === VOID ? -1 : wind;
-  lantern = lantern === VOID ? 0 : lantern;
-  meteor = meteor === VOID ? -1 : meteor;
-  this.c1i_1 = twinkle;
-  this.d1i_1 = flicker;
-  this.e1i_1 = beaconOn;
-  this.f1i_1 = neonOn;
-  this.g1i_1 = sitterFrame;
-  this.h1i_1 = moverFrame;
-  this.i1i_1 = fall;
-  this.j1i_1 = ripple;
-  this.k1i_1 = wind;
-  this.l1i_1 = lantern;
-  this.m1i_1 = meteor;
-}
-protoOf(PovScene$Pose).toString = function () {
-  return 'Pose(' + 'twinkle=' + this.c1i_1 + ', ' + 'flicker=' + this.d1i_1 + ', ' + 'beaconOn=' + this.e1i_1 + ', ' + 'neonOn=' + this.f1i_1 + ', ' + 'sitterFrame=' + this.g1i_1 + ', ' + 'moverFrame=' + this.h1i_1 + ', ' + 'fall=' + this.i1i_1 + ', ' + 'ripple=' + this.j1i_1 + ', ' + 'wind=' + this.k1i_1 + ', ' + 'lantern=' + this.l1i_1 + ', ' + 'meteor=' + this.m1i_1 + ')';
-};
-protoOf(PovScene$Pose).hashCode = function () {
-  var result = this.c1i_1;
-  result = imul(result, 31) + this.d1i_1 | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.e1i_1) | 0;
-  result = imul(result, 31) + getBooleanHashCode(this.f1i_1) | 0;
-  result = imul(result, 31) + this.g1i_1 | 0;
-  result = imul(result, 31) + this.h1i_1 | 0;
-  result = imul(result, 31) + this.i1i_1 | 0;
-  result = imul(result, 31) + this.j1i_1 | 0;
-  result = imul(result, 31) + this.k1i_1 | 0;
-  result = imul(result, 31) + this.l1i_1 | 0;
-  result = imul(result, 31) + this.m1i_1 | 0;
-  return result;
-};
-protoOf(PovScene$Pose).equals = function (other) {
-  if (this === other)
-    return true;
-  if (!(other instanceof PovScene$Pose))
-    return false;
-  if (!(this.c1i_1 === other.c1i_1))
-    return false;
-  if (!(this.d1i_1 === other.d1i_1))
-    return false;
-  if (!(this.e1i_1 === other.e1i_1))
-    return false;
-  if (!(this.f1i_1 === other.f1i_1))
-    return false;
-  if (!(this.g1i_1 === other.g1i_1))
-    return false;
-  if (!(this.h1i_1 === other.h1i_1))
-    return false;
-  if (!(this.i1i_1 === other.i1i_1))
-    return false;
-  if (!(this.j1i_1 === other.j1i_1))
-    return false;
-  if (!(this.k1i_1 === other.k1i_1))
-    return false;
-  if (!(this.l1i_1 === other.l1i_1))
-    return false;
-  if (!(this.m1i_1 === other.m1i_1))
-    return false;
-  return true;
-};
-function PovScene$sourceAt($this, at) {
-  var canvasY = (at / $this.z1i_1 | 0) - $this.d1j_1 | 0;
-  var row = canvasY < 0 && $this.x1j_1 ? PovScene$unfolded($this, canvasY) : canvasY;
-  return (0 <= row ? row < $this.w1i_1.dh_1 : false) ? imul(row, $this.w1i_1.ch_1) + PovScene$mirrored($this, (at % $this.z1i_1 | 0) - $this.c1j_1 | 0) | 0 : -1;
-}
-function PovScene$isLeaf($this, offset) {
-  return $this.o1i_1.o1h(offset).equals(PovMark$LEAF$getInstance());
-}
-function PovScene$stirAir($this) {
-  var tmp = $this.r1j_1;
-  var tmp_0 = $this.u1j_1;
-  $this.s1j_1 = $this.n1i_1.d1f_1.l1e(tmp, tmp_0, PovScene$PovScene$stirAir$lambda($this));
-  var gloom = $this.n1i_1.f1f_1 ? getValue(PovScene$Companion$getInstance().o1k_1, $this.r1j_1) : 0;
-  $this.t1j_1 = new Int8Array(imul($this.z1i_1, $this.a1j_1));
-  var inductionVariable = 0;
-  var last = $this.a1j_1;
-  if (inductionVariable < last)
-    do {
-      var y = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      var left = coerceIn((498 - (y - $this.d1j_1 | 0) | 0) / 80, 0.0, 1.0);
-      var tmp_1 = $this.t1j_1;
-      // Inline function 'kotlin.math.roundToInt' call
-      var this_0 = gloom * left;
-      var tmp$ret$0 = roundToInt(this_0);
-      fill(tmp_1, toByte(18 - tmp$ret$0 | 0), imul(y, $this.z1i_1), imul(y + 1 | 0, $this.z1i_1));
-    }
-     while (inductionVariable < last);
-}
-function PovScene$upperEdges($this) {
-  var edges = ArrayList$ArrayList_init_$Create$_0();
-  var inductionVariable = 1;
-  var last = $this.a1j_1;
-  if (inductionVariable < last)
-    do {
-      var y = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      var inductionVariable_0 = 0;
-      var last_0 = $this.z1i_1;
-      if (inductionVariable_0 < last_0)
-        do {
-          var x = inductionVariable_0;
-          inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var tmp;
-          var tmp_0;
-          var containsUpper = $this.w1i_1.dh_1;
-          var containsArg = y - $this.d1j_1 | 0;
-          if (1 <= containsArg ? containsArg < containsUpper : false) {
-            tmp_0 = PovScene$bodyAt($this, x, y) === 5;
-          } else {
-            tmp_0 = false;
-          }
-          if (tmp_0) {
-            tmp = PovScene$bodyAt($this, x, y - 1 | 0) < 5;
-          } else {
-            tmp = false;
-          }
-          if (tmp) {
-            // Inline function 'kotlin.collections.plusAssign' call
-            var element = Splashes$Companion$getInstance().sf(x, y);
-            edges.h(element);
-          }
-        }
-         while (inductionVariable_0 < last_0);
-    }
-     while (inductionVariable < last);
-  return toIntArray(edges);
-}
-function PovScene$bodyAt($this, x, y) {
-  var canvasY = y - $this.d1j_1 | 0;
-  return canvasY < 0 ? $this.x1j_1 ? $this.o1i_1.n1h(imul(PovScene$unfolded($this, canvasY), $this.w1i_1.ch_1) + PovScene$mirrored($this, x - $this.c1j_1 | 0) | 0) : 0 : canvasY >= $this.w1i_1.dh_1 ? 5 : $this.o1i_1.n1h(imul(canvasY, $this.w1i_1.ch_1) + PovScene$mirrored($this, x - $this.c1j_1 | 0) | 0);
-}
-function PovScene$hangMoon($this, where, high) {
-  var moon = high ? $this.o1i_1.e1h_1 : $this.o1i_1.d1h_1;
-  var at = high ? where.m1e_1 : where.n1e_1;
-  var left = ($this.c1j_1 + at.i1e_1 | 0) - (moon.og_1 / 2 | 0) | 0;
-  var top = ($this.d1j_1 + at.j1e_1 | 0) - (moon.pg_1 / 2 | 0) | 0;
-  $this.u1j_1 = new PovAir$Framing($this.c1j_1, $this.d1j_1, $this.a1j_1, new PovAir$Moon(left + (moon.og_1 / 2 | 0) | 0, top + (moon.pg_1 / 2 | 0) | 0, moon.og_1 / 2 | 0, where.o1e_1.s1e_1));
-  var inductionVariable = 0;
-  var last = moon.pg_1;
-  if (inductionVariable < last)
-    do {
-      var y = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      var inductionVariable_0 = 0;
-      var last_0 = moon.og_1;
-      if (inductionVariable_0 < last_0)
-        $l$loop: do {
-          var x = inductionVariable_0;
-          inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          var index = moon.qg_1[imul(y, moon.og_1) + x | 0];
-          if (index === 0)
-            continue $l$loop;
-          var at_0 = (imul(top + y | 0, $this.z1i_1) + left | 0) + x | 0;
-          if (PovScene$isSky($this, left + x | 0, top + y | 0)) {
-            $this.e1j_1[at_0] = index;
-          } else if (PovScene$isSkyBehindLeaf($this, left + x | 0, top + y | 0)) {
-            $this.m1j_1[at_0] = index;
-          }
-        }
-         while (inductionVariable_0 < last_0);
-    }
-     while (inductionVariable < last);
-}
-function PovScene$poseAt($this, uptime) {
-  var sinceMeteor = modulo(uptime, new Long(47000, 0));
-  var buzz = modulo(uptime, new Long(23000, 0));
-  var tmp = convertToInt(divide(uptime, new Long(650, 0)));
-  var tmp_0 = convertToInt(divide(uptime, new Long(1300, 0)));
-  var tmp_1 = compare(modulo(uptime, new Long(1800, 0)), new Long(900, 0)) < 0;
-  var tmp0 = PovScene$Companion$getInstance().z1l_1;
-  var tmp$ret$0;
-  $l$block_0: {
-    // Inline function 'kotlin.collections.none' call
-    var tmp_2;
-    if (isInterface(tmp0, Collection)) {
-      tmp_2 = tmp0.r();
-    } else {
-      tmp_2 = false;
-    }
-    if (tmp_2) {
-      tmp$ret$0 = true;
-      break $l$block_0;
-    }
-    var _iterator__ex2g4s = tmp0.i();
-    while (_iterator__ex2g4s.j()) {
-      var element = _iterator__ex2g4s.k();
-      if (element.ec(buzz)) {
-        tmp$ret$0 = false;
-        break $l$block_0;
-      }
-    }
-    tmp$ret$0 = true;
-  }
-  var tmp_3 = tmp$ret$0;
-  var tmp0_0 = divide(uptime, new Long(240, 0));
-  // Inline function 'kotlin.Long.rem' call
-  var other = getValue($this.v1j_1, $this.v1i_1).v1h_1.l();
-  var tmp$ret$2 = modulo(tmp0_0, fromInt(other));
-  var tmp_4 = convertToInt(tmp$ret$2);
-  var tmp_5;
-  if ($this.w1j_1 == null) {
-    tmp_5 = 0;
-  } else {
-    var tmp0_1 = divide(uptime, new Long(180, 0));
-    // Inline function 'kotlin.Long.rem' call
-    var other_0 = $this.w1j_1.v1h_1.l();
-    var tmp$ret$3 = modulo(tmp0_1, fromInt(other_0));
-    tmp_5 = convertToInt(tmp$ret$3);
-  }
-  var tmp_6 = tmp_5;
-  var tmp_7 = $this.j1j_1.u1h(uptime, new Long(120, 0));
-  var tmp_8 = $this.k1j_1.u1h(uptime, new Long(240, 0));
-  var tmp_9;
-  if ($this.l1j_1.n1m()) {
-    // Inline function 'kotlin.Long.rem' call
-    var this_0 = divide(uptime, new Long(120, 0));
-    var tmp$ret$4 = modulo(this_0, fromInt(10000000));
-    tmp_9 = convertToInt(tmp$ret$4);
-  } else {
-    tmp_9 = -1;
-  }
-  var tmp_10 = tmp_9;
-  var tmp_11;
-  if ($this.n1i_1.g1f_1 == null) {
-    tmp_11 = 0;
-  } else {
-    var tmp_12 = PovScene$Companion$getInstance().c1m_1;
-    var tmp0_2 = divide(uptime, new Long(240, 0));
-    // Inline function 'kotlin.Long.rem' call
-    var other_1 = PovScene$Companion$getInstance().c1m_1.length;
-    var tmp$ret$5 = modulo(tmp0_2, fromInt(other_1));
-    tmp_11 = tmp_12[convertToInt(tmp$ret$5)];
-  }
-  return new PovScene$Pose(tmp, tmp_0, tmp_1, tmp_3, tmp_4, tmp_6, tmp_7, tmp_8, tmp_10, tmp_11, compare(sinceMeteor, new Long(900, 0)) < 0 ? convertToInt(divide(sinceMeteor, new Long(60, 0))) : -1);
-}
-function PovScene$pour($this, flow, step, frame) {
-  var tmp0_elvis_lhs = getOrNull(flow.t1h_1, step);
-  var tmp;
-  if (tmp0_elvis_lhs == null) {
-    return Unit$instance;
-  } else {
-    tmp = tmp0_elvis_lhs;
-  }
-  var colours = tmp;
-  // Inline function 'kotlin.collections.forEachIndexed' call
-  var index = 0;
-  var indexedObject = flow.s1h_1;
-  var inductionVariable = 0;
-  var last = indexedObject.length;
-  while (inductionVariable < last) {
-    var item = indexedObject[inductionVariable];
-    inductionVariable = inductionVariable + 1 | 0;
-    var _unary__edvuaz = index;
-    index = _unary__edvuaz + 1 | 0;
-    PovScene$put($this, frame, item, colours[_unary__edvuaz]);
-  }
-}
-function PovScene$draw($this, figure, step, frame) {
-  return frame.ng(figure.v1h_1.q(step), $this.c1j_1 + figure.w1h_1 | 0, $this.d1j_1 + figure.x1h_1 | 0);
-}
-function PovScene$drawMeteor($this, frame) {
-  var headX = ($this.c1j_1 + 250 | 0) + imul($this.n1j_1.m1i_1, -10) | 0;
-  // Inline function 'kotlin.comparisons.maxOf' call
-  var a = $this.d1j_1;
-  var headY = (Math.max(a, 0) + 30 | 0) + imul($this.n1j_1.m1i_1, 5) | 0;
-  var inductionVariable = 0;
-  if (inductionVariable < 11)
-    do {
-      var i = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      var x = headX - imul(i, 2) | 0;
-      var y = headY - i | 0;
-      if (PovScene$isSky($this, x, y)) {
-        frame.mg(x, y, i < 3 ? 3 : 4);
-      }
-    }
-     while (inductionVariable < 11);
-}
-function PovScene$isSky($this, x, y) {
-  if (!(0 <= x ? x < $this.z1i_1 : false) || !(0 <= y ? y < $this.a1j_1 : false))
-    return false;
-  var canvasY = y - $this.d1j_1 | 0;
-  return canvasY < 0 && !$this.x1j_1 || ((0 <= canvasY ? canvasY < $this.w1i_1.dh_1 : false) && $this.o1i_1.k1h(imul(canvasY, $this.w1i_1.ch_1) + PovScene$mirrored($this, x - $this.c1j_1 | 0) | 0) === 0);
-}
-function PovScene$isSkyBehindLeaf($this, x, y) {
-  if (!$this.l1j_1.n1m() || !(0 <= x ? x < $this.z1i_1 : false) || !(0 <= y ? y < $this.a1j_1 : false))
-    return false;
-  var source = PovScene$sourceAt($this, imul(y, $this.z1i_1) + x | 0);
-  return source >= 0 && PovScene$isLeaf($this, source) && $this.o1i_1.l1h(source) === 0;
-}
-function PovScene$unfolded($this, y) {
-  var tmp0 = -1 - y | 0;
-  // Inline function 'kotlin.mod' call
-  var other = $this.w1i_1.dh_1;
-  var r = tmp0 % other | 0;
-  return r + (other & ((r ^ other) & (r | (-r | 0))) >> 31) | 0;
-}
-function PovScene$mirrored($this, x) {
-  // Inline function 'kotlin.mod' call
-  var other = imul(2, $this.w1i_1.ch_1);
-  var r = x % other | 0;
-  var column = r + (other & ((r ^ other) & (r | (-r | 0))) >> 31) | 0;
-  return column < $this.w1i_1.ch_1 ? column : (imul(2, $this.w1i_1.ch_1) - 1 | 0) - column | 0;
-}
-function PovScene$shown($this, offset) {
-  var x = $this.c1j_1 + (offset % $this.w1i_1.ch_1 | 0) | 0;
-  var y = $this.d1j_1 + (offset / $this.w1i_1.ch_1 | 0) | 0;
-  return (0 <= x ? x < $this.z1i_1 : false) && (0 <= y ? y < $this.a1j_1 : false) ? $this.e1j_1[imul(y, $this.z1i_1) + x | 0] : 0;
-}
-function PovScene$put($this, frame, canvasOffset, index) {
-  return frame.mg($this.c1j_1 + (canvasOffset % $this.w1i_1.ch_1 | 0) | 0, $this.d1j_1 + (canvasOffset / $this.w1i_1.ch_1 | 0) | 0, index);
-}
-function PovScene$lights($this, mark, chosen) {
-  var tmp;
-  if (chosen === VOID) {
-    tmp = PovScene$PovScene$lights$lambda;
-  } else {
-    tmp = chosen;
-  }
-  chosen = tmp;
-  // Inline function 'kotlin.collections.filter' call
-  var tmp0 = $this.o1i_1.p1h(mark);
-  // Inline function 'kotlin.collections.filterTo' call
-  var destination = ArrayList$ArrayList_init_$Create$_0();
-  var _iterator__ex2g4s = tmp0.i();
-  while (_iterator__ex2g4s.j()) {
-    var element = _iterator__ex2g4s.k();
-    if (chosen(element)) {
-      destination.h(element);
-    }
-  }
-  var offsets = toIntArray(destination);
-  var tmp_0 = 0;
-  var tmp_1 = offsets.length;
-  var tmp_2 = new Int8Array(tmp_1);
-  while (tmp_0 < tmp_1) {
-    var tmp_3 = tmp_0;
-    tmp_2[tmp_3] = PovScene$unlitBeside($this, offsets[tmp_3]);
-    tmp_0 = tmp_0 + 1 | 0;
-  }
-  return new PovScene$Lights(offsets, tmp_2);
-}
-function PovScene$unlitBeside($this, offset) {
-  var x = offset % $this.w1i_1.ch_1 | 0;
-  var inductionVariable = 1;
-  if (inductionVariable <= 12)
-    do {
-      var step = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      // Inline function 'kotlin.intArrayOf' call
-      var indexedObject = new Int32Array([-step | 0, step]);
-      var inductionVariable_0 = 0;
-      var last = indexedObject.length;
-      while (inductionVariable_0 < last) {
-        var side = indexedObject[inductionVariable_0];
-        inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        var beside = offset + side | 0;
-        var tmp;
-        var containsUpper = $this.w1i_1.ch_1;
-        var containsArg = x + side | 0;
-        if (0 <= containsArg ? containsArg < containsUpper : false) {
-          // Inline function 'kotlin.let' call
-          var it = $this.o1i_1.o1h(beside);
-          tmp = it.equals(PovMark$NONE$getInstance()) || it.equals(PovMark$WATER$getInstance());
-        } else {
-          tmp = false;
-        }
-        if (tmp)
-          return $this.w1i_1.eh_1[beside];
-      }
-    }
-     while (inductionVariable <= 12);
-  return $this.w1i_1.eh_1[offset];
-}
-function PovScene$commonIndex($this, row) {
-  var counts = new Int32Array(256);
-  var inductionVariable = 0;
-  var last = $this.w1i_1.ch_1;
-  if (inductionVariable < last)
-    do {
-      var x = inductionVariable;
-      inductionVariable = inductionVariable + 1 | 0;
-      var _index_0__fvwizt = $this.w1i_1.hh(x, row);
-      counts[_index_0__fvwizt] = counts[_index_0__fvwizt] + 1 | 0;
-    }
-     while (inductionVariable < last);
-  var tmp0 = get_indices(counts);
-  var tmp$ret$0;
-  $l$block: {
-    // Inline function 'kotlin.collections.maxBy' call
-    var iterator = tmp0.i();
-    if (!iterator.j())
-      throw NoSuchElementException$NoSuchElementException_init_$Create$();
-    var maxElem = iterator.k();
-    if (!iterator.j()) {
-      tmp$ret$0 = maxElem;
-      break $l$block;
-    }
-    var maxValue = counts[maxElem];
-    do {
-      var e = iterator.k();
-      var v = counts[e];
-      if (compareTo(maxValue, v) < 0) {
-        maxElem = e;
-        maxValue = v;
-      }
-    }
-     while (iterator.j());
-    tmp$ret$0 = maxElem;
-  }
-  return toByte(tmp$ret$0);
-}
-function PovScene$Companion() {
-  PovScene$Companion$instance = this;
-  this.y1j_1 = 360;
-  this.z1j_1 = 540;
-  this.a1k_1 = 200;
-  this.b1k_1 = 240;
-  this.c1k_1 = 262;
-  this.d1k_1 = 400;
-  this.e1k_1 = 420;
-  this.f1k_1 = 0.58;
-  this.g1k_1 = 90;
-  this.h1k_1 = 1;
-  this.i1k_1 = 2;
-  this.j1k_1 = 3;
-  this.k1k_1 = 4;
-  this.l1k_1 = 5;
-  this.m1k_1 = 6;
-  this.n1k_1 = 18;
-  this.o1k_1 = mapOf([to(SceneWeather$CLEAR$getInstance(), 0), to(SceneWeather$CLOUDY$getInstance(), 6), to(SceneWeather$RAIN$getInstance(), 11), to(SceneWeather$SNOW$getInstance(), 5)]);
-  this.p1k_1 = 418;
-  this.q1k_1 = 80;
-  this.r1k_1 = 1051686;
-  this.s1k_1 = 260;
-  this.t1k_1 = 12;
-  this.u1k_1 = new Long(650, 0);
-  this.v1k_1 = 6;
-  this.w1k_1 = new Long(1300, 0);
-  this.x1k_1 = 4;
-  this.y1k_1 = 4;
-  this.z1k_1 = new Long(1800, 0);
-  this.a1l_1 = new Long(900, 0);
-  this.b1l_1 = new Long(240, 0);
-  this.c1l_1 = new Long(180, 0);
-  this.d1l_1 = new Long(240, 0);
-  this.e1l_1 = 8;
-  this.f1l_1 = new Long(120, 0);
-  this.g1l_1 = 3;
-  this.h1l_1 = 8;
-  this.i1l_1 = new Long(240, 0);
-  this.j1l_1 = 0.9;
-  this.k1l_1 = new Long(120, 0);
-  this.l1l_1 = 10000000;
-  this.m1l_1 = 1.4;
-  this.n1l_1 = new Long(47000, 0);
-  this.o1l_1 = new Long(900, 0);
-  this.p1l_1 = new Long(60, 0);
-  this.q1l_1 = 250;
-  this.r1l_1 = 30;
-  this.s1l_1 = -10;
-  this.t1l_1 = 5;
-  this.u1l_1 = 11;
-  this.v1l_1 = 3;
-  this.w1l_1 = 15;
-  this.x1l_1 = 96;
-  this.y1l_1 = new Long(23000, 0);
-  this.z1l_1 = listOf_0([until_0(new Long(11000, 0), new Long(11090, 0)), until_0(new Long(11200, 0), new Long(11260, 0)), until_0(new Long(11420, 0), new Long(11640, 0))]);
-  this.a1m_1 = new LightMask(12, 9, VOID, true);
-  this.b1m_1 = listOf_0([null, new LightMask(90, 2, VOID, true), new LightMask(100, 4, VOID, true)]);
-  // Inline function 'kotlin.intArrayOf' call
-  this.c1m_1 = new Int32Array([0, 1, 1, 2, 1, 2, 2, 1, 0, 1, 0, 0, 1, 2, 1, 1]);
-}
-protoOf(PovScene$Companion).o1m = function (recipe, read) {
-  return new PovScene(recipe.r1g_1, PovArt$Companion$instance.i1h(recipe, 6, read));
-};
-protoOf(PovScene$Companion).p1m = function (epochDay) {
-  var tmp;
-  // Inline function 'kotlin.floorDiv' call
-  var other = new Long(2, 0);
-  var q = divide(epochDay, other);
-  if (compare(bitwiseXor(epochDay, other), new Long(0, 0)) < 0 && !equalsLong(multiply(q, other), epochDay)) {
-    var _unary__edvuaz = q;
-    q = subtract(_unary__edvuaz, get_ONE());
-  }
-  var tmp0 = q;
-  // Inline function 'kotlin.mod' call
-  var other_0 = new Long(2, 0);
-  var r = modulo(tmp0, other_0);
-  var tmp$ret$1 = add(r, bitwiseAnd(other_0, shiftRight(bitwiseAnd(bitwiseXor(r, other_0), bitwiseOr(r, negate(r))), 63)));
-  if (equalsLong(tmp$ret$1, new Long(0, 0))) {
-    tmp = PovSpeaker$CAT$getInstance();
-  } else {
-    tmp = PovSpeaker$ROBOT$getInstance();
-  }
-  return tmp;
-};
-function PovScene$PovScene$windows$lambda(it) {
-  return (PovScene$Companion$hash(PovScene$Companion$getInstance(), it, 0) % 4 | 0) === 0;
-}
-function PovScene$PovScene$fall$lambda(this$0) {
-  return function (offset, step) {
-    var fast = 1 + (PovScene$Companion$hash(PovScene$Companion$getInstance(), (offset % this$0.w1i_1.ch_1 | 0) / 3 | 0, 1) % 2 | 0) | 0;
-    var down = (imul(imul(step, fast), 48) / 8 | 0) % 48 | 0;
-    // Inline function 'kotlin.intArrayOf' call
-    var tmp0 = new Int32Array([offset - imul(down, this$0.w1i_1.ch_1) | 0, offset + imul(48 - down | 0, this$0.w1i_1.ch_1) | 0]);
-    var tmp$ret$1;
-    $l$block: {
-      // Inline function 'kotlin.collections.firstOrNull' call
-      var inductionVariable = 0;
-      var last = tmp0.length;
-      while (inductionVariable < last) {
-        var element = tmp0[inductionVariable];
-        inductionVariable = inductionVariable + 1 | 0;
-        if ((0 <= element ? element <= (this$0.w1i_1.eh_1.length - 1 | 0) : false) && this$0.o1i_1.o1h(element).equals(PovMark$FALL$getInstance())) {
-          tmp$ret$1 = element;
-          break $l$block;
-        }
-      }
-      tmp$ret$1 = null;
-    }
-    var from = tmp$ret$1;
-    return this$0.w1i_1.eh_1[from == null ? offset : from];
-  };
-}
-function PovScene$PovScene$ripples$lambda(this$0) {
-  return function (offset, step) {
-    var row = offset / this$0.w1i_1.ch_1 | 0;
-    // Inline function 'kotlin.math.sin' call
-    var x = 2 * 3.141592653589793 * step / 8 + row * 0.9;
-    var tmp$ret$0 = Math.sin(x);
-    var from = offset + roundToInt(tmp$ret$0 * 1.4) | 0;
-    return this$0.w1i_1.eh_1[(from / this$0.w1i_1.ch_1 | 0) === row && (0 <= from ? from <= (this$0.w1i_1.eh_1.length - 1 | 0) : false) && this$0.o1i_1.o1h(from).equals(PovMark$WATER$getInstance()) ? from : offset];
-  };
-}
-function PovScene$PovScene$sourceAt$ref(p0) {
-  return constructCallableReference(function (p0_0) {
-    var tmp0 = p0;
-    return PovScene$sourceAt(tmp0, p0_0);
-  }, 1, 0, 10, 'sourceAt', [p0]);
-}
-function PovScene$PovScene$resize$lambda(this$0) {
-  return function (it) {
-    return this$0.m1j_1[it];
-  };
-}
-function PovScene$PovScene$stirAir$lambda(this$0) {
-  return function () {
-    return PovScene$upperEdges(this$0);
-  };
-}
-function PovScene$PovScene$lights$lambda(it) {
-  return true;
-}
-function PovScene(place, art) {
-  PovScene$Companion$getInstance();
-  PovScene$static_init();
-  this.n1i_1 = place;
-  this.o1i_1 = art;
-  this.p1i_1 = null;
-  this.q1i_1 = SceneMusic$OFF$getInstance();
-  this.r1i_1 = new Palette();
-  this.s1i_1 = 1709104;
-  this.t1i_1 = 16777215;
-  this.u1i_1 = new LightRamp();
-  this.v1i_1 = PovSpeaker$CAT$getInstance();
-  this.w1i_1 = this.o1i_1.w1g_1;
-  this.x1i_1 = new SpeechBubble(1, 2);
-  var tmp0 = this.x1i_1;
-  var tmp = KMutableProperty0;
-  var tmp_0 = IslandScene$SpeechBubble$_get_lettering_$ref_djz3wb(tmp0);
-  this.y1i_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
-  this.z1i_1 = 0;
-  this.a1j_1 = 0;
-  this.b1j_1 = 0;
-  this.c1j_1 = 0;
-  this.d1j_1 = 0;
-  this.e1j_1 = new Int8Array(0);
-  this.f1j_1 = PovScene$lights(this, PovMark$STAR$getInstance());
-  var tmp_1 = PovMark$WINDOW$getInstance();
-  this.g1j_1 = PovScene$lights(this, tmp_1, PovScene$PovScene$windows$lambda);
-  this.h1j_1 = PovScene$lights(this, PovMark$BEACON$getInstance());
-  this.i1j_1 = toIntArray(this.o1i_1.p1h(PovMark$NEON$getInstance()));
-  var tmp_2 = toIntArray(this.o1i_1.p1h(PovMark$FALL$getInstance()));
-  this.j1j_1 = new PovScene$Flow(tmp_2, 8, PovScene$PovScene$fall$lambda(this));
-  var tmp_3 = toIntArray(this.o1i_1.p1h(PovMark$WATER$getInstance()));
-  this.k1j_1 = new PovScene$Flow(tmp_3, 8, PovScene$PovScene$ripples$lambda(this));
-  this.l1j_1 = new PovWind(this.o1i_1, this.n1i_1.i1f_1);
-  this.m1j_1 = new Int8Array(0);
-  this.n1j_1 = new PovScene$Pose();
-  this.o1j_1 = new Long(0, -2147483648);
-  this.p1j_1 = false;
-  this.q1j_1 = -2147483648;
-  this.r1j_1 = SceneWeather$CLEAR$getInstance();
-  this.s1j_1 = new Atmosphere();
-  this.t1j_1 = new Int8Array(0);
-  this.u1j_1 = new PovAir$Framing(0, 0, 0);
-  // Inline function 'kotlin.collections.mapValues' call
-  var this_0 = this.o1i_1.f1h_1;
-  // Inline function 'kotlin.collections.mapValuesTo' call
-  var destination = LinkedHashMap$LinkedHashMap_init_$Create$_0(mapCapacity(this_0.l()));
-  // Inline function 'kotlin.collections.associateByTo' call
-  var _iterator__ex2g4s = this_0.x1().i();
-  while (_iterator__ex2g4s.j()) {
-    var element = _iterator__ex2g4s.k();
-    var tmp_4 = element.q1();
-    // Inline function 'kotlin.collections.component2' call
-    var frames = element.r1();
-    var tmp$ret$4 = new PovScene$Figure(frames, 228, 328);
-    destination.o3(tmp_4, tmp$ret$4);
-  }
-  this.v1j_1 = destination;
-  var tmp0_safe_receiver = this.o1i_1.g1h_1;
-  var tmp_5;
-  if (tmp0_safe_receiver == null) {
-    tmp_5 = null;
-  } else {
-    // Inline function 'kotlin.let' call
-    var tmp0_safe_receiver_0 = this.n1i_1.h1f_1;
-    var tmp_6;
-    if (tmp0_safe_receiver_0 == null) {
-      tmp_6 = null;
-    } else {
-      // Inline function 'kotlin.let' call
-      tmp_6 = new PovScene$Figure(tmp0_safe_receiver, tmp0_safe_receiver_0.i1e_1, tmp0_safe_receiver_0.j1e_1);
-    }
-    tmp_5 = tmp_6;
-  }
-  this.w1j_1 = tmp_5;
-  this.r1i_1.qk(1, 16181720, true);
-  this.r1i_1.rk(2, 2759485);
-  this.r1i_1.qk(3, 16052479, true);
-  this.r1i_1.qk(4, 10129368, true);
-  this.r1i_1.rk(5, 8002612);
-  var _iterator__ex2g4s_0 = this.o1i_1.c1h_1.i();
-  while (_iterator__ex2g4s_0.j()) {
-    var image = _iterator__ex2g4s_0.k();
-    var glows = !this.n1i_1.f1f_1 || image === this.o1i_1.v1g_1;
-    // Inline function 'kotlin.collections.forEachIndexed' call
-    var index = 0;
-    var indexedObject = image.gh_1;
-    var inductionVariable = 0;
-    var last = indexedObject.length;
-    while (inductionVariable < last) {
-      var item = indexedObject[inductionVariable];
-      inductionVariable = inductionVariable + 1 | 0;
-      var _unary__edvuaz = index;
-      index = _unary__edvuaz + 1 | 0;
-      this.r1i_1.qk(image.fh_1 + _unary__edvuaz | 0, item, glows && PovScene$Companion$isLit(PovScene$Companion$getInstance(), item));
-    }
-  }
-  var inductionVariable_0 = 0;
-  if (inductionVariable_0 < 18)
-    do {
-      var level = inductionVariable_0;
-      inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      var share = (18 - level | 0) / 18;
-      this.u1i_1.gj(level, new LightRamp$Tint(1.0 - 0.62 * share, 1.0 - 0.52 * share, 1.0 - 0.4 * share));
-    }
-     while (inductionVariable_0 < 18);
-  var inductionVariable_1 = 19;
-  if (inductionVariable_1 <= 31)
-    do {
-      var level_0 = inductionVariable_1;
-      inductionVariable_1 = inductionVariable_1 + 1 | 0;
-      var share_0 = (level_0 - 18 | 0) / 13;
-      this.u1i_1.fj(level_0, new LightRamp$Tint(1.0 + 0.5 * share_0, 1.0 + 0.22 * share_0, 1.0), new LightRamp$Tint(44.0 * share_0, 14.0 * share_0, 2.0 * share_0));
-    }
-     while (inductionVariable_1 <= 31);
-  var tmp0_0 = until(0, this.w1i_1.ch_1);
-  var tmp$ret$12;
-  $l$block_0: {
-    // Inline function 'kotlin.collections.any' call
-    var tmp_7;
-    if (isInterface(tmp0_0, Collection)) {
-      tmp_7 = tmp0_0.r();
-    } else {
-      tmp_7 = false;
-    }
-    if (tmp_7) {
-      tmp$ret$12 = false;
-      break $l$block_0;
-    }
-    var inductionVariable_2 = tmp0_0.y_1;
-    var last_0 = tmp0_0.z_1;
-    if (inductionVariable_2 <= last_0)
-      do {
-        var element_0 = inductionVariable_2;
-        inductionVariable_2 = inductionVariable_2 + 1 | 0;
-        var it = element_0;
-        if (!(this.o1i_1.k1h(it) === 0)) {
-          tmp$ret$12 = true;
-          break $l$block_0;
-        }
-      }
-       while (!(element_0 === last_0));
-    tmp$ret$12 = false;
-  }
-  this.x1j_1 = tmp$ret$12;
-}
-protoOf(PovScene).sn = function () {
-  this.q1j_1 = -2147483648;
-};
-protoOf(PovScene).zk = function () {
-  return this.r1i_1;
-};
-protoOf(PovScene).al = function () {
-  return this.s1i_1;
-};
-protoOf(PovScene).bl = function () {
-  return this.t1i_1;
-};
-protoOf(PovScene).cl = function () {
-  return this.u1i_1;
-};
-protoOf(PovScene).be = function () {
-  return this.s1j_1;
-};
-protoOf(PovScene).ce = function () {
-  return this.p1j_1;
-};
-protoOf(PovScene).dl = function (width, height, topInset, bottomInset) {
-  this.z1i_1 = width;
-  this.a1j_1 = height;
-  this.b1j_1 = topInset;
-  var tmp = (width / 2 | 0) - 262 | 0;
-  // Inline function 'kotlin.comparisons.minOf' call
-  var b = width - this.w1i_1.ch_1 | 0;
-  var tmp$ret$0 = Math.min(0, b);
-  this.c1j_1 = coerceIn_0(tmp, tmp$ret$0, 0);
-  var tall = height >= 420;
-  var tmp_0;
-  if (tall) {
-    var tmp0 = numberToInt(height * 0.58);
-    // Inline function 'kotlin.comparisons.minOf' call
-    var b_0 = (height - bottomInset | 0) - 90 | 0;
-    tmp_0 = Math.min(tmp0, b_0) - 400 | 0;
-  } else {
-    tmp_0 = (height - bottomInset | 0) - 440 | 0;
-  }
-  this.d1j_1 = tmp_0;
-  this.e1j_1 = new Int8Array(imul(width, height));
-  var zenith = PovScene$commonIndex(this, 0);
-  var roofed = this.x1j_1;
-  var ground = PovScene$commonIndex(this, this.w1i_1.dh_1 - 1 | 0);
-  // Inline function 'kotlin.collections.map' call
-  var this_0 = this.f1j_1.q1h_1;
-  // Inline function 'kotlin.collections.mapTo' call
-  var destination = ArrayList$ArrayList_init_$Create$(this_0.length);
-  var inductionVariable = 0;
-  var last = this_0.length;
-  while (inductionVariable < last) {
-    var item = this_0[inductionVariable];
-    inductionVariable = inductionVariable + 1 | 0;
-    var tmp$ret$4 = this.w1i_1.eh_1[item];
-    destination.h(tmp$ret$4);
-  }
-  var starIndices = destination;
-  var inductionVariable_0 = 0;
-  if (inductionVariable_0 < height)
-    do {
-      var y = inductionVariable_0;
-      inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      var canvasY = y - this.d1j_1 | 0;
-      var row = imul(y, width);
-      if (canvasY < 0 && roofed) {
-        var inductionVariable_1 = 0;
-        if (inductionVariable_1 < width)
-          do {
-            var x = inductionVariable_1;
-            inductionVariable_1 = inductionVariable_1 + 1 | 0;
-            this.e1j_1[row + x | 0] = this.w1i_1.eh_1[imul(PovScene$unfolded(this, canvasY), this.w1i_1.ch_1) + PovScene$mirrored(this, x - this.c1j_1 | 0) | 0];
-          }
-           while (inductionVariable_1 < width);
-      } else if (canvasY < 0) {
-        var inductionVariable_2 = 0;
-        if (inductionVariable_2 < width)
-          do {
-            var x_0 = inductionVariable_2;
-            inductionVariable_2 = inductionVariable_2 + 1 | 0;
-            var star = PovScene$Companion$hash(PovScene$Companion$getInstance(), x_0, canvasY);
-            var tmp_1 = this.e1j_1;
-            var tmp_2 = row + x_0 | 0;
-            var tmp_3;
-            var tmp_4;
-            // Inline function 'kotlin.collections.isNotEmpty' call
-            if (!starIndices.r()) {
-              tmp_4 = (star % 260 | 0) === 0;
-            } else {
-              tmp_4 = false;
-            }
-            if (tmp_4) {
-              tmp_3 = starIndices.q((star / 260 | 0) % starIndices.l() | 0);
-            } else {
-              tmp_3 = zenith;
-            }
-            tmp_1[tmp_2] = tmp_3;
-          }
-           while (inductionVariable_2 < width);
-      } else if (canvasY >= this.w1i_1.dh_1) {
-        fill(this.e1j_1, ground, row, row + width | 0);
-      } else {
-        var inductionVariable_3 = 0;
-        if (inductionVariable_3 < width)
-          do {
-            var x_1 = inductionVariable_3;
-            inductionVariable_3 = inductionVariable_3 + 1 | 0;
-            this.e1j_1[row + x_1 | 0] = this.w1i_1.eh_1[imul(canvasY, this.w1i_1.ch_1) + PovScene$mirrored(this, x_1 - this.c1j_1 | 0) | 0];
-          }
-           while (inductionVariable_3 < width);
-      }
-    }
-     while (inductionVariable_0 < height);
-  var tmp_5 = 0;
-  var tmp_6 = this.l1j_1.n1m() ? this.e1j_1.length : 0;
-  var tmp_7 = new Int8Array(tmp_6);
-  while (tmp_5 < tmp_6) {
-    var tmp_8 = tmp_5;
-    // Inline function 'kotlin.let' call
-    var it = PovScene$sourceAt(this, tmp_8);
-    tmp_7[tmp_8] = it >= 0 && PovScene$isLeaf(this, it) ? ensureNotNull(this.o1i_1.x1g_1).eh_1[it] : 0;
-    tmp_5 = tmp_5 + 1 | 0;
-  }
-  this.m1j_1 = tmp_7;
-  var moon = this.n1i_1.e1f_1;
-  if (moon == null) {
-    this.u1j_1 = new PovAir$Framing(this.c1j_1, this.d1j_1, height);
-  } else {
-    PovScene$hangMoon(this, moon, tall && (this.d1j_1 + moon.m1e_1.j1e_1 | 0) >= (this.o1i_1.e1h_1.pg_1 / 2 | 0));
-  }
-  var tmp_9 = this.m1j_1.length;
-  var tmp_10 = PovScene$PovScene$sourceAt$ref(this);
-  this.l1j_1.q1m(tmp_9, tmp_10, PovScene$PovScene$resize$lambda(this));
-  PovScene$stirAir(this);
-};
-protoOf(PovScene).de = function (x, y) {
-  var tmp;
-  if (getValue(this.v1j_1, this.v1i_1).b1i(x - this.c1j_1 | 0, y - this.d1j_1 | 0)) {
-    tmp = true;
-  } else {
-    var tmp0_safe_receiver = this.w1j_1;
-    tmp = (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.b1i(x - this.c1j_1 | 0, y - this.d1j_1 | 0)) === true;
-  }
-  var inFront = tmp;
-  return inFront ? 5 : PovScene$bodyAt(this, x, y);
-};
-protoOf(PovScene).j1c = function () {
-  return new SceneFocus(this.c1j_1, this.d1j_1 + 200 | 0, this.w1i_1.ch_1, 240);
-};
-protoOf(PovScene).el = function (uptimeMillis, context) {
-  var changed = this.x1i_1.bn(uptimeMillis);
-  if (!equalsLong(context.ql_1, this.o1j_1)) {
-    this.o1j_1 = context.ql_1;
-    this.v1i_1 = PovScene$Companion$getInstance().p1m(context.ql_1);
-    PovScene$stirAir(this);
-    changed = true;
-  }
-  var step = imul(convertToInt(context.ql_1), 96) + numberToInt(context.ll_1 * 96 / 24) | 0;
-  if (!(step === this.q1j_1)) {
-    this.q1j_1 = step;
-    var tmp0_safe_receiver = this.p1i_1;
-    var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.ql_1, context.rl_1, context.ll_1);
-    var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.tn_1;
-    var now = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
-    if (!now.equals(this.r1j_1)) {
-      this.r1j_1 = now;
-      PovScene$stirAir(this);
-      changed = true;
-    }
-  }
-  var lowPower = context.nl_1 <= 15 && !context.ol_1;
-  if (!(lowPower === this.p1j_1)) {
-    this.p1j_1 = lowPower;
-    changed = true;
-  }
-  var now_0 = this.p1j_1 ? new PovScene$Pose() : PovScene$poseAt(this, uptimeMillis);
-  if (!now_0.equals(this.n1j_1)) {
-    this.n1j_1 = now_0;
-    changed = true;
-  }
-  return changed;
-};
-protoOf(PovScene).fl = function (frame) {
-  var tmp0 = this.e1j_1;
-  // Inline function 'kotlin.collections.copyInto' call
-  var destination = frame.jg_1;
-  var endIndex = tmp0.length;
-  // Inline function 'kotlin.js.unsafeCast' call
-  // Inline function 'kotlin.js.asDynamic' call
-  // Inline function 'kotlin.js.unsafeCast' call
-  // Inline function 'kotlin.js.asDynamic' call
-  arrayCopy(tmp0, destination, 0, 0, endIndex);
-  var tmp0_0 = this.t1j_1;
-  // Inline function 'kotlin.collections.copyInto' call
-  var destination_0 = frame.kg_1;
-  var endIndex_0 = tmp0_0.length;
-  // Inline function 'kotlin.js.unsafeCast' call
-  // Inline function 'kotlin.js.asDynamic' call
-  // Inline function 'kotlin.js.unsafeCast' call
-  // Inline function 'kotlin.js.asDynamic' call
-  arrayCopy(tmp0_0, destination_0, 0, 0, endIndex_0);
-  PovScene$pour(this, this.j1j_1, this.n1j_1.i1i_1, frame);
-  PovScene$pour(this, this.k1j_1, this.n1j_1.j1i_1, frame);
-  if (!this.p1j_1) {
-    // Inline function 'kotlin.collections.forEachIndexed' call
-    var index = 0;
-    var indexedObject = this.f1j_1.q1h_1;
-    var inductionVariable = 0;
-    var last = indexedObject.length;
-    while (inductionVariable < last) {
-      var item = indexedObject[inductionVariable];
-      inductionVariable = inductionVariable + 1 | 0;
-      var _unary__edvuaz = index;
-      index = _unary__edvuaz + 1 | 0;
-      if ((PovScene$Companion$hash(PovScene$Companion$getInstance(), _unary__edvuaz, this.n1j_1.c1i_1) % 6 | 0) === 0 && PovScene$shown(this, item) === this.w1i_1.eh_1[item]) {
-        PovScene$put(this, frame, item, this.f1j_1.r1h_1[_unary__edvuaz]);
-      }
-    }
-    // Inline function 'kotlin.collections.forEachIndexed' call
-    var index_0 = 0;
-    var indexedObject_0 = this.g1j_1.q1h_1;
-    var inductionVariable_0 = 0;
-    var last_0 = indexedObject_0.length;
-    while (inductionVariable_0 < last_0) {
-      var item_0 = indexedObject_0[inductionVariable_0];
-      inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      var _unary__edvuaz_0 = index_0;
-      index_0 = _unary__edvuaz_0 + 1 | 0;
-      if ((PovScene$Companion$hash(PovScene$Companion$getInstance(), item_0, this.n1j_1.d1i_1) % 4 | 0) === 0) {
-        PovScene$put(this, frame, item_0, this.g1j_1.r1h_1[_unary__edvuaz_0]);
-      }
-    }
-    var tmp;
-    var tmp_0;
-    if (this.n1j_1.m1i_1 >= 0) {
-      // Inline function 'kotlin.collections.isNotEmpty' call
-      // Inline function 'kotlin.collections.isEmpty' call
-      tmp_0 = !(this.f1j_1.q1h_1.length === 0);
-    } else {
-      tmp_0 = false;
-    }
-    if (tmp_0) {
-      tmp = this.r1j_1.equals(SceneWeather$CLEAR$getInstance());
-    } else {
-      tmp = false;
-    }
-    if (tmp) {
-      PovScene$drawMeteor(this, frame);
-    }
-  }
-  if (!this.n1j_1.f1i_1) {
-    var indexedObject_1 = this.i1j_1;
-    var inductionVariable_1 = 0;
-    var last_1 = indexedObject_1.length;
-    while (inductionVariable_1 < last_1) {
-      var offset = indexedObject_1[inductionVariable_1];
-      inductionVariable_1 = inductionVariable_1 + 1 | 0;
-      PovScene$put(this, frame, offset, 5);
-    }
-  }
-  if (this.n1j_1.e1i_1) {
-    var tmp0_safe_receiver = firstOrNull(this.h1j_1.q1h_1);
-    if (tmp0_safe_receiver == null)
-      null;
-    else {
-      // Inline function 'kotlin.let' call
-      frame.tg(PovScene$Companion$getInstance().a1m_1, this.c1j_1 + (tmp0_safe_receiver % this.w1i_1.ch_1 | 0) | 0, this.d1j_1 + (tmp0_safe_receiver / this.w1i_1.ch_1 | 0) | 0);
-    }
-  } else {
-    // Inline function 'kotlin.collections.forEachIndexed' call
-    var index_1 = 0;
-    var indexedObject_2 = this.h1j_1.q1h_1;
-    var inductionVariable_2 = 0;
-    var last_2 = indexedObject_2.length;
-    while (inductionVariable_2 < last_2) {
-      var item_1 = indexedObject_2[inductionVariable_2];
-      inductionVariable_2 = inductionVariable_2 + 1 | 0;
-      var _unary__edvuaz_1 = index_1;
-      index_1 = _unary__edvuaz_1 + 1 | 0;
-      PovScene$put(this, frame, item_1, this.h1j_1.r1h_1[_unary__edvuaz_1]);
-    }
-  }
-  if (this.n1j_1.k1i_1 >= 0) {
-    this.l1j_1.r1m(frame, this.n1j_1.k1i_1);
-    this.l1j_1.s1m(frame, this.n1j_1.k1i_1, this.c1j_1, this.d1j_1);
-  }
-  var tmp1_safe_receiver = this.w1j_1;
-  if (tmp1_safe_receiver == null)
-    null;
-  else {
-    // Inline function 'kotlin.let' call
-    PovScene$draw(this, tmp1_safe_receiver, this.n1j_1.h1i_1, frame);
-  }
-  PovScene$draw(this, getValue(this.v1j_1, this.v1i_1), this.n1j_1.g1i_1, frame);
-  var tmp2_safe_receiver = this.n1i_1.g1f_1;
-  if (tmp2_safe_receiver == null)
-    null;
-  else {
-    // Inline function 'kotlin.let' call
-    var tmp0_safe_receiver_0 = PovScene$Companion$getInstance().b1m_1.q(this.n1j_1.l1i_1);
-    if (tmp0_safe_receiver_0 != null) {
-      // Inline function 'kotlin.let' call
-      frame.tg(tmp0_safe_receiver_0, this.c1j_1 + tmp2_safe_receiver.i1e_1 | 0, this.d1j_1 + tmp2_safe_receiver.j1e_1 | 0);
-    }
-  }
-  this.x1i_1.cn(frame, this.c1j_1 + 262 | 0, ((this.d1j_1 + 400 | 0) - 72 | 0) - 2 | 0, (this.d1j_1 + 400 | 0) + 2 | 0, this.b1j_1 + 1 | 0);
 };
 var PovSpeaker$static_init_state;
 function PovSpeaker$static_init() {
@@ -11495,20 +10544,1249 @@ var PovMark$ENTRIES;
 function PovMark(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
+var PovScene$Companion$instance;
+function PovScene$Companion$getInstance() {
+  PovScene$static_init();
+  return PovScene$Companion$instance;
+}
+function PovScene$Companion$isLit($this, rgb) {
+  return (((imul(rgb >> 16 & 255, 299) + imul(rgb >> 8 & 255, 587) | 0) + imul(rgb & 255, 114) | 0) / 1000 | 0) > 150;
+}
+function PovScene$Companion$hash($this, a, b) {
+  var h = imul(a, 374761393) + imul(b, 668265263) | 0;
+  h = imul(h ^ (h >>> 13 | 0), 1274126177);
+  return (h ^ (h >>> 16 | 0)) & 2147483647;
+}
+var PovScene$static_init_state;
+function PovScene$static_init() {
+  var state = PovScene$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(PovScene);
+  }
+  PovScene$static_init_state = 0;
+  try {
+    if (PovScene$Companion$instance == null)
+      new PovScene$Companion();
+  } catch ($p) {
+    var reason = $p;
+    PovScene$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+function PovScene$Lights(offsets, dark) {
+  this.m1n_1 = offsets;
+  this.n1n_1 = dark;
+}
+function PovScene$Flow(offsets, steps, colour) {
+  this.o1n_1 = offsets;
+  var tmp;
+  // Inline function 'kotlin.collections.isEmpty' call
+  if (this.o1n_1.length === 0) {
+    tmp = emptyList();
+  } else {
+    // Inline function 'kotlin.collections.List' call
+    // Inline function 'kotlin.collections.MutableList' call
+    var list = ArrayList$ArrayList_init_$Create$(steps);
+    // Inline function 'kotlin.repeat' call
+    var inductionVariable = 0;
+    if (inductionVariable < steps)
+      do {
+        var index = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var tmp_0 = 0;
+        var tmp_1 = this.o1n_1.length;
+        var tmp_2 = new Int8Array(tmp_1);
+        while (tmp_0 < tmp_1) {
+          var tmp_3 = tmp_0;
+          tmp_2[tmp_3] = colour(this.o1n_1[tmp_3], index);
+          tmp_0 = tmp_0 + 1 | 0;
+        }
+        list.h(tmp_2);
+      }
+       while (inductionVariable < steps);
+    tmp = list;
+  }
+  this.p1n_1 = tmp;
+}
+protoOf(PovScene$Flow).q1n = function (uptime, stepMillis) {
+  var tmp;
+  if (this.p1n_1.r()) {
+    tmp = 0;
+  } else {
+    var tmp0 = divide(uptime, stepMillis);
+    // Inline function 'kotlin.Long.rem' call
+    var other = this.p1n_1.l();
+    var tmp$ret$0 = modulo(tmp0, fromInt(other));
+    tmp = convertToInt(tmp$ret$0);
+  }
+  return tmp;
+};
+function PovScene$Figure(frames, left, top) {
+  this.r1n_1 = frames;
+  this.s1n_1 = left;
+  this.t1n_1 = top;
+  this.u1n_1 = first(this.r1n_1).og_1;
+  this.v1n_1 = first(this.r1n_1).pg_1;
+  var tmp = 0;
+  var tmp_0 = imul(this.u1n_1, this.v1n_1);
+  var tmp_1 = booleanArray(tmp_0);
+  while (tmp < tmp_0) {
+    var tmp_2 = tmp;
+    var tmp0 = this.r1n_1;
+    var tmp$ret$1;
+    $l$block: {
+      // Inline function 'kotlin.collections.count' call
+      var tmp_3;
+      if (isInterface(tmp0, Collection)) {
+        tmp_3 = tmp0.r();
+      } else {
+        tmp_3 = false;
+      }
+      if (tmp_3) {
+        tmp$ret$1 = 0;
+        break $l$block;
+      }
+      var count = 0;
+      var _iterator__ex2g4s = tmp0.i();
+      while (_iterator__ex2g4s.j()) {
+        var element = _iterator__ex2g4s.k();
+        if (!(element.qg_1[tmp_2] === 0)) {
+          count = count + 1 | 0;
+          checkCountOverflow(count);
+        }
+      }
+      tmp$ret$1 = count;
+    }
+    tmp_1[tmp_2] = imul(tmp$ret$1, 2) > this.r1n_1.l();
+    tmp = tmp + 1 | 0;
+  }
+  this.w1n_1 = tmp_1;
+}
+protoOf(PovScene$Figure).x1n = function (x, y) {
+  var tmp;
+  var tmp_0;
+  var containsUpper = this.u1n_1;
+  var containsArg = x - this.s1n_1 | 0;
+  if (0 <= containsArg ? containsArg < containsUpper : false) {
+    var containsUpper_0 = this.v1n_1;
+    var containsArg_0 = y - this.t1n_1 | 0;
+    tmp_0 = 0 <= containsArg_0 ? containsArg_0 < containsUpper_0 : false;
+  } else {
+    tmp_0 = false;
+  }
+  if (tmp_0) {
+    tmp = this.w1n_1[(imul(y - this.t1n_1 | 0, this.u1n_1) + x | 0) - this.s1n_1 | 0];
+  } else {
+    tmp = false;
+  }
+  return tmp;
+};
+function PovScene$Pose(twinkle, flicker, beaconOn, neonOn, sitterFrame, moverFrame, fall, ripple, wind, lantern, meteor) {
+  twinkle = twinkle === VOID ? 0 : twinkle;
+  flicker = flicker === VOID ? 0 : flicker;
+  beaconOn = beaconOn === VOID ? true : beaconOn;
+  neonOn = neonOn === VOID ? true : neonOn;
+  sitterFrame = sitterFrame === VOID ? 0 : sitterFrame;
+  moverFrame = moverFrame === VOID ? 0 : moverFrame;
+  fall = fall === VOID ? 0 : fall;
+  ripple = ripple === VOID ? 0 : ripple;
+  wind = wind === VOID ? -1 : wind;
+  lantern = lantern === VOID ? 0 : lantern;
+  meteor = meteor === VOID ? -1 : meteor;
+  this.y1n_1 = twinkle;
+  this.z1n_1 = flicker;
+  this.a1o_1 = beaconOn;
+  this.b1o_1 = neonOn;
+  this.c1o_1 = sitterFrame;
+  this.d1o_1 = moverFrame;
+  this.e1o_1 = fall;
+  this.f1o_1 = ripple;
+  this.g1o_1 = wind;
+  this.h1o_1 = lantern;
+  this.i1o_1 = meteor;
+}
+protoOf(PovScene$Pose).toString = function () {
+  return 'Pose(' + 'twinkle=' + this.y1n_1 + ', ' + 'flicker=' + this.z1n_1 + ', ' + 'beaconOn=' + this.a1o_1 + ', ' + 'neonOn=' + this.b1o_1 + ', ' + 'sitterFrame=' + this.c1o_1 + ', ' + 'moverFrame=' + this.d1o_1 + ', ' + 'fall=' + this.e1o_1 + ', ' + 'ripple=' + this.f1o_1 + ', ' + 'wind=' + this.g1o_1 + ', ' + 'lantern=' + this.h1o_1 + ', ' + 'meteor=' + this.i1o_1 + ')';
+};
+protoOf(PovScene$Pose).hashCode = function () {
+  var result = this.y1n_1;
+  result = imul(result, 31) + this.z1n_1 | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.a1o_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.b1o_1) | 0;
+  result = imul(result, 31) + this.c1o_1 | 0;
+  result = imul(result, 31) + this.d1o_1 | 0;
+  result = imul(result, 31) + this.e1o_1 | 0;
+  result = imul(result, 31) + this.f1o_1 | 0;
+  result = imul(result, 31) + this.g1o_1 | 0;
+  result = imul(result, 31) + this.h1o_1 | 0;
+  result = imul(result, 31) + this.i1o_1 | 0;
+  return result;
+};
+protoOf(PovScene$Pose).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof PovScene$Pose))
+    return false;
+  if (!(this.y1n_1 === other.y1n_1))
+    return false;
+  if (!(this.z1n_1 === other.z1n_1))
+    return false;
+  if (!(this.a1o_1 === other.a1o_1))
+    return false;
+  if (!(this.b1o_1 === other.b1o_1))
+    return false;
+  if (!(this.c1o_1 === other.c1o_1))
+    return false;
+  if (!(this.d1o_1 === other.d1o_1))
+    return false;
+  if (!(this.e1o_1 === other.e1o_1))
+    return false;
+  if (!(this.f1o_1 === other.f1o_1))
+    return false;
+  if (!(this.g1o_1 === other.g1o_1))
+    return false;
+  if (!(this.h1o_1 === other.h1o_1))
+    return false;
+  if (!(this.i1o_1 === other.i1o_1))
+    return false;
+  return true;
+};
+function PovScene$sourceAt($this, at) {
+  var canvasY = (at / $this.j1i_1 | 0) - $this.n1i_1 | 0;
+  var row = canvasY < 0 && $this.j1j_1 ? PovScene$unfolded($this, canvasY) : canvasY;
+  return (0 <= row ? row < $this.g1i_1.dh_1 : false) ? imul(row, $this.g1i_1.ch_1) + PovScene$mirrored($this, (at % $this.j1i_1 | 0) - $this.m1i_1 | 0) | 0 : -1;
+}
+function PovScene$isLeaf($this, offset) {
+  return $this.y1h_1.k1n(offset).equals(PovMark$LEAF$getInstance());
+}
+function PovScene$stirAir($this) {
+  var tmp = $this.b1j_1;
+  var tmp_0 = $this.g1j_1;
+  $this.c1j_1 = $this.x1h_1.p1k_1.t1e(tmp, tmp_0, PovScene$PovScene$stirAir$lambda($this));
+  PovScene$dim($this);
+}
+function PovScene$dim($this) {
+  var clouded = $this.x1h_1.r1k_1 ? getValue(PovScene$Companion$getInstance().o1f_1, $this.b1j_1) : 0;
+  var gold = $this.x1h_1.r1k_1 ? imul($this.e1j_1, 16 - clouded | 0) / 16 | 0 : 0;
+  var gloom = clouded + gold | 0;
+  var inductionVariable = 0;
+  if (inductionVariable < 18)
+    do {
+      var level = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      var share = (18 - level | 0) / 18;
+      var grey = new LightRamp$Tint(1.0 - 0.62 * share, 1.0 - 0.52 * share, 1.0 - 0.4 * share);
+      var golden = new LightRamp$Tint(1.0 - 0.02 * share, 1.0 - 0.5 * share, 1.0 - 0.86 * share);
+      $this.e1i_1.gj(level, grey.bj(golden, gloom === 0 ? 0.0 : gold / gloom), (new LightRamp$Tint(26.0, 6.0, 0.0)).cj(gloom === 0 ? 0.0 : share * gold / gloom));
+    }
+     while (inductionVariable < 18);
+  $this.d1j_1 = new Int8Array(imul($this.j1i_1, $this.k1i_1));
+  // Inline function 'kotlin.comparisons.minOf' call
+  var b = ($this.n1i_1 + 400 | 0) - 72 | 0;
+  var zenithRows = Math.min(72, b);
+  var zenith = $this.x1h_1.r1k_1 ? 13 * coerceIn((-$this.n1i_1 | 0) / 200, 0.0, 1.0) : 0.0;
+  var inductionVariable_0 = 0;
+  var last = $this.k1i_1;
+  if (inductionVariable_0 < last)
+    do {
+      var y = inductionVariable_0;
+      inductionVariable_0 = inductionVariable_0 + 1 | 0;
+      var left = coerceIn((498 - (y - $this.n1i_1 | 0) | 0) / 80, 0.0, 1.0);
+      var overhead = zenith * coerceIn((zenithRows - y | 0) / 48, 0.0, 1.0);
+      var gone = coerceAtMost_0(gloom * left + overhead, 16);
+      if (overhead === 0.0) {
+        var tmp = $this.d1j_1;
+        // Inline function 'kotlin.math.roundToInt' call
+        var tmp$ret$1 = roundToInt(gone);
+        fill(tmp, toByte(18 - tmp$ret$1 | 0), imul(y, $this.j1i_1), imul(y + 1 | 0, $this.j1i_1));
+      } else {
+        var inductionVariable_1 = 0;
+        var last_0 = $this.j1i_1;
+        if (inductionVariable_1 < last_0)
+          do {
+            var x = inductionVariable_1;
+            inductionVariable_1 = inductionVariable_1 + 1 | 0;
+            $this.d1j_1[imul(y, $this.j1i_1) + x | 0] = toByte(18 - numberToInt(gone + PovScene$Companion$getInstance().u1f_1.q(y & 1)[x & 1]) | 0);
+          }
+           while (inductionVariable_1 < last_0);
+      }
+    }
+     while (inductionVariable_0 < last);
+}
+function PovScene$upperEdges($this) {
+  var edges = ArrayList$ArrayList_init_$Create$_0();
+  var inductionVariable = 1;
+  var last = $this.k1i_1;
+  if (inductionVariable < last)
+    do {
+      var y = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      var inductionVariable_0 = 0;
+      var last_0 = $this.j1i_1;
+      if (inductionVariable_0 < last_0)
+        do {
+          var x = inductionVariable_0;
+          inductionVariable_0 = inductionVariable_0 + 1 | 0;
+          var tmp;
+          var tmp_0;
+          var containsUpper = $this.g1i_1.dh_1;
+          var containsArg = y - $this.n1i_1 | 0;
+          if (1 <= containsArg ? containsArg < containsUpper : false) {
+            tmp_0 = PovScene$bodyAt($this, x, y) === 5;
+          } else {
+            tmp_0 = false;
+          }
+          if (tmp_0) {
+            tmp = PovScene$bodyAt($this, x, y - 1 | 0) < 5;
+          } else {
+            tmp = false;
+          }
+          if (tmp) {
+            // Inline function 'kotlin.collections.plusAssign' call
+            var element = Splashes$Companion$getInstance().sf(x, y);
+            edges.h(element);
+          }
+        }
+         while (inductionVariable_0 < last_0);
+    }
+     while (inductionVariable < last);
+  return toIntArray(edges);
+}
+function PovScene$bodyAt($this, x, y) {
+  var canvasY = y - $this.n1i_1 | 0;
+  return canvasY < 0 ? $this.j1j_1 ? $this.y1h_1.j1n(imul(PovScene$unfolded($this, canvasY), $this.g1i_1.ch_1) + PovScene$mirrored($this, x - $this.m1i_1 | 0) | 0) : 0 : canvasY >= $this.g1i_1.dh_1 ? 5 : $this.y1h_1.j1n(imul(canvasY, $this.g1i_1.ch_1) + PovScene$mirrored($this, x - $this.m1i_1 | 0) | 0);
+}
+function PovScene$hangMoon($this, where, high) {
+  var moon = high ? $this.y1h_1.a1n_1 : $this.y1h_1.z1m_1;
+  var at = high ? where.q1j_1 : where.r1j_1;
+  var left = ($this.m1i_1 + at.q1e_1 | 0) - (moon.og_1 / 2 | 0) | 0;
+  var top = ($this.n1i_1 + at.r1e_1 | 0) - (moon.pg_1 / 2 | 0) | 0;
+  $this.g1j_1 = new PovAir$Framing($this.m1i_1, $this.n1i_1, $this.k1i_1, new PovAir$Moon(left + (moon.og_1 / 2 | 0) | 0, top + (moon.pg_1 / 2 | 0) | 0, moon.og_1 / 2 | 0, where.s1j_1.w1j_1));
+  var inductionVariable = 0;
+  var last = moon.pg_1;
+  if (inductionVariable < last)
+    do {
+      var y = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      var inductionVariable_0 = 0;
+      var last_0 = moon.og_1;
+      if (inductionVariable_0 < last_0)
+        $l$loop: do {
+          var x = inductionVariable_0;
+          inductionVariable_0 = inductionVariable_0 + 1 | 0;
+          var index = moon.qg_1[imul(y, moon.og_1) + x | 0];
+          if (index === 0)
+            continue $l$loop;
+          var at_0 = (imul(top + y | 0, $this.j1i_1) + left | 0) + x | 0;
+          if (PovScene$isSky($this, left + x | 0, top + y | 0)) {
+            $this.o1i_1[at_0] = index;
+          } else if (PovScene$isSkyBehindLeaf($this, left + x | 0, top + y | 0)) {
+            $this.w1i_1[at_0] = index;
+          }
+        }
+         while (inductionVariable_0 < last_0);
+    }
+     while (inductionVariable < last);
+}
+function PovScene$poseAt($this, uptime) {
+  var sinceMeteor = modulo(uptime, new Long(47000, 0));
+  var buzz = modulo(uptime, new Long(23000, 0));
+  var tmp = convertToInt(divide(uptime, new Long(650, 0)));
+  var tmp_0 = convertToInt(divide(uptime, new Long(1300, 0)));
+  var tmp_1 = compare(modulo(uptime, new Long(1800, 0)), new Long(900, 0)) < 0;
+  var tmp0 = PovScene$Companion$getInstance().f1h_1;
+  var tmp$ret$0;
+  $l$block_0: {
+    // Inline function 'kotlin.collections.none' call
+    var tmp_2;
+    if (isInterface(tmp0, Collection)) {
+      tmp_2 = tmp0.r();
+    } else {
+      tmp_2 = false;
+    }
+    if (tmp_2) {
+      tmp$ret$0 = true;
+      break $l$block_0;
+    }
+    var _iterator__ex2g4s = tmp0.i();
+    while (_iterator__ex2g4s.j()) {
+      var element = _iterator__ex2g4s.k();
+      if (element.ec(buzz)) {
+        tmp$ret$0 = false;
+        break $l$block_0;
+      }
+    }
+    tmp$ret$0 = true;
+  }
+  var tmp_3 = tmp$ret$0;
+  var tmp0_0 = divide(uptime, new Long(240, 0));
+  // Inline function 'kotlin.Long.rem' call
+  var other = getValue($this.h1j_1, $this.f1i_1).r1n_1.l();
+  var tmp$ret$2 = modulo(tmp0_0, fromInt(other));
+  var tmp_4 = convertToInt(tmp$ret$2);
+  var tmp_5;
+  if ($this.i1j_1 == null) {
+    tmp_5 = 0;
+  } else {
+    var tmp0_1 = divide(uptime, new Long(180, 0));
+    // Inline function 'kotlin.Long.rem' call
+    var other_0 = $this.i1j_1.r1n_1.l();
+    var tmp$ret$3 = modulo(tmp0_1, fromInt(other_0));
+    tmp_5 = convertToInt(tmp$ret$3);
+  }
+  var tmp_6 = tmp_5;
+  var tmp_7 = $this.t1i_1.q1n(uptime, new Long(120, 0));
+  var tmp_8 = $this.u1i_1.q1n(uptime, new Long(240, 0));
+  var tmp_9;
+  if ($this.v1i_1.t1o()) {
+    // Inline function 'kotlin.Long.rem' call
+    var this_0 = divide(uptime, new Long(120, 0));
+    var tmp$ret$4 = modulo(this_0, fromInt(10000000));
+    tmp_9 = convertToInt(tmp$ret$4);
+  } else {
+    tmp_9 = -1;
+  }
+  var tmp_10 = tmp_9;
+  var tmp_11;
+  if ($this.x1h_1.s1k_1 == null) {
+    tmp_11 = 0;
+  } else {
+    var tmp_12 = PovScene$Companion$getInstance().i1h_1;
+    var tmp0_2 = divide(uptime, new Long(240, 0));
+    // Inline function 'kotlin.Long.rem' call
+    var other_1 = PovScene$Companion$getInstance().i1h_1.length;
+    var tmp$ret$5 = modulo(tmp0_2, fromInt(other_1));
+    tmp_11 = tmp_12[convertToInt(tmp$ret$5)];
+  }
+  return new PovScene$Pose(tmp, tmp_0, tmp_1, tmp_3, tmp_4, tmp_6, tmp_7, tmp_8, tmp_10, tmp_11, compare(sinceMeteor, new Long(900, 0)) < 0 ? convertToInt(divide(sinceMeteor, new Long(60, 0))) : -1);
+}
+function PovScene$pour($this, flow, step, frame) {
+  var tmp0_elvis_lhs = getOrNull(flow.p1n_1, step);
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    return Unit$instance;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  var colours = tmp;
+  // Inline function 'kotlin.collections.forEachIndexed' call
+  var index = 0;
+  var indexedObject = flow.o1n_1;
+  var inductionVariable = 0;
+  var last = indexedObject.length;
+  while (inductionVariable < last) {
+    var item = indexedObject[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var _unary__edvuaz = index;
+    index = _unary__edvuaz + 1 | 0;
+    PovScene$put($this, frame, item, colours[_unary__edvuaz]);
+  }
+}
+function PovScene$draw($this, figure, step, frame) {
+  return frame.ng(figure.r1n_1.q(step), $this.m1i_1 + figure.s1n_1 | 0, $this.n1i_1 + figure.t1n_1 | 0);
+}
+function PovScene$drawMeteor($this, frame) {
+  var headX = ($this.m1i_1 + 250 | 0) + imul($this.x1i_1.i1o_1, -10) | 0;
+  // Inline function 'kotlin.comparisons.maxOf' call
+  var a = $this.n1i_1;
+  var headY = (Math.max(a, 0) + 30 | 0) + imul($this.x1i_1.i1o_1, 5) | 0;
+  var inductionVariable = 0;
+  if (inductionVariable < 11)
+    do {
+      var i = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      var x = headX - imul(i, 2) | 0;
+      var y = headY - i | 0;
+      if (PovScene$isSky($this, x, y)) {
+        frame.mg(x, y, i < 3 ? 3 : 4);
+      }
+    }
+     while (inductionVariable < 11);
+}
+function PovScene$isSky($this, x, y) {
+  if (!(0 <= x ? x < $this.j1i_1 : false) || !(0 <= y ? y < $this.k1i_1 : false))
+    return false;
+  var canvasY = y - $this.n1i_1 | 0;
+  return canvasY < 0 && !$this.j1j_1 || ((0 <= canvasY ? canvasY < $this.g1i_1.dh_1 : false) && $this.y1h_1.g1n(imul(canvasY, $this.g1i_1.ch_1) + PovScene$mirrored($this, x - $this.m1i_1 | 0) | 0) === 0);
+}
+function PovScene$isSkyBehindLeaf($this, x, y) {
+  if (!$this.v1i_1.t1o() || !(0 <= x ? x < $this.j1i_1 : false) || !(0 <= y ? y < $this.k1i_1 : false))
+    return false;
+  var source = PovScene$sourceAt($this, imul(y, $this.j1i_1) + x | 0);
+  return source >= 0 && PovScene$isLeaf($this, source) && $this.y1h_1.h1n(source) === 0;
+}
+function PovScene$unfolded($this, y) {
+  var tmp0 = -1 - y | 0;
+  // Inline function 'kotlin.mod' call
+  var other = $this.g1i_1.dh_1;
+  var r = tmp0 % other | 0;
+  return r + (other & ((r ^ other) & (r | (-r | 0))) >> 31) | 0;
+}
+function PovScene$mirrored($this, x) {
+  // Inline function 'kotlin.mod' call
+  var other = imul(2, $this.g1i_1.ch_1);
+  var r = x % other | 0;
+  var column = r + (other & ((r ^ other) & (r | (-r | 0))) >> 31) | 0;
+  return column < $this.g1i_1.ch_1 ? column : (imul(2, $this.g1i_1.ch_1) - 1 | 0) - column | 0;
+}
+function PovScene$shown($this, offset) {
+  var x = $this.m1i_1 + (offset % $this.g1i_1.ch_1 | 0) | 0;
+  var y = $this.n1i_1 + (offset / $this.g1i_1.ch_1 | 0) | 0;
+  return (0 <= x ? x < $this.j1i_1 : false) && (0 <= y ? y < $this.k1i_1 : false) ? $this.o1i_1[imul(y, $this.j1i_1) + x | 0] : 0;
+}
+function PovScene$put($this, frame, canvasOffset, index) {
+  return frame.mg($this.m1i_1 + (canvasOffset % $this.g1i_1.ch_1 | 0) | 0, $this.n1i_1 + (canvasOffset / $this.g1i_1.ch_1 | 0) | 0, index);
+}
+function PovScene$lights($this, mark, chosen) {
+  var tmp;
+  if (chosen === VOID) {
+    tmp = PovScene$PovScene$lights$lambda;
+  } else {
+    tmp = chosen;
+  }
+  chosen = tmp;
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0 = $this.y1h_1.l1n(mark);
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList$ArrayList_init_$Create$_0();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    if (chosen(element)) {
+      destination.h(element);
+    }
+  }
+  var offsets = toIntArray(destination);
+  var tmp_0 = 0;
+  var tmp_1 = offsets.length;
+  var tmp_2 = new Int8Array(tmp_1);
+  while (tmp_0 < tmp_1) {
+    var tmp_3 = tmp_0;
+    tmp_2[tmp_3] = PovScene$unlitBeside($this, offsets[tmp_3]);
+    tmp_0 = tmp_0 + 1 | 0;
+  }
+  return new PovScene$Lights(offsets, tmp_2);
+}
+function PovScene$unlitBeside($this, offset) {
+  var x = offset % $this.g1i_1.ch_1 | 0;
+  var inductionVariable = 1;
+  if (inductionVariable <= 12)
+    do {
+      var step = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      // Inline function 'kotlin.intArrayOf' call
+      var indexedObject = new Int32Array([-step | 0, step]);
+      var inductionVariable_0 = 0;
+      var last = indexedObject.length;
+      while (inductionVariable_0 < last) {
+        var side = indexedObject[inductionVariable_0];
+        inductionVariable_0 = inductionVariable_0 + 1 | 0;
+        var beside = offset + side | 0;
+        var tmp;
+        var containsUpper = $this.g1i_1.ch_1;
+        var containsArg = x + side | 0;
+        if (0 <= containsArg ? containsArg < containsUpper : false) {
+          // Inline function 'kotlin.let' call
+          var it = $this.y1h_1.k1n(beside);
+          tmp = it.equals(PovMark$NONE$getInstance()) || it.equals(PovMark$WATER$getInstance());
+        } else {
+          tmp = false;
+        }
+        if (tmp)
+          return $this.g1i_1.eh_1[beside];
+      }
+    }
+     while (inductionVariable <= 12);
+  return $this.g1i_1.eh_1[offset];
+}
+function PovScene$commonIndex($this, row) {
+  var counts = new Int32Array(256);
+  var inductionVariable = 0;
+  var last = $this.g1i_1.ch_1;
+  if (inductionVariable < last)
+    do {
+      var x = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      var _index_0__fvwizt = $this.g1i_1.hh(x, row);
+      counts[_index_0__fvwizt] = counts[_index_0__fvwizt] + 1 | 0;
+    }
+     while (inductionVariable < last);
+  var tmp0 = get_indices(counts);
+  var tmp$ret$0;
+  $l$block: {
+    // Inline function 'kotlin.collections.maxBy' call
+    var iterator = tmp0.i();
+    if (!iterator.j())
+      throw NoSuchElementException$NoSuchElementException_init_$Create$();
+    var maxElem = iterator.k();
+    if (!iterator.j()) {
+      tmp$ret$0 = maxElem;
+      break $l$block;
+    }
+    var maxValue = counts[maxElem];
+    do {
+      var e = iterator.k();
+      var v = counts[e];
+      if (compareTo(maxValue, v) < 0) {
+        maxElem = e;
+        maxValue = v;
+      }
+    }
+     while (iterator.j());
+    tmp$ret$0 = maxElem;
+  }
+  return toByte(tmp$ret$0);
+}
+function PovScene$Companion() {
+  PovScene$Companion$instance = this;
+  this.y1e_1 = 360;
+  this.z1e_1 = 540;
+  this.a1f_1 = 200;
+  this.b1f_1 = 240;
+  this.c1f_1 = 262;
+  this.d1f_1 = 400;
+  this.e1f_1 = 420;
+  this.f1f_1 = 0.58;
+  this.g1f_1 = 90;
+  this.h1f_1 = 1;
+  this.i1f_1 = 2;
+  this.j1f_1 = 3;
+  this.k1f_1 = 4;
+  this.l1f_1 = 5;
+  this.m1f_1 = 6;
+  this.n1f_1 = 18;
+  this.o1f_1 = mapOf([to(SceneWeather$CLEAR$getInstance(), 0), to(SceneWeather$CLOUDY$getInstance(), 6), to(SceneWeather$RAIN$getInstance(), 11), to(SceneWeather$SNOW$getInstance(), 5)]);
+  this.p1f_1 = 10;
+  this.q1f_1 = 16;
+  this.r1f_1 = 13;
+  this.s1f_1 = 72;
+  this.t1f_1 = 48;
+  // Inline function 'kotlin.floatArrayOf' call
+  var tmp = new Float32Array([0.125, 0.625]);
+  // Inline function 'kotlin.floatArrayOf' call
+  var tmp$ret$1 = new Float32Array([0.875, 0.375]);
+  this.u1f_1 = listOf_0([tmp, tmp$ret$1]);
+  this.v1f_1 = 418;
+  this.w1f_1 = 80;
+  this.x1f_1 = 1051686;
+  this.y1f_1 = 260;
+  this.z1f_1 = 12;
+  this.a1g_1 = new Long(650, 0);
+  this.b1g_1 = 6;
+  this.c1g_1 = new Long(1300, 0);
+  this.d1g_1 = 4;
+  this.e1g_1 = 4;
+  this.f1g_1 = new Long(1800, 0);
+  this.g1g_1 = new Long(900, 0);
+  this.h1g_1 = new Long(240, 0);
+  this.i1g_1 = new Long(180, 0);
+  this.j1g_1 = new Long(240, 0);
+  this.k1g_1 = 8;
+  this.l1g_1 = new Long(120, 0);
+  this.m1g_1 = 3;
+  this.n1g_1 = 8;
+  this.o1g_1 = new Long(240, 0);
+  this.p1g_1 = 0.9;
+  this.q1g_1 = new Long(120, 0);
+  this.r1g_1 = 10000000;
+  this.s1g_1 = 1.4;
+  this.t1g_1 = new Long(47000, 0);
+  this.u1g_1 = new Long(900, 0);
+  this.v1g_1 = new Long(60, 0);
+  this.w1g_1 = 250;
+  this.x1g_1 = 30;
+  this.y1g_1 = -10;
+  this.z1g_1 = 5;
+  this.a1h_1 = 11;
+  this.b1h_1 = 3;
+  this.c1h_1 = 15;
+  this.d1h_1 = 96;
+  this.e1h_1 = new Long(23000, 0);
+  this.f1h_1 = listOf_0([until_0(new Long(11000, 0), new Long(11090, 0)), until_0(new Long(11200, 0), new Long(11260, 0)), until_0(new Long(11420, 0), new Long(11640, 0))]);
+  this.g1h_1 = new LightMask(12, 9, VOID, true);
+  this.h1h_1 = listOf_0([null, new LightMask(90, 2, VOID, true), new LightMask(100, 4, VOID, true)]);
+  // Inline function 'kotlin.intArrayOf' call
+  this.i1h_1 = new Int32Array([0, 1, 1, 2, 1, 2, 2, 1, 0, 1, 0, 0, 1, 2, 1, 1]);
+}
+protoOf(PovScene$Companion).j1h = function (recipe, read) {
+  return new PovScene(recipe.g1l_1, PovArt$Companion$instance.e1n(recipe, 6, read));
+};
+protoOf(PovScene$Companion).u1o = function (epochDay) {
+  var tmp;
+  // Inline function 'kotlin.floorDiv' call
+  var other = new Long(2, 0);
+  var q = divide(epochDay, other);
+  if (compare(bitwiseXor(epochDay, other), new Long(0, 0)) < 0 && !equalsLong(multiply(q, other), epochDay)) {
+    var _unary__edvuaz = q;
+    q = subtract(_unary__edvuaz, get_ONE());
+  }
+  var tmp0 = q;
+  // Inline function 'kotlin.mod' call
+  var other_0 = new Long(2, 0);
+  var r = modulo(tmp0, other_0);
+  var tmp$ret$1 = add(r, bitwiseAnd(other_0, shiftRight(bitwiseAnd(bitwiseXor(r, other_0), bitwiseOr(r, negate(r))), 63)));
+  if (equalsLong(tmp$ret$1, new Long(0, 0))) {
+    tmp = PovSpeaker$CAT$getInstance();
+  } else {
+    tmp = PovSpeaker$ROBOT$getInstance();
+  }
+  return tmp;
+};
+function PovScene$PovScene$_get_lettering_$ref_1k8cpw() {
+  return constructCallableReference(function (p0) {
+    return p0.v1o();
+  }, 1, 0, 10);
+}
+function PovScene$PovScene$_set_lettering_$ref_grzv88() {
+  return constructCallableReference(function (p0, value) {
+    p0.an(value);
+    return Unit$instance;
+  }, 2, 0, 11);
+}
+function PovScene$PovScene$windows$lambda(it) {
+  return (PovScene$Companion$hash(PovScene$Companion$getInstance(), it, 0) % 4 | 0) === 0;
+}
+function PovScene$PovScene$fall$lambda(this$0) {
+  return function (offset, step) {
+    var fast = 1 + (PovScene$Companion$hash(PovScene$Companion$getInstance(), (offset % this$0.g1i_1.ch_1 | 0) / 3 | 0, 1) % 2 | 0) | 0;
+    var down = (imul(imul(step, fast), 48) / 8 | 0) % 48 | 0;
+    // Inline function 'kotlin.intArrayOf' call
+    var tmp0 = new Int32Array([offset - imul(down, this$0.g1i_1.ch_1) | 0, offset + imul(48 - down | 0, this$0.g1i_1.ch_1) | 0]);
+    var tmp$ret$1;
+    $l$block: {
+      // Inline function 'kotlin.collections.firstOrNull' call
+      var inductionVariable = 0;
+      var last = tmp0.length;
+      while (inductionVariable < last) {
+        var element = tmp0[inductionVariable];
+        inductionVariable = inductionVariable + 1 | 0;
+        if ((0 <= element ? element <= (this$0.g1i_1.eh_1.length - 1 | 0) : false) && this$0.y1h_1.k1n(element).equals(PovMark$FALL$getInstance())) {
+          tmp$ret$1 = element;
+          break $l$block;
+        }
+      }
+      tmp$ret$1 = null;
+    }
+    var from = tmp$ret$1;
+    return this$0.g1i_1.eh_1[from == null ? offset : from];
+  };
+}
+function PovScene$PovScene$ripples$lambda(this$0) {
+  return function (offset, step) {
+    var row = offset / this$0.g1i_1.ch_1 | 0;
+    // Inline function 'kotlin.math.sin' call
+    var x = 2 * 3.141592653589793 * step / 8 + row * 0.9;
+    var tmp$ret$0 = Math.sin(x);
+    var from = offset + roundToInt(tmp$ret$0 * 1.4) | 0;
+    return this$0.g1i_1.eh_1[(from / this$0.g1i_1.ch_1 | 0) === row && (0 <= from ? from <= (this$0.g1i_1.eh_1.length - 1 | 0) : false) && this$0.y1h_1.k1n(from).equals(PovMark$WATER$getInstance()) ? from : offset];
+  };
+}
+function PovScene$PovScene$sourceAt$ref(p0) {
+  return constructCallableReference(function (p0_0) {
+    var tmp0 = p0;
+    return PovScene$sourceAt(tmp0, p0_0);
+  }, 1, 0, 12, 'sourceAt', [p0]);
+}
+function PovScene$PovScene$resize$lambda(this$0) {
+  return function (it) {
+    return this$0.w1i_1[it];
+  };
+}
+function PovScene$PovScene$stirAir$lambda(this$0) {
+  return function () {
+    return PovScene$upperEdges(this$0);
+  };
+}
+function PovScene$PovScene$lights$lambda(it) {
+  return true;
+}
+function PovScene(place, art) {
+  PovScene$Companion$getInstance();
+  PovScene$static_init();
+  this.x1h_1 = place;
+  this.y1h_1 = art;
+  this.z1h_1 = null;
+  this.a1i_1 = SceneMusic$OFF$getInstance();
+  this.b1i_1 = new Palette();
+  this.c1i_1 = 1709104;
+  this.d1i_1 = 16777215;
+  this.e1i_1 = new LightRamp();
+  this.f1i_1 = PovSpeaker$CAT$getInstance();
+  this.g1i_1 = this.y1h_1.s1m_1;
+  this.h1i_1 = new SpeechBubble(1, 2);
+  var tmp0 = this.h1i_1;
+  var tmp = KMutableProperty0;
+  var tmp_0 = IslandScene$SpeechBubble$_get_lettering_$ref_djz3wb(tmp0);
+  this.i1i_1 = getPropertyCallableRef('lettering', 0, tmp, tmp_0, IslandScene$SpeechBubble$_set_lettering_$ref_srqmen(tmp0));
+  this.j1i_1 = 0;
+  this.k1i_1 = 0;
+  this.l1i_1 = 0;
+  this.m1i_1 = 0;
+  this.n1i_1 = 0;
+  this.o1i_1 = new Int8Array(0);
+  this.p1i_1 = PovScene$lights(this, PovMark$STAR$getInstance());
+  var tmp_1 = PovMark$WINDOW$getInstance();
+  this.q1i_1 = PovScene$lights(this, tmp_1, PovScene$PovScene$windows$lambda);
+  this.r1i_1 = PovScene$lights(this, PovMark$BEACON$getInstance());
+  this.s1i_1 = toIntArray(this.y1h_1.l1n(PovMark$NEON$getInstance()));
+  var tmp_2 = toIntArray(this.y1h_1.l1n(PovMark$FALL$getInstance()));
+  this.t1i_1 = new PovScene$Flow(tmp_2, 8, PovScene$PovScene$fall$lambda(this));
+  var tmp_3 = toIntArray(this.y1h_1.l1n(PovMark$WATER$getInstance()));
+  this.u1i_1 = new PovScene$Flow(tmp_3, 8, PovScene$PovScene$ripples$lambda(this));
+  this.v1i_1 = new PovWind(this.y1h_1, this.x1h_1.u1k_1);
+  this.w1i_1 = new Int8Array(0);
+  this.x1i_1 = new PovScene$Pose();
+  this.y1i_1 = new Long(0, -2147483648);
+  this.z1i_1 = false;
+  this.a1j_1 = -2147483648;
+  this.b1j_1 = SceneWeather$CLEAR$getInstance();
+  this.c1j_1 = new Atmosphere();
+  this.d1j_1 = new Int8Array(0);
+  this.e1j_1 = 0;
+  this.f1j_1 = false;
+  this.g1j_1 = new PovAir$Framing(0, 0, 0);
+  // Inline function 'kotlin.collections.mapValues' call
+  var this_0 = this.y1h_1.b1n_1;
+  // Inline function 'kotlin.collections.mapValuesTo' call
+  var destination = LinkedHashMap$LinkedHashMap_init_$Create$_0(mapCapacity(this_0.l()));
+  // Inline function 'kotlin.collections.associateByTo' call
+  var _iterator__ex2g4s = this_0.x1().i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    var tmp_4 = element.q1();
+    // Inline function 'kotlin.collections.component2' call
+    var frames = element.r1();
+    var tmp$ret$4 = new PovScene$Figure(frames, 228, 328);
+    destination.o3(tmp_4, tmp$ret$4);
+  }
+  this.h1j_1 = destination;
+  var tmp0_safe_receiver = this.y1h_1.c1n_1;
+  var tmp_5;
+  if (tmp0_safe_receiver == null) {
+    tmp_5 = null;
+  } else {
+    // Inline function 'kotlin.let' call
+    var tmp0_safe_receiver_0 = this.x1h_1.t1k_1;
+    var tmp_6;
+    if (tmp0_safe_receiver_0 == null) {
+      tmp_6 = null;
+    } else {
+      // Inline function 'kotlin.let' call
+      tmp_6 = new PovScene$Figure(tmp0_safe_receiver, tmp0_safe_receiver_0.w1k_1.q1e_1, tmp0_safe_receiver_0.w1k_1.r1e_1);
+    }
+    tmp_5 = tmp_6;
+  }
+  this.i1j_1 = tmp_5;
+  this.b1i_1.rk(1, 16181720, true);
+  this.b1i_1.sk(2, 2759485);
+  this.b1i_1.rk(3, 16052479, true);
+  this.b1i_1.rk(4, 10129368, true);
+  this.b1i_1.sk(5, 8002612);
+  var _iterator__ex2g4s_0 = this.y1h_1.y1m_1.i();
+  while (_iterator__ex2g4s_0.j()) {
+    var image = _iterator__ex2g4s_0.k();
+    var glows = !this.x1h_1.r1k_1 || image === this.y1h_1.r1m_1;
+    // Inline function 'kotlin.collections.forEachIndexed' call
+    var index = 0;
+    var indexedObject = image.gh_1;
+    var inductionVariable = 0;
+    var last = indexedObject.length;
+    while (inductionVariable < last) {
+      var item = indexedObject[inductionVariable];
+      inductionVariable = inductionVariable + 1 | 0;
+      var _unary__edvuaz = index;
+      index = _unary__edvuaz + 1 | 0;
+      this.b1i_1.rk(image.fh_1 + _unary__edvuaz | 0, item, glows && PovScene$Companion$isLit(PovScene$Companion$getInstance(), item));
+    }
+  }
+  var inductionVariable_0 = 19;
+  if (inductionVariable_0 <= 31)
+    do {
+      var level = inductionVariable_0;
+      inductionVariable_0 = inductionVariable_0 + 1 | 0;
+      var share = (level - 18 | 0) / 13;
+      this.e1i_1.gj(level, new LightRamp$Tint(1.0 + 0.5 * share, 1.0 + 0.22 * share, 1.0), new LightRamp$Tint(44.0 * share, 14.0 * share, 2.0 * share));
+    }
+     while (inductionVariable_0 <= 31);
+  var tmp0_0 = until(0, this.g1i_1.ch_1);
+  var tmp$ret$12;
+  $l$block_0: {
+    // Inline function 'kotlin.collections.any' call
+    var tmp_7;
+    if (isInterface(tmp0_0, Collection)) {
+      tmp_7 = tmp0_0.r();
+    } else {
+      tmp_7 = false;
+    }
+    if (tmp_7) {
+      tmp$ret$12 = false;
+      break $l$block_0;
+    }
+    var inductionVariable_1 = tmp0_0.y_1;
+    var last_0 = tmp0_0.z_1;
+    if (inductionVariable_1 <= last_0)
+      do {
+        var element_0 = inductionVariable_1;
+        inductionVariable_1 = inductionVariable_1 + 1 | 0;
+        var it = element_0;
+        if (!(this.y1h_1.g1n(it) === 0)) {
+          tmp$ret$12 = true;
+          break $l$block_0;
+        }
+      }
+       while (!(element_0 === last_0));
+    tmp$ret$12 = false;
+  }
+  this.j1j_1 = tmp$ret$12;
+}
+protoOf(PovScene).tn = function () {
+  this.a1j_1 = -2147483648;
+};
+protoOf(PovScene).al = function () {
+  return this.b1i_1;
+};
+protoOf(PovScene).bl = function () {
+  return this.c1i_1;
+};
+protoOf(PovScene).cl = function () {
+  return this.d1i_1;
+};
+protoOf(PovScene).dl = function () {
+  return this.e1i_1;
+};
+protoOf(PovScene).an = function (_set____db54di) {
+  var tmp0 = this.i1i_1;
+  var tmp = KMutableProperty1;
+  var tmp_0 = PovScene$PovScene$_get_lettering_$ref_1k8cpw();
+  // Inline function 'kotlin.setValue' call
+  getPropertyCallableRef('lettering', 1, tmp, tmp_0, PovScene$PovScene$_set_lettering_$ref_grzv88());
+  tmp0.set(_set____db54di);
+  return Unit$instance;
+};
+protoOf(PovScene).v1o = function () {
+  var tmp0 = this.i1i_1;
+  var tmp = KMutableProperty1;
+  var tmp_0 = PovScene$PovScene$_get_lettering_$ref_1k8cpw();
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('lettering', 1, tmp, tmp_0, PovScene$PovScene$_set_lettering_$ref_grzv88());
+  return tmp0.get();
+};
+protoOf(PovScene).be = function () {
+  return this.c1j_1;
+};
+protoOf(PovScene).ce = function () {
+  return this.z1i_1;
+};
+protoOf(PovScene).k1j = function (value) {
+  if (this.e1j_1 === value)
+    return Unit$instance;
+  this.e1j_1 = value;
+  PovScene$dim(this);
+  this.f1j_1 = true;
+};
+protoOf(PovScene).el = function (width, height, topInset, bottomInset) {
+  this.j1i_1 = width;
+  this.k1i_1 = height;
+  this.l1i_1 = topInset;
+  var tmp = (width / 2 | 0) - 262 | 0;
+  // Inline function 'kotlin.comparisons.minOf' call
+  var b = width - this.g1i_1.ch_1 | 0;
+  var tmp$ret$0 = Math.min(0, b);
+  this.m1i_1 = coerceIn_0(tmp, tmp$ret$0, 0);
+  var tall = height >= 420;
+  var tmp_0;
+  if (tall) {
+    var tmp0 = numberToInt(height * 0.58);
+    // Inline function 'kotlin.comparisons.minOf' call
+    var b_0 = (height - bottomInset | 0) - 90 | 0;
+    tmp_0 = Math.min(tmp0, b_0) - 400 | 0;
+  } else {
+    tmp_0 = (height - bottomInset | 0) - 440 | 0;
+  }
+  this.n1i_1 = tmp_0;
+  this.o1i_1 = new Int8Array(imul(width, height));
+  var zenith = PovScene$commonIndex(this, 0);
+  var roofed = this.j1j_1;
+  var ground = PovScene$commonIndex(this, this.g1i_1.dh_1 - 1 | 0);
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = this.p1i_1.m1n_1;
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList$ArrayList_init_$Create$(this_0.length);
+  var inductionVariable = 0;
+  var last = this_0.length;
+  while (inductionVariable < last) {
+    var item = this_0[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var tmp$ret$4 = this.g1i_1.eh_1[item];
+    destination.h(tmp$ret$4);
+  }
+  var starIndices = destination;
+  var inductionVariable_0 = 0;
+  if (inductionVariable_0 < height)
+    do {
+      var y = inductionVariable_0;
+      inductionVariable_0 = inductionVariable_0 + 1 | 0;
+      var canvasY = y - this.n1i_1 | 0;
+      var row = imul(y, width);
+      if (canvasY < 0 && roofed) {
+        var inductionVariable_1 = 0;
+        if (inductionVariable_1 < width)
+          do {
+            var x = inductionVariable_1;
+            inductionVariable_1 = inductionVariable_1 + 1 | 0;
+            this.o1i_1[row + x | 0] = this.g1i_1.eh_1[imul(PovScene$unfolded(this, canvasY), this.g1i_1.ch_1) + PovScene$mirrored(this, x - this.m1i_1 | 0) | 0];
+          }
+           while (inductionVariable_1 < width);
+      } else if (canvasY < 0) {
+        var inductionVariable_2 = 0;
+        if (inductionVariable_2 < width)
+          do {
+            var x_0 = inductionVariable_2;
+            inductionVariable_2 = inductionVariable_2 + 1 | 0;
+            var star = PovScene$Companion$hash(PovScene$Companion$getInstance(), x_0, canvasY);
+            var tmp_1 = this.o1i_1;
+            var tmp_2 = row + x_0 | 0;
+            var tmp_3;
+            var tmp_4;
+            // Inline function 'kotlin.collections.isNotEmpty' call
+            if (!starIndices.r()) {
+              tmp_4 = (star % 260 | 0) === 0;
+            } else {
+              tmp_4 = false;
+            }
+            if (tmp_4) {
+              tmp_3 = starIndices.q((star / 260 | 0) % starIndices.l() | 0);
+            } else {
+              tmp_3 = zenith;
+            }
+            tmp_1[tmp_2] = tmp_3;
+          }
+           while (inductionVariable_2 < width);
+      } else if (canvasY >= this.g1i_1.dh_1) {
+        fill(this.o1i_1, ground, row, row + width | 0);
+      } else {
+        var inductionVariable_3 = 0;
+        if (inductionVariable_3 < width)
+          do {
+            var x_1 = inductionVariable_3;
+            inductionVariable_3 = inductionVariable_3 + 1 | 0;
+            this.o1i_1[row + x_1 | 0] = this.g1i_1.eh_1[imul(canvasY, this.g1i_1.ch_1) + PovScene$mirrored(this, x_1 - this.m1i_1 | 0) | 0];
+          }
+           while (inductionVariable_3 < width);
+      }
+    }
+     while (inductionVariable_0 < height);
+  var tmp_5 = 0;
+  var tmp_6 = this.v1i_1.t1o() ? this.o1i_1.length : 0;
+  var tmp_7 = new Int8Array(tmp_6);
+  while (tmp_5 < tmp_6) {
+    var tmp_8 = tmp_5;
+    // Inline function 'kotlin.let' call
+    var it = PovScene$sourceAt(this, tmp_8);
+    tmp_7[tmp_8] = it >= 0 && PovScene$isLeaf(this, it) ? ensureNotNull(this.y1h_1.t1m_1).eh_1[it] : 0;
+    tmp_5 = tmp_5 + 1 | 0;
+  }
+  this.w1i_1 = tmp_7;
+  var moon = this.x1h_1.q1k_1;
+  if (moon == null) {
+    this.g1j_1 = new PovAir$Framing(this.m1i_1, this.n1i_1, height);
+  } else {
+    PovScene$hangMoon(this, moon, tall && (this.n1i_1 + moon.q1j_1.r1e_1 | 0) >= (this.y1h_1.a1n_1.pg_1 / 2 | 0));
+  }
+  var tmp_9 = this.w1i_1.length;
+  var tmp_10 = PovScene$PovScene$sourceAt$ref(this);
+  this.v1i_1.w1o(tmp_9, tmp_10, PovScene$PovScene$resize$lambda(this));
+  PovScene$stirAir(this);
+};
+protoOf(PovScene).de = function (x, y) {
+  var tmp;
+  if (getValue(this.h1j_1, this.f1i_1).x1n(x - this.m1i_1 | 0, y - this.n1i_1 | 0)) {
+    tmp = true;
+  } else {
+    var tmp0_safe_receiver = this.i1j_1;
+    tmp = (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.x1n(x - this.m1i_1 | 0, y - this.n1i_1 | 0)) === true;
+  }
+  var inFront = tmp;
+  return inFront ? 5 : PovScene$bodyAt(this, x, y);
+};
+protoOf(PovScene).k1c = function () {
+  return new SceneFocus(this.m1i_1, this.n1i_1 + 200 | 0, this.g1i_1.ch_1, 240);
+};
+protoOf(PovScene).fl = function (uptimeMillis, context) {
+  var changed = this.h1i_1.cn(uptimeMillis) || this.f1j_1;
+  this.f1j_1 = false;
+  if (!equalsLong(context.rl_1, this.y1i_1)) {
+    this.y1i_1 = context.rl_1;
+    this.f1i_1 = PovScene$Companion$getInstance().u1o(context.rl_1);
+    PovScene$stirAir(this);
+    changed = true;
+  }
+  var step = imul(convertToInt(context.rl_1), 96) + numberToInt(context.ml_1 * 96 / 24) | 0;
+  if (!(step === this.a1j_1)) {
+    this.a1j_1 = step;
+    var tmp0_safe_receiver = this.z1h_1;
+    var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver(context.rl_1, context.sl_1, context.ml_1);
+    var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.un_1;
+    var now = tmp2_elvis_lhs == null ? SceneWeather$CLEAR$getInstance() : tmp2_elvis_lhs;
+    if (!now.equals(this.b1j_1)) {
+      this.b1j_1 = now;
+      PovScene$stirAir(this);
+      changed = true;
+    }
+  }
+  var lowPower = context.ol_1 <= 15 && !context.pl_1;
+  if (!(lowPower === this.z1i_1)) {
+    this.z1i_1 = lowPower;
+    changed = true;
+  }
+  var now_0 = this.z1i_1 ? new PovScene$Pose() : PovScene$poseAt(this, uptimeMillis);
+  if (!now_0.equals(this.x1i_1)) {
+    this.x1i_1 = now_0;
+    changed = true;
+  }
+  return changed;
+};
+protoOf(PovScene).gl = function (frame) {
+  var tmp0 = this.o1i_1;
+  // Inline function 'kotlin.collections.copyInto' call
+  var destination = frame.jg_1;
+  var endIndex = tmp0.length;
+  // Inline function 'kotlin.js.unsafeCast' call
+  // Inline function 'kotlin.js.asDynamic' call
+  // Inline function 'kotlin.js.unsafeCast' call
+  // Inline function 'kotlin.js.asDynamic' call
+  arrayCopy(tmp0, destination, 0, 0, endIndex);
+  var tmp0_0 = this.d1j_1;
+  // Inline function 'kotlin.collections.copyInto' call
+  var destination_0 = frame.kg_1;
+  var endIndex_0 = tmp0_0.length;
+  // Inline function 'kotlin.js.unsafeCast' call
+  // Inline function 'kotlin.js.asDynamic' call
+  // Inline function 'kotlin.js.unsafeCast' call
+  // Inline function 'kotlin.js.asDynamic' call
+  arrayCopy(tmp0_0, destination_0, 0, 0, endIndex_0);
+  PovScene$pour(this, this.t1i_1, this.x1i_1.e1o_1, frame);
+  PovScene$pour(this, this.u1i_1, this.x1i_1.f1o_1, frame);
+  if (!this.z1i_1) {
+    // Inline function 'kotlin.collections.forEachIndexed' call
+    var index = 0;
+    var indexedObject = this.p1i_1.m1n_1;
+    var inductionVariable = 0;
+    var last = indexedObject.length;
+    while (inductionVariable < last) {
+      var item = indexedObject[inductionVariable];
+      inductionVariable = inductionVariable + 1 | 0;
+      var _unary__edvuaz = index;
+      index = _unary__edvuaz + 1 | 0;
+      if ((PovScene$Companion$hash(PovScene$Companion$getInstance(), _unary__edvuaz, this.x1i_1.y1n_1) % 6 | 0) === 0 && PovScene$shown(this, item) === this.g1i_1.eh_1[item]) {
+        PovScene$put(this, frame, item, this.p1i_1.n1n_1[_unary__edvuaz]);
+      }
+    }
+    // Inline function 'kotlin.collections.forEachIndexed' call
+    var index_0 = 0;
+    var indexedObject_0 = this.q1i_1.m1n_1;
+    var inductionVariable_0 = 0;
+    var last_0 = indexedObject_0.length;
+    while (inductionVariable_0 < last_0) {
+      var item_0 = indexedObject_0[inductionVariable_0];
+      inductionVariable_0 = inductionVariable_0 + 1 | 0;
+      var _unary__edvuaz_0 = index_0;
+      index_0 = _unary__edvuaz_0 + 1 | 0;
+      if ((PovScene$Companion$hash(PovScene$Companion$getInstance(), item_0, this.x1i_1.z1n_1) % 4 | 0) === 0) {
+        PovScene$put(this, frame, item_0, this.q1i_1.n1n_1[_unary__edvuaz_0]);
+      }
+    }
+    var tmp;
+    var tmp_0;
+    if (this.x1i_1.i1o_1 >= 0) {
+      // Inline function 'kotlin.collections.isNotEmpty' call
+      // Inline function 'kotlin.collections.isEmpty' call
+      tmp_0 = !(this.p1i_1.m1n_1.length === 0);
+    } else {
+      tmp_0 = false;
+    }
+    if (tmp_0) {
+      tmp = this.b1j_1.equals(SceneWeather$CLEAR$getInstance());
+    } else {
+      tmp = false;
+    }
+    if (tmp) {
+      PovScene$drawMeteor(this, frame);
+    }
+  }
+  if (!this.x1i_1.b1o_1) {
+    var indexedObject_1 = this.s1i_1;
+    var inductionVariable_1 = 0;
+    var last_1 = indexedObject_1.length;
+    while (inductionVariable_1 < last_1) {
+      var offset = indexedObject_1[inductionVariable_1];
+      inductionVariable_1 = inductionVariable_1 + 1 | 0;
+      PovScene$put(this, frame, offset, 5);
+    }
+  }
+  if (this.x1i_1.a1o_1) {
+    var tmp0_safe_receiver = firstOrNull(this.r1i_1.m1n_1);
+    if (tmp0_safe_receiver == null)
+      null;
+    else {
+      // Inline function 'kotlin.let' call
+      frame.tg(PovScene$Companion$getInstance().g1h_1, this.m1i_1 + (tmp0_safe_receiver % this.g1i_1.ch_1 | 0) | 0, this.n1i_1 + (tmp0_safe_receiver / this.g1i_1.ch_1 | 0) | 0);
+    }
+  } else {
+    // Inline function 'kotlin.collections.forEachIndexed' call
+    var index_1 = 0;
+    var indexedObject_2 = this.r1i_1.m1n_1;
+    var inductionVariable_2 = 0;
+    var last_2 = indexedObject_2.length;
+    while (inductionVariable_2 < last_2) {
+      var item_1 = indexedObject_2[inductionVariable_2];
+      inductionVariable_2 = inductionVariable_2 + 1 | 0;
+      var _unary__edvuaz_1 = index_1;
+      index_1 = _unary__edvuaz_1 + 1 | 0;
+      PovScene$put(this, frame, item_1, this.r1i_1.n1n_1[_unary__edvuaz_1]);
+    }
+  }
+  if (this.x1i_1.g1o_1 >= 0) {
+    this.v1i_1.x1o(frame, this.x1i_1.g1o_1);
+    this.v1i_1.y1o(frame, this.x1i_1.g1o_1, this.m1i_1, this.n1i_1);
+  }
+  var tmp1_safe_receiver = this.i1j_1;
+  if (tmp1_safe_receiver == null)
+    null;
+  else {
+    // Inline function 'kotlin.let' call
+    PovScene$draw(this, tmp1_safe_receiver, this.x1i_1.d1o_1, frame);
+  }
+  PovScene$draw(this, getValue(this.h1j_1, this.f1i_1), this.x1i_1.c1o_1, frame);
+  var tmp2_safe_receiver = this.x1h_1.s1k_1;
+  if (tmp2_safe_receiver == null)
+    null;
+  else {
+    // Inline function 'kotlin.let' call
+    var tmp0_safe_receiver_0 = PovScene$Companion$getInstance().h1h_1.q(this.x1i_1.h1o_1);
+    if (tmp0_safe_receiver_0 != null) {
+      // Inline function 'kotlin.let' call
+      frame.tg(tmp0_safe_receiver_0, this.m1i_1 + tmp2_safe_receiver.q1e_1 | 0, this.n1i_1 + tmp2_safe_receiver.r1e_1 | 0);
+    }
+  }
+  this.h1i_1.dn(frame, this.m1i_1 + 262 | 0, ((this.n1i_1 + 400 | 0) - 72 | 0) - 2 | 0, (this.n1i_1 + 400 | 0) + 2 | 0, this.l1i_1 + 1 | 0);
+};
 var PovWind$Companion$instance;
 var PovWind$static_init_state;
 function PovWind$slotOf($this, offset) {
-  var x = offset % $this.f1m_1.ch_1 | 0;
-  var y = offset / $this.f1m_1.ch_1 | 0;
-  var reach = $this.d1m_1.m1h(offset);
+  var x = offset % $this.l1o_1.ch_1 | 0;
+  var y = offset / $this.l1o_1.ch_1 | 0;
+  var reach = $this.j1o_1.i1n(offset);
   var clump = reach <= 8 ? PovWind$hash($this, x / 9 | 0, y / 9 | 0) % 14 | 0 : 0;
   var lag = numberToInt(x * 0.24 + y * 0.16) + clump | 0;
   return imul(reach, 180) + coerceAtMost(lag, 179) | 0;
 }
 function PovWind$lean($this, step) {
-  if (step === $this.m1m_1)
+  if (step === $this.s1o_1)
     return Unit$instance;
-  $this.m1m_1 = step;
+  $this.s1o_1 = step;
   var inductionVariable = 0;
   if (inductionVariable < 180)
     do {
@@ -11520,7 +11798,7 @@ function PovWind$lean($this, step) {
         do {
           var reach = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          $this.l1m_1[imul(reach, 180) + lag | 0] = roundToInt(strength * reach / 4);
+          $this.r1o_1[imul(reach, 180) + lag | 0] = roundToInt(strength * reach / 4);
         }
          while (inductionVariable_0 < 32);
     }
@@ -11548,45 +11826,45 @@ function PovWind$hash($this, a, b) {
   return (h ^ (h >>> 16 | 0)) & 2147483647;
 }
 function PovWind$Companion() {
-  this.t1m_1 = 32;
-  this.u1m_1 = 180;
-  this.v1m_1 = -2147483648;
-  this.w1m_1 = 0.25;
-  this.x1m_1 = 0.24;
-  this.y1m_1 = 0.16;
-  this.z1m_1 = 8;
-  this.a1n_1 = 9;
-  this.b1n_1 = 14;
-  this.c1n_1 = 89.0;
-  this.d1n_1 = 37.0;
-  this.e1n_1 = 17.0;
-  this.f1n_1 = 150;
-  this.g1n_1 = 4;
-  this.h1n_1 = 1.7;
-  this.i1n_1 = 0.22;
-  this.j1n_1 = 4.0;
-  this.k1n_1 = 0.3;
-  this.l1n_1 = 24;
+  this.z1o_1 = 32;
+  this.a1p_1 = 180;
+  this.b1p_1 = -2147483648;
+  this.c1p_1 = 0.25;
+  this.d1p_1 = 0.24;
+  this.e1p_1 = 0.16;
+  this.f1p_1 = 8;
+  this.g1p_1 = 9;
+  this.h1p_1 = 14;
+  this.i1p_1 = 89.0;
+  this.j1p_1 = 37.0;
+  this.k1p_1 = 17.0;
+  this.l1p_1 = 150;
+  this.m1p_1 = 4;
+  this.n1p_1 = 1.7;
+  this.o1p_1 = 0.22;
+  this.p1p_1 = 4.0;
+  this.q1p_1 = 0.3;
+  this.r1p_1 = 24;
 }
 function PovWind(art, shed) {
-  this.d1m_1 = art;
-  this.e1m_1 = shed;
-  this.f1m_1 = this.d1m_1.w1g_1;
-  this.g1m_1 = toIntArray(this.d1m_1.p1h(PovMark$LEAF$getInstance()));
-  this.h1m_1 = new Int32Array(0);
-  this.i1m_1 = new Int32Array(0);
-  this.j1m_1 = new Int16Array(0);
-  this.k1m_1 = new Int8Array(0);
-  this.l1m_1 = new Int32Array(5760);
-  this.m1m_1 = -2147483648;
+  this.j1o_1 = art;
+  this.k1o_1 = shed;
+  this.l1o_1 = this.j1o_1.s1m_1;
+  this.m1o_1 = toIntArray(this.j1o_1.l1n(PovMark$LEAF$getInstance()));
+  this.n1o_1 = new Int32Array(0);
+  this.o1o_1 = new Int32Array(0);
+  this.p1o_1 = new Int16Array(0);
+  this.q1o_1 = new Int8Array(0);
+  this.r1o_1 = new Int32Array(5760);
+  this.s1o_1 = -2147483648;
 }
-protoOf(PovWind).n1m = function () {
+protoOf(PovWind).t1o = function () {
   // Inline function 'kotlin.collections.isNotEmpty' call
   // Inline function 'kotlin.collections.isEmpty' call
-  return !(this.g1m_1.length === 0);
+  return !(this.m1o_1.length === 0);
 };
-protoOf(PovWind).q1m = function (size, shows, behindAt) {
-  if (!this.n1m())
+protoOf(PovWind).w1o = function (size, shows, behindAt) {
+  if (!this.t1o())
     return Unit$instance;
   // Inline function 'kotlin.collections.filter' call
   var tmp0 = until(0, size);
@@ -11600,82 +11878,82 @@ protoOf(PovWind).q1m = function (size, shows, behindAt) {
       inductionVariable = inductionVariable + 1 | 0;
       // Inline function 'kotlin.let' call
       var it = shows(element);
-      if (it >= 0 && this.d1m_1.m1h(it) > 0) {
+      if (it >= 0 && this.j1o_1.i1n(it) > 0) {
         destination.h(element);
       }
     }
      while (!(element === last));
   var reached = destination;
-  this.h1m_1 = toIntArray(reached);
+  this.n1o_1 = toIntArray(reached);
   var tmp = 0;
-  var tmp_0 = this.h1m_1.length;
+  var tmp_0 = this.n1o_1.length;
   var tmp_1 = new Int32Array(tmp_0);
   while (tmp < tmp_0) {
     var tmp_2 = tmp;
-    tmp_1[tmp_2] = shows(this.h1m_1[tmp_2]);
+    tmp_1[tmp_2] = shows(this.n1o_1[tmp_2]);
     tmp = tmp + 1 | 0;
   }
-  this.i1m_1 = tmp_1;
+  this.o1o_1 = tmp_1;
   var tmp_3 = 0;
-  var tmp_4 = this.h1m_1.length;
+  var tmp_4 = this.n1o_1.length;
   var tmp_5 = new Int16Array(tmp_4);
   while (tmp_3 < tmp_4) {
     var tmp_6 = tmp_3;
-    tmp_5[tmp_6] = toShort(PovWind$slotOf(this, this.i1m_1[tmp_6]));
+    tmp_5[tmp_6] = toShort(PovWind$slotOf(this, this.o1o_1[tmp_6]));
     tmp_3 = tmp_3 + 1 | 0;
   }
-  this.j1m_1 = tmp_5;
+  this.p1o_1 = tmp_5;
   var tmp_7 = 0;
-  var tmp_8 = this.h1m_1.length;
+  var tmp_8 = this.n1o_1.length;
   var tmp_9 = new Int8Array(tmp_8);
   while (tmp_7 < tmp_8) {
     var tmp_10 = tmp_7;
-    tmp_9[tmp_10] = behindAt(this.h1m_1[tmp_10]);
+    tmp_9[tmp_10] = behindAt(this.n1o_1[tmp_10]);
     tmp_7 = tmp_7 + 1 | 0;
   }
-  this.k1m_1 = tmp_9;
+  this.q1o_1 = tmp_9;
 };
-protoOf(PovWind).r1m = function (frame, step) {
+protoOf(PovWind).x1o = function (frame, step) {
   PovWind$lean(this, step);
   var inductionVariable = 0;
-  var last = this.h1m_1.length - 1 | 0;
+  var last = this.n1o_1.length - 1 | 0;
   if (inductionVariable <= last)
     $l$loop_0: do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var lean = this.l1m_1[this.j1m_1[i]];
+      var lean = this.r1o_1[this.p1o_1[i]];
       if (lean === 0)
         continue $l$loop_0;
-      var here = this.i1m_1[i];
+      var here = this.o1o_1[i];
       var from = here - lean | 0;
-      if (from < 0 || !((from / this.f1m_1.ch_1 | 0) === (here / this.f1m_1.ch_1 | 0)))
+      if (from < 0 || !((from / this.l1o_1.ch_1 | 0) === (here / this.l1o_1.ch_1 | 0)))
         continue $l$loop_0;
-      var isLeaf = this.d1m_1.o1h(here).equals(PovMark$LEAF$getInstance());
-      var nearer = this.d1m_1.k1h(from) - this.d1m_1.k1h(here) | 0;
-      if (this.d1m_1.o1h(from).equals(PovMark$LEAF$getInstance())) {
+      var isLeaf = this.j1o_1.k1n(here).equals(PovMark$LEAF$getInstance());
+      var nearer = this.j1o_1.g1n(from) - this.j1o_1.g1n(here) | 0;
+      if (this.j1o_1.k1n(from).equals(PovMark$LEAF$getInstance())) {
         if (nearer >= 0) {
-          frame.jg_1[this.h1m_1[i]] = this.f1m_1.eh_1[from];
+          frame.jg_1[this.n1o_1[i]] = this.l1o_1.eh_1[from];
         }
-      } else if (isLeaf && nearer <= 0 && !this.d1m_1.o1h(from).equals(PovMark$WINDOW$getInstance())) {
-        frame.jg_1[this.h1m_1[i]] = this.k1m_1[i];
+      } else if (isLeaf && nearer <= 0 && !this.j1o_1.k1n(from).equals(PovMark$WINDOW$getInstance())) {
+        frame.jg_1[this.n1o_1[i]] = this.q1o_1[i];
       }
     }
      while (inductionVariable <= last);
 };
-protoOf(PovWind).s1m = function (frame, step, originX, originY) {
-  if (!this.n1m())
+protoOf(PovWind).y1o = function (frame, step, originX, originY) {
+  if (!this.t1o())
     return Unit$instance;
   var inductionVariable = 0;
-  var last = this.e1m_1;
+  var last = this.k1o_1;
   if (inductionVariable < last)
     $l$loop: do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       // Inline function 'kotlin.mod' call
-      var r = (step + (imul(i, 150) / this.e1m_1 | 0) | 0) % 150 | 0;
+      var r = (step + (imul(i, 150) / this.k1o_1 | 0) | 0) % 150 | 0;
       var age = r + (150 & ((r ^ 150) & (r | (-r | 0))) >> 31) | 0;
       // Inline function 'kotlin.math.floor' call
-      var x = (step + (imul(i, 150) / this.e1m_1 | 0) | 0) / 150;
+      var x = (step + (imul(i, 150) / this.k1o_1 | 0) | 0) / 150;
       var tmp$ret$1 = Math.floor(x);
       var turn = numberToInt(tmp$ret$1);
       // Inline function 'kotlin.collections.map' call
@@ -11689,7 +11967,7 @@ protoOf(PovWind).s1m = function (frame, step, originX, originY) {
           var item = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
           var it = item;
-          var tmp$ret$4 = this.g1m_1[PovWind$hash(this, imul(turn, 4) + it | 0, i) % this.g1m_1.length | 0];
+          var tmp$ret$4 = this.m1o_1[PovWind$hash(this, imul(turn, 4) + it | 0, i) % this.m1o_1.length | 0];
           destination.h(tmp$ret$4);
         }
          while (!(item === last_0));
@@ -11705,10 +11983,10 @@ protoOf(PovWind).s1m = function (frame, step, originX, originY) {
           break $l$block;
         }
         var it_0 = maxElem;
-        var maxValue = PovWind$luminance(this, this.f1m_1.ih(it_0 % this.f1m_1.ch_1 | 0, it_0 / this.f1m_1.ch_1 | 0));
+        var maxValue = PovWind$luminance(this, this.l1o_1.ih(it_0 % this.l1o_1.ch_1 | 0, it_0 / this.l1o_1.ch_1 | 0));
         do {
           var e = iterator.k();
-          var v = PovWind$luminance(this, this.f1m_1.ih(e % this.f1m_1.ch_1 | 0, e / this.f1m_1.ch_1 | 0));
+          var v = PovWind$luminance(this, this.l1o_1.ih(e % this.l1o_1.ch_1 | 0, e / this.l1o_1.ch_1 | 0));
           if (compareTo(maxValue, v) < 0) {
             maxElem = e;
             maxValue = v;
@@ -11718,10 +11996,10 @@ protoOf(PovWind).s1m = function (frame, step, originX, originY) {
         tmp$ret$5 = maxElem;
       }
       var origin = tmp$ret$5;
-      var y = (origin / this.f1m_1.ch_1 | 0) + numberToInt(age * 1.7) | 0;
-      if (y > (400 + (PovWind$hash(this, turn, i + this.e1m_1 | 0) % 24 | 0) | 0))
+      var y = (origin / this.l1o_1.ch_1 | 0) + numberToInt(age * 1.7) | 0;
+      if (y > (400 + (PovWind$hash(this, turn, i + this.k1o_1 | 0) % 24 | 0) | 0))
         continue $l$loop;
-      var tmp = origin % this.f1m_1.ch_1 | 0;
+      var tmp = origin % this.l1o_1.ch_1 | 0;
       var tmp_0 = age * 0.22;
       // Inline function 'kotlin.math.sin' call
       var x_0 = age * 0.3 + i;
@@ -11736,24 +12014,28 @@ protoOf(PovWind).s1m = function (frame, step, originX, originY) {
         do {
           var d = inductionVariable_1;
           inductionVariable_1 = inductionVariable_1 + 1 | 0;
-          frame.mg((originX + x_1 | 0) + (flat ? d : 0) | 0, (originY + y | 0) + (flat ? 0 : d) | 0, this.f1m_1.eh_1[origin]);
+          frame.mg((originX + x_1 | 0) + (flat ? d : 0) | 0, (originY + y | 0) + (flat ? 0 : d) | 0, this.l1o_1.eh_1[origin]);
         }
          while (inductionVariable_1 <= 1);
     }
      while (inductionVariable < last);
 };
 //region block: post-declaration
-protoOf(IslandScene).cl = get_lightRamp;
-protoOf(PackScene).gl = onTap;
-protoOf(PackScene).hl = onPan;
-protoOf(PackScene).il = onGrab;
-protoOf(PackScene).jl = onDrag;
-protoOf(PackScene).kl = takeJump;
-protoOf(PovScene).gl = onTap;
-protoOf(PovScene).hl = onPan;
-protoOf(PovScene).il = onGrab;
-protoOf(PovScene).jl = onDrag;
-protoOf(PovScene).kl = takeJump;
+protoOf(IslandScene).dl = get_lightRamp;
+protoOf(PackScene).hl = onTap;
+protoOf(PackScene).il = onPan;
+protoOf(PackScene).jl = onGrab;
+protoOf(PackScene).kl = onDrag;
+protoOf(PackScene).ll = takeJump;
+protoOf(PovLookout).hl = onTap;
+protoOf(PovLookout).il = onPan;
+protoOf(PovLookout).jl = onGrab;
+protoOf(PovLookout).kl = onDrag;
+protoOf(PovScene).hl = onTap;
+protoOf(PovScene).il = onPan;
+protoOf(PovScene).jl = onGrab;
+protoOf(PovScene).kl = onDrag;
+protoOf(PovScene).ll = takeJump;
 //endregion
 //region block: init
 Fall$static_init_state = 1;
@@ -11790,14 +12072,17 @@ IslandGlyph$static_init_state = 1;
 PackScene$static_init_state = 1;
 ActorCue$static_init_state = 1;
 PovAir$static_init_state = 1;
+PovLookout$Companion$instance = new PovLookout$Companion();
+PovLookout$static_init_state = 1;
 PovMoonStyle$static_init_state = 1;
 PovPlace$static_init_state = 1;
+PovVista$static_init_state = 1;
 PovRecipe$static_init_state = 1;
 PovArt$Companion$instance = new PovArt$Companion();
 PovArt$static_init_state = 1;
-PovScene$static_init_state = 1;
 PovSpeaker$static_init_state = 1;
 PovMark$static_init_state = 1;
+PovScene$static_init_state = 1;
 PovWind$Companion$instance = new PovWind$Companion();
 PovWind$static_init_state = 1;
 //endregion
@@ -11819,9 +12104,10 @@ export {
   PackColour as PackColour104p49tv3kr8u,
   PackDrawing as PackDrawingpahm3hpwrykh,
   PackScene as PackScene2v4bxk8v9hd79,
+  PovLookout as PovLookout1uhitrfigp3af,
   PovMoon as PovMoon3o5hp8082i1o7,
+  PovRecipes as PovRecipesnaedtkb6x2ea,
   PovRecipe as PovRecipee1uguf0yg7nk,
-  PovScene as PovScene8lqndcsl4wzx,
   PovSpot as PovSpothwioqb3npidp,
   SceneActor as SceneActor2mbigvilfp7p0,
   SceneLamp as SceneLamp1ufni21lri96y,
@@ -11859,8 +12145,8 @@ export {
   SceneScale$instance as SceneScale$instance23o9n0ssvh7wf,
   IslandPackArt$getInstance as IslandPackArt$getInstance1xc4ez8srfue7,
   PovArt$Companion$instance as PovArt$Companion$instance21pmhmg6680jg,
+  PovLookout$Companion$instance as PovLookout$Companion$instance3v36v37umt2g3,
   PovRecipe$Companion$getInstance as PovRecipe$Companion$getInstance607o9x9ktjhc,
-  PovScene$Companion$getInstance as PovScene$Companion$getInstance2qh2wyjkbgrm6,
 };
 //endregion
 

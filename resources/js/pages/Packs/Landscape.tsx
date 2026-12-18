@@ -1,20 +1,23 @@
 import { Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
+import Air from '@/components/landscape/Air';
+import Hours, { type Which } from '@/components/landscape/Hours';
 import MapEditor, { type Placing } from '@/components/landscape/MapEditor';
 import Phrases from '@/components/landscape/Phrases';
 import PrepareDialog from '@/components/landscape/PrepareDialog';
 import Preview from '@/components/landscape/Preview';
 import Layout from '@/components/Layout';
-import { Banner, Button, Card, Field, PageHeader, Segmented, Slider, Switch } from '@/components/ui';
+import { Banner, Button, Card, Field, PageHeader } from '@/components/ui';
 import { useLanguage } from '@/hooks/useLanguage';
 import { msg } from '@/lib/i18n';
 import { decodeMap, encodeMap, HEIGHT, WIDTH, type LandscapeMap } from '@/lib/landscape';
 import { guessMap } from '@/lib/landscapeArt';
-import type { LandscapeDetails } from '@/lib/landscapePreview';
+import { newAir, type LandscapeArt } from '@/lib/landscapeHours';
+import type { LandscapeDraft } from '@/lib/landscapePreview';
 import { MOODS, moodsOf, type Mood } from '@/lib/moods';
 import { fetchPicture, pngFile, type RgbaPicture } from '@/lib/pictures';
-import type { LandscapeMoon, MoonStyle, PackLandscape, PackSummary, PackThought, Spot } from '@/types';
+import type { LandscapeAir, PackLandscape, PackSummary, PackThought, Spot } from '@/types';
 
 interface Props {
     pack: PackSummary;
@@ -24,55 +27,73 @@ interface Props {
     editable: boolean;
 }
 
-const MOONS: { value: MoonStyle | 'none'; label: string }[] = [
-    { value: 'none', label: msg('No moon') },
-    { value: 'violet', label: msg('Violet') },
-    { value: 'silver', label: msg('Silver') },
-    { value: 'amber', label: msg('Amber') },
-];
+/** The hour the preview goes to when a landscape is worked on by day or by night. */
+const previewHour = (byDay: boolean) => (byDay ? 12 : 21);
 
-/** Where a moon hangs before it is moved: clear of whoever sits there, on the page and on the strip. */
-const NEW_MOON: Omit<LandscapeMoon, 'style'> = { high: { x: 110, y: 90 }, low: { x: 110, y: 250 } };
-
+/** What is the same at both hours. */
 interface Data {
     name: string;
     name_es: string;
     moods: Mood[];
     by_day: boolean;
-    moon: LandscapeMoon | null;
-    lamp: Spot | null;
-    mist_rgb: string;
-    mist_percent: number;
-    leaves: number;
 }
 
-const dataOf = (landscape: PackLandscape): Data => ({
-    name: landscape.names.en,
-    name_es: landscape.names.es ?? '',
-    moods: moodsOf(landscape.moods),
-    by_day: landscape.by_day,
-    moon: landscape.moon,
-    lamp: landscape.lamp,
-    mist_rgb: landscape.mist_rgb,
-    mist_percent: landscape.mist_percent,
-    leaves: landscape.leaves,
+/** One hour as it is being worked on; its art is null until it has come from the server. */
+interface Hour {
+    air: LandscapeAir;
+    art: LandscapeArt | null;
+}
+
+interface Work {
+    data: Data;
+    painted: Hour;
+    other: Hour | null;
+}
+
+const airOf = ({ moon, lamp, mist_rgb, mist_percent, leaves }: LandscapeAir): LandscapeAir => ({
+    moon,
+    lamp,
+    mist_rgb,
+    mist_percent,
+    leaves,
 });
 
-interface Art {
-    picture: Uint8ClampedArray<ArrayBuffer>;
-    map: LandscapeMap;
+const workOn = (landscape: PackLandscape): Work => ({
+    data: {
+        name: landscape.names.en,
+        name_es: landscape.names.es ?? '',
+        moods: moodsOf(landscape.moods),
+        by_day: landscape.by_day,
+    },
+    painted: { air: airOf(landscape), art: null },
+    other: landscape.other && { air: airOf(landscape.other), art: null },
+});
+
+const same = (one: unknown, other: unknown) => JSON.stringify(one) === JSON.stringify(other);
+const sameHour = (one: Hour | null, other: Hour | null) =>
+    one === other || (one !== null && other !== null && one.art === other.art && same(one.air, other.air));
+
+/** An hour's air as the server takes it. */
+const formOf = (air: LandscapeAir) => ({
+    ...air,
+    moon: air.moon ? JSON.stringify(air.moon) : '',
+    lamp: air.lamp ? JSON.stringify(air.lamp) : '',
+});
+
+async function artAt(address: string): Promise<LandscapeArt> {
+    const [picture, map] = await Promise.all([fetchPicture(`${address}/picture`), fetchPicture(`${address}/map`)]);
+
+    return { picture: picture.rgba, map: decodeMap(map.rgba) };
 }
 
-/** The page a landscape is worked on: its map over the picture, what it suits, its air, and how a phone shows it. */
+/** The page a landscape is worked on: its day and night, its map, what it suits, its air, and how a phone shows it. */
 export default function Landscape({ pack, landscape, thoughts, editable }: Props) {
     const { t, tm, language } = useLanguage();
     const href = `/packs/${pack.id}/landscapes/${landscape.id}`;
-    const [data, setData] = useState(() => dataOf(landscape));
-    const [art, setArt] = useState<Art | null>(null);
-    const [kept, setKept] = useState<{ data: string; art: Art | null }>(() => ({
-        data: JSON.stringify(data),
-        art: null,
-    }));
+    const [work, setWork] = useState(() => workOn(landscape));
+    const [kept, setKept] = useState(work);
+    const [which, setWhich] = useState<Which>('painted');
+    const [shownAt, setShownAt] = useState(() => previewHour(landscape.by_day));
     const [failure, setFailure] = useState<string | null>(null);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [saving, setSaving] = useState(false);
@@ -80,14 +101,19 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
     const [replacing, setReplacing] = useState(false);
     const [tried, setTried] = useState<string | null>(null);
 
+    const hadOther = useRef(landscape.other !== null);
     useEffect(() => {
         let gone = false;
-        Promise.all([fetchPicture(`${href}/picture`), fetchPicture(`${href}/map`)]).then(
-            ([picture, map]) => {
+        Promise.all([artAt(href), hadOther.current ? artAt(`${href}/other`) : null]).then(
+            ([painted, other]) => {
                 if (gone) return;
-                const loaded = { picture: picture.rgba, map: decodeMap(map.rgba) };
-                setArt(loaded);
-                setKept((current) => ({ ...current, art: loaded }));
+                const loaded = (current: Work): Work => ({
+                    ...current,
+                    painted: { ...current.painted, art: painted },
+                    other: current.other && { ...current.other, art: other },
+                });
+                setWork(loaded);
+                setKept(loaded);
             },
             () => !gone && setFailure(msg('The picture of this landscape could not be loaded.')),
         );
@@ -97,8 +123,47 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
         };
     }, [href]);
 
-    const dirty = editable && (JSON.stringify(data) !== kept.data || art !== kept.art);
-    const change = (patch: Partial<Data>) => setData((current) => ({ ...current, ...patch }));
+    const { data, painted, other } = work;
+    const { air, art } = (which === 'other' && other) || painted;
+    const dirty =
+        editable && !(same(data, kept.data) && sameHour(painted, kept.painted) && sameHour(other, kept.other));
+
+    const change = (patch: Partial<Data>) =>
+        setWork((current) => ({ ...current, data: { ...current.data, ...patch } }));
+    /** Changes the hour that is being worked on. */
+    const changeHour = (patch: (hour: Hour) => Partial<Hour>) =>
+        setWork((current) => {
+            const changed = (each: Hour) => ({ ...each, ...patch(each) });
+
+            return which === 'other' && current.other
+                ? { ...current, other: changed(current.other) }
+                : { ...current, painted: changed(current.painted) };
+        });
+    const changeAir = (patch: Partial<LandscapeAir>) =>
+        changeHour((current) => ({ air: { ...current.air, ...patch } }));
+
+    const isDay = (each: Which) => (each === 'painted' ? data.by_day : !data.by_day);
+    const turnTo = (next: Which) => {
+        setWhich(next);
+        setPlacing(null);
+        setShownAt(previewHour(isDay(next)));
+    };
+    /** Says whether the hour it was painted at is the day; the other one is then the night, or the day. */
+    const lightByDay = (by_day: boolean) => {
+        change({ by_day });
+        setShownAt(previewHour(which === 'painted' ? by_day : !by_day));
+    };
+    const add = (added: LandscapeArt) => {
+        setWork((current) => ({
+            ...current,
+            other: { air: newAir(!current.data.by_day, current.painted.air), art: added },
+        }));
+        turnTo('other');
+    };
+    const remove = () => {
+        setWork((current) => ({ ...current, other: null }));
+        turnTo('painted');
+    };
 
     const latest = useRef({ dirty, warning: '' });
     latest.current = { dirty, warning: t('Leave without saving? Your changes will be lost.') };
@@ -119,18 +184,16 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
         };
     }, []);
 
-    const details = useMemo<LandscapeDetails>(
-        () => ({
-            names: { en: data.name },
-            moods: data.moods,
-            by_day: data.by_day,
-            moon: data.moon,
-            lamp: data.lamp,
-            mist_rgb: data.mist_rgb,
-            mist_percent: data.mist_percent,
-            leaves: data.leaves,
-        }),
-        [data],
+    const draft = useMemo<LandscapeDraft | null>(
+        () =>
+            painted.art && {
+                names: { en: data.name },
+                moods: data.moods,
+                by_day: data.by_day,
+                painted: { air: painted.air, art: painted.art },
+                other: other?.art ? { air: other.air, art: other.art } : null,
+            },
+        [data, painted, other],
     );
 
     /** One visit to the server, over once it answered; false when it was refused. */
@@ -146,41 +209,56 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
             });
         });
 
+    /** Sends the map of `art`, and its picture unless `before` had the same, when any of it is new. */
+    const sendArt = async (address: string, art: LandscapeArt | null, before: LandscapeArt | null) => {
+        if (!art || art === before) return true;
+        const size = { width: WIDTH, height: HEIGHT };
+        const files: Record<string, File> = {
+            map: await pngFile({ ...size, rgba: encodeMap(art.map) }, 'map.png'),
+        };
+        if (art.picture !== before?.picture)
+            files.picture = await pngFile({ ...size, rgba: art.picture }, 'picture.png');
+
+        return send((options) => router.post(address, files, { ...options, forceFormData: true }));
+    };
+
+    /** Keeps the other hour as it is `now`, new, changed or gone since `before`. */
+    const sendOther = async (now: Hour | null, before: Hour | null) => {
+        const address = `${href}/other`;
+        if (sameHour(now, before)) return true;
+        if (!now) return send((options) => router.delete(address, options));
+
+        return (
+            (await sendArt(address, now.art, before?.art ?? null)) &&
+            send((options) => router.put(address, formOf(now.air), options))
+        );
+    };
+
     const save = async () => {
-        if (!art || saving) return;
+        if (!draft || saving) return;
         setSaving(true);
         setErrors({});
         try {
-            const form = {
-                ...data,
-                moods: data.moods.join(','),
-                moon: data.moon ? JSON.stringify(data.moon) : '',
-                lamp: data.lamp ? JSON.stringify(data.lamp) : '',
-            };
+            const form = { ...data, moods: data.moods.join(','), ...formOf(painted.air) };
             if (!(await send((options) => router.put(href, form, options)))) return;
-            setKept((current) => ({ ...current, data: JSON.stringify(data) }));
+            setKept((current) => ({ ...current, data, painted: { ...current.painted, air: painted.air } }));
 
-            if (art === kept.art) return;
-            const size = { width: WIDTH, height: HEIGHT };
-            const files: Record<string, File> = {
-                map: await pngFile({ ...size, rgba: encodeMap(art.map) }, 'map.png'),
-            };
-            if (art.picture !== kept.art?.picture)
-                files.picture = await pngFile({ ...size, rgba: art.picture }, 'picture.png');
-            if (await send((options) => router.post(`${href}/art`, files, { ...options, forceFormData: true })))
-                setKept((current) => ({ ...current, art }));
+            if (!(await sendArt(`${href}/art`, painted.art, kept.painted.art))) return;
+            setKept((current) => ({ ...current, painted }));
+
+            if (await sendOther(other, kept.other)) setKept((current) => ({ ...current, other }));
         } finally {
             setSaving(false);
         }
     };
 
     const place = (spot: Spot) => {
-        if (placing === 'lamp') change({ lamp: spot });
-        else if (placing && data.moon) change({ moon: { ...data.moon, [placing]: spot } });
+        if (placing === 'lamp') changeAir({ lamp: spot });
+        else if (placing && air.moon) changeAir({ moon: { ...air.moon, [placing]: spot } });
         setPlacing(null);
     };
     const replace = async (picture: RgbaPicture, map: LandscapeMap) => {
-        setArt({ picture: picture.rgba, map });
+        changeHour(() => ({ art: { picture: picture.rgba, map } }));
         setReplacing(false);
     };
 
@@ -209,7 +287,7 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
                                 <Button
                                     variant="accent"
                                     icon="save"
-                                    disabled={!dirty || saving || !art}
+                                    disabled={!dirty || saving || !draft}
                                     onClick={() => void save()}
                                 >
                                     {saving ? t('Saving…') : dirty ? t('Save') : t('Saved')}
@@ -231,17 +309,30 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
 
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21.5rem]">
                 <div className="min-w-0 space-y-6">
+                    <Hours
+                        byDay={data.by_day}
+                        painted={painted.art}
+                        hasOther={other !== null}
+                        which={which}
+                        onWhich={turnTo}
+                        onByDay={lightByDay}
+                        onAdd={add}
+                        onRemove={remove}
+                        editable={editable}
+                    />
                     <Card>
                         <h2 className="mb-4 text-lg font-medium">{t('The map of the picture')}</h2>
                         {art ? (
                             <MapEditor
+                                // Each hour has steps of its own to take back.
+                                key={which}
                                 picture={art.picture}
                                 map={art.map}
-                                onChange={(map) => setArt({ ...art, map })}
+                                onChange={(map) => changeHour(() => ({ art: { ...art, map } }))}
                                 guess={() => guessMap(art.picture)}
                                 editable={editable}
-                                moon={data.moon}
-                                lamp={data.lamp}
+                                moon={air.moon}
+                                lamp={air.lamp}
                                 placing={placing}
                                 onPlace={place}
                             />
@@ -307,78 +398,7 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
                             </div>
                         </Card>
 
-                        <Card>
-                            <div className="space-y-5" data-tour="landscape-air">
-                                <h2 className="text-lg font-medium">{t('Moon, lamp and air')}</h2>
-                                <div className="flex flex-wrap items-center gap-3">
-                                    <Segmented
-                                        label={t('Moon')}
-                                        size="sm"
-                                        value={data.moon?.style ?? 'none'}
-                                        onChange={(style) =>
-                                            change({
-                                                moon: style === 'none' ? null : { ...NEW_MOON, ...data.moon, style },
-                                            })
-                                        }
-                                        options={MOONS.map(({ value, label }) => ({ value, label: t(label) }))}
-                                    />
-                                    {data.moon && (
-                                        <>
-                                            <Button size="sm" icon="moon" onClick={() => setPlacing('high')}>
-                                                {t('Move it on the whole page')}
-                                            </Button>
-                                            <Button size="sm" icon="moon" onClick={() => setPlacing('low')}>
-                                                {t('Move it on the home screen')}
-                                            </Button>
-                                        </>
-                                    )}
-                                </div>
-                                <div className="flex flex-wrap items-center gap-3">
-                                    <Switch
-                                        checked={data.lamp !== null}
-                                        label={t('A lamp glows in the mist')}
-                                        onChange={(on) => change({ lamp: on ? { x: 60, y: 340 } : null })}
-                                    />
-                                    {data.lamp && (
-                                        <Button size="sm" icon="sun" onClick={() => setPlacing('lamp')}>
-                                            {t('Move the lamp')}
-                                        </Button>
-                                    )}
-                                </div>
-                                <div className="grid gap-5 sm:grid-cols-[auto_1fr_1fr]">
-                                    <label className="text-xs font-medium text-ink-soft">
-                                        {t('Colour of the mist')}
-                                        <input
-                                            type="color"
-                                            className="mt-1.5 block h-8 w-14"
-                                            value={data.mist_rgb}
-                                            onChange={(event) => change({ mist_rgb: event.target.value })}
-                                        />
-                                    </label>
-                                    <Slider
-                                        label={t('Mist')}
-                                        value={data.mist_percent}
-                                        min={0}
-                                        max={200}
-                                        step={10}
-                                        format={(value) => `${value} %`}
-                                        onChange={(mist_percent) => change({ mist_percent })}
-                                    />
-                                    <Slider
-                                        label={t('How far the wind moves the leaves')}
-                                        value={data.leaves}
-                                        min={0}
-                                        max={6}
-                                        onChange={(leaves) => change({ leaves })}
-                                    />
-                                </div>
-                                <Switch
-                                    checked={data.by_day}
-                                    label={t('The picture is lit by day: its mist is lighter')}
-                                    onChange={(by_day) => change({ by_day })}
-                                />
-                            </div>
-                        </Card>
+                        <Air air={air} onChange={changeAir} onPlace={setPlacing} />
                     </fieldset>
 
                     <Phrases
@@ -394,7 +414,7 @@ export default function Landscape({ pack, landscape, thoughts, editable }: Props
                 <div className="lg:sticky lg:top-24" data-tour="landscape-preview">
                     <Card className="px-5!">
                         <h2 className="mb-4 text-lg font-medium">{t('On a phone')}</h2>
-                        {art && <Preview details={details} picture={art.picture} map={art.map} phrase={phrase} />}
+                        {draft && <Preview draft={draft} hour={shownAt} onHour={setShownAt} phrase={phrase} />}
                     </Card>
                 </div>
             </div>

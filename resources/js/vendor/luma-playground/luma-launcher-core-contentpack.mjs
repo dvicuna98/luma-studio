@@ -89,8 +89,9 @@ import {
   PackItemSpec1tpwbksd4h3xa as PackItemSpec,
   PackWindowSpec21d22swfz5fn8 as PackWindowSpec,
   PackSceneSpec1ac8nsgy8xjya as PackSceneSpec,
-  PackMistSpec31bw29pt09csp as PackMistSpec,
   PackLandscapeSpec2n5a7xgfx1ljn as PackLandscapeSpec,
+  PackMistSpec31bw29pt09csp as PackMistSpec,
+  PackHourSpec1lw08v2exa7um as PackHourSpec,
   PackMoonStyle$VIOLET$getInstance3v98t0cooxmcx as PackMoonStyle$VIOLET$getInstance,
   PackMoonStyle$SILVER$getInstance3hs89udbeh7z7 as PackMoonStyle$SILVER$getInstance,
   PackMoonStyle$AMBER$getInstance27ffdi6o61028 as PackMoonStyle$AMBER$getInstance,
@@ -134,11 +135,11 @@ function ContentPackParser$whole($this, pattern) {
   return Regex$Regex_init_$Create$('^(?:' + pattern + ')$');
 }
 function ContentPackParser$sprite($this, json, colourCount, looks) {
-  var slot = json.s24('slot');
-  if (!$this.v24_1.r9(slot))
+  var slot = json.v27('slot');
+  if (!$this.y27_1.r9(slot))
     throw new PackProblem('a sprite names no slot');
   // Inline function 'kotlin.takeIf' call
-  var this_0 = json.s24('look');
+  var this_0 = json.v27('look');
   var tmp;
   // Inline function 'kotlin.text.isNotEmpty' call
   if (charSequenceLength(this_0) > 0) {
@@ -149,11 +150,11 @@ function ContentPackParser$sprite($this, json, colourCount, looks) {
   var look = tmp;
   if (!(look == null) && !looks.s(look))
     throw new PackProblem('"' + slot + '" is drawn for a look the pack does not have');
-  var width = json.u25('width');
-  var height = json.u25('height');
+  var width = json.x28('width');
+  var height = json.x28('height');
   if (!(1 <= width ? width <= 128 : false) || !(1 <= height ? height <= 128 : false))
     throw new PackProblem('"' + slot + '" is not between 1 and 128 pixels');
-  var tmp0_elvis_lhs = json.v25('frames');
+  var tmp0_elvis_lhs = json.y28('frames');
   var tmp_0;
   if (tmp0_elvis_lhs == null) {
     throw new PackProblem('"' + slot + '" has no drawing');
@@ -161,12 +162,12 @@ function ContentPackParser$sprite($this, json, colourCount, looks) {
     tmp_0 = tmp0_elvis_lhs;
   }
   var frames = tmp_0;
-  var containsArg = frames.x25();
+  var containsArg = frames.a29();
   if (!(1 <= containsArg ? containsArg <= 8 : false))
     throw new PackProblem('"' + slot + '" has more than 8 frames');
   // Inline function 'kotlin.collections.List' call
   // Inline function 'kotlin.collections.MutableList' call
-  var size = frames.x25();
+  var size = frames.a29();
   var list = ArrayList$ArrayList_init_$Create$(size);
   // Inline function 'kotlin.repeat' call
   var inductionVariable = 0;
@@ -174,12 +175,12 @@ function ContentPackParser$sprite($this, json, colourCount, looks) {
     do {
       var index = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var tmp$ret$7 = ContentPackParser$pixels(ContentPackParser$getInstance(), frames.y25(index), imul(width, height), colourCount, slot);
+      var tmp$ret$7 = ContentPackParser$pixels(ContentPackParser$getInstance(), frames.b29(index), imul(width, height), colourCount, slot);
       list.h(tmp$ret$7);
     }
      while (inductionVariable < size);
   var drawn = list;
-  var holds = json.v25('holds');
+  var holds = json.y28('holds');
   // Inline function 'kotlin.collections.List' call
   // Inline function 'kotlin.collections.MutableList' call
   var size_0 = drawn.l();
@@ -190,7 +191,7 @@ function ContentPackParser$sprite($this, json, colourCount, looks) {
     do {
       var index_0 = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      var tmp1_elvis_lhs = holds == null ? null : holds.z25(index_0, new Long(0, 0));
+      var tmp1_elvis_lhs = holds == null ? null : holds.c29(index_0, new Long(0, 0));
       var tmp$ret$12 = coerceIn(tmp1_elvis_lhs == null ? new Long(0, 0) : tmp1_elvis_lhs, new Long(0, 0), new Long(60000, 0));
       list_0.h(tmp$ret$12);
     }
@@ -221,21 +222,21 @@ function ContentPackParser$pixels($this, hex, count, colourCount, slot) {
   return tmp_0;
 }
 function ContentPackParser$look($this, json) {
-  var id = json.s24('id');
-  if (!$this.u24_1.r9(id) || $this.z24_1.s(id))
+  var id = json.v27('id');
+  if (!$this.x27_1.r9(id) || $this.c28_1.s(id))
     throw new PackProblem("a look's id is not valid");
-  var ground = json.a26('ground');
+  var ground = json.d29('ground');
   var tmp = ContentPackParser$names($this, json, 'look "' + id + '"');
-  var tmp_0 = json.s24('base') === 'snow' ? PackLookBase$SNOW$getInstance() : PackLookBase$MEADOW$getInstance();
+  var tmp_0 = json.v27('base') === 'snow' ? PackLookBase$SNOW$getInstance() : PackLookBase$MEADOW$getInstance();
   // Inline function 'kotlin.collections.mapNotNull' call
-  var tmp0 = PackLookSpec$Companion$getInstance().j1p_1;
+  var tmp0 = PackLookSpec$Companion$getInstance().t1r_1;
   // Inline function 'kotlin.collections.mapNotNullTo' call
   var destination = ArrayList$ArrayList_init_$Create$_0();
   // Inline function 'kotlin.collections.forEach' call
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var tmp1_safe_receiver = ground == null ? null : ground.s24(element);
+    var tmp1_safe_receiver = ground == null ? null : ground.v27(element);
     var tmp_1;
     if (tmp1_safe_receiver == null) {
       tmp_1 = null;
@@ -268,7 +269,7 @@ function ContentPackParser$look($this, json) {
   }
   var tmp_4 = toMap(destination);
   // Inline function 'kotlin.takeIf' call
-  var this_0 = json.s24('wallpaper');
+  var this_0 = json.v27('wallpaper');
   var tmp_5;
   // Inline function 'kotlin.text.isNotEmpty' call
   if (charSequenceLength(this_0) > 0) {
@@ -287,10 +288,10 @@ function ContentPackParser$look($this, json) {
   return new PackLookSpec(id, tmp, tmp_0, tmp_4, tmp_6);
 }
 function ContentPackParser$item($this, json) {
-  var id = json.s24('id');
-  if (!$this.u24_1.r9(id))
+  var id = json.v27('id');
+  if (!$this.x27_1.r9(id))
     throw new PackProblem("an item's id is not valid");
-  switch (json.s24('kind')) {
+  switch (json.v27('kind')) {
     case 'crop':
       var tmp = PackItemKind$CROP$getInstance();
       break;
@@ -309,34 +310,34 @@ function ContentPackParser$item($this, json) {
   var kind = tmp;
   var grows = !kind.equals(PackItemKind$DECOR$getInstance());
   var tmp_0 = ContentPackParser$names($this, json, 'item "' + id + '"');
-  var tmp_1 = coerceIn_0(json.u25('price'), 0, 5000);
-  var tmp_2 = grows ? coerceIn_0(json.u25('sell'), 0, 5000) : 0;
-  var tmp_3 = coerceIn_0(json.u25('xp'), 0, 100);
-  var tmp_4 = coerceIn_0(json.b26('level', 1), 1, 30);
-  var tmp_5 = grows ? coerceIn_0(json.b26('growMinutes', 1), 1, 1440) : 0;
+  var tmp_1 = coerceIn_0(json.x28('price'), 0, 5000);
+  var tmp_2 = grows ? coerceIn_0(json.x28('sell'), 0, 5000) : 0;
+  var tmp_3 = coerceIn_0(json.x28('xp'), 0, 100);
+  var tmp_4 = coerceIn_0(json.e29('level', 1), 1, 30);
+  var tmp_5 = grows ? coerceIn_0(json.e29('growMinutes', 1), 1, 1440) : 0;
   var tmp_6;
   if (kind.equals(PackItemKind$TREE$getInstance()) || kind.equals(PackItemKind$ANIMAL$getInstance())) {
-    tmp_6 = coerceIn_0(json.b26('regrowMinutes', 1), 1, 1440);
+    tmp_6 = coerceIn_0(json.e29('regrowMinutes', 1), 1, 1440);
   } else {
     tmp_6 = 0;
   }
-  return new PackItemSpec(id, tmp_0, kind, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, tmp_6, json.c26('turns', false));
+  return new PackItemSpec(id, tmp_0, kind, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, tmp_6, json.f29('turns', false));
 }
 function ContentPackParser$scene($this, json) {
-  var id = json.s24('id');
-  if (!$this.u24_1.r9(id))
+  var id = json.v27('id');
+  if (!$this.x27_1.r9(id))
     throw new PackProblem("a scene's id is not valid");
-  var tmp0_safe_receiver = json.a26('window');
+  var tmp0_safe_receiver = json.d29('window');
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
   } else {
     // Inline function 'kotlin.let' call
-    tmp = new PackWindowSpec(ContentPackParser$colours(ContentPackParser$getInstance(), tmp0_safe_receiver.v25('colours')), coerceIn_0(tmp0_safe_receiver.u25('x'), 0, 320), coerceIn_0(tmp0_safe_receiver.u25('y'), 0, 400), coerceIn_0(tmp0_safe_receiver.u25('width'), 1, 320), coerceIn_0(tmp0_safe_receiver.u25('height'), 1, 400));
+    tmp = new PackWindowSpec(ContentPackParser$colours(ContentPackParser$getInstance(), tmp0_safe_receiver.y28('colours')), coerceIn_0(tmp0_safe_receiver.x28('x'), 0, 320), coerceIn_0(tmp0_safe_receiver.x28('y'), 0, 400), coerceIn_0(tmp0_safe_receiver.x28('width'), 1, 320), coerceIn_0(tmp0_safe_receiver.x28('height'), 1, 400));
   }
   var window_0 = tmp;
   // Inline function 'kotlin.takeIf' call
-  var this_0 = json.b26('artHeight', 0);
+  var this_0 = json.e29('artHeight', 0);
   var tmp_0;
   if (this_0 > 0) {
     tmp_0 = this_0;
@@ -345,26 +346,26 @@ function ContentPackParser$scene($this, json) {
   }
   var artHeight = tmp_0;
   var tmp_1 = ContentPackParser$names($this, json, 'scene "' + id + '"');
-  var tmp_2 = ContentPackParser$picture($this, json.s24('backdrop'));
-  var tmp_3 = coerceIn_0(json.b26('artTop', 0), 0, 400);
+  var tmp_2 = ContentPackParser$picture($this, json.v27('backdrop'));
+  var tmp_3 = coerceIn_0(json.e29('artTop', 0), 0, 400);
   var tmp_4 = artHeight == null ? null : coerceIn_0(artHeight, 1, 400);
-  var tmp_5 = ContentPackParser$colours($this, json.v25('glow'));
+  var tmp_5 = ContentPackParser$colours($this, json.y28('glow'));
   var tmp_6 = ContentPackParser$list($this, json, 'lights', 8, ContentPackParser$ContentPackParser$scene$lambda);
-  return new PackSceneSpec(id, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, window_0, tmp_6, ContentPackParser$list($this, json, 'actors', 16, ContentPackParser$ContentPackParser$scene$lambda_0(id)), json.c26('rain', false));
+  return new PackSceneSpec(id, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, window_0, tmp_6, ContentPackParser$list($this, json, 'actors', 16, ContentPackParser$ContentPackParser$scene$lambda_0(id)), json.f29('rain', false));
 }
 function ContentPackParser$landscape($this, json) {
-  var id = json.s24('id');
-  if (!$this.u24_1.r9(id))
+  var id = json.v27('id');
+  if (!$this.x27_1.r9(id))
     throw new PackProblem("a landscape's id is not valid");
-  var tmp0_safe_receiver = json.v25('moods');
+  var tmp0_safe_receiver = json.y28('moods');
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
   } else {
     // Inline function 'kotlin.let' call
-    var tmp0 = tmp0_safe_receiver.x25();
+    var tmp0 = tmp0_safe_receiver.a29();
     // Inline function 'kotlin.comparisons.minOf' call
-    var b = ContentPackParser$getInstance().t25_1.l();
+    var b = ContentPackParser$getInstance().w28_1.l();
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
     var size = Math.min(tmp0, b);
@@ -375,7 +376,7 @@ function ContentPackParser$landscape($this, json) {
       do {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var tmp$ret$7 = ContentPackParser$mood(ContentPackParser$getInstance(), tmp0_safe_receiver.y25(index));
+        var tmp$ret$7 = ContentPackParser$mood(ContentPackParser$getInstance(), tmp0_safe_receiver.b29(index));
         list.h(tmp$ret$7);
       }
        while (inductionVariable < size);
@@ -386,37 +387,48 @@ function ContentPackParser$landscape($this, json) {
   var moods = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
   if (moods.r())
     throw new PackProblem('landscape "' + id + '" has no mood');
-  var mist = json.a26('mist');
+  var painted = ContentPackParser$hour($this, json, id, json.f29('byDay', false));
   var tmp_0 = ContentPackParser$names($this, json, 'landscape "' + id + '"');
-  var tmp_1 = ContentPackParser$picture($this, json.s24('picture'));
-  var tmp_2 = ContentPackParser$picture($this, json.s24('map'));
-  var tmp_3 = toSet(moods);
-  var tmp_4 = json.c26('byDay', false);
-  var tmp1_safe_receiver = json.a26('moon');
-  var tmp_5;
+  var tmp_1 = toSet(moods);
+  var tmp1_safe_receiver = json.d29('otherHour');
+  var tmp_2;
   if (tmp1_safe_receiver == null) {
-    tmp_5 = null;
+    tmp_2 = null;
   } else {
     // Inline function 'kotlin.let' call
-    tmp_5 = ContentPackParser$moon(ContentPackParser$getInstance(), tmp1_safe_receiver, id);
+    tmp_2 = ContentPackParser$hour(ContentPackParser$getInstance(), tmp1_safe_receiver, id, !painted.l1r_1);
   }
-  var tmp_6 = tmp_5;
-  var tmp2_safe_receiver = json.a26('lamp');
-  var tmp_7;
-  if (tmp2_safe_receiver == null) {
-    tmp_7 = null;
+  return new PackLandscapeSpec(id, tmp_0, tmp_1, painted, tmp_2);
+}
+function ContentPackParser$hour($this, json, landscape, byDay) {
+  var mist = json.d29('mist');
+  var tmp = ContentPackParser$picture($this, json.v27('picture'));
+  var tmp_0 = ContentPackParser$picture($this, json.v27('map'));
+  var tmp0_safe_receiver = json.d29('moon');
+  var tmp_1;
+  if (tmp0_safe_receiver == null) {
+    tmp_1 = null;
   } else {
     // Inline function 'kotlin.let' call
-    tmp_7 = ContentPackParser$spot($this, tmp2_safe_receiver);
+    tmp_1 = ContentPackParser$moon(ContentPackParser$getInstance(), tmp0_safe_receiver, landscape);
   }
-  var tmp_8 = tmp_7;
-  var tmp4_elvis_lhs = mist == null ? null : mist.d26('rgb', '#8a94b8');
-  var tmp_9 = ContentPackParser$colour($this, tmp4_elvis_lhs == null ? '#8a94b8' : tmp4_elvis_lhs);
-  var tmp6_elvis_lhs = mist == null ? null : mist.b26('percent', 100);
-  return new PackLandscapeSpec(id, tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_6, tmp_8, new PackMistSpec(tmp_9, coerceIn_0(tmp6_elvis_lhs == null ? 100 : tmp6_elvis_lhs, 0, 200)), coerceIn_0(json.b26('leaves', 0), 0, 6));
+  var tmp_2 = tmp_1;
+  var tmp1_safe_receiver = json.d29('lamp');
+  var tmp_3;
+  if (tmp1_safe_receiver == null) {
+    tmp_3 = null;
+  } else {
+    // Inline function 'kotlin.let' call
+    tmp_3 = ContentPackParser$spot($this, tmp1_safe_receiver);
+  }
+  var tmp_4 = tmp_3;
+  var tmp3_elvis_lhs = mist == null ? null : mist.g29('rgb', '#8a94b8');
+  var tmp_5 = ContentPackParser$colour($this, tmp3_elvis_lhs == null ? '#8a94b8' : tmp3_elvis_lhs);
+  var tmp5_elvis_lhs = mist == null ? null : mist.e29('percent', 100);
+  return new PackHourSpec(tmp, tmp_0, byDay, tmp_2, tmp_4, new PackMistSpec(tmp_5, coerceIn_0(tmp5_elvis_lhs == null ? 100 : tmp5_elvis_lhs, 0, 200)), coerceIn_0(json.e29('leaves', 0), 0, 6));
 }
 function ContentPackParser$moon($this, json, landscape) {
-  switch (json.s24('style')) {
+  switch (json.v27('style')) {
     case '':
     case 'violet':
       var tmp = PackMoonStyle$VIOLET$getInstance();
@@ -434,10 +446,10 @@ function ContentPackParser$moon($this, json, landscape) {
   return new PackMoonSpec(style, ContentPackParser$moon$at(json, landscape, 'high'), ContentPackParser$moon$at(json, landscape, 'low'));
 }
 function ContentPackParser$spot($this, json) {
-  return new PackSpot(coerceIn_0(json.u25('x'), 0, 359), coerceIn_0(json.u25('y'), 0, 539));
+  return new PackSpot(coerceIn_0(json.x28('x'), 0, 359), coerceIn_0(json.x28('y'), 0, 539));
 }
 function ContentPackParser$thought($this, json, landscapes) {
-  var tmp0_elvis_lhs = json.a26('texts');
+  var tmp0_elvis_lhs = json.d29('texts');
   var tmp;
   if (tmp0_elvis_lhs == null) {
     throw new PackProblem('a thought has no text');
@@ -445,7 +457,7 @@ function ContentPackParser$thought($this, json, landscapes) {
     tmp = tmp0_elvis_lhs;
   }
   var written = tmp;
-  var tmp_0 = asSequence(written.e26());
+  var tmp_0 = asSequence(written.h29());
   // Inline function 'kotlin.sequences.associateWith' call
   var this_0 = take(filter(tmp_0, ContentPackParser$ContentPackParser$thought$lambda), 40);
   var result = LinkedHashMap$LinkedHashMap_init_$Create$();
@@ -453,7 +465,7 @@ function ContentPackParser$thought($this, json, landscapes) {
   var _iterator__ex2g4s = this_0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var tmp$ret$2 = ContentPackParser$plain(ContentPackParser$getInstance(), written.s24(element), 81);
+    var tmp$ret$2 = ContentPackParser$plain(ContentPackParser$getInstance(), written.v27(element), 81);
     result.o3(element, tmp$ret$2);
   }
   // Inline function 'kotlin.collections.filterValues' call
@@ -500,7 +512,7 @@ function ContentPackParser$thought($this, json, landscapes) {
   if (tmp$ret$9)
     throw new PackProblem('a thought is longer than 80 characters');
   // Inline function 'kotlin.takeIf' call
-  var this_2 = json.s24('landscape');
+  var this_2 = json.v27('landscape');
   var tmp_2;
   // Inline function 'kotlin.text.isNotEmpty' call
   if (charSequenceLength(this_2) > 0) {
@@ -511,10 +523,10 @@ function ContentPackParser$thought($this, json, landscapes) {
   var landscape = tmp_2;
   if (!(landscape == null) && !landscapes.s(landscape))
     throw new PackProblem('a thought is for a landscape the pack does not have');
-  return new PackThoughtSpec(ContentPackParser$mood($this, json.s24('mood')), texts, landscape);
+  return new PackThoughtSpec(ContentPackParser$mood($this, json.v27('mood')), texts, landscape);
 }
 function ContentPackParser$mood($this, text) {
-  var tmp0_elvis_lhs = $this.t25_1.u1(text);
+  var tmp0_elvis_lhs = $this.w28_1.u1(text);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     throw new PackProblem('"' + ContentPackParser$plain($this, text, 20) + '" is not a mood LUMA knows');
@@ -553,7 +565,7 @@ function ContentPackParser$cue($this, text) {
   return tmp;
 }
 function ContentPackParser$names($this, json, what) {
-  var tmp0_elvis_lhs = json.a26('names');
+  var tmp0_elvis_lhs = json.d29('names');
   var tmp;
   if (tmp0_elvis_lhs == null) {
     throw new PackProblem(what + ' has no names');
@@ -561,7 +573,7 @@ function ContentPackParser$names($this, json, what) {
     tmp = tmp0_elvis_lhs;
   }
   var names = tmp;
-  var tmp_0 = asSequence(names.e26());
+  var tmp_0 = asSequence(names.h29());
   // Inline function 'kotlin.sequences.associateWith' call
   var this_0 = take(filter(tmp_0, ContentPackParser$ContentPackParser$names$lambda), 40);
   var result = LinkedHashMap$LinkedHashMap_init_$Create$();
@@ -569,7 +581,7 @@ function ContentPackParser$names($this, json, what) {
   var _iterator__ex2g4s = this_0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var tmp$ret$2 = ContentPackParser$plain(ContentPackParser$getInstance(), names.s24(element), 24);
+    var tmp$ret$2 = ContentPackParser$plain(ContentPackParser$getInstance(), names.v27(element), 24);
     result.o3(element, tmp$ret$2);
   }
   // Inline function 'kotlin.collections.filterValues' call
@@ -597,7 +609,7 @@ function ContentPackParser$colours($this, array) {
     tmp = emptyList();
   } else {
     // Inline function 'kotlin.comparisons.minOf' call
-    var a = array.x25();
+    var a = array.a29();
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
     var size = Math.min(a, 32);
@@ -608,7 +620,7 @@ function ContentPackParser$colours($this, array) {
       do {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var tmp$ret$5 = ContentPackParser$colour(ContentPackParser$getInstance(), array.y25(index));
+        var tmp$ret$5 = ContentPackParser$colour(ContentPackParser$getInstance(), array.b29(index));
         list.h(tmp$ret$5);
       }
        while (inductionVariable < size);
@@ -617,17 +629,17 @@ function ContentPackParser$colours($this, array) {
   return tmp;
 }
 function ContentPackParser$colour($this, text) {
-  if (!$this.y24_1.r9(text))
+  if (!$this.b28_1.r9(text))
     throw new PackProblem('"' + ContentPackParser$plain($this, text, 12) + '" is not a colour');
   return toInt(substring(text, 1), 16);
 }
 function ContentPackParser$picture($this, path) {
-  if (!$this.f26(path))
+  if (!$this.i29(path))
     throw new PackProblem('"' + ContentPackParser$plain($this, path, 40) + '" is not a picture of the pack');
   return path;
 }
 function ContentPackParser$text($this, json, key, max) {
-  return ContentPackParser$plain($this, json.s24(key), max);
+  return ContentPackParser$plain($this, json.v27(key), max);
 }
 function ContentPackParser$plain($this, text, max) {
   var tmp$ret$0;
@@ -651,7 +663,7 @@ function ContentPackParser$plain($this, text, max) {
   return take_0(tmp$ret$2, max);
 }
 function ContentPackParser$list($this, $receiver, key, max, read) {
-  var tmp0_elvis_lhs = $receiver.v25(key);
+  var tmp0_elvis_lhs = $receiver.y28(key);
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return emptyList();
@@ -659,11 +671,11 @@ function ContentPackParser$list($this, $receiver, key, max, read) {
     tmp = tmp0_elvis_lhs;
   }
   var array = tmp;
-  if (array.x25() > max)
+  if (array.a29() > max)
     throw new PackProblem('it has more than ' + max + ' ' + key);
   // Inline function 'kotlin.collections.List' call
   // Inline function 'kotlin.collections.MutableList' call
-  var size = array.x25();
+  var size = array.a29();
   var list = ArrayList$ArrayList_init_$Create$(size);
   // Inline function 'kotlin.repeat' call
   var inductionVariable = 0;
@@ -671,7 +683,7 @@ function ContentPackParser$list($this, $receiver, key, max, read) {
     do {
       var index = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var tmp0_elvis_lhs_0 = array.g26(index);
+      var tmp0_elvis_lhs_0 = array.j29(index);
       var tmp_0;
       if (tmp0_elvis_lhs_0 == null) {
         throw new PackProblem('one of its ' + key + ' is not an object');
@@ -702,32 +714,32 @@ function ContentPackParser$ContentPackParser$MOODS$lambda(it) {
 }
 function ContentPackParser$ContentPackParser$parse$lambda($$this$runCatching) {
   return function (it) {
-    return new PackColourSpec(ContentPackParser$colour($$this$runCatching, it.s24('rgb')), it.c26('glow', false));
+    return new PackColourSpec(ContentPackParser$colour($$this$runCatching, it.v27('rgb')), it.f29('glow', false));
   };
 }
 function ContentPackParser$ContentPackParser$look$ref(p0) {
   return constructCallableReference(function (p0_0) {
     var tmp0 = p0;
     return ContentPackParser$look(tmp0, p0_0);
-  }, 1, 0, 16, 'look', [p0]);
+  }, 1, 0, 18, 'look', [p0]);
 }
 function ContentPackParser$ContentPackParser$item$ref(p0) {
   return constructCallableReference(function (p0_0) {
     var tmp0 = p0;
     return ContentPackParser$item(tmp0, p0_0);
-  }, 1, 0, 17, 'item', [p0]);
+  }, 1, 0, 19, 'item', [p0]);
 }
 function ContentPackParser$ContentPackParser$scene$ref(p0) {
   return constructCallableReference(function (p0_0) {
     var tmp0 = p0;
     return ContentPackParser$scene(tmp0, p0_0);
-  }, 1, 0, 18, 'scene', [p0]);
+  }, 1, 0, 20, 'scene', [p0]);
 }
 function ContentPackParser$ContentPackParser$landscape$ref(p0) {
   return constructCallableReference(function (p0_0) {
     var tmp0 = p0;
     return ContentPackParser$landscape(tmp0, p0_0);
-  }, 1, 0, 19, 'landscape', [p0]);
+  }, 1, 0, 21, 'landscape', [p0]);
 }
 function ContentPackParser$ContentPackParser$parse$lambda_0($$this$runCatching, $landscapeIds) {
   return function (it) {
@@ -740,19 +752,19 @@ function ContentPackParser$ContentPackParser$parse$lambda_1($$this$runCatching, 
   };
 }
 function ContentPackParser$ContentPackParser$scene$lambda(it) {
-  return new PackLightSpec(coerceIn_0(it.u25('x'), 0, 320), coerceIn_0(it.u25('y'), 0, 400), coerceIn_0(it.b26('radius', 32), 4, 160), ContentPackParser$colour(ContentPackParser$getInstance(), it.d26('rgb', '#ffffff')), coerceIn_1(it.h26('upward', 1.0), 0.0, 1.0), it.c26('night', false));
+  return new PackLightSpec(coerceIn_0(it.x28('x'), 0, 320), coerceIn_0(it.x28('y'), 0, 400), coerceIn_0(it.e29('radius', 32), 4, 160), ContentPackParser$colour(ContentPackParser$getInstance(), it.g29('rgb', '#ffffff')), coerceIn_1(it.k29('upward', 1.0), 0.0, 1.0), it.f29('night', false));
 }
 function ContentPackParser$ContentPackParser$scene$lambda_0($id) {
   return function (it) {
-    var sprite = it.s24('sprite');
-    if (!ContentPackParser$getInstance().w24_1.r9(sprite)) {
+    var sprite = it.v27('sprite');
+    if (!ContentPackParser$getInstance().z27_1.r9(sprite)) {
       throw new PackProblem('an actor of scene "' + $id + '" names no sprite');
     }
-    return new PackActorSpec(sprite, coerceIn_0(it.u25('x'), -64, 320), coerceIn_0(it.u25('y'), -64, 400), ContentPackParser$cue(ContentPackParser$getInstance(), it.s24('when')));
+    return new PackActorSpec(sprite, coerceIn_0(it.x28('x'), -64, 320), coerceIn_0(it.x28('y'), -64, 400), ContentPackParser$cue(ContentPackParser$getInstance(), it.v27('when')));
   };
 }
 function ContentPackParser$moon$at($json, $landscape, key) {
-  var tmp0_safe_receiver = $json.a26(key);
+  var tmp0_safe_receiver = $json.d29(key);
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
@@ -771,39 +783,39 @@ function ContentPackParser$moon$at($json, $landscape, key) {
   return tmp_0;
 }
 function ContentPackParser$ContentPackParser$thought$lambda(it) {
-  return ContentPackParser$getInstance().x24_1.r9(it);
+  return ContentPackParser$getInstance().a28_1.r9(it);
 }
 function ContentPackParser$ContentPackParser$names$lambda(it) {
-  return ContentPackParser$getInstance().x24_1.r9(it);
+  return ContentPackParser$getInstance().a28_1.r9(it);
 }
 function ContentPackParser() {
   ContentPackParser$instance = this;
-  this.t24_1 = ContentPackParser$whole(this, '[a-z0-9][a-z0-9-]{1,31}');
-  this.u24_1 = ContentPackParser$whole(this, '[a-z0-9][a-z0-9-]{1,23}');
-  this.v24_1 = ContentPackParser$whole(this, '[A-Za-z][A-Za-z0-9]{1,31}|item:[a-z0-9][a-z0-9-]{1,23}:(icon|growing|ripe)|scene:[a-z0-9][a-z0-9-]{1,23}:[a-zA-Z][a-zA-Z0-9-]{0,23}');
-  this.w24_1 = ContentPackParser$whole(this, '[a-zA-Z][a-zA-Z0-9-]{0,23}');
-  this.x24_1 = ContentPackParser$whole(this, '[a-z]{2,3}');
-  this.y24_1 = ContentPackParser$whole(this, '#[0-9a-fA-F]{6}');
-  this.z24_1 = setOf(['meadow', 'snow']);
-  this.a25_1 = 48;
-  this.b25_1 = 128;
-  this.c25_1 = 8;
-  this.d25_1 = 400;
-  this.e25_1 = 12;
-  this.f25_1 = 40;
-  this.g25_1 = 6;
-  this.h25_1 = 12;
-  this.i25_1 = 200;
-  this.j25_1 = 20;
-  this.k25_1 = 8;
-  this.l25_1 = 16;
-  this.m25_1 = 1440;
-  this.n25_1 = 5000;
-  this.o25_1 = 6;
-  this.p25_1 = 80;
-  this.q25_1 = 360;
-  this.r25_1 = 540;
-  this.s25_1 = '#8a94b8';
+  this.w27_1 = ContentPackParser$whole(this, '[a-z0-9][a-z0-9-]{1,31}');
+  this.x27_1 = ContentPackParser$whole(this, '[a-z0-9][a-z0-9-]{1,23}');
+  this.y27_1 = ContentPackParser$whole(this, '[A-Za-z][A-Za-z0-9]{1,31}|item:[a-z0-9][a-z0-9-]{1,23}:(icon|growing|ripe)|scene:[a-z0-9][a-z0-9-]{1,23}:[a-zA-Z][a-zA-Z0-9-]{0,23}');
+  this.z27_1 = ContentPackParser$whole(this, '[a-zA-Z][a-zA-Z0-9-]{0,23}');
+  this.a28_1 = ContentPackParser$whole(this, '[a-z]{2,3}');
+  this.b28_1 = ContentPackParser$whole(this, '#[0-9a-fA-F]{6}');
+  this.c28_1 = setOf(['meadow', 'snow']);
+  this.d28_1 = 48;
+  this.e28_1 = 128;
+  this.f28_1 = 8;
+  this.g28_1 = 400;
+  this.h28_1 = 12;
+  this.i28_1 = 40;
+  this.j28_1 = 6;
+  this.k28_1 = 12;
+  this.l28_1 = 200;
+  this.m28_1 = 20;
+  this.n28_1 = 8;
+  this.o28_1 = 16;
+  this.p28_1 = 1440;
+  this.q28_1 = 5000;
+  this.r28_1 = 6;
+  this.s28_1 = 80;
+  this.t28_1 = 360;
+  this.u28_1 = 540;
+  this.v28_1 = '#8a94b8';
   // Inline function 'kotlin.collections.associateBy' call
   var this_0 = get_entries();
   var capacity = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16);
@@ -822,15 +834,15 @@ function ContentPackParser() {
     var tmp$ret$2 = tmp + joinToString(tmp_0, '', VOID, VOID, VOID, VOID, ContentPackParser$ContentPackParser$MOODS$lambda);
     destination.o3(tmp$ret$2, element);
   }
-  this.t25_1 = destination;
+  this.w28_1 = destination;
 }
-protoOf(ContentPackParser).i26 = function (text) {
+protoOf(ContentPackParser).l29 = function (text) {
   // Inline function 'kotlin.runCatching' call
   var tmp;
   try {
     var tmp_0;
     try {
-      tmp_0 = JsonObject$Companion$instance.j26(text);
+      tmp_0 = JsonObject$Companion$instance.m29(text);
     } catch ($p) {
       if ($p instanceof JsonException) {
         var e = $p;
@@ -840,13 +852,13 @@ protoOf(ContentPackParser).i26 = function (text) {
       }
     }
     var json = tmp_0;
-    if (!(json.s24('format') === 'luma-content-pack'))
+    if (!(json.v27('format') === 'luma-content-pack'))
       throw new PackProblem('not a LUMA content pack');
-    var version = json.b26('version', -1);
+    var version = json.e29('version', -1);
     if (version < 1 || version > 1)
       throw new PackProblem('made for a newer LUMA (version ' + version + ')');
-    var id = json.s24('id');
-    if (!this.t24_1.r9(id))
+    var id = json.v27('id');
+    if (!this.w27_1.r9(id))
       throw new PackProblem('its id is not valid');
     var colours = ContentPackParser$list(this, json, 'colours', 48, ContentPackParser$ContentPackParser$parse$lambda(this));
     var looks = ContentPackParser$list(this, json, 'looks', 12, ContentPackParser$ContentPackParser$look$ref(this));
@@ -856,7 +868,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s = looks.i();
     while (_iterator__ex2g4s.j()) {
       var item = _iterator__ex2g4s.k();
-      var tmp$ret$4 = item.k1p_1;
+      var tmp$ret$4 = item.u1r_1;
       destination.h(tmp$ret$4);
     }
     if (!(toSet(destination).l() === looks.l()))
@@ -867,10 +879,10 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s_0 = looks.i();
     while (_iterator__ex2g4s_0.j()) {
       var item_0 = _iterator__ex2g4s_0.k();
-      var tmp$ret$7 = item_0.k1p_1;
+      var tmp$ret$7 = item_0.u1r_1;
       destination_0.h(tmp$ret$7);
     }
-    var lookIds = plus(this.z24_1, destination_0);
+    var lookIds = plus(this.c28_1, destination_0);
     var items = ContentPackParser$list(this, json, 'items', 40, ContentPackParser$ContentPackParser$item$ref(this));
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
@@ -878,7 +890,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s_1 = items.i();
     while (_iterator__ex2g4s_1.j()) {
       var item_1 = _iterator__ex2g4s_1.k();
-      var tmp$ret$10 = item_1.t1q_1;
+      var tmp$ret$10 = item_1.d1t_1;
       destination_1.h(tmp$ret$10);
     }
     if (!(toSet(destination_1).l() === items.l()))
@@ -890,7 +902,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s_2 = scenes.i();
     while (_iterator__ex2g4s_2.j()) {
       var item_2 = _iterator__ex2g4s_2.k();
-      var tmp$ret$13 = item_2.k1o_1;
+      var tmp$ret$13 = item_2.q1q_1;
       destination_2.h(tmp$ret$13);
     }
     if (!(toSet(destination_2).l() === scenes.l()))
@@ -902,7 +914,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s_3 = landscapes.i();
     while (_iterator__ex2g4s_3.j()) {
       var item_3 = _iterator__ex2g4s_3.k();
-      var tmp$ret$16 = item_3.u1o_1;
+      var tmp$ret$16 = item_3.a1r_1;
       destination_3.h(tmp$ret$16);
     }
     if (!(toSet(destination_3).l() === landscapes.l()))
@@ -913,7 +925,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var _iterator__ex2g4s_4 = landscapes.i();
     while (_iterator__ex2g4s_4.j()) {
       var item_4 = _iterator__ex2g4s_4.k();
-      var tmp$ret$19 = item_4.u1o_1;
+      var tmp$ret$19 = item_4.a1r_1;
       destination_4.h(tmp$ret$19);
     }
     var landscapeIds = toSet(destination_4);
@@ -931,14 +943,14 @@ protoOf(ContentPackParser).i26 = function (text) {
     var tmp_2 = tmp_1;
     var tmp_3 = ContentPackParser$text(this, json, 'author', 40);
     var tmp_4 = ContentPackParser$text(this, json, 'description', 200);
-    var tmp0_safe_receiver = json.v25('credits');
+    var tmp0_safe_receiver = json.y28('credits');
     var tmp_5;
     if (tmp0_safe_receiver == null) {
       tmp_5 = null;
     } else {
       // Inline function 'kotlin.let' call
       // Inline function 'kotlin.comparisons.minOf' call
-      var a = tmp0_safe_receiver.x25();
+      var a = tmp0_safe_receiver.a29();
       // Inline function 'kotlin.collections.List' call
       // Inline function 'kotlin.collections.MutableList' call
       var size = Math.min(a, 20);
@@ -949,7 +961,7 @@ protoOf(ContentPackParser).i26 = function (text) {
         do {
           var index = inductionVariable;
           inductionVariable = inductionVariable + 1 | 0;
-          var tmp$ret$30 = ContentPackParser$plain(this, tmp0_safe_receiver.y25(index), 60);
+          var tmp$ret$30 = ContentPackParser$plain(this, tmp0_safe_receiver.b29(index), 60);
           list.h(tmp$ret$30);
         }
          while (inductionVariable < size);
@@ -959,7 +971,7 @@ protoOf(ContentPackParser).i26 = function (text) {
     var tmp0_elvis_lhs = tmp_5;
     var tmp$ret$31 = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
     // Inline function 'kotlin.Result$Companion.success' call
-    var value = new ContentPack(id, tmp_2, tmp_3, tmp_4, tmp$ret$31, coerceAtLeast(json.b26('catalog', 1), 1), colours, sprites, looks, items, scenes, landscapes, thoughts);
+    var value = new ContentPack(id, tmp_2, tmp_3, tmp_4, tmp$ret$31, coerceAtLeast(json.e29('catalog', 1), 1), colours, sprites, looks, items, scenes, landscapes, thoughts);
     tmp = Result$__init__impl__6qmjmw(value);
   } catch ($p_0) {
     var tmp_6;
@@ -974,7 +986,7 @@ protoOf(ContentPackParser).i26 = function (text) {
   }
   return tmp;
 };
-protoOf(ContentPackParser).f26 = function (path) {
+protoOf(ContentPackParser).i29 = function (path) {
   var tmp;
   var tmp_0;
   var tmp_1;
@@ -1015,8 +1027,8 @@ function PackProblem(message) {
 var JsonObject$Companion$instance;
 function JsonObject$Companion() {
 }
-protoOf(JsonObject$Companion).j26 = function (text) {
-  var tmp = (new JsonReader(text)).m26();
+protoOf(JsonObject$Companion).m29 = function (text) {
+  var tmp = (new JsonReader(text)).p29();
   var tmp0_elvis_lhs = tmp instanceof JsonObject ? tmp : null;
   var tmp_0;
   if (tmp0_elvis_lhs == null) {
@@ -1027,41 +1039,41 @@ protoOf(JsonObject$Companion).j26 = function (text) {
   return tmp_0;
 };
 function JsonObject(values) {
-  this.r24_1 = values;
+  this.u27_1 = values;
 }
-protoOf(JsonObject).e26 = function () {
-  return this.r24_1.v1().i();
+protoOf(JsonObject).h29 = function () {
+  return this.u27_1.v1().i();
 };
-protoOf(JsonObject).d26 = function (key, fallback) {
-  return stringOf(this.r24_1.u1(key), fallback);
+protoOf(JsonObject).g29 = function (key, fallback) {
+  return stringOf(this.u27_1.u1(key), fallback);
 };
-protoOf(JsonObject).s24 = function (key, fallback, $super) {
+protoOf(JsonObject).v27 = function (key, fallback, $super) {
   fallback = fallback === VOID ? '' : fallback;
-  return $super === VOID ? this.d26(key, fallback) : $super.d26.call(this, key, fallback);
+  return $super === VOID ? this.g29(key, fallback) : $super.g29.call(this, key, fallback);
 };
-protoOf(JsonObject).b26 = function (key, fallback) {
-  var tmp0_safe_receiver = wholeOf(this.r24_1.u1(key));
+protoOf(JsonObject).e29 = function (key, fallback) {
+  var tmp0_safe_receiver = wholeOf(this.u27_1.u1(key));
   var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : convertToInt(tmp0_safe_receiver);
   return tmp1_elvis_lhs == null ? fallback : tmp1_elvis_lhs;
 };
-protoOf(JsonObject).u25 = function (key, fallback, $super) {
+protoOf(JsonObject).x28 = function (key, fallback, $super) {
   fallback = fallback === VOID ? 0 : fallback;
-  return $super === VOID ? this.b26(key, fallback) : $super.b26.call(this, key, fallback);
+  return $super === VOID ? this.e29(key, fallback) : $super.e29.call(this, key, fallback);
 };
-protoOf(JsonObject).h26 = function (key, fallback) {
-  var tmp0_elvis_lhs = numberOf(this.r24_1.u1(key));
+protoOf(JsonObject).k29 = function (key, fallback) {
+  var tmp0_elvis_lhs = numberOf(this.u27_1.u1(key));
   return tmp0_elvis_lhs == null ? fallback : tmp0_elvis_lhs;
 };
-protoOf(JsonObject).c26 = function (key, fallback) {
-  var tmp0_elvis_lhs = booleanOf(this.r24_1.u1(key));
+protoOf(JsonObject).f29 = function (key, fallback) {
+  var tmp0_elvis_lhs = booleanOf(this.u27_1.u1(key));
   return tmp0_elvis_lhs == null ? fallback : tmp0_elvis_lhs;
 };
-protoOf(JsonObject).a26 = function (key) {
-  var tmp = this.r24_1.u1(key);
+protoOf(JsonObject).d29 = function (key) {
+  var tmp = this.u27_1.u1(key);
   return tmp instanceof JsonObject ? tmp : null;
 };
-protoOf(JsonObject).v25 = function (key) {
-  var tmp = this.r24_1.u1(key);
+protoOf(JsonObject).y28 = function (key) {
+  var tmp = this.u27_1.u1(key);
   return tmp instanceof JsonArray ? tmp : null;
 };
 function JsonException(message) {
@@ -1069,24 +1081,24 @@ function JsonException(message) {
   captureStack(this, JsonException);
 }
 function JsonArray(values) {
-  this.w25_1 = values;
+  this.z28_1 = values;
 }
-protoOf(JsonArray).x25 = function () {
-  return this.w25_1.l();
+protoOf(JsonArray).a29 = function () {
+  return this.z28_1.l();
 };
-protoOf(JsonArray).n26 = function (index, fallback) {
-  return stringOf(getOrNull(this.w25_1, index), fallback);
+protoOf(JsonArray).q29 = function (index, fallback) {
+  return stringOf(getOrNull(this.z28_1, index), fallback);
 };
-protoOf(JsonArray).y25 = function (index, fallback, $super) {
+protoOf(JsonArray).b29 = function (index, fallback, $super) {
   fallback = fallback === VOID ? '' : fallback;
-  return $super === VOID ? this.n26(index, fallback) : $super.n26.call(this, index, fallback);
+  return $super === VOID ? this.q29(index, fallback) : $super.q29.call(this, index, fallback);
 };
-protoOf(JsonArray).z25 = function (index, fallback) {
-  var tmp0_elvis_lhs = wholeOf(getOrNull(this.w25_1, index));
+protoOf(JsonArray).c29 = function (index, fallback) {
+  var tmp0_elvis_lhs = wholeOf(getOrNull(this.z28_1, index));
   return tmp0_elvis_lhs == null ? fallback : tmp0_elvis_lhs;
 };
-protoOf(JsonArray).g26 = function (index) {
-  var tmp = getOrNull(this.w25_1, index);
+protoOf(JsonArray).j29 = function (index) {
+  var tmp = getOrNull(this.z28_1, index);
   return tmp instanceof JsonObject ? tmp : null;
 };
 function stringOf(value, fallback) {
@@ -1095,7 +1107,7 @@ function stringOf(value, fallback) {
     tmp = value;
   } else {
     if (value instanceof JsonNumber) {
-      tmp = value.o26_1;
+      tmp = value.r29_1;
     } else {
       if (!(value == null) && typeof value === 'boolean') {
         tmp = value.toString();
@@ -1109,7 +1121,7 @@ function stringOf(value, fallback) {
 function wholeOf(value) {
   var tmp;
   if (value instanceof JsonNumber) {
-    tmp = value.o26_1;
+    tmp = value.r29_1;
   } else {
     if (!(value == null) && typeof value === 'string') {
       // Inline function 'kotlin.text.trim' call
@@ -1132,7 +1144,7 @@ function wholeOf(value) {
 function numberOf(value) {
   var tmp;
   if (value instanceof JsonNumber) {
-    tmp = toDoubleOrNull(value.o26_1);
+    tmp = toDoubleOrNull(value.r29_1);
   } else {
     if (!(value == null) && typeof value === 'string') {
       // Inline function 'kotlin.text.trim' call
@@ -1167,10 +1179,10 @@ function JsonReader$readValue($this, depth) {
     JsonReader$fail($this, 'nested too deep');
   }
   JsonReader$skipSpace($this);
-  if ($this.l26_1 >= $this.k26_1.length) {
+  if ($this.o29_1 >= $this.n29_1.length) {
     JsonReader$fail($this, 'it ends too soon');
   }
-  var c = charCodeAt($this.k26_1, $this.l26_1);
+  var c = charCodeAt($this.n29_1, $this.o29_1);
   var tmp;
   if (c === Char$__init__impl__fq95zl(123)) {
     tmp = JsonReader$readObject($this, depth);
@@ -1196,12 +1208,12 @@ function JsonReader$readValue($this, depth) {
   return tmp;
 }
 function JsonReader$readObject($this, depth) {
-  $this.l26_1 = $this.l26_1 + 1 | 0;
+  $this.o29_1 = $this.o29_1 + 1 | 0;
   var values = LinkedHashMap$LinkedHashMap_init_$Create$();
   JsonReader$skipSpace($this);
   var tmp = JsonReader$peek($this);
   if (equals(tmp == null ? null : new Char(tmp), new Char(Char$__init__impl__fq95zl(125)))) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
     return new JsonObject(values);
   }
   $l$loop: while (true) {
@@ -1232,12 +1244,12 @@ function JsonReader$readObject($this, depth) {
   }
 }
 function JsonReader$readArray($this, depth) {
-  $this.l26_1 = $this.l26_1 + 1 | 0;
+  $this.o29_1 = $this.o29_1 + 1 | 0;
   var values = ArrayList$ArrayList_init_$Create$_0();
   JsonReader$skipSpace($this);
   var tmp = JsonReader$peek($this);
   if (equals(tmp == null ? null : new Char(tmp), new Char(Char$__init__impl__fq95zl(93)))) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
     return new JsonArray(values);
   }
   $l$loop: while (true) {
@@ -1260,24 +1272,24 @@ function JsonReader$readArray($this, depth) {
   }
 }
 function JsonReader$readString($this) {
-  $this.l26_1 = $this.l26_1 + 1 | 0;
+  $this.o29_1 = $this.o29_1 + 1 | 0;
   var out = StringBuilder$StringBuilder_init_$Create$();
   while (true) {
-    if ($this.l26_1 >= $this.k26_1.length) {
+    if ($this.o29_1 >= $this.n29_1.length) {
       JsonReader$fail($this, 'a text never ends');
     }
-    var _unary__edvuaz = $this.l26_1;
-    $this.l26_1 = _unary__edvuaz + 1 | 0;
-    var c = charCodeAt($this.k26_1, _unary__edvuaz);
+    var _unary__edvuaz = $this.o29_1;
+    $this.o29_1 = _unary__edvuaz + 1 | 0;
+    var c = charCodeAt($this.n29_1, _unary__edvuaz);
     if (c === Char$__init__impl__fq95zl(34))
       return out.toString();
     else if (c === Char$__init__impl__fq95zl(92)) {
-      if ($this.l26_1 >= $this.k26_1.length) {
+      if ($this.o29_1 >= $this.n29_1.length) {
         JsonReader$fail($this, 'a text never ends');
       }
-      var _unary__edvuaz_0 = $this.l26_1;
-      $this.l26_1 = _unary__edvuaz_0 + 1 | 0;
-      var escaped = charCodeAt($this.k26_1, _unary__edvuaz_0);
+      var _unary__edvuaz_0 = $this.o29_1;
+      $this.o29_1 = _unary__edvuaz_0 + 1 | 0;
+      var escaped = charCodeAt($this.n29_1, _unary__edvuaz_0);
       if (escaped === Char$__init__impl__fq95zl(34) || (escaped === Char$__init__impl__fq95zl(92) || escaped === Char$__init__impl__fq95zl(47)))
         out.r6(escaped);
       else if (escaped === Char$__init__impl__fq95zl(98))
@@ -1291,10 +1303,10 @@ function JsonReader$readString($this) {
       else if (escaped === Char$__init__impl__fq95zl(116))
         out.r6(Char$__init__impl__fq95zl(9));
       else if (escaped === Char$__init__impl__fq95zl(117)) {
-        if (($this.l26_1 + 4 | 0) > $this.k26_1.length) {
+        if (($this.o29_1 + 4 | 0) > $this.n29_1.length) {
           JsonReader$fail($this, 'a \\u escape is cut short');
         }
-        var tmp0_safe_receiver = toIntOrNull(substring_0($this.k26_1, $this.l26_1, $this.l26_1 + 4 | 0), 16);
+        var tmp0_safe_receiver = toIntOrNull(substring_0($this.n29_1, $this.o29_1, $this.o29_1 + 4 | 0), 16);
         var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : numberToChar(tmp0_safe_receiver);
         var tmp;
         var tmp_0 = tmp1_elvis_lhs;
@@ -1304,7 +1316,7 @@ function JsonReader$readString($this) {
           tmp = tmp1_elvis_lhs;
         }
         out.r6(tmp);
-        $this.l26_1 = $this.l26_1 + 4 | 0;
+        $this.o29_1 = $this.o29_1 + 4 | 0;
       } else {
         JsonReader$fail($this, "'\\" + toString_0(escaped) + "' is not an escape");
       }
@@ -1315,17 +1327,17 @@ function JsonReader$readString($this) {
   }
 }
 function JsonReader$readNumber($this) {
-  var start = $this.l26_1;
+  var start = $this.o29_1;
   var tmp = JsonReader$peek($this);
   if (equals(tmp == null ? null : new Char(tmp), new Char(Char$__init__impl__fq95zl(45)))) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
   }
   if (!JsonReader$digits($this)) {
     JsonReader$fail($this, 'a number has no digits');
   }
   var tmp_0 = JsonReader$peek($this);
   if (equals(tmp_0 == null ? null : new Char(tmp_0), new Char(Char$__init__impl__fq95zl(46)))) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
     if (!JsonReader$digits($this)) {
       JsonReader$fail($this, 'a number has no digits after its point');
     }
@@ -1339,7 +1351,7 @@ function JsonReader$readNumber($this) {
     tmp_1 = equals(tmp_3 == null ? null : new Char(tmp_3), new Char(Char$__init__impl__fq95zl(69)));
   }
   if (tmp_1) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
     var tmp_4;
     var tmp_5 = JsonReader$peek($this);
     if (equals(tmp_5 == null ? null : new Char(tmp_5), new Char(Char$__init__impl__fq95zl(43)))) {
@@ -1349,20 +1361,20 @@ function JsonReader$readNumber($this) {
       tmp_4 = equals(tmp_6 == null ? null : new Char(tmp_6), new Char(Char$__init__impl__fq95zl(45)));
     }
     if (tmp_4) {
-      $this.l26_1 = $this.l26_1 + 1 | 0;
+      $this.o29_1 = $this.o29_1 + 1 | 0;
     }
     if (!JsonReader$digits($this)) {
       JsonReader$fail($this, 'a number has no digits in its exponent');
     }
   }
-  return new JsonNumber(substring_0($this.k26_1, start, $this.l26_1));
+  return new JsonNumber(substring_0($this.n29_1, start, $this.o29_1));
 }
 function JsonReader$digits($this) {
-  var start = $this.l26_1;
+  var start = $this.o29_1;
   $l$loop: while (true) {
     var tmp;
-    if ($this.l26_1 < $this.k26_1.length) {
-      var containsArg = charCodeAt($this.k26_1, $this.l26_1);
+    if ($this.o29_1 < $this.n29_1.length) {
+      var containsArg = charCodeAt($this.n29_1, $this.o29_1);
       tmp = Char$__init__impl__fq95zl(48) <= containsArg ? containsArg <= Char$__init__impl__fq95zl(57) : false;
     } else {
       tmp = false;
@@ -1370,27 +1382,27 @@ function JsonReader$digits($this) {
     if (!tmp) {
       break $l$loop;
     }
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
   }
-  return $this.l26_1 > start;
+  return $this.o29_1 > start;
 }
 function JsonReader$word($this, word, value) {
-  if (!startsWith_0($this.k26_1, word, $this.l26_1)) {
-    JsonReader$fail($this, "unexpected '" + toString_0(charCodeAt($this.k26_1, $this.l26_1)) + "'");
+  if (!startsWith_0($this.n29_1, word, $this.o29_1)) {
+    JsonReader$fail($this, "unexpected '" + toString_0(charCodeAt($this.n29_1, $this.o29_1)) + "'");
   }
-  $this.l26_1 = $this.l26_1 + word.length | 0;
+  $this.o29_1 = $this.o29_1 + word.length | 0;
   return value;
 }
 function JsonReader$skipSpace($this) {
-  while ($this.l26_1 < $this.k26_1.length && (charCodeAt($this.k26_1, $this.l26_1) === Char$__init__impl__fq95zl(32) || charCodeAt($this.k26_1, $this.l26_1) === Char$__init__impl__fq95zl(10) || charCodeAt($this.k26_1, $this.l26_1) === Char$__init__impl__fq95zl(13) || charCodeAt($this.k26_1, $this.l26_1) === Char$__init__impl__fq95zl(9))) {
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+  while ($this.o29_1 < $this.n29_1.length && (charCodeAt($this.n29_1, $this.o29_1) === Char$__init__impl__fq95zl(32) || charCodeAt($this.n29_1, $this.o29_1) === Char$__init__impl__fq95zl(10) || charCodeAt($this.n29_1, $this.o29_1) === Char$__init__impl__fq95zl(13) || charCodeAt($this.n29_1, $this.o29_1) === Char$__init__impl__fq95zl(9))) {
+    $this.o29_1 = $this.o29_1 + 1 | 0;
   }
 }
 function JsonReader$peek($this) {
-  return getOrNull_0($this.k26_1, $this.l26_1);
+  return getOrNull_0($this.n29_1, $this.o29_1);
 }
 function JsonReader$next($this) {
-  var tmp0_safe_receiver = getOrNull_0($this.k26_1, $this.l26_1);
+  var tmp0_safe_receiver = getOrNull_0($this.n29_1, $this.o29_1);
   var tmp;
   var tmp_0 = tmp0_safe_receiver;
   if ((tmp_0 == null ? null : new Char(tmp_0)) == null) {
@@ -1400,7 +1412,7 @@ function JsonReader$next($this) {
     // Inline function 'kotlin.also' call
     var this_0 = tmp_1 == null ? null : new Char(tmp_1);
     this_0.d1_1;
-    $this.l26_1 = $this.l26_1 + 1 | 0;
+    $this.o29_1 = $this.o29_1 + 1 | 0;
     tmp = this_0.d1_1;
   }
   return tmp;
@@ -1412,25 +1424,25 @@ function JsonReader$expect($this, c) {
   }
 }
 function JsonReader$fail($this, why) {
-  throw new JsonException(why + ' at character ' + $this.l26_1);
+  throw new JsonException(why + ' at character ' + $this.o29_1);
 }
 function JsonReader$Companion() {
-  this.p26_1 = 64;
+  this.s29_1 = 64;
 }
 function JsonReader(text) {
-  this.k26_1 = text;
-  this.l26_1 = 0;
+  this.n29_1 = text;
+  this.o29_1 = 0;
 }
-protoOf(JsonReader).m26 = function () {
+protoOf(JsonReader).p29 = function () {
   var value = JsonReader$readValue(this, 0);
   JsonReader$skipSpace(this);
-  if (!(this.l26_1 === this.k26_1.length)) {
+  if (!(this.o29_1 === this.n29_1.length)) {
     JsonReader$fail(this, 'something follows the value');
   }
   return value;
 };
 function JsonNumber(text) {
-  this.o26_1 = text;
+  this.r29_1 = text;
 }
 //region block: init
 JsonObject$Companion$instance = new JsonObject$Companion();

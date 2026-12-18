@@ -209,6 +209,7 @@ initMetadataForClass(PrimitiveKClassImpl, 'PrimitiveKClassImpl', VOID, KClassImp
 initMetadataForClass(SimpleKClassImpl, 'SimpleKClassImpl', VOID, KClassImpl);
 initMetadataForInterface(KProperty1, 'KProperty1');
 initMetadataForInterface(KMutableProperty0, 'KMutableProperty0');
+initMetadataForInterface(KMutableProperty1, 'KMutableProperty1', VOID, VOID, [KProperty1]);
 initMetadataForObject(PrimitiveClasses, 'PrimitiveClasses');
 initMetadataForClass(ConstrainedOnceSequence, 'ConstrainedOnceSequence');
 initMetadataForClass(StringBuilder, 'StringBuilder', StringBuilder$StringBuilder_init_$Create$_0, VOID, [CharSequence]);
@@ -756,16 +757,6 @@ function single(_this__u8e3s4) {
   }
   return tmp;
 }
-function firstOrNull(_this__u8e3s4) {
-  var tmp;
-  // Inline function 'kotlin.collections.isEmpty' call
-  if (_this__u8e3s4.length === 0) {
-    tmp = null;
-  } else {
-    tmp = _this__u8e3s4[0];
-  }
-  return tmp;
-}
 function toList(_this__u8e3s4) {
   switch (_this__u8e3s4.length) {
     case 0:
@@ -784,6 +775,16 @@ function toList(_this__u8e3s4) {
       var tmp$ret$0 = _this__u8e3s4.slice();
       tmp = asList(tmp$ret$0);
       break;
+  }
+  return tmp;
+}
+function firstOrNull(_this__u8e3s4) {
+  var tmp;
+  // Inline function 'kotlin.collections.isEmpty' call
+  if (_this__u8e3s4.length === 0) {
+    tmp = null;
+  } else {
+    tmp = _this__u8e3s4[0];
   }
   return tmp;
 }
@@ -4648,6 +4649,8 @@ function KProperty1() {
 }
 function KMutableProperty0() {
 }
+function KMutableProperty1() {
+}
 function get_functionClasses() {
   _init_properties_primitives_kt__3fums4();
   return functionClasses;
@@ -8107,6 +8110,7 @@ export {
   until_0 as until32cjhie5unyfs,
   until as until1jbpn0z3f8lbg,
   KMutableProperty0 as KMutableProperty025txtn5b59pq1,
+  KMutableProperty1 as KMutableProperty11e8g1gb0ecb9j,
   KProperty1 as KProperty1ca4yb4wlo496,
   asSequence as asSequence1nrrcrdtwpkc5,
   filter as filter184huxd00uyfg,

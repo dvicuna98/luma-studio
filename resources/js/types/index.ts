@@ -136,19 +136,25 @@ export interface LandscapeMoon {
     low: Spot;
 }
 
-/** A place for the launcher's point of view scene; its picture and map have addresses of their own. */
-export interface PackLandscape {
+/** What hangs in a landscape at one time of day. */
+export interface LandscapeAir {
+    moon: LandscapeMoon | null;
+    lamp: Spot | null;
+    mist_rgb: string;
+    mist_percent: number;
+    leaves: number;
+}
+
+/** A place for the launcher's point of view scene; its pictures and maps have addresses of their own. */
+export interface PackLandscape extends LandscapeAir {
     id: number;
     key: string;
     names: Names;
     /** What it suits, separated by commas. */
     moods: string;
     by_day: boolean;
-    moon: LandscapeMoon | null;
-    lamp: Spot | null;
-    mist_rgb: string;
-    mist_percent: number;
-    leaves: number;
+    /** The same place by night where it is `by_day`, by day where it is not; null when it is the same at any hour. */
+    other: (LandscapeAir & { updated_at: string }) | null;
     updated_at: string;
 }
 

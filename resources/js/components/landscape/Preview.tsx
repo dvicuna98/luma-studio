@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Segmented, Slider } from '@/components/ui';
 import { useLanguage } from '@/hooks/useLanguage';
-import type { LandscapeMap } from '@/lib/landscape';
-import { newPreview, showIn, type Engine, type LandscapeDetails } from '@/lib/landscapePreview';
+import { newPreview, showIn, type Engine, type LandscapeDraft } from '@/lib/landscapePreview';
 import { clockOf, frameCssSize, paintArgb } from '@/lib/playground';
 
 /** The launcher redraws the scene at most this often. */
@@ -19,22 +18,22 @@ type Sitter = 'cat' | 'robot';
 type Weather = 'clear' | 'cloudy' | 'rain' | 'snow';
 
 interface Props {
-    details: LandscapeDetails;
-    picture: Uint8ClampedArray;
-    map: LandscapeMap;
+    draft: LandscapeDraft;
+    /** The hour of the day it is shown at. */
+    hour: number;
+    onHour: (hour: number) => void;
     /** A phrase to read under whoever sits there. */
     phrase: string | null;
 }
 
 /** The landscape as a phone would show it, drawn by the launcher's own engine, a moment after each change. */
-export default function Preview({ details, picture, map, phrase }: Props) {
+export default function Preview({ draft, hour, onHour, phrase }: Props) {
     const { t, tm } = useLanguage();
     const [engine, setEngine] = useState<Engine | null>(null);
     const [problem, setProblem] = useState<string | null>(null);
     const [where, setWhere] = useState<Where>('page');
     const [sitter, setSitter] = useState<Sitter>('cat');
     const [weather, setWeather] = useState<Weather>('clear');
-    const [hour, setHour] = useState(21);
     const [size, setSize] = useState({ width: 0, height: 0, phraseTop: 0 });
     const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -56,7 +55,7 @@ export default function Preview({ details, picture, map, phrase }: Props) {
             engine.hour = hour;
             engine.weather = weather;
             engine.sitter = sitter;
-            setProblem(showIn(engine, details, picture, map, where === 'page'));
+            setProblem(showIn(engine, draft, where === 'page'));
 
             const frame = frameCssSize(engine.frameWidth, engine.frameHeight, engine.pixelSize);
             setSize({
@@ -67,7 +66,7 @@ export default function Preview({ details, picture, map, phrase }: Props) {
         }, SETTLE);
 
         return () => clearTimeout(timer);
-    }, [engine, details, picture, map, where, sitter, weather, hour]);
+    }, [engine, draft, where, sitter, weather, hour]);
 
     useEffect(() => {
         if (!engine) return;
@@ -156,15 +155,7 @@ export default function Preview({ details, picture, map, phrase }: Props) {
                     ]}
                 />
             </div>
-            <Slider
-                label={t('Hour')}
-                value={hour}
-                min={0}
-                max={23.75}
-                step={0.25}
-                format={clockOf}
-                onChange={setHour}
-            />
+            <Slider label={t('Hour')} value={hour} min={0} max={23.75} step={0.25} format={clockOf} onChange={onHour} />
         </div>
     );
 }

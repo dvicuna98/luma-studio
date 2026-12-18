@@ -5,12 +5,17 @@ import PrepareDialog from '@/components/landscape/PrepareDialog';
 import { Button, Chip, EmptyState, Field } from '@/components/ui';
 import { useLanguage } from '@/hooks/useLanguage';
 import { encodeMap, HEIGHT, keyFor, WIDTH, type LandscapeMap } from '@/lib/landscape';
+import { looksByDay } from '@/lib/landscapeArt';
 import { moodLabel, moodsOf } from '@/lib/moods';
 import { pngFile, type RgbaPicture } from '@/lib/pictures';
 import type { PackContent, PackLandscape, PackSummary } from '@/types';
 
 /** The most landscapes the launcher reads from a pack. */
 const MOST = 12;
+
+/** The two sides of a slanted cut through a picture: the day is seen on the left one, the night on the right one. */
+const LEFT_HALF = 'polygon(0 0, 62% 0, 38% 100%, 0 100%)';
+const RIGHT_HALF = 'polygon(62% 0, 100% 0, 100% 100%, 38% 100%)';
 
 function NewLandscape({ pack, taken, onClose }: { pack: PackSummary; taken: string[]; onClose: () => void }) {
     const { t, tm } = useLanguage();
@@ -22,6 +27,7 @@ function NewLandscape({ pack, taken, onClose }: { pack: PackSummary; taken: stri
         const data = {
             key: keyFor(name, taken),
             name: name.trim(),
+            by_day: looksByDay(picture.rgba, map.planes),
             picture: await pngFile(picture, 'picture.png'),
             map: await pngFile({ width: WIDTH, height: HEIGHT, rgba: encodeMap(map) }, 'map.png'),
         };
@@ -76,18 +82,30 @@ function LandscapeCard({
     return (
         <li className="soft lift flex flex-col p-2.5">
             <Link href={href}>
-                <img
-                    src={`${href}/picture?${encodeURIComponent(landscape.updated_at)}`}
-                    alt={name}
-                    loading="lazy"
-                    className="aspect-[2/3] w-full rounded-[14px] object-cover [image-rendering:pixelated]"
-                />
+                <span className="relative block overflow-hidden rounded-[14px]">
+                    <img
+                        src={`${href}/picture?${encodeURIComponent(landscape.updated_at)}`}
+                        alt={name}
+                        loading="lazy"
+                        className="aspect-[2/3] w-full object-cover [image-rendering:pixelated]"
+                    />
+                    {landscape.other && (
+                        <img
+                            src={`${href}/other/picture?${encodeURIComponent(landscape.other.updated_at)}`}
+                            alt=""
+                            loading="lazy"
+                            className="absolute inset-0 size-full object-cover [image-rendering:pixelated]"
+                            style={{ clipPath: landscape.by_day ? RIGHT_HALF : LEFT_HALF }}
+                        />
+                    )}
+                </span>
                 <span className="mt-3 block truncate px-1 text-sm font-medium">{name}</span>
                 <span className="block px-1 text-[11px] text-ink-soft">
                     {tn(phrases, '{count} phrase of its own', '{count} phrases of its own')}
                 </span>
             </Link>
             <div className="mt-2 flex flex-wrap gap-1 px-1">
+                {landscape.other && <Chip>{t('Day and night')}</Chip>}
                 {moods.length === 0 ? (
                     <span className="text-[11px] text-warn">{t('No mood yet')}</span>
                 ) : (

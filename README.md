@@ -100,7 +100,9 @@ A pack leaves the studio as a LUMA content pack: one `<name>.lumapack.json` hold
 - **Landscapes** for the POV scene, what the cat or the robot looks out over: any picture is framed, cut to few
   colours and given a ledge to sit on, then its map says which parts are near or far and which are water,
   stars, lights or leaves, so the launcher can put its moon, mist, rain and wind between them. The map is
-  guessed (`resources/js/lib/landscapeArt.ts`) and corrected by painting.
+  guessed (`resources/js/lib/landscapeArt.ts`) and corrected by painting. One can have a day and a night, each with
+  its picture, map, moon and air, and the launcher changes them with the sun; a first night can be made from the
+  day (`resources/js/lib/landscapeHours.ts`).
 - **Phrases** for that scene, in English and Spanish, each about one mood. By default the landscape changes to
   suit the day's phrase; one kept for good in the launcher's settings says the phrases written only for it.
 - **A theme**, edited with a preview of the home screen in light and dark.

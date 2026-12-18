@@ -26,6 +26,8 @@ pub struct NewLandscape {
     pub name: String,
     #[validate(max_length(24), not_regex(r"[<>]"))]
     pub name_es: Option<String>,
+    /// Whether the picture is lit by day; by night where it is not said.
+    pub by_day: Option<bool>,
     #[validate(required, image, max_kilobytes(2048))]
     pub picture: UploadedFile,
     #[validate(required, image, max_kilobytes(2048))]
@@ -95,6 +97,7 @@ pub async fn store(
         pack: &pack,
         key: form.key,
         names: names(&form.name, form.name_es.as_deref()),
+        by_day: form.by_day.unwrap_or_default(),
         picture,
         map,
     })
@@ -107,11 +110,12 @@ pub async fn store(
 pub async fn edit(
     Authenticated(user): Authenticated<User>,
     pack: Pack,
-    landscape: PackLandscape,
+    mut landscape: PackLandscape,
 ) -> laravel::Result<Page> {
     user.authorize(PackPolicy::view, &pack).await?;
     laravel::abort_unless(landscape.pack_id == pack.id, 404)?;
 
+    landscape.load(PackLandscape::other).await?;
     let editable = user.can(PackPolicy::update, &pack).await?;
     let thoughts = pack.thoughts().order_by(PackThought::id.asc()).get().await?;
     let sprites = pack.sprites().count().await?;
@@ -146,6 +150,40 @@ fn moon_of(value: Value) -> Option<Value> {
     Some(json!({ "style": style, "high": high, "low": low }))
 }
 
+/// What hangs in a landscape, once it is known to be right: its moon, its lamp and the colour of its mist.
+pub struct Air {
+    pub moon: Option<Value>,
+    pub lamp: Option<Value>,
+    pub mist_rgb: String,
+}
+
+impl Air {
+    /// The moon and the lamp are JSON, empty where there is none.
+    pub fn of(moon: Option<&str>, lamp: Option<&str>, mist_rgb: &str) -> laravel::Result<Self> {
+        let moon = match parsed(moon) {
+            Some(None) => None,
+            Some(Some(moon)) => match moon_of(moon) {
+                Some(moon) => Some(moon),
+                None => invalid!(moon => "Give the moon a style and its two places on the picture."),
+            },
+            None => invalid!(moon => "This is not valid JSON."),
+        };
+        let lamp = match parsed(lamp) {
+            Some(None) => None,
+            Some(Some(lamp)) => match spot(&lamp) {
+                Some(lamp) => Some(lamp),
+                None => invalid!(lamp => "Put the lamp on the picture."),
+            },
+            None => invalid!(lamp => "This is not valid JSON."),
+        };
+        let Some(mist_rgb) = glow_colours(mist_rgb).into_iter().next() else {
+            invalid!(mist_rgb => "The colour of the mist is #rrggbb.");
+        };
+
+        Ok(Self { moon, lamp, mist_rgb })
+    }
+}
+
 pub async fn update(
     Authenticated(user): Authenticated<User>,
     pack: Pack,
@@ -158,33 +196,15 @@ pub async fn update(
     let Some(moods) = moods(form.moods.as_deref().unwrap_or_default()) else {
         invalid!(moods => "Choose moods from the list.");
     };
-    let moon = match parsed(form.moon.as_deref()) {
-        Some(None) => None,
-        Some(Some(moon)) => match moon_of(moon) {
-            Some(moon) => Some(moon),
-            None => invalid!(moon => "Give the moon a style and its two places on the picture."),
-        },
-        None => invalid!(moon => "This is not valid JSON."),
-    };
-    let lamp = match parsed(form.lamp.as_deref()) {
-        Some(None) => None,
-        Some(Some(lamp)) => match spot(&lamp) {
-            Some(lamp) => Some(lamp),
-            None => invalid!(lamp => "Put the lamp on the picture."),
-        },
-        None => invalid!(lamp => "This is not valid JSON."),
-    };
-    let Some(mist_rgb) = glow_colours(&form.mist_rgb).into_iter().next() else {
-        invalid!(mist_rgb => "The colour of the mist is #rrggbb.");
-    };
+    let air = Air::of(form.moon.as_deref(), form.lamp.as_deref(), &form.mist_rgb)?;
 
     update!(landscape {
         names: names(&form.name, form.name_es.as_deref()),
         moods: moods.join(","),
         by_day: form.by_day,
-        moon,
-        lamp,
-        mist_rgb,
+        moon: air.moon,
+        lamp: air.lamp,
+        mist_rgb: air.mist_rgb,
         mist_percent: form.mist_percent,
         leaves: form.leaves,
     })

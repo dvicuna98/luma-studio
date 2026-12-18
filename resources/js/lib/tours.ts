@@ -186,7 +186,7 @@ export const TOURS: readonly Tour[] = [
     {
         id: 'landscape-essentials',
         title: msg('Painting a landscape'),
-        summary: msg('The map, the moods, the moon and the mist.'),
+        summary: msg('The map, its day and its night, the moods, the moon and the mist.'),
         area: 'landscape',
         essential: true,
         steps: [
@@ -211,6 +211,14 @@ export const TOURS: readonly Tour[] = [
                     'Choose how far a part is, or what it is, and paint over it: water, falling water, stars, small lights and leaves come alive.',
                 ),
                 side: 'left',
+            },
+            {
+                target: 'landscape-hours',
+                title: msg('By day and by night'),
+                text: msg(
+                    'Add a second picture of the same place and the launcher changes it as the sun comes and goes. A night can also be made from the day you have, and then corrected.',
+                ),
+                side: 'bottom',
             },
             {
                 target: 'landscape-moods',

@@ -7,6 +7,7 @@ pub mod pack_colours;
 pub mod pack_exports;
 pub mod pack_items;
 pub mod pack_landscape_art;
+pub mod pack_landscape_hours;
 pub mod pack_landscapes;
 pub mod pack_looks;
 pub mod pack_pictures;

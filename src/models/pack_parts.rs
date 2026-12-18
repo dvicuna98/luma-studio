@@ -1,7 +1,7 @@
 //! What a pack holds besides its drawings: looks for the island, new things for its store, whole
 //! scenes, the pictures they use, and landscapes and thoughts for the point of view. Each belongs to one pack and goes with it.
 
-use laravel::model::{BelongsTo, model};
+use laravel::model::{BelongsTo, HasOne, model};
 use laravel::time::Timestamp;
 
 use crate::models::Pack;
@@ -88,7 +88,7 @@ pub struct PackScene {
 }
 
 /// A landscape for the point of view scene: its picture and the map of how far and what each pixel is, both
-/// PNGs of the same size kept as base64.
+/// PNGs of the same size kept as base64. It is the same at any hour unless it has an `other`.
 #[model]
 pub struct PackLandscape {
     pub id: u64,
@@ -118,6 +118,8 @@ pub struct PackLandscape {
 
     #[belongs_to]
     pub pack: BelongsTo<Pack>,
+    #[has_one]
+    pub other: HasOne<Option<PackLandscapeHour>>,
 }
 
 impl PackLandscape {
@@ -128,6 +130,38 @@ impl PackLandscape {
             format!("landscapes/{}-map.png", self.key),
         )
     }
+
+    /// The paths of the picture and the map of its other hour. No key holds a slash, so no landscape's are these.
+    pub fn other_paths(&self) -> (String, String) {
+        (
+            format!("landscapes/{}/other.png", self.key),
+            format!("landscapes/{}/other-map.png", self.key),
+        )
+    }
+}
+
+/// A landscape at its other hour: by night where the landscape is by day, by day where it is not.
+#[model]
+pub struct PackLandscapeHour {
+    pub id: u64,
+    pub pack_landscape_id: u64,
+    pub moon: Option<serde_json::Value>,
+    pub lamp: Option<serde_json::Value>,
+    #[default]
+    pub mist_rgb: String,
+    #[default]
+    pub mist_percent: u32,
+    #[default]
+    pub leaves: u32,
+    #[serde(skip)]
+    pub picture: String,
+    #[serde(skip)]
+    pub map: String,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[belongs_to]
+    pub pack_landscape: BelongsTo<PackLandscape>,
 }
 
 /// A line for whoever sits before a landscape to say, about one mood.

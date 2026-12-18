@@ -169,7 +169,7 @@ function dithered(x: number, y: number, share: number): boolean {
 }
 
 /** A number from 0 to 1 that is always the same for the same place. */
-function hash(x: number, y: number, seed = 0): number {
+export function hash(x: number, y: number, seed = 0): number {
     let value = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 974711);
     value = Math.imul(value ^ (value >>> 13), 1274126177);
 
@@ -335,6 +335,9 @@ const SKY_RANGE = 34;
 /** How many rows in a row a column may be something else, as a cloud, before what is under it is no longer sky. */
 const SKY_GAP = 45;
 
+/** How near the sky's own colour it has to be to be sky after more than those, as it is under a branch. */
+const SKY_AGAIN = 12;
+
 /** How far from the sky's trend a pixel's own change from row to row may be and still follow it. */
 const SKY_TREND = 0.35;
 
@@ -368,9 +371,11 @@ function withoutHills(sky: Uint8Array, soft: Float32Array): void {
     let trend = middle(start.map((x) => changeAt(x, 0)));
 
     for (let y = 0; y < LEDGE; y++) {
-        const alike = columns.filter(
-            (x) => y - lastSeen[x] <= SKY_GAP && sky[y * WIDTH + x] && off(colourAt(x, y), own) <= SKY_RANGE,
-        );
+        const alike = columns.filter((x) => {
+            const range = y - lastSeen[x] <= SKY_GAP ? SKY_RANGE : SKY_AGAIN;
+
+            return sky[y * WIDTH + x] && off(colourAt(x, y), own) <= range;
+        });
         // Those that change as the sky has been changing say where it goes on to.
         const following = alike.filter((x) => off(changeAt(x, y), trend) <= SKY_TREND);
         if (following.length >= 8) {
@@ -433,9 +438,27 @@ const STAR_SIZE = 12;
 const CLOUD_SIZE = 96;
 const LIGHT_SIZE = 90;
 
+/** How light a colour is to the eye, 0 to 255. */
+export const lightOf = ([red, green, blue]: readonly number[]): number => red * 0.3 + green * 0.59 + blue * 0.11;
+
+/** How light the sky of a day is at least. */
+const DAYLIGHT = 105;
+
+/** Whether a picture looks painted by day: its sky is light, or all that is not foot where none of it is sky. */
+export function looksByDay(rgba: Uint8ClampedArray, planes: Uint8Array): boolean {
+    const anySky = planes.includes(SKY);
+    let [light, pixels] = [0, 0];
+    for (let at = 0; at < FOOT.from * WIDTH; at++) {
+        if (anySky && planes[at] !== SKY) continue;
+        light += lightOf([rgba[at * 4], rgba[at * 4 + 1], rgba[at * 4 + 2]]);
+        pixels++;
+    }
+    return light / pixels >= DAYLIGHT;
+}
+
 /**
  * A first guess of a picture's map, for its creator to correct: what is reached from the top without a sudden
- * change is sky, specks in it are stars and what floats in it clouds; the rest is nearer the lower it stands, down to
+ * change is sky, specks in it are stars unless it is by day, and what floats in it clouds; the rest is nearer the lower it stands, down to
  * the ledge; small warm glows are windows.
  */
 export function guessMap(rgba: Uint8ClampedArray): LandscapeMap {
@@ -465,7 +488,8 @@ export function guessMap(rgba: Uint8ClampedArray): LandscapeMap {
     }
 
     const light = (at: number) => rgba[at * 4] + rgba[at * 4 + 1] + rgba[at * 4 + 2];
-    for (let at = 0; at < (LEDGE - 1) * WIDTH; at++) {
+    const lastStar = looksByDay(rgba, map.planes) ? 0 : (LEDGE - 1) * WIDTH;
+    for (let at = 0; at < lastStar; at++) {
         if (map.planes[at] !== SKY || map.marks[at] !== NOTHING) continue;
         const around = soft[at * 3] + soft[at * 3 + 1] + soft[at * 3 + 2];
         const shines = (to: number) => map.planes[to] === SKY && light(to) > around + 120;

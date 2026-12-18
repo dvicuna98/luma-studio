@@ -19,7 +19,7 @@ pub struct LandscapeArt {
     pub map: UploadedFile,
 }
 
-fn png(data: &str) -> Streamed {
+pub fn png(data: &str) -> Streamed {
     let bytes = picture::base64_decode(data).unwrap_or_default();
 
     Streamed::channel(async move |sender| {

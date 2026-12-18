@@ -47,6 +47,32 @@ export default {
     'On a day whose phrase is about one of these, the launcher may choose this landscape. Pick at least one.':
         'El día en que la frase trate de uno de estos temas, el launcher puede elegir este paisaje. Marca al menos uno.',
 
+    // Its two hours.
+    'Day and night': 'Día y noche',
+    'This landscape is the same at any hour. Give it a second picture and the launcher changes it as the sun comes and goes.':
+        'Este paisaje es igual a cualquier hora. Dale una segunda imagen y el launcher lo cambia según sale y se pone el sol.',
+    'The launcher shows its day while the sun is up and its night once it is gone. Each has a picture, a map and an air of its own: choose which one to work on.':
+        'El launcher muestra su día mientras hay sol y su noche cuando se va. Cada uno tiene su imagen, su mapa y su aire: elige en cuál trabajar.',
+    'Which one to work on': 'En cuál trabajar',
+    'By night': 'De noche',
+    'Add its night': 'Añadir su noche',
+    'Add its day': 'Añadir su día',
+    'Make its night from this picture': 'Crear su noche a partir de esta imagen',
+    'Remove its night': 'Quitar su noche',
+    'Remove its day': 'Quitar su día',
+    'Remove its night? The landscape will be the same at any hour.':
+        '¿Quitar su noche? El paisaje será igual a cualquier hora.',
+    'Remove its day? The landscape will be the same at any hour.':
+        '¿Quitar su día? El paisaje será igual a cualquier hora.',
+    'Use the same place in another light, framed alike, so nothing jumps when the hour changes. Nothing changes until you save.':
+        'Usa el mismo lugar con otra luz y el mismo encuadre, para que nada salte al cambiar la hora. Nada cambia hasta que guardes.',
+    'Everything stands where it does in the other picture: start from its map':
+        'Todo está en el mismo sitio que en la otra imagen: empezar con su mapa',
+    'When the picture was painted': 'Cuándo se pintó la imagen',
+    'It is by day': 'Es de día',
+    'It is by night': 'Es de noche',
+    'Swap day and night': 'Intercambiar día y noche',
+
     // The map.
     'The map of the picture': 'El mapa de la imagen',
     'The picture of the landscape': 'La imagen del paisaje',
@@ -101,7 +127,6 @@ export default {
     Mist: 'Niebla',
     'Colour of the mist': 'Color de la niebla',
     'How far the wind moves the leaves': 'Cuánto mueve el viento las hojas',
-    'The picture is lit by day: its mist is lighter': 'La imagen es de día: su niebla es más clara',
 
     // On a phone.
     'On a phone': 'En un teléfono',
@@ -203,7 +228,11 @@ export default {
     'See the whole pack here as a phone would show it, at any hour and in any weather.':
         'Mira aquí todo el pack como lo mostraría un teléfono, a cualquier hora y con cualquier clima.',
     'Painting a landscape': 'Pintar un paisaje',
-    'The map, the moods, the moon and the mist.': 'El mapa, los temas, la luna y la niebla.',
+    'The map, its day and its night, the moods, the moon and the mist.':
+        'El mapa, su día y su noche, los temas, la luna y la niebla.',
+    'By day and by night': 'De día y de noche',
+    'Add a second picture of the same place and the launcher changes it as the sun comes and goes. A night can also be made from the day you have, and then corrected.':
+        'Añade una segunda imagen del mismo lugar y el launcher la cambia según sale y se pone el sol. También puedes crear la noche a partir del día que ya tienes y después corregirla.',
     'A picture with depth': 'Una imagen con profundidad',
     'The launcher puts the moon, the mist and the rain between the parts of your picture. This page tells it which part is near and which is far.':
         'El launcher pone la luna, la niebla y la lluvia entre las partes de tu imagen. Esta página le dice qué parte está cerca y cuál lejos.',

@@ -4,9 +4,9 @@ use laravel::prelude::*;
 
 use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews};
 use crate::http::handlers::{
-    catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_landscape_art, pack_landscapes,
-    pack_looks, pack_pictures, pack_playground, pack_publications, pack_scenes, pack_submissions, pack_themes,
-    pack_thoughts, packs, sessions, sprites, terms,
+    catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_items, pack_landscape_art,
+    pack_landscape_hours, pack_landscapes, pack_looks, pack_pictures, pack_playground, pack_publications, pack_scenes,
+    pack_submissions, pack_themes, pack_thoughts, packs, sessions, sprites, terms,
 };
 use crate::http::middleware::ensure_admin;
 
@@ -76,6 +76,26 @@ pub fn routes(route: &mut Router) {
             pack_landscape_art::picture,
         );
         route.get("/packs/{pack}/landscapes/{pack_landscape}/map", pack_landscape_art::map);
+        route.post(
+            "/packs/{pack}/landscapes/{pack_landscape}/other",
+            pack_landscape_hours::store,
+        );
+        route.put(
+            "/packs/{pack}/landscapes/{pack_landscape}/other",
+            pack_landscape_hours::update,
+        );
+        route.delete(
+            "/packs/{pack}/landscapes/{pack_landscape}/other",
+            pack_landscape_hours::destroy,
+        );
+        route.get(
+            "/packs/{pack}/landscapes/{pack_landscape}/other/picture",
+            pack_landscape_hours::picture,
+        );
+        route.get(
+            "/packs/{pack}/landscapes/{pack_landscape}/other/map",
+            pack_landscape_hours::map,
+        );
         route.post("/packs/{pack}/thoughts", pack_thoughts::store);
         route.put("/packs/{pack}/thoughts/{pack_thought}", pack_thoughts::update);
         route.delete("/packs/{pack}/thoughts/{pack_thought}", pack_thoughts::destroy);
