@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import Icon from '@/components/Icon';
 import { Button, Field, Segmented } from '@/components/ui';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage } from '@/hooks/useLanguage';
 import { artworkOf, slotOf } from '@/lib/catalog';
 import { msg } from '@/lib/i18n';
@@ -248,13 +249,18 @@ export function ArtistForm() {
     // The subject is for the owner's inbox, so it stays in English whatever the artist reads.
     const { form, sent, send, error, again } = useMessage('artist', 'Artist application');
     const { t } = useLanguage();
+    const accounts = useAccounts();
 
     if (sent) {
         return (
             <Thanks sprite="star" title={t('Welcome aboard, almost')} onAgain={again}>
-                {t(
-                    'We will look at your work and write to the address you gave. Meanwhile the studio is open: sign in and start a pack as a guest.',
-                )}
+                {accounts
+                    ? t(
+                          'We will look at your work and write to the address you gave. Meanwhile the studio is open: sign in and start a pack as a guest.',
+                      )
+                    : t(
+                          'We will look at your work and write to the address you gave. Meanwhile the studio is open: no account needed to start a pack.',
+                      )}
             </Thanks>
         );
     }
@@ -277,7 +283,7 @@ export function ArtistForm() {
                     maxLength={LIMITS.email}
                     autoComplete="email"
                     required
-                    hint={t('Use the one you will sign in with.')}
+                    hint={accounts ? t('Use the one you will sign in with.') : t('Where we write back to you.')}
                     value={form.data.email}
                     onChange={(event) => form.setData('email', event.target.value)}
                     error={error('email')}

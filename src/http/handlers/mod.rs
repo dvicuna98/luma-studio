@@ -22,3 +22,4 @@ pub mod packs;
 pub mod sessions;
 pub mod sprites;
 pub mod terms;
+pub mod visits;

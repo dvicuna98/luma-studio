@@ -1,4 +1,5 @@
 mod inspire;
+mod messages;
 
 use laravel::schedule::{self, Schedule};
 

@@ -139,8 +139,12 @@ function serverMessages(): Map<string, string> {
     return messages;
 }
 
-/** Sentences in the server's code that never reach a person: log lines, test names and the like. */
-const SERVER_ONLY = new Set<string>(['FIREBASE_PROJECT_ID is not set, so nobody can sign in.']);
+/** Sentences in the server's code that never reach a person in the browser: log lines, console output and the like. */
+const SERVER_ONLY = new Set<string>([
+    'FIREBASE_PROJECT_ID is not set, so nobody can sign in.',
+    // What the `messages` console command tells the owner.
+    'No open messages.',
+]);
 
 /** A phrase with each of its holes written `{}`, so `{frame}` in Rust and `{frame}` here compare whatever their names. */
 function shape(text: string): string {

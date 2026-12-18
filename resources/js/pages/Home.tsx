@@ -37,7 +37,8 @@ function Shortcut({ href, icon, title, children }: { href: string; icon: IconNam
 }
 
 export default function Home({ packs, stats, limit }: Props) {
-    const user = usePage<SharedProps>().props.auth.user;
+    const { auth, accounts } = usePage<SharedProps>().props;
+    const user = auth.user;
     const [creating, setCreating] = useState(false);
     const { t, tn } = useLanguage();
     const sentBack = packs.filter((pack) => pack.status === 'rejected');
@@ -49,11 +50,16 @@ export default function Home({ packs, stats, limit }: Props) {
             <PageHeader
                 eyebrow={t('Studio')}
                 title={
-                    <>
-                        {helloBefore}
-                        <span className="text-accent">{user?.name.split(' ')[0]}</span>
-                        {helloAfter}
-                    </>
+                    // A visitor has no name to be greeted by.
+                    user?.role === 'visitor' ? (
+                        t('Welcome to the studio')
+                    ) : (
+                        <>
+                            {helloBefore}
+                            <span className="text-accent">{user?.name.split(' ')[0]}</span>
+                            {helloAfter}
+                        </>
+                    )
                 }
                 subtitle={t('The launcher has {count} sprites waiting for your take on them.', {
                     count: slots.length,
@@ -72,7 +78,14 @@ export default function Home({ packs, stats, limit }: Props) {
             />
 
             <div className="space-y-4">
-                {user?.role === 'guest' && (
+                {!accounts && (
+                    <Banner tone="info" title={t('This studio is open')}>
+                        {t(
+                            'There is no account here: your packs are kept for this browser. Download a pack as a .luma file to keep it safe, to open it with LUMA or to carry it to another browser.',
+                        )}
+                    </Banner>
+                )}
+                {accounts && user?.role === 'guest' && (
                     <Banner tone="info" title={t('You are trying the studio as a guest')}>
                         {t(
                             'You can draw in one pack. Exporting and sending packs for review open up once the owner invites your address.',
@@ -93,7 +106,7 @@ export default function Home({ packs, stats, limit }: Props) {
                 ))}
             </div>
 
-            <section className="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <section className={`stagger mt-6 grid gap-4 sm:grid-cols-2 ${accounts ? 'lg:grid-cols-4' : ''}`}>
                 <Stat
                     label={tn(limit, 'of {count} pack', 'of {count} packs')}
                     value={stats.packs}
@@ -101,8 +114,12 @@ export default function Home({ packs, stats, limit }: Props) {
                     tone="accent"
                 />
                 <Stat label={t('sprites drawn')} value={stats.sprites} icon="edit" />
-                <Stat label={t('in review')} value={stats.in_review} icon="inbox" tone="warn" />
-                <Stat label={t('approved')} value={stats.approved} icon="check" tone="good" />
+                {accounts && (
+                    <>
+                        <Stat label={t('in review')} value={stats.in_review} icon="inbox" tone="warn" />
+                        <Stat label={t('approved')} value={stats.approved} icon="check" tone="good" />
+                    </>
+                )}
             </section>
 
             <section className="mt-12">
@@ -144,9 +161,15 @@ export default function Home({ packs, stats, limit }: Props) {
                     <Shortcut href="/guide" icon="guide" title={t('Read the guide')}>
                         {t("Sizes, colours, sets that go together and the editor's shortcuts.")}
                     </Shortcut>
-                    <Shortcut href="/packs" icon="send" title={t('Send for review')}>
-                        {t('Finished packs go to the owner, who approves them for the launcher.')}
-                    </Shortcut>
+                    {accounts ? (
+                        <Shortcut href="/packs" icon="send" title={t('Send for review')}>
+                            {t('Finished packs go to the owner, who approves them for the launcher.')}
+                        </Shortcut>
+                    ) : (
+                        <Shortcut href="/packs" icon="download" title={t('Take a pack out')}>
+                            {t('A finished pack downloads as a .luma file that LUMA opens on a phone.')}
+                        </Shortcut>
+                    )}
                 </div>
             </section>
 

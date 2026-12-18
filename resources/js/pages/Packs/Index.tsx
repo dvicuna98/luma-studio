@@ -3,6 +3,7 @@ import Layout from '@/components/Layout';
 import NewPackDialog from '@/components/NewPackDialog';
 import PackCard from '@/components/PackCard';
 import { Button, EmptyState, Field, PageHeader, Segmented } from '@/components/ui';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage } from '@/hooks/useLanguage';
 import { msg } from '@/lib/i18n';
 import type { PackStatus, PackSummary } from '@/types';
@@ -19,6 +20,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 
 export default function Index({ packs, limit }: { packs: PackSummary[]; limit: number }) {
     const { t } = useLanguage();
+    const accounts = useAccounts();
     const [creating, setCreating] = useState(false);
     const [filter, setFilter] = useState<Filter>('all');
     const [query, setQuery] = useState('');
@@ -38,15 +40,27 @@ export default function Index({ packs, limit }: { packs: PackSummary[]; limit: n
             <PageHeader
                 eyebrow={t('{count} of {limit}', { count: packs.length, limit })}
                 title={t('Your packs')}
-                subtitle={t(
-                    'A pack is a set of sprites you redesigned or added. Finish it, then export it or send it for review.',
-                )}
+                subtitle={
+                    accounts
+                        ? t(
+                              'A pack is a set of sprites you redesigned or added. Finish it, then export it or send it for review.',
+                          )
+                        : t(
+                              'A pack is a set of sprites you redesigned or added. Finish it, then download it as a .luma file.',
+                          )
+                }
                 actions={
                     <Button
                         variant="accent"
                         icon="plus"
                         disabled={full}
-                        title={full ? t('Your account holds no more packs') : undefined}
+                        title={
+                            full
+                                ? accounts
+                                    ? t('Your account holds no more packs')
+                                    : t('The studio keeps no more packs for this browser')
+                                : undefined
+                        }
                         onClick={() => setCreating(true)}
                     >
                         {t('New pack')}
@@ -69,19 +83,22 @@ export default function Index({ packs, limit }: { packs: PackSummary[]; limit: n
             ) : (
                 <>
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                        <Segmented
-                            label={t('Status')}
-                            value={filter}
-                            onChange={setFilter}
-                            options={FILTERS.map((option) => ({
-                                value: option.value,
-                                label: t(option.label),
-                                count:
-                                    option.value === 'all'
-                                        ? packs.length
-                                        : packs.filter((pack) => pack.status === option.value).length,
-                            }))}
-                        />
+                        {/* Nothing is sent in an open studio, so there is no status to tell packs apart by. */}
+                        {accounts && (
+                            <Segmented
+                                label={t('Status')}
+                                value={filter}
+                                onChange={setFilter}
+                                options={FILTERS.map((option) => ({
+                                    value: option.value,
+                                    label: t(option.label),
+                                    count:
+                                        option.value === 'all'
+                                            ? packs.length
+                                            : packs.filter((pack) => pack.status === option.value).length,
+                                }))}
+                            />
+                        )}
                         <Field
                             className="w-full sm:w-64"
                             type="search"

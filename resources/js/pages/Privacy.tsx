@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { LanguageToggle, Logo, ThemeToggle } from '@/components/Layout';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage } from '@/hooks/useLanguage';
 import { msg } from '@/lib/i18n';
 
@@ -70,6 +71,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function Privacy() {
     const { t, date } = useLanguage();
+    const accounts = useAccounts();
     const [writeBefore, writeAfter] = t(
         'To have your studio account, your packs or a message you sent deleted, or to ask anything about this page, write through the {link}.',
     ).split('{link}');
@@ -129,9 +131,13 @@ export default function Privacy() {
 
                 <Section title={t('The studio')}>
                     <p>
-                        {t(
-                            'Signing in uses your Google account through Firebase Authentication. The studio keeps your name, your email address and the identifier of that account, along with the packs you draw. A session cookie keeps you signed in; there are no advertising or tracking cookies.',
-                        )}
+                        {accounts
+                            ? t(
+                                  'Signing in uses your Google account through Firebase Authentication. The studio keeps your name, your email address and the identifier of that account, along with the packs you draw. A session cookie keeps you signed in; there are no advertising or tracking cookies.',
+                              )
+                            : t(
+                                  'The studio is open: there is no account and nothing to sign in to. A cookie lets it recognise your browser, so the packs you draw stay yours; it keeps those packs and nothing about who you are. There are no advertising or tracking cookies.',
+                              )}
                     </p>
                     <p>
                         {t(
@@ -144,7 +150,7 @@ export default function Privacy() {
                     <ul className="list-disc space-y-2 pl-5">
                         <li>{t('Open-Meteo, for the weather forecast, when you allow the approximate location.')}</li>
                         <li>{t('Google Play, for purchases and for delivering the app.')}</li>
-                        <li>{t('Google Firebase, for signing in to the studio.')}</li>
+                        {accounts && <li>{t('Google Firebase, for signing in to the studio.')}</li>}
                     </ul>
                     <p>{t('Nothing is sold, and nothing is shared with anyone for advertising.')}</p>
                 </Section>

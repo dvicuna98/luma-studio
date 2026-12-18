@@ -6,6 +6,11 @@ pub fn create() -> Application {
     configure().create()
 }
 
+/// A fresh application for tests of the open studio, the one without accounts.
+pub fn create_open() -> Application {
+    configure().with_envs([("STUDIO_ACCOUNTS", "false")]).create()
+}
+
 pub fn configure() -> ApplicationBuilder {
     crate::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -26,6 +31,8 @@ pub fn configure() -> ApplicationBuilder {
             ("WORKFLOW_STORE", "memory"),
             ("DATABASE_URL", "sqlite://storage/app/testing.sqlite?mode=rwc"),
             ("FIREBASE_PROJECT_ID", "luma-studio-test"),
+            // Most of what is tested lives where the studio has accounts; `create_open` turns them off.
+            ("STUDIO_ACCOUNTS", "true"),
             ("STUDIO_ADMIN_EMAILS", "owner@example.com"),
             ("STUDIO_OPEN_SIGNUP", "false"),
             ("STUDIO_DEV_LOGIN", "false"),

@@ -67,6 +67,25 @@ export default {
     'Ask to join': 'Pide unirte',
     'Tell us who you are. If it is a match, your address is invited and the studio opens up.':
         'Cuéntanos quién eres. Si encajas, invitamos tu correo y el estudio se abre para ti.',
+    // The open studio, the one without accounts.
+    'Tell us who you are. If it is a match, we write to you about making packs that ship with LUMA.':
+        'Cuéntanos quién eres. Si encajas, te escribimos para hacer packs que salgan con LUMA.',
+    'Take the pack with you': 'Llévate el pack',
+    'When nothing is missing, download it as a .luma file and open it with LUMA on your phone.':
+        'Cuando no falte nada, descárgalo como archivo .luma y ábrelo con LUMA en tu teléfono.',
+    'A pack is one file': 'Un pack es un solo archivo',
+    'A pack leaves the studio as a .luma file. Open it with LUMA, or pass it to a friend: no store in between.':
+        'Un pack sale del estudio como archivo .luma. Ábrelo con LUMA o pásaselo a alguien: sin tienda de por medio.',
+    'No account and nothing to install. Open the studio, draw, and take your pack out.':
+        'Sin cuenta y sin instalar nada. Abre el estudio, dibuja y llévate tu pack.',
+    'This studio is open': 'Este estudio está abierto',
+    'There is no account here: your packs are kept for this browser. Download a pack as a .luma file to keep it safe, to open it with LUMA or to carry it to another browser.':
+        'Aquí no hay cuentas: tus packs se guardan para este navegador. Descarga un pack como archivo .luma para conservarlo, abrirlo con LUMA o llevarlo a otro navegador.',
+    'Take a pack out': 'Sacar un pack',
+    'A finished pack downloads as a .luma file that LUMA opens on a phone.':
+        'Un pack terminado se descarga como archivo .luma, que LUMA abre en el teléfono.',
+    'The studio is open: there is no account and nothing to sign in to. A cookie lets it recognise your browser, so the packs you draw stay yours; it keeps those packs and nothing about who you are. There are no advertising or tracking cookies.':
+        'El estudio está abierto: no hay cuentas ni inicio de sesión. Una cookie le permite reconocer tu navegador, para que los packs que dibujas sigan siendo tuyos; guarda esos packs y nada sobre quién eres. No hay cookies de publicidad ni de seguimiento.',
 
     // Landing: feedback
     'Help shape LUMA': 'Ayuda a dar forma a LUMA',
@@ -108,6 +127,9 @@ export default {
     'Your name': 'Tu nombre',
     Email: 'Correo',
     'Use the one you will sign in with.': 'Usa el mismo con el que vas a iniciar sesión.',
+    'Where we write back to you.': 'Ahí te respondemos.',
+    'We will look at your work and write to the address you gave. Meanwhile the studio is open: no account needed to start a pack.':
+        'Revisaremos tu trabajo y te escribiremos al correo que nos diste. Mientras tanto, el estudio está abierto: no hace falta cuenta para empezar un pack.',
     'Where can we see your work? (optional)': '¿Dónde podemos ver tu trabajo? (opcional)',
     'About you and your pixels': 'Sobre ti y tus píxeles',
     'What you like to draw, and what you would redraw first on the island.':

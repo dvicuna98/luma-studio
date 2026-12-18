@@ -1,4 +1,5 @@
-export type Role = 'guest' | 'creator' | 'admin';
+/** A visitor works in an open studio, the one without accounts, and has none of their own. */
+export type Role = 'guest' | 'visitor' | 'creator' | 'admin';
 
 export type PackStatus = 'draft' | 'submitted' | 'approved' | 'rejected' | 'published';
 
@@ -12,6 +13,8 @@ export interface AuthUser {
 export interface SharedProps {
     name: string;
     auth: { user: AuthUser | null };
+    /** Whether the studio has accounts. Without them it is open: no sign-in, no review, packs leave as files. */
+    accounts: boolean;
     /** Packs waiting for the owner's review; only owners receive it. */
     review_queue?: number | null;
     /** Messages from the landing page still open; only owners receive it. */

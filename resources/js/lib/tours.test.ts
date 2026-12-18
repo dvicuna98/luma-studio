@@ -8,6 +8,7 @@ import {
     suggestions,
     TOURS,
     tourById,
+    toursOf,
     withDone,
     withOffered,
     withQueued,
@@ -27,6 +28,45 @@ describe('the tours themselves', () => {
     test('every area has exactly one essential tour', () => {
         for (const area of ['studio', 'pack', 'landscape', 'editor'] as const)
             expect(TOURS.filter((tour) => tour.essential && tour.area === area)).toHaveLength(1);
+    });
+});
+
+describe('the two kinds of studio', () => {
+    const said = (accounts: boolean) =>
+        toursOf(accounts)
+            .flatMap((tour) => tour.steps.map((step) => `${step.title} ${step.text}`))
+            .join(' ');
+
+    test('each shows every tour, with the steps that hold there and no others', () => {
+        for (const accounts of [true, false]) {
+            const tours = toursOf(accounts);
+
+            expect(tours.map((tour) => tour.id)).toEqual(TOURS.map((tour) => tour.id));
+            for (const tour of tours) {
+                expect(tour.steps.length).toBeGreaterThan(1);
+                for (const step of tour.steps)
+                    expect(step.only ?? (accounts ? 'accounts' : 'open')).toBe(accounts ? 'accounts' : 'open');
+            }
+        }
+    });
+
+    test('an open studio speaks of nothing it does not have', () => {
+        expect(said(false)).not.toMatch(/\breview\b|\bowner\b|\bexport/i);
+        expect(said(false)).toContain('No account needed');
+        expect(said(false)).toContain('Download .luma');
+    });
+
+    test('a studio with accounts still tells of sending a pack for review', () => {
+        expect(said(true)).toMatch(/\breview\b/);
+        expect(said(true)).not.toContain('No account needed');
+    });
+
+    test('what is offered and suggested comes from the studio at hand', () => {
+        const open = toursOf(false);
+
+        expect(offerFor('pack', NO_PROGRESS, open)).toBe(tourById('pack-essentials', open));
+        expect(suggestions(NO_PROGRESS, 'studio', open)[0]).toBe(tourById('studio-essentials', open));
+        expect(tourById('pack-essentials', open)).not.toEqual(tourById('pack-essentials', toursOf(true)));
     });
 });
 

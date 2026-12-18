@@ -6,20 +6,27 @@ use crate::http::handlers::admin::{invites, messages as inbox, overview, reviews
 use crate::http::handlers::{
     catalog, dev_sessions, home, messages, pack_colours, pack_exports, pack_files, pack_items, pack_landscape_art,
     pack_landscape_hours, pack_landscapes, pack_looks, pack_pictures, pack_playground, pack_publications, pack_scenes,
-    pack_submissions, pack_themes, pack_thoughts, packs, sessions, sprites, terms,
+    pack_submissions, pack_themes, pack_thoughts, packs, sessions, sprites, terms, visits,
 };
-use crate::http::middleware::ensure_admin;
+use crate::http::middleware::{accounts, ensure_admin};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", sessions::create);
         route
             .post("/login", sessions::store)
+            .middleware(accounts)
             .middleware(Throttle::per_minute(10));
         route
             .post("/dev-login", dev_sessions::store)
+            .middleware(accounts)
             .middleware(Throttle::per_minute(10));
     });
+
+    // The way into an open studio, the one without accounts. Each visit keeps a row, so it is throttled.
+    route
+        .post("/visit", visits::store)
+        .middleware(Throttle::per_minute(6).bucket("visits"));
 
     route.get("/", home::show);
     route.get("/about", home::about);
@@ -34,7 +41,7 @@ pub fn routes(route: &mut Router) {
     route.middleware(Authenticate).group(|route| {
         route.get("/catalog", catalog::index);
         route.inertia("/guide", "Guide");
-        route.post("/logout", sessions::destroy);
+        route.post("/logout", sessions::destroy).middleware(accounts);
 
         route.get("/packs", packs::index);
         route.post("/packs", packs::store);
@@ -47,9 +54,6 @@ pub fn routes(route: &mut Router) {
         route.put("/packs/{pack}/sprites/{sprite}", sprites::update);
         route.delete("/packs/{pack}/sprites/{sprite}", sprites::destroy);
 
-        route.post("/packs/{pack}/submission", pack_submissions::store);
-        route.delete("/packs/{pack}/submission", pack_submissions::destroy);
-        route.get("/packs/{pack}/export", pack_exports::show);
         route.get("/packs/{pack}/luma", pack_files::show);
         route.get("/packs/{pack}/playground", pack_playground::show);
 
@@ -103,26 +107,37 @@ pub fn routes(route: &mut Router) {
         route.post("/packs/{pack}/pictures", pack_pictures::store);
         route.get("/packs/{pack}/pictures/{pack_picture}", pack_pictures::show);
         route.delete("/packs/{pack}/pictures/{pack_picture}", pack_pictures::destroy);
-        route.post("/packs/{pack}/publication", pack_publications::store);
-        route.delete("/packs/{pack}/publication", pack_publications::destroy);
 
-        route.get("/terms", terms::show);
-        route.post("/terms", terms::store);
+        // What only a studio with accounts has: packs go to the owner, who reviews and publishes them.
+        route.middleware(accounts).group(|route| {
+            route.post("/packs/{pack}/submission", pack_submissions::store);
+            route.delete("/packs/{pack}/submission", pack_submissions::destroy);
+            route.get("/packs/{pack}/export", pack_exports::show);
+            route.post("/packs/{pack}/publication", pack_publications::store);
+            route.delete("/packs/{pack}/publication", pack_publications::destroy);
 
-        route.prefix("/admin").middleware(ensure_admin).group(|route| {
-            route.get("/", overview::show);
-            route.get("/invites", invites::index);
-            route.post("/invites", invites::store);
-            route.delete("/invites/{invite}", invites::destroy);
-
-            route.get("/messages", inbox::index);
-            route.put("/messages/{message}", inbox::update);
-            route.delete("/messages/{message}", inbox::destroy);
-
-            route.get("/reviews", reviews::index);
-            route.get("/reviews/{pack}", reviews::show);
-            route.put("/reviews/{pack}", reviews::update);
+            route.get("/terms", terms::show);
+            route.post("/terms", terms::store);
         });
+
+        route
+            .prefix("/admin")
+            .middleware(accounts)
+            .middleware(ensure_admin)
+            .group(|route| {
+                route.get("/", overview::show);
+                route.get("/invites", invites::index);
+                route.post("/invites", invites::store);
+                route.delete("/invites/{invite}", invites::destroy);
+
+                route.get("/messages", inbox::index);
+                route.put("/messages/{message}", inbox::update);
+                route.delete("/messages/{message}", inbox::destroy);
+
+                route.get("/reviews", reviews::index);
+                route.get("/reviews/{pack}", reviews::show);
+                route.put("/reviews/{pack}", reviews::update);
+            });
     });
 
     route.fallback(async || laravel::abort(404));

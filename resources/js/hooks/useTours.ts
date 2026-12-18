@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react';
 import {
     NO_PROGRESS,
     parseProgress,
-    tourById,
     withDone,
     withOffered,
     withQueued,
@@ -76,9 +75,8 @@ function snapshot() {
 
 export const tours = {
     /** Starts a tour here, or keeps it for later when it runs in another area. */
-    start: (id: string, area: TourArea | null) => {
-        const tour = tourById(id);
-        if (!tour) return;
+    start: (tour: Tour, area: TourArea | null) => {
+        const id = tour.id;
 
         if (tour.area !== area)
             return update({ active: null, panel: { kind: 'queued', tour }, progress: withQueued(state.progress, id) });

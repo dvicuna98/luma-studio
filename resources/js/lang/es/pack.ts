@@ -63,6 +63,9 @@ export default {
     'A pack is a set of sprites you redesigned or added. Finish it, then export it or send it for review.':
         'Un pack es un conjunto de sprites que rediseñaste o agregaste. Termínalo y luego expórtalo o envíalo a revisión.',
     'Your account holds no more packs': 'Tu cuenta no admite más packs',
+    'The studio keeps no more packs for this browser': 'El estudio no guarda más packs para este navegador',
+    'A pack is a set of sprites you redesigned or added. Finish it, then download it as a .luma file.':
+        'Un pack es un conjunto de sprites que rediseñaste o agregaste. Termínalo y descárgalo como archivo .luma.',
     'No packs yet': 'Aún no hay packs',
     'Create your first pack': 'Crea tu primer pack',
     'Give it a name, then pick the launcher sprites you want to redraw.':
@@ -98,6 +101,7 @@ export default {
     'Players can install this pack.': 'Los jugadores pueden instalar este pack.',
     'The owner asked for changes': 'El dueño pidió cambios',
     'Before this pack can be exported or sent': 'Antes de poder exportar o enviar este pack',
+    'Before this pack can leave the studio': 'Antes de que este pack pueda salir del estudio',
     Ready: 'Listo',
     'Everything is drawn at its size, no set is missing a piece and the colours fit the launcher.':
         'Todo está dibujado a su tamaño, a ningún conjunto le falta una pieza y los colores encajan con el launcher.',
@@ -183,8 +187,8 @@ export default {
         'Antes de enviar un pack a revisión, lee y acepta los {terms}: lo que le das al launcher y lo que conservas.',
     'contributor terms': 'términos para colaboradores',
     'Drawn for an older launcher': 'Dibujado para un launcher anterior',
-    'The launcher has changed some of its sprites since this pack was drawn. Sprites whose size or frames no longer match are listed above; the pack is brought up to date when it is next exported or sent.':
-        'El launcher cambió algunos de sus sprites desde que se dibujó este pack. Arriba aparecen los sprites cuyo tamaño o fotogramas ya no coinciden; el pack se actualiza la próxima vez que se exporte o se envíe.',
+    'The launcher has changed some of its sprites since this pack was drawn. Sprites whose size or frames no longer match are listed above; the pack is brought up to date when it next leaves the studio.':
+        'El launcher cambió algunos de sus sprites desde que se dibujó este pack. Arriba aparecen los sprites cuyo tamaño o fotogramas ya no coinciden; el pack se actualiza la próxima vez que salga del estudio.',
     Credits: 'Créditos',
     'Shown with the pack in the launcher. One line each: who made what.':
         'Se muestran con el pack en el launcher. Una línea por persona: quién hizo qué.',

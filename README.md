@@ -31,7 +31,7 @@ Docker volume. On a server with Docker:
 
 ```sh
 git clone git@github.com:dvicuna98/luma-studio.git && cd luma-studio
-cp .env.production.example .env.production   # set STUDIO_DOMAIN, APP_URL, the owners and the sign-in settings
+cp .env.production.example .env.production   # set STUDIO_DOMAIN and APP_URL; with accounts, also the owners and sign-in
 docker compose -f docker-compose.prod.yml --env-file .env.production build
 docker compose -f docker-compose.prod.yml --env-file .env.production run --rm --no-deps app studio key:generate --show
 # paste that key into APP_KEY in .env.production, then:
@@ -46,9 +46,38 @@ another port set with `STUDIO_PORT`.
 The server only answers for the host in `APP_URL`; any other host gets a 400. To update, `git pull` and run
 the `up -d --build` form of the last command: migrations run on start. To back up, copy the `data` volume.
 
+## Open, or with accounts
+
+The studio runs in one of two ways, chosen with `STUDIO_ACCOUNTS`.
+
+**Open** (`STUDIO_ACCOUNTS=false`, the default). Nobody signs in and nothing needs Firebase. **Open the studio**
+on the landing page gives whoever clicks it a corner of their own: a *visitor*, an account with no name and no
+address, which their browser is remembered by for as long as its cookie lasts. A visitor draws up to 10 packs
+and takes each one out as a `.luma` file. There is no sign-in, no invitation, no sending for review, no
+publishing, no store export and no owner's pages: those routes answer 404, and the pages and tours say nothing
+of them. The forms of the landing page still work, the one for artists asking to join included. With no inbox
+page, the owner reads what arrives from the console:
+
+```sh
+docker compose exec app cargo run -- messages
+# in production: docker compose -f docker-compose.prod.yml --env-file .env.production exec app studio messages
+```
+
+**With accounts** (`STUDIO_ACCOUNTS=true`). Everything the next two sections describe: signing in with Google,
+invitations, review, publishing and the owner's pages.
+
+Turning accounts on later loses nobody's work. A visitor who comes back is asked to sign in, and the packs they
+drew go to the account they sign in with; until then the packs wait where they are. Turning accounts off again
+keeps every account and pack, and hides what an open studio does not have.
+
+Two things to know about an open studio. A visitor's packs are reached through their browser's cookie alone, so
+clearing it leaves the packs with nobody to open them; the studio says so and tells visitors to download what
+they want to keep. And each new visitor is a row in the database, so the way in is throttled: 6 a minute on the
+route, and 20 new visitors a day from one address.
+
 ## Signing in
 
-People sign in with Google through Firebase Authentication. Create a Firebase project, enable Google as a
+Where the studio has accounts, people sign in with Google through Firebase Authentication. Create a Firebase project, enable Google as a
 sign-in provider, register a web app, and copy its settings into `.env` (see the `FIREBASE_*` and
 `VITE_FIREBASE_*` entries of `.env.example`). The server verifies every ID token against Google's public keys.
 
@@ -62,6 +91,7 @@ address. It only works while `APP_ENV=local`.
 | Owner | Your email is in `STUDIO_ADMIN_EMAILS` | Invite creators, review packs, export anything |
 | Creator | The owner invited your email | Draw, export, send packs for review |
 | Guest | You signed in without an invitation | Draw in a single pack, and take it as a `.luma` file |
+| Visitor | You opened a studio that has no accounts | Draw in up to 10 packs, and take each as a `.luma` file |
 
 Set `STUDIO_OPEN_SIGNUP=true` to treat everyone who signs in as a creator.
 
@@ -161,7 +191,8 @@ feedback (a suggestion, or a bug with the steps to reproduce it).
 
 Messages are stored in the studio's own database and read by the owner under **Messages**, where a bug can be
 copied as a ready-made issue for a private tracker and an artist can be invited in one click. Nothing is sent
-to an outside service.
+to an outside service. An open studio keeps the forms and has no owner's pages: there the `messages` console
+command prints what is still open.
 
 The form is open to the public, so it is guarded:
 
@@ -179,7 +210,8 @@ A first visit offers a one-minute tour of the essentials, and each tour ends by 
 pack, its landscapes and phrases, the page of a landscape, and five tours of the editor. They are always under
 the help button, and what a person has taken is kept in their browser. Tours are plain data in
 `resources/js/lib/tours.ts`; a step points at an element by its `data-tour` name and may open a section of the
-pack first, and `resources/js/components/tour/TourHost.tsx` draws them.
+pack first, and `resources/js/components/tour/TourHost.tsx` draws them. A step marked `only: 'accounts'` or
+`only: 'open'` is shown in that kind of studio alone, so an open studio is never told about review.
 
 ## Design system
 

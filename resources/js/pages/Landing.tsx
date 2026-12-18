@@ -246,7 +246,18 @@ function Phone() {
     );
 }
 
-const STEPS: { icon: IconName; title: string; text: string }[] = [
+/** A point the page makes, and how it reads in an open studio, where nothing is sent or reviewed. */
+interface Point {
+    icon: IconName;
+    title: string;
+    text: string;
+    open?: { title: string; text: string };
+}
+
+/** The point as this studio makes it. */
+const pointFor = (point: Point, accounts: boolean): Point => (accounts ? point : { ...point, ...point.open });
+
+const STEPS: Point[] = [
     {
         icon: 'catalog',
         title: msg('Pick a sprite'),
@@ -261,6 +272,10 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
         icon: 'send',
         title: msg('Send the pack'),
         text: msg('When nothing is missing, send it. A person reviews it and answers.'),
+        open: {
+            title: msg('Take the pack with you'),
+            text: msg('When nothing is missing, download it as a .luma file and open it with LUMA on your phone.'),
+        },
     },
 ];
 
@@ -293,7 +308,7 @@ function Parade() {
     );
 }
 
-const PERKS: { icon: IconName; title: string; text: string }[] = [
+const PERKS: Point[] = [
     {
         icon: 'sparkle',
         title: msg('Your style on the island'),
@@ -310,11 +325,21 @@ const PERKS: { icon: IconName; title: string; text: string }[] = [
         text: msg(
             'Every pack is looked at before it ships. You get an answer, and notes when something needs a change.',
         ),
+        open: {
+            title: msg('A pack is one file'),
+            text: msg(
+                'A pack leaves the studio as a .luma file. Open it with LUMA, or pass it to a friend: no store in between.',
+            ),
+        },
     },
     {
         icon: 'check',
         title: msg('Start today'),
         text: msg('Anyone can sign in and draw one pack as a guest. Joining opens exporting and sending for review.'),
+        open: {
+            title: msg('Start today'),
+            text: msg('No account and nothing to install. Open the studio, draw, and take your pack out.'),
+        },
     },
 ];
 
@@ -335,9 +360,15 @@ function Perk({ icon, title, text }: { icon: IconName; title: string; text: stri
 }
 
 export default function Landing() {
-    const { auth } = usePage<SharedProps>().props;
+    const { auth, accounts } = usePage<SharedProps>().props;
     const signedIn = auth.user !== null;
-    const studio = signedIn ? '/' : '/login';
+    // The way into the studio: its home for whoever is in already, the sign-in page where it has accounts,
+    // and where it has none, a request for a corner of one's own.
+    const studio = signedIn
+        ? { href: '/' }
+        : accounts
+          ? { href: '/login' }
+          : ({ href: '/visit', method: 'post', as: 'button' } as const);
     const { t } = useLanguage();
     const [joinBefore, joinAfter] = t('Join the {family}').split('{family}');
 
@@ -368,8 +399,13 @@ export default function Landing() {
                     <div className="ml-auto flex items-center gap-2">
                         <LanguageToggle />
                         <ThemeToggle />
-                        <ButtonLink href={studio} variant="accent" size="sm" icon={signedIn ? 'forward' : undefined}>
-                            {signedIn ? t('Open the studio') : t('Sign in')}
+                        <ButtonLink
+                            {...studio}
+                            variant="accent"
+                            size="sm"
+                            icon={signedIn || !accounts ? 'forward' : undefined}
+                        >
+                            {signedIn || !accounts ? t('Open the studio') : t('Sign in')}
                         </ButtonLink>
                     </div>
                 </nav>
@@ -461,7 +497,7 @@ export default function Landing() {
 
                     <div className="mx-auto mt-14 max-w-6xl px-5">
                         <ol className="grid gap-5 md:grid-cols-3">
-                            {STEPS.map((step, index) => (
+                            {STEPS.map((each) => pointFor(each, accounts)).map((step, index) => (
                                 <li key={step.title} className="soft p-6" data-reveal>
                                     <div className="mb-4 flex items-center justify-between">
                                         <span className="groove flex size-11 items-center justify-center rounded-full text-accent">
@@ -477,7 +513,7 @@ export default function Landing() {
                             ))}
                         </ol>
                         <div className="mt-10 flex justify-center" data-reveal>
-                            <ButtonLink href={studio} variant="accent" size="lg" icon="forward">
+                            <ButtonLink {...studio} variant="accent" size="lg" icon="forward">
                                 {t('Open the studio')}
                             </ButtonLink>
                         </div>
@@ -506,8 +542,8 @@ export default function Landing() {
                                 <Sprite name="chicken" className="animate-[bob_2.2s_ease-in-out_infinite]" />
                             </div>
                             <ul className="mt-10 space-y-6">
-                                {PERKS.map((perk) => (
-                                    <Perk key={perk.title} {...perk} />
+                                {PERKS.map((each) => pointFor(each, accounts)).map((perk) => (
+                                    <Perk key={perk.title} icon={perk.icon} title={perk.title} text={perk.text} />
                                 ))}
                             </ul>
                         </div>
@@ -515,9 +551,13 @@ export default function Landing() {
                         <div className="glass p-6 sm:p-8" data-reveal>
                             <h3 className="text-xl font-light">{t('Ask to join')}</h3>
                             <p className="mt-1.5 mb-6 text-sm text-ink-soft">
-                                {t(
-                                    'Tell us who you are. If it is a match, your address is invited and the studio opens up.',
-                                )}
+                                {accounts
+                                    ? t(
+                                          'Tell us who you are. If it is a match, your address is invited and the studio opens up.',
+                                      )
+                                    : t(
+                                          'Tell us who you are. If it is a match, we write to you about making packs that ship with LUMA.',
+                                      )}
                             </p>
                             <ArtistForm />
                         </div>
@@ -553,7 +593,7 @@ export default function Landing() {
                                     {t(section.label)}
                                 </a>
                             ))}
-                            <Link href={studio} className="hover:text-ink">
+                            <Link {...studio} className="hover:text-ink">
                                 {t('Studio')}
                             </Link>
                             <Link href="/privacy" className="hover:text-ink">

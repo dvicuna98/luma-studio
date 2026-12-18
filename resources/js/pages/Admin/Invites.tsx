@@ -27,6 +27,8 @@ const ROLES: Record<Role, { label: string; tone: string }> = {
     admin: { label: msg('Owner'), tone: 'text-accent' },
     creator: { label: msg('Creator'), tone: 'text-good' },
     guest: { label: msg('Guest'), tone: 'text-ink-soft' },
+    // Someone who drew while the studio was open and has not signed in since.
+    visitor: { label: msg('Visitor'), tone: 'text-ink-soft' },
 };
 
 function Avatar({ name }: { name: string }) {

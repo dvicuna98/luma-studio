@@ -19,6 +19,9 @@ export type PackSection =
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 
+/** The two ways a studio runs: with accounts and review, or open to anyone, with neither. */
+export type StudioKind = 'accounts' | 'open';
+
 export interface TourStep {
     /** The `data-tour` name of the element the step points at. Without one the step sits mid-screen. */
     target?: string;
@@ -28,6 +31,8 @@ export interface TourStep {
     section?: PackSection;
     /** Where the card goes around the element, when there is room. */
     side?: Side;
+    /** The kind of studio the step is for, when what it says holds in only one. */
+    only?: StudioKind;
 }
 
 export interface Tour {
@@ -52,6 +57,7 @@ export const AREAS: Record<TourArea, { label: string; where: string; href: strin
     editor: { label: msg('The editor'), where: msg('in the editor'), href: '/packs', go: msg('Open my packs') },
 };
 
+/** Every tour, with the steps of both kinds of studio. `toursOf` gives the ones a studio shows. */
 export const TOURS: readonly Tour[] = [
     {
         id: 'studio-essentials',
@@ -65,12 +71,27 @@ export const TOURS: readonly Tour[] = [
                 text: msg(
                     "Here you redraw the launcher's sprites, or add your own, and send them to be included. This takes about a minute.",
                 ),
+                only: 'accounts',
+            },
+            {
+                title: msg('Welcome to the studio'),
+                text: msg(
+                    "Here you redraw the launcher's sprites, or add your own, and take them to your phone as a pack. This takes about a minute.",
+                ),
+                only: 'open',
+            },
+            {
+                title: msg('No account needed'),
+                text: msg(
+                    'This studio is open: there is nothing to sign in to. Your packs are kept for this browser, so download a pack as a .luma file to keep it safe or to carry it somewhere else.',
+                ),
+                only: 'open',
             },
             {
                 target: 'nav-packs',
                 title: msg('Packs'),
                 text: msg(
-                    'A pack is your set of sprites. Everything you draw lives in one, and a pack is what you export or send.',
+                    'A pack is your set of sprites. Everything you draw lives in one, and a pack is what leaves the studio.',
                 ),
             },
             {
@@ -103,7 +124,7 @@ export const TOURS: readonly Tour[] = [
     {
         id: 'pack-essentials',
         title: msg('Working in a pack'),
-        summary: msg('Adding sprites, checking the pack and sending it.'),
+        summary: msg('Adding sprites, checking the pack and getting it out of the studio.'),
         area: 'pack',
         essential: true,
         steps: [
@@ -134,6 +155,7 @@ export const TOURS: readonly Tour[] = [
                     'Export downloads the pack. Sending it asks the owner to review it; you can take it back while it waits.',
                 ),
                 side: 'bottom',
+                only: 'accounts',
             },
             {
                 target: 'pack-luma-file',
@@ -142,6 +164,16 @@ export const TOURS: readonly Tour[] = [
                     'Download .luma gives you the whole pack as one file. Send it to anyone: they open it with LUMA, or bring it in from Settings, Content packs. No app, no store and no review. LUMA only reads text and pictures from it, never code.',
                 ),
                 side: 'bottom',
+                only: 'accounts',
+            },
+            {
+                target: 'pack-luma-file',
+                title: msg('Take it out as a file'),
+                text: msg(
+                    'Download .luma gives you the whole pack as one file. Open it with LUMA on your phone, or send it to anyone: they bring it in from Settings, Content packs. LUMA only reads text and pictures from it, never code.',
+                ),
+                side: 'bottom',
+                only: 'open',
             },
         ],
     },
@@ -259,7 +291,7 @@ export const TOURS: readonly Tour[] = [
             {
                 target: 'landscape-save',
                 title: msg('Save'),
-                text: msg('Nothing changes in the pack until you save. Then export it or send it for review.'),
+                text: msg('Nothing changes in the pack until you save.'),
                 side: 'bottom',
             },
         ],
@@ -497,8 +529,22 @@ export const TOURS: readonly Tour[] = [
     },
 ];
 
-export function tourById(id: string | null | undefined): Tour | null {
-    return TOURS.find((tour) => tour.id === id) ?? null;
+const shown = (kind: StudioKind): readonly Tour[] =>
+    TOURS.map((tour) => ({
+        ...tour,
+        steps: tour.steps.filter((step) => step.only === undefined || step.only === kind),
+    }));
+
+const WITH_ACCOUNTS = shown('accounts');
+const OPEN = shown('open');
+
+/** The tours as a studio shows them: each with the steps that hold where it has accounts, or where it has none. */
+export function toursOf(accounts: boolean): readonly Tour[] {
+    return accounts ? WITH_ACCOUNTS : OPEN;
+}
+
+export function tourById(id: string | null | undefined, tours: readonly Tour[] = TOURS): Tour | null {
+    return tours.find((tour) => tour.id === id) ?? null;
 }
 
 /** The area a page belongs to, or null where no tour runs (signing in, error pages). */
@@ -561,18 +607,26 @@ export function withQueued(progress: TourProgress, id: string | null): TourProgr
 }
 
 /** The tour to offer unasked in an area: its essential one, once, and only to someone who has not taken it. */
-export function offerFor(area: TourArea | null, progress: TourProgress): Tour | null {
-    const tour = TOURS.find((candidate) => candidate.essential && candidate.area === area);
+export function offerFor(
+    area: TourArea | null,
+    progress: TourProgress,
+    tours: readonly Tour[] = WITH_ACCOUNTS,
+): Tour | null {
+    const tour = tours.find((candidate) => candidate.essential && candidate.area === area);
     if (!tour || progress.offered.includes(tour.id) || progress.done.includes(tour.id)) return null;
 
     return tour;
 }
 
 /** The tours still to take, those that can start right here first, and essentials before the rest. */
-export function suggestions(progress: TourProgress, area: TourArea | null): Tour[] {
+export function suggestions(
+    progress: TourProgress,
+    area: TourArea | null,
+    tours: readonly Tour[] = WITH_ACCOUNTS,
+): Tour[] {
     const rank = (tour: Tour) => (tour.area === area ? 0 : 2) + (tour.essential ? 0 : 1);
 
-    return TOURS.filter((tour) => !progress.done.includes(tour.id)).sort((a, b) => rank(a) - rank(b));
+    return tours.filter((tour) => !progress.done.includes(tour.id)).sort((a, b) => rank(a) - rank(b));
 }
 
 export interface Box {

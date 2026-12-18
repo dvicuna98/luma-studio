@@ -4,6 +4,7 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
+use crate::config::services;
 use crate::models::{PackItem, PackLandscape, PackLook, PackPicture, PackScene, PackThought, Sprite, User};
 
 /// A set of sprites one creator draws to be shipped together.
@@ -89,7 +90,7 @@ impl PackPolicy {
     }
 
     pub fn export(user: &User, pack: &Pack) -> bool {
-        user.is_admin() || (user.id == pack.user_id && user.can_publish())
+        services::accounts() && (user.is_admin() || (user.id == pack.user_id && user.can_publish()))
     }
 
     /// Whoever made a pack takes it as a `.luma` file, to pass along themselves: no invitation is
@@ -99,16 +100,16 @@ impl PackPolicy {
     }
 
     pub fn submit(user: &User, pack: &Pack) -> bool {
-        user.id == pack.user_id && user.can_publish() && pack.is_open()
+        services::accounts() && user.id == pack.user_id && user.can_publish() && pack.is_open()
     }
 
     pub fn withdraw(user: &User, pack: &Pack) -> bool {
-        user.id == pack.user_id && pack.status == PackStatus::Submitted
+        services::accounts() && user.id == pack.user_id && pack.status == PackStatus::Submitted
     }
 
     /// Only the owner publishes, and only what was approved.
     pub fn publish(user: &User, pack: &Pack) -> bool {
-        user.is_admin() && matches!(pack.status, PackStatus::Approved | PackStatus::Published)
+        services::accounts() && user.is_admin() && matches!(pack.status, PackStatus::Approved | PackStatus::Published)
     }
 }
 

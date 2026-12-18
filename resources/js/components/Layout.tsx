@@ -1,5 +1,6 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { useAccounts } from '@/hooks/useAccounts';
 import { setLanguage, useLanguage } from '@/hooks/useLanguage';
 import { useTheme } from '@/hooks/useTheme';
 import { LANGUAGES, msg } from '@/lib/i18n';
@@ -46,7 +47,12 @@ const ADMIN_NAV: NavItem[] = [
     },
 ];
 
-const ROLES: Record<Role, string> = { guest: msg('Guest'), creator: msg('Creator'), admin: msg('Owner') };
+const ROLES: Record<Role, string> = {
+    guest: msg('Guest'),
+    visitor: msg('Visitor'),
+    creator: msg('Creator'),
+    admin: msg('Owner'),
+};
 
 /** The studio's mark: a little island of pixels. */
 export function Logo({ size = 28 }: { size?: number }) {
@@ -167,6 +173,8 @@ export default function Layout({ title, children, wide = false }: Props) {
     const badges: Record<string, number | null | undefined> = { '/admin/reviews': waiting, '/admin/messages': unread };
     const path = page.url.split('?')[0];
     const user = auth.user;
+    // An open studio has nobody to sign out and no owner's pages: there are no accounts in it.
+    const accounts = useAccounts();
     const { t } = useLanguage();
 
     return (
@@ -186,7 +194,7 @@ export default function Layout({ title, children, wide = false }: Props) {
                         {NAV.map((item) => (
                             <NavLink key={item.href} item={item} path={path} />
                         ))}
-                        {user?.role === 'admin' && (
+                        {accounts && user?.role === 'admin' && (
                             <>
                                 <span className="mx-1.5 h-5 w-px shrink-0 bg-ink/15" />
                                 {ADMIN_NAV.map((item) => (
@@ -199,7 +207,7 @@ export default function Layout({ title, children, wide = false }: Props) {
                     {user && <TourButton />}
                     <LanguageToggle />
                     <ThemeToggle />
-                    {user && (
+                    {accounts && user && (
                         <>
                             <div className="hidden min-w-0 px-2 text-right leading-tight lg:block">
                                 <div className="truncate text-xs font-medium">{user.name}</div>

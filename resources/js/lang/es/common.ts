@@ -12,6 +12,7 @@ export default {
     Messages: 'Mensajes',
     Creators: 'Creadores',
     Guest: 'Visitante',
+    Visitor: 'Sin cuenta',
     Creator: 'Creador',
     Owner: 'Dueño',
     'Switch to light mode': 'Cambiar a modo claro',

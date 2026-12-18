@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { SHORTCUTS } from '@/components/editor/ShortcutsDialog';
 import Icon, { type IconName } from '@/components/Icon';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage } from '@/hooks/useLanguage';
 import { tours } from '@/hooks/useTours';
 import { msg } from '@/lib/i18n';
@@ -33,6 +34,13 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
     },
 ];
 
+/** The last step in an open studio, where nothing is sent: the pack leaves as a file. */
+const TAKE_OUT: (typeof STEPS)[number] = {
+    icon: 'download',
+    title: msg('Take it out'),
+    text: msg('When nothing is missing, download the pack as a .luma file and open it with LUMA.'),
+};
+
 function Rule({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) {
     return (
         <div className="flex gap-4">
@@ -49,6 +57,8 @@ function Rule({ icon, title, children }: { icon: IconName; title: string; childr
 
 export default function Guide() {
     const { t } = useLanguage();
+    const accounts = useAccounts();
+    const steps = accounts ? STEPS : [...STEPS.slice(0, -1), TAKE_OUT];
 
     return (
         <Layout title={t('Guide')}>
@@ -64,7 +74,7 @@ export default function Guide() {
             />
 
             <section className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {STEPS.map((step, index) => (
+                {steps.map((step, index) => (
                     <div key={step.title} className="soft p-5">
                         <div className="mb-4 flex items-center justify-between">
                             <span className="groove flex size-11 items-center justify-center rounded-full text-accent">
@@ -109,7 +119,7 @@ export default function Guide() {
                         )}
                     </Rule>
                     <Rule icon="sparkle" title={t('Nothing is left empty')}>
-                        {t('A sprite with no pixels cannot be exported or sent. Draw it or remove it from the pack.')}
+                        {t('A sprite with no pixels cannot leave the studio. Draw it or remove it from the pack.')}
                     </Rule>
                     <Rule icon="play" title={t('What moves is drawn frame by frame')}>
                         {t(
@@ -128,18 +138,41 @@ export default function Guide() {
                 </Card>
 
                 <Card className="animate-rise space-y-6">
-                    <h2 className="text-xl font-light">{t('Review')}</h2>
-                    <Rule icon="send" title={t('Sending')}>
-                        {t(
-                            'A sent pack is locked while it waits. You can take it back at any time to keep working on it.',
-                        )}
-                    </Rule>
-                    <Rule icon="check" title={t('Approved')}>
-                        {t('The owner accepted the pack for the launcher.')}
-                    </Rule>
-                    <Rule icon="alert" title={t('Changes requested')}>
-                        {t('The pack comes back with a note saying what to change. Fix it and send it again.')}
-                    </Rule>
+                    {accounts ? (
+                        <>
+                            <h2 className="text-xl font-light">{t('Review')}</h2>
+                            <Rule icon="send" title={t('Sending')}>
+                                {t(
+                                    'A sent pack is locked while it waits. You can take it back at any time to keep working on it.',
+                                )}
+                            </Rule>
+                            <Rule icon="check" title={t('Approved')}>
+                                {t('The owner accepted the pack for the launcher.')}
+                            </Rule>
+                            <Rule icon="alert" title={t('Changes requested')}>
+                                {t('The pack comes back with a note saying what to change. Fix it and send it again.')}
+                            </Rule>
+                        </>
+                    ) : (
+                        <>
+                            <h2 className="text-xl font-light">{t('Taking a pack out')}</h2>
+                            <Rule icon="download" title={t('One file')}>
+                                {t(
+                                    "Download .luma, on a pack's page, gives you the whole pack as one file. It holds the pack's text and pictures and nothing else.",
+                                )}
+                            </Rule>
+                            <Rule icon="play" title={t('Opening it')}>
+                                {t(
+                                    'Open the file with LUMA on a phone, or bring it in from Settings, Content packs. It arrives switched off, for you to switch on.',
+                                )}
+                            </Rule>
+                            <Rule icon="alert" title={t('Kept for this browser')}>
+                                {t(
+                                    'There are no accounts here: the studio remembers this browser. Download the packs you want to keep, since clearing the browser forgets them.',
+                                )}
+                            </Rule>
+                        </>
+                    )}
                     <Rule icon="image" title={t('Importing pictures')}>
                         {t(
                             'In the editor, a picture is fitted to the sprite and its colours reduced in your browser. The picture itself is never uploaded; only the finished sprite is saved.',

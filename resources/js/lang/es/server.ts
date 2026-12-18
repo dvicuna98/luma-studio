@@ -35,6 +35,10 @@ export default {
     'Pack approved.': 'Pack aprobado.',
     'Pack sent back.': 'Pack devuelto.',
     'Thank you. Your message reached us.': 'Gracias. Tu mensaje nos llegó.',
+    'The studio was opened many times from here today. Please try again tomorrow.':
+        'El estudio se abrió muchas veces desde aquí hoy. Inténtalo de nuevo mañana.',
+    'The studio now asks you to sign in. What you made comes with you.':
+        'El estudio ahora te pide iniciar sesión. Lo que hiciste viene contigo.',
     'Published.': 'Publicado.',
     'Accept the contributor terms before sending a pack.':
         'Acepta los términos para colaboradores antes de enviar un pack.',

@@ -17,8 +17,13 @@ export default {
     'Welcome to the studio': 'Te damos la bienvenida al estudio',
     "Here you redraw the launcher's sprites, or add your own, and send them to be included. This takes about a minute.":
         'Aquí vuelves a dibujar los sprites del launcher, o agregas los tuyos, y los envías para que los incluyan. Esto toma alrededor de un minuto.',
-    'A pack is your set of sprites. Everything you draw lives in one, and a pack is what you export or send.':
-        'Un pack es tu conjunto de sprites. Todo lo que dibujas vive en uno, y lo que exportas o envías es un pack.',
+    "Here you redraw the launcher's sprites, or add your own, and take them to your phone as a pack. This takes about a minute.":
+        'Aquí vuelves a dibujar los sprites del launcher, o agregas los tuyos, y te los llevas al teléfono en un pack. Esto toma alrededor de un minuto.',
+    'No account needed': 'No hace falta cuenta',
+    'This studio is open: there is nothing to sign in to. Your packs are kept for this browser, so download a pack as a .luma file to keep it safe or to carry it somewhere else.':
+        'Este estudio está abierto: no hay que iniciar sesión. Tus packs se guardan para este navegador, así que descarga un pack como archivo .luma para conservarlo o llevarlo a otro lugar.',
+    'A pack is your set of sprites. Everything you draw lives in one, and a pack is what leaves the studio.':
+        'Un pack es tu conjunto de sprites. Todo lo que dibujas vive en uno, y lo que sale del estudio es un pack.',
     'Every sprite the launcher ships with, and its size. Pick one there to redesign it.':
         'Todos los sprites que trae el launcher, con su tamaño. Elige uno ahí para rediseñarlo.',
     'Start a pack': 'Empieza un pack',
@@ -35,7 +40,8 @@ export default {
 
     // Working in a pack.
     'Working in a pack': 'Trabajar en un pack',
-    'Adding sprites, checking the pack and sending it.': 'Agregar sprites, comprobar el pack y enviarlo.',
+    'Adding sprites, checking the pack and getting it out of the studio.':
+        'Agregar sprites, comprobar el pack y sacarlo del estudio.',
     'Your pack': 'Tu pack',
     'This page lists what the pack holds and what it still needs before it can leave the studio.':
         'Esta página muestra lo que contiene el pack y lo que todavía le falta para poder salir del estudio.',
@@ -51,6 +57,9 @@ export default {
     'Or pass it along as a file': 'O pásalo como archivo',
     'Download .luma gives you the whole pack as one file. Send it to anyone: they open it with LUMA, or bring it in from Settings, Content packs. No app, no store and no review. LUMA only reads text and pictures from it, never code.':
         'Descargar .luma te da el pack entero en un solo archivo. Envíaselo a quien quieras: lo abre con LUMA o lo importa desde Ajustes, Packs de contenido. Sin app, sin tienda y sin revisión. LUMA solo lee de él texto e imágenes, nunca código.',
+    'Take it out as a file': 'Llévatelo como archivo',
+    'Download .luma gives you the whole pack as one file. Open it with LUMA on your phone, or send it to anyone: they bring it in from Settings, Content packs. LUMA only reads text and pictures from it, never code.':
+        'Descargar .luma te da el pack entero en un solo archivo. Ábrelo con LUMA en tu teléfono o envíaselo a quien quieras: lo importa desde Ajustes, Packs de contenido. LUMA solo lee de él texto e imágenes, nunca código.',
 
     // Editor essentials.
     'Editor essentials': 'Lo esencial del editor',
@@ -188,6 +197,19 @@ export default {
         'Cada rediseño parte del dibujo original del launcher. Pinta encima o importa una imagen.',
     'Draw it': 'Dibújalo',
     'Send it': 'Envíalo',
+    'Take it out': 'Llévatelo',
+    'When nothing is missing, download the pack as a .luma file and open it with LUMA.':
+        'Cuando no falte nada, descarga el pack como archivo .luma y ábrelo con LUMA.',
+    'Taking a pack out': 'Sacar un pack',
+    'One file': 'Un solo archivo',
+    "Download .luma, on a pack's page, gives you the whole pack as one file. It holds the pack's text and pictures and nothing else.":
+        'Descargar .luma, en la página de un pack, te da el pack entero en un solo archivo. Contiene el texto y las imágenes del pack y nada más.',
+    'Opening it': 'Abrirlo',
+    'Open the file with LUMA on a phone, or bring it in from Settings, Content packs. It arrives switched off, for you to switch on.':
+        'Abre el archivo con LUMA en un teléfono o impórtalo desde Ajustes, Packs de contenido. Llega apagado, para que lo enciendas tú.',
+    'Kept for this browser': 'Guardado para este navegador',
+    'There are no accounts here: the studio remembers this browser. Download the packs you want to keep, since clearing the browser forgets them.':
+        'Aquí no hay cuentas: el estudio recuerda este navegador. Descarga los packs que quieras conservar, porque al borrar los datos del navegador se olvidan.',
     'When nothing is missing, export the pack or send it to the owner for review.':
         'Cuando no falte nada, exporta el pack o envíalo a revisión para que lo vea el dueño.',
     'How the studio works': 'Cómo funciona el estudio',
@@ -204,8 +226,8 @@ export default {
     'Some sprites belong together: the frames of an animation, the stages of a crop. Redesign one and the pack asks for the rest, so the launcher never mixes two styles.':
         'Algunos sprites van juntos: los fotogramas de una animación, las etapas de un cultivo. Rediseña uno y el pack te pide el resto, para que el launcher nunca mezcle dos maneras de dibujar.',
     'Nothing is left empty': 'Nada queda vacío',
-    'A sprite with no pixels cannot be exported or sent. Draw it or remove it from the pack.':
-        'Un sprite sin píxeles no se puede exportar ni enviar. Dibújalo o quítalo del pack.',
+    'A sprite with no pixels cannot leave the studio. Draw it or remove it from the pack.':
+        'Un sprite sin píxeles no puede salir del estudio. Dibújalo o quítalo del pack.',
     'What moves is drawn frame by frame': 'Lo que se mueve se dibuja fotograma a fotograma',
     "The windmill turns, the fire burns, trees lean in the wind and animals lower their heads: a few frames each. A redesign draws every frame the launcher shows, at the launcher's pace. An item of your own can have up to {max} frames, at the speed you choose.":
         'El molino gira, el fuego arde, los árboles se mecen con el viento y los animales bajan la cabeza: unos pocos fotogramas cada uno. Un rediseño dibuja cada fotograma que muestra el launcher, a su mismo ritmo. Un objeto propio puede tener hasta {max} fotogramas, a la velocidad que elijas.',

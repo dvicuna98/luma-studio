@@ -16,6 +16,12 @@ pub struct Firebase {
 /// Who may use the studio, and how.
 #[derive(Debug, Clone, Section)]
 pub struct Studio {
+    /// Turns accounts on: signing in, invitations, sending packs for review, publishing them and the
+    /// owners' pages. Off, the studio is open: anyone works in a corner of their own without an
+    /// account, and a pack leaves only as a `.luma` file.
+    #[env("STUDIO_ACCOUNTS", default = false)]
+    pub accounts: bool,
+
     /// Email addresses of the owners, who invite creators and review their packs.
     #[env("STUDIO_ADMIN_EMAILS", separator = ",")]
     pub admin_emails: Vec<String>,
@@ -27,6 +33,11 @@ pub struct Studio {
     /// Lets developers sign in with just an email address. Only honoured on a local environment.
     #[env("STUDIO_DEV_LOGIN", default = false)]
     pub dev_login: bool,
+}
+
+/// Whether the studio has accounts; without them it is open to anyone.
+pub fn accounts() -> bool {
+    laravel::config().section::<Studio>().accounts
 }
 
 impl Studio {

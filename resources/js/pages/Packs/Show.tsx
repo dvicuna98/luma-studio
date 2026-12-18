@@ -12,6 +12,7 @@ import Things from '@/components/pack/Things';
 import SlotCard from '@/components/SlotCard';
 import SpriteThumb from '@/components/SpriteThumb';
 import { Banner, Button, EmptyState, Field, Modal, PageHeader, Segmented, StatusBadge } from '@/components/ui';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage, type Translator } from '@/hooks/useLanguage';
 import { useTours } from '@/hooks/useTours';
 import { categories, categoryLabel, groupOf, slotOf, slots } from '@/lib/catalog';
@@ -122,6 +123,7 @@ function SpriteCard({ pack, sprite, editable }: { pack: PackSummary; sprite: Spr
 
 export default function Show({ pack, sprites, problems, can, content, terms_accepted }: Props) {
     const { t, tn, tm } = useLanguage();
+    const accounts = useAccounts();
     const [tab, setTab] = useState<PackSection>(sprites.length === 0 && can.update ? 'launcher' : 'pack');
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
@@ -248,7 +250,14 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                     </Banner>
                 )}
                 {can.update && !ready && (
-                    <Banner tone="warn" title={t('Before this pack can be exported or sent')}>
+                    <Banner
+                        tone="warn"
+                        title={
+                            accounts
+                                ? t('Before this pack can be exported or sent')
+                                : t('Before this pack can leave the studio')
+                        }
+                    >
                         <ul className="mt-1 list-disc space-y-0.5 pl-4">
                             {problems.map((problem) => (
                                 <li key={problem}>{tm(problem)}</li>
@@ -281,7 +290,8 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 { value: 'landscapes', label: t('Landscapes'), count: content.landscapes.length },
                                 { value: 'theme', label: t('Theme') },
                                 { value: 'try', label: t('Try it') },
-                                { value: 'publish', label: t('Publish') },
+                                // An open studio publishes nothing: what is left of the section is who made what.
+                                { value: 'publish', label: accounts ? t('Publish') : t('Credits') },
                             ]}
                         />
                     </div>

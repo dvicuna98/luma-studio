@@ -37,14 +37,20 @@ impl User {
         self.role == Role::Admin
     }
 
+    /// Whether this is someone working in an open studio, with no account of their own.
+    pub fn is_visitor(&self) -> bool {
+        self.role == Role::Visitor
+    }
+
     /// Whether the user may take their work out of the studio: export it or send it for review.
     pub fn can_publish(&self) -> bool {
-        self.role != Role::Guest
+        matches!(self.role, Role::Creator | Role::Admin)
     }
 
     pub fn pack_limit(&self) -> u64 {
         match self.role {
             Role::Guest => 1,
+            Role::Visitor => 10,
             Role::Creator | Role::Admin => 30,
         }
     }
@@ -56,6 +62,8 @@ pub enum Role {
     /// Signed in without an invitation: may draw, but not export or submit.
     #[default]
     Guest,
+    /// Works in an open studio without an account: draws, and takes packs out as `.luma` files.
+    Visitor,
     Creator,
     Admin,
 }
@@ -86,6 +94,10 @@ impl UserFactory {
 
     pub fn guest(self) -> Self {
         self.state(|user, _| user.role(Role::Guest))
+    }
+
+    pub fn visitor(self) -> Self {
+        self.state(|user, _| user.role(Role::Visitor))
     }
 
     pub fn admin(self) -> Self {

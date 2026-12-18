@@ -251,6 +251,5 @@ export default {
     'Its own phrases': 'Sus propias frases',
     'Write lines that are only said here. With seven there is one for each day of the week.':
         'Escribe frases que solo se digan aquí. Con siete hay una para cada día de la semana.',
-    'Nothing changes in the pack until you save. Then export it or send it for review.':
-        'Nada cambia en el pack hasta que guardas. Después expórtalo o envíalo a revisión.',
+    'Nothing changes in the pack until you save.': 'Nada cambia en el pack hasta que guardas.',
 } satisfies Catalog;

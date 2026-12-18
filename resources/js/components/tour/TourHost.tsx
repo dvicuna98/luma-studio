@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from '@/components/Icon';
 import { Button, IconButton, Modal } from '@/components/ui';
+import { useAccounts } from '@/hooks/useAccounts';
 import { useLanguage } from '@/hooks/useLanguage';
 import { tours, useTours } from '@/hooks/useTours';
 import { msg } from '@/lib/i18n';
@@ -12,8 +13,8 @@ import {
     offerFor,
     placeCard,
     suggestions,
-    TOURS,
     tourById,
+    toursOf,
     type Box,
     type Placement,
     type Tour,
@@ -249,7 +250,7 @@ function Offer({ tour, area }: { tour: Tour; area: TourArea }) {
                 <Button size="sm" onClick={() => tours.decline(tour.id)}>
                     {t('Not now')}
                 </Button>
-                <Button size="sm" variant="accent" onClick={() => tours.start(tour.id, area)}>
+                <Button size="sm" variant="accent" onClick={() => tours.start(tour, area)}>
                     {t('Show me around')}
                 </Button>
             </div>
@@ -281,7 +282,7 @@ function TourRow({ tour, area, done }: { tour: Tour; area: TourArea | null; done
                           })}
                 </div>
             </div>
-            <Button size="sm" variant={done ? 'soft' : 'accent'} onClick={() => tours.start(tour.id, area)}>
+            <Button size="sm" variant={done ? 'soft' : 'accent'} onClick={() => tours.start(tour, area)}>
                 {done ? t('Again') : t('Start')}
             </Button>
         </li>
@@ -293,17 +294,19 @@ export default function TourHost() {
     const { t } = useLanguage();
     const { progress, active, panel } = useTours();
     const area = areaOf(usePage().url);
+    // What a tour says depends on the studio: one with accounts sends packs for review, an open one does not.
+    const all = toursOf(useAccounts());
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => setMounted(true), []);
 
     // A tour chosen elsewhere starts on arriving where it runs; a running one ends on leaving.
     useEffect(() => {
-        const queued = tourById(progress.queued);
+        const queued = tourById(progress.queued, all);
 
-        if (queued && queued.area === area) tours.start(queued.id, area);
+        if (queued && queued.area === area) tours.start(queued, area);
         else if (active && active.tour.area !== area) tours.stop();
-    }, [area, progress.queued, active]);
+    }, [area, progress.queued, active, all]);
 
     if (!mounted) return null;
     if (active) return <StepView key={active.tour.id} tour={active.tour} index={active.index} />;
@@ -332,7 +335,7 @@ export default function TourHost() {
     }
 
     if (panel?.kind === 'more') {
-        const next = suggestions(progress, area);
+        const next = suggestions(progress, area, all);
 
         return (
             <Modal
@@ -369,7 +372,7 @@ export default function TourHost() {
                 <p className="mb-5 text-sm text-ink-soft">
                     {t('Short walks through the studio. {done} of {total} taken.', {
                         done: progress.done.length,
-                        total: TOURS.length,
+                        total: all.length,
                     })}
                 </p>
                 <div className="space-y-5">
@@ -379,14 +382,16 @@ export default function TourHost() {
                                 {t(AREAS[each].label)}
                             </h3>
                             <ul className="space-y-2.5">
-                                {TOURS.filter((tour) => tour.area === each).map((tour) => (
-                                    <TourRow
-                                        key={tour.id}
-                                        tour={tour}
-                                        area={area}
-                                        done={progress.done.includes(tour.id)}
-                                    />
-                                ))}
+                                {all
+                                    .filter((tour) => tour.area === each)
+                                    .map((tour) => (
+                                        <TourRow
+                                            key={tour.id}
+                                            tour={tour}
+                                            area={area}
+                                            done={progress.done.includes(tour.id)}
+                                        />
+                                    ))}
                             </ul>
                         </section>
                     ))}
@@ -395,7 +400,7 @@ export default function TourHost() {
         );
     }
 
-    const offer = offerFor(area, progress);
+    const offer = offerFor(area, progress, all);
 
     return offer && area ? <Offer tour={offer} area={area} /> : null;
 }

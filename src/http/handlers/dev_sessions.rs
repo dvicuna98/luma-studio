@@ -3,10 +3,11 @@
 use laravel::auth::Auth;
 use laravel::config::Section;
 use laravel::prelude::*;
+use laravel::session::Session;
 
 use crate::actions;
 use crate::config::services::Studio;
-use crate::http::handlers::home;
+use crate::http::handlers::{home, sessions};
 use crate::models::User;
 use crate::services::identity::Identity;
 
@@ -25,6 +26,7 @@ pub fn is_enabled(studio: &Studio) -> bool {
 pub async fn store(
     auth: Auth<User>,
     studio: Section<Studio>,
+    session: Session,
     Valid(credential): Valid<DevCredential>,
 ) -> laravel::Result<Redirect> {
     laravel::abort_unless(is_enabled(&studio), 404)?;
@@ -35,7 +37,7 @@ pub async fn store(
         name: None,
     };
     let user = actions::sign_in(&identity).await?;
-    auth.login(&user).await?;
+    sessions::welcome(&auth, &session, &user).await?;
 
     Ok(redirect!(home::show))
 }
