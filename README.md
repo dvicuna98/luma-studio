@@ -153,6 +153,45 @@ with a picture over 4096 pixels a side, is not handed out, and says why.
 Sending a pack for review asks for the contributor terms (`/terms`) first. The owner publishes approved
 packs with notes on what they bring; the credits a creator writes are shown with the pack in the launcher.
 
+## For assistants and scripts
+
+A program can make a pack without the studio's editor, and ask the studio what LUMA would say to it. These doors
+are open in both kinds of studio, need no sign-in, set no cookie, and only read: nothing sent in is kept,
+written or run.
+
+| | |
+| --- | --- |
+| `GET /llms.txt` | What LUMA and a pack are, and where the rest is: the page to hand an assistant. |
+| `GET /llms-full.txt` | The whole format: `pack.json` key by key, pixels, pictures, the `.luma` file and its limits. |
+| `GET /api/catalog`, `/api/catalog/{slot}` | The launcher's sprites with their size, frames and holds, its palette by pixel value, and one sprite's own drawing to start from. |
+| `GET /api/format` | Every limit and word of the format as JSON, from the constants the checks use. |
+| `POST /api/check` | A `.luma` file or a `pack.json` in the body; the answer says whether LUMA would take it. |
+| `POST /mcp` | The same as five tools over the Model Context Protocol. |
+
+```sh
+curl --data-binary @autumn.luma -H "Content-Type: application/octet-stream" https://<the studio>/api/check
+```
+
+The check (`src/machines/`) reads a file the way the launcher does, not the way the studio writes one: the
+archive front to back and never by its index (`zip_stream.rs`), every size counted as it is read and cut off at
+its limit, checksums held to, a picture measured by its first bytes before anything else (`picture_claim.rs`),
+and `pack.json` by a port of the launcher's `ContentPackParser` that refuses in the same order
+(`pack_reader.rs`). The answer has `refusal`, the first thing out of place with one of the launcher's faults
+(`not-a-pack-file`, `too-large`, `pack-refused`, `not-allowed`), and `warnings`, what LUMA would take but
+skip, cut or show wrong, which a phone never says. When the launcher's reader changes, `pack_reader.rs` and
+`resources/machines/pack-format.md` change with it; a test holds the page to the numbers the checks use.
+
+`/mcp` (`src/machines/mcp.rs`) is stateless Streamable HTTP. It answers the protocol's revision of 2026-07-28,
+where each request carries its version and there is no handshake, and the older ones that open with
+`initialize`; it mints no session and holds no stream, so `GET` is a `405`. A browser page of another site is
+refused by its `Origin`. Its tools are `luma_pack_format`, `luma_sprite_catalog`, `luma_sprite`,
+`luma_check_pack` and `luma_check_file`. To add it to an assistant, give it the address `https://<the studio>/mcp`
+as a remote MCP server (in Claude Code: `claude mcp add --transport http luma https://<the studio>/mcp`).
+
+Reading is held to 60 requests a minute from one address, checks to 20, and a body to the 32 MB a `.luma` file
+may be. What these doors say is English for a program to act on, so it is not in the Spanish catalog; the guide's
+"With an AI assistant" card, which is for people, is.
+
 ## The playground
 
 "Try it" on a pack runs the launcher itself in the page: its scene engine, its island rules and its reader of
@@ -223,6 +262,7 @@ rim, and the same colour tokens and motion curves, in light and dark. The tokens
 
 - `src/support/` — domain rules with no framework in them: artwork, safe names, the catalog.
 - `src/actions/` — operations: signing in, checking, submitting, reviewing and exporting packs.
+- `src/machines/` — the studio for programs: the launcher's reader ported, the checks, the catalog and the MCP endpoint.
 - `src/services/` — the identity provider contract and its Firebase implementation.
 - `src/models/` — models, their policies and factories.
 - `src/http/handlers/` — one module per resource.

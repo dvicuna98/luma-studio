@@ -13,11 +13,13 @@ name = "app"
 laravel-rust = { version = "0.3", features = ["database-sqlite"] }
 async-trait = "0.1"
 jsonwebtoken = "9"
+# Unfolds the deflated files of a .luma archive sent in to be checked.
+miniz_oxide = "0.9"
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
-tokio = { version = "1", features = ["fs", "io-util", "macros"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync"] }
 tracing = "0.1"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.

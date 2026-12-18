@@ -107,7 +107,9 @@ export const TOURS: readonly Tour[] = [
             {
                 target: 'nav-guide',
                 title: msg('Guide'),
-                text: msg('The rules a pack follows and every editor shortcut, on one page.'),
+                text: msg(
+                    'The rules a pack follows, every editor shortcut and how an AI assistant can help, on one page.',
+                ),
             },
             {
                 target: 'theme',

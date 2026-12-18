@@ -59,6 +59,8 @@ export default function Guide() {
     const { t } = useLanguage();
     const accounts = useAccounts();
     const steps = accounts ? STEPS : [...STEPS.slice(0, -1), TAKE_OUT];
+    // Where an assistant reaches the studio: this very address.
+    const site = typeof window === 'undefined' ? '' : window.location.origin;
 
     return (
         <Layout title={t('Guide')}>
@@ -180,6 +182,36 @@ export default function Guide() {
                     </Rule>
                 </Card>
             </div>
+
+            <Card className="mt-6 animate-rise">
+                <div className="mb-6 flex items-center gap-3">
+                    <span className="groove flex size-10 items-center justify-center rounded-full text-accent">
+                        <Icon name="sparkle" size={18} />
+                    </span>
+                    <h2 className="text-xl font-light">{t('With an AI assistant')}</h2>
+                </div>
+                <div className="grid gap-6 lg:grid-cols-3">
+                    <Rule icon="edit" title={t('It can read the rules')}>
+                        {t(
+                            'Give your assistant this address and it learns what a pack is, the size of every sprite and the limits of a .luma file.',
+                        )}{' '}
+                        <a href="/llms.txt" className="font-mono text-xs text-accent hover:underline">
+                            {site}/llms.txt
+                        </a>
+                    </Rule>
+                    <Rule icon="check" title={t('It can check a pack')}>
+                        {t(
+                            'Before you try a .luma file on your phone, it can ask the studio what LUMA would say to it. Nothing it sends is kept.',
+                        )}
+                    </Rule>
+                    <Rule icon="layers" title={t('It can use the studio as tools')}>
+                        {t(
+                            'Assistants that speak MCP can add the studio as a connector, with no sign-in. It only reads: it cannot change your packs.',
+                        )}{' '}
+                        <code className="font-mono text-xs text-ink">{site}/mcp</code>
+                    </Rule>
+                </div>
+            </Card>
 
             <Card className="mt-6 animate-rise">
                 <div className="mb-6 flex items-center gap-3">

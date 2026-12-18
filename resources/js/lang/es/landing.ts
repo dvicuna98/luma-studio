@@ -2,6 +2,7 @@ import type { Catalog } from '@/lib/i18n';
 
 export default {
     // Landing: header, hero and footer
+    'For AI assistants': 'Para asistentes de IA',
     'LUMA, the launcher with an island': 'LUMA, el launcher con una isla',
     'The launcher': 'El launcher',
     'The studio': 'El estudio',

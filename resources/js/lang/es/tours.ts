@@ -29,8 +29,8 @@ export default {
     'Start a pack': 'Empieza un pack',
     'Give a pack a name and you can start drawing straight away.':
         'Ponle nombre a un pack y ya puedes empezar a dibujar.',
-    'The rules a pack follows and every editor shortcut, on one page.':
-        'Las reglas que sigue un pack y todos los atajos del editor, en una sola página.',
+    'The rules a pack follows, every editor shortcut and how an AI assistant can help, on one page.':
+        'Las reglas que sigue un pack, todos los atajos del editor y cómo puede ayudar un asistente de IA, en una sola página.',
     'Light or dark': 'Claro u oscuro',
     'Switch whenever you like. The studio remembers your choice.':
         'Cambia cuando quieras. El estudio recuerda tu elección.',
@@ -248,6 +248,16 @@ export default {
     'In the editor, a picture is fitted to the sprite and its colours reduced in your browser. The picture itself is never uploaded; only the finished sprite is saved.':
         'En el editor, la imagen se ajusta al sprite y sus colores se reducen en tu navegador. La imagen en sí nunca se sube; solo se guarda el sprite terminado.',
     'Editor shortcuts': 'Atajos del editor',
+    'With an AI assistant': 'Con un asistente de IA',
+    'It can read the rules': 'Puede leer las reglas',
+    'Give your assistant this address and it learns what a pack is, the size of every sprite and the limits of a .luma file.':
+        'Dale esta dirección a tu asistente y aprenderá qué es un pack, el tamaño de cada sprite y los límites de un archivo .luma.',
+    'It can check a pack': 'Puede revisar un pack',
+    'Before you try a .luma file on your phone, it can ask the studio what LUMA would say to it. Nothing it sends is kept.':
+        'Antes de que pruebes un archivo .luma en tu teléfono, puede preguntarle al estudio qué diría LUMA. Nada de lo que envía se guarda.',
+    'It can use the studio as tools': 'Puede usar el estudio como herramientas',
+    'Assistants that speak MCP can add the studio as a connector, with no sign-in. It only reads: it cannot change your packs.':
+        'Los asistentes que hablan MCP pueden agregar el estudio como conector, sin iniciar sesión. Solo lee: no puede cambiar tus packs.',
 
     // The catalog page.
     "The launcher's catalog": 'El catálogo del launcher',

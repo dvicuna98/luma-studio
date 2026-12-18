@@ -42,6 +42,14 @@ impl Slot {
     pub fn holds(&self) -> String {
         artwork::write_holds(&self.holds)
     }
+
+    /// The launcher's own drawing, a frame at a time, as a pack writes one: two hex digits a pixel.
+    pub fn drawings(&self) -> Vec<&str> {
+        let frame = (self.width * self.height * 2) as usize;
+        (0..self.frames as usize)
+            .filter_map(|index| self.pixels.get(index * frame..(index + 1) * frame))
+            .collect()
+    }
 }
 
 impl Catalog {
@@ -62,6 +70,14 @@ impl Catalog {
     /// The launcher's palette from its place 1; a drawing's pixel value `n` is colour `n - 1`.
     pub fn palette(&self) -> &[String] {
         &self.palette
+    }
+
+    pub fn categories(&self) -> &[Category] {
+        &self.categories
+    }
+
+    pub fn slots(&self) -> &[Slot] {
+        &self.slots
     }
 
     pub fn slot(&self, key: &str) -> Option<&Slot> {

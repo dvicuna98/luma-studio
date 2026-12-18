@@ -129,6 +129,7 @@ function serverMessages(): Map<string, string> {
     for (const file of files) {
         const source = readFileSync(file, 'utf8');
         const where = relative(ROOT, file).replaceAll('\\', '/');
+        if (FOR_PROGRAMS.some((part) => where.startsWith(part))) continue;
 
         for (const match of source.matchAll(/(?<![\w#])"((?:\\.|[^"\\])*)"/g)) {
             const text = unescape(match[1]);
@@ -138,6 +139,9 @@ function serverMessages(): Map<string, string> {
 
     return messages;
 }
+
+/** Code that answers programs, not people in a browser: what it says is English for an assistant or a script to act on. */
+const FOR_PROGRAMS = ['src/machines/', 'src/http/handlers/machines.rs'];
 
 /** Sentences in the server's code that never reach a person in the browser: log lines, console output and the like. */
 const SERVER_ONLY = new Set<string>([

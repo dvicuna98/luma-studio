@@ -599,6 +599,9 @@ export default function Landing() {
                             <Link href="/privacy" className="hover:text-ink">
                                 {t('Privacy')}
                             </Link>
+                            <a href="/llms.txt" className="hover:text-ink">
+                                {t('For AI assistants')}
+                            </a>
                         </nav>
                         <div className="flex items-end gap-2 [--px:2]">
                             <Sprite name="catSleeping" />

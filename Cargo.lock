@@ -3089,6 +3089,7 @@ dependencies = [
  "jsonwebtoken",
  "laravel-rust",
  "mimalloc",
+ "miniz_oxide",
  "serde",
  "serde_json",
  "thiserror",
