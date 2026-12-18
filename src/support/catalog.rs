@@ -91,6 +91,10 @@ impl Catalog {
     }
 }
 
+fn first_version() -> u32 {
+    1
+}
+
 #[cfg(test)]
 mod tests {
     use super::Catalog;
@@ -126,8 +130,4 @@ mod tests {
         assert_eq!(campfire.holds(), "320,320");
         assert_eq!(Catalog::luma().slot("house").map(|slot| slot.frames), Some(1));
     }
-}
-
-fn first_version() -> u32 {
-    1
 }
