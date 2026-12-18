@@ -7,7 +7,7 @@ use laravel::validation::invalid;
 
 use crate::http::handlers::packs;
 use crate::models::{Pack, PackPicture, PackPolicy, User};
-use crate::support::picture;
+use crate::support::{luma_file, picture};
 
 const MAX_PICTURES: u64 = 24;
 
@@ -47,7 +47,10 @@ pub async fn store(
         .map(|letter| if letter.is_ascii_alphanumeric() { letter } else { '-' })
         .collect();
     let path = format!("pictures/{}.{extension}", stem.trim_matches('-'));
-    if !picture::is_safe_path(&path) || bytes.len() > picture::MAX_BYTES {
+    if width > luma_file::MAX_SIDE || height > luma_file::MAX_SIDE {
+        invalid!(picture => "Use a picture of at most 4096 pixels a side.");
+    }
+    if !luma_file::is_plain_path(&path) || bytes.len() > picture::MAX_BYTES {
         invalid!(name => "Name the picture with letters and numbers.");
     }
     if pack

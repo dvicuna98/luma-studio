@@ -48,6 +48,9 @@ export default {
     'Export or send': 'Exportar o enviar',
     'Export downloads the pack. Sending it asks the owner to review it; you can take it back while it waits.':
         'Exportar descarga el pack. Enviarlo le pide al dueño que lo revise; puedes retirarlo mientras espera.',
+    'Or pass it along as a file': 'O pásalo como archivo',
+    'Download .luma gives you the whole pack as one file. Send it to anyone: they open it with LUMA, or bring it in from Settings, Content packs. No app, no store and no review. LUMA only reads text and pictures from it, never code.':
+        'Descargar .luma te da el pack entero en un solo archivo. Envíaselo a quien quieras: lo abre con LUMA o lo importa desde Ajustes, Packs de contenido. Sin app, sin tienda y sin revisión. LUMA solo lee de él texto e imágenes, nunca código.',
 
     // Editor essentials.
     'Editor essentials': 'Lo esencial del editor',

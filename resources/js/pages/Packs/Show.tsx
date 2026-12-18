@@ -186,6 +186,18 @@ export default function Show({ pack, sprites, problems, can, content, terms_acce
                                 {t('Export')}
                             </a>
                         )}
+                        {can.luma_file && (
+                            <a
+                                href={ready ? `/packs/${pack.id}/luma` : undefined}
+                                aria-disabled={!ready}
+                                title={t('One file to bring into LUMA from its settings, with no app and no store.')}
+                                className={`control h-10 px-4 text-sm ${ready ? '' : 'pointer-events-none opacity-45'}`}
+                                data-tour="pack-luma-file"
+                            >
+                                <Icon name="download" size={17} />
+                                {t('Download .luma')}
+                            </a>
+                        )}
                         {can.withdraw && (
                             <Button icon="undo" onClick={() => router.delete(`/packs/${pack.id}/submission`)}>
                                 {t('Take back')}

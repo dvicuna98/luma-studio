@@ -69,6 +69,20 @@ export default {
     'The pack already has a look of this name.': 'El pack ya tiene un estilo con este nombre.',
     'This pack holds as many pictures as it can.': 'Este pack ya tiene todas las imágenes que puede tener.',
     'Use a PNG or WebP picture.': 'Usa una imagen PNG o WebP.',
+    'Use a picture of at most 4096 pixels a side.': 'Usa una imagen de 4096 píxeles por lado como máximo.',
+    'The pack names the picture {path}, which it no longer has.': 'El pack usa la imagen {path}, que ya no tiene.',
+    'The picture {path} has a name a .luma file cannot carry. Rename it.':
+        'La imagen {path} tiene un nombre que un archivo .luma no puede llevar. Cámbiale el nombre.',
+    'The picture {path} is larger than 4 MB.': 'La imagen {path} pesa más de 4 MB.',
+    'The picture {path} is larger than {max} pixels a side.': 'La imagen {path} mide más de {max} píxeles por lado.',
+    'The picture {path} is not the PNG or WebP its name says.':
+        'La imagen {path} no es el PNG o WebP que dice su nombre.',
+    'The pack is larger than the 32 MB a .luma file may be.':
+        'El pack pesa más de los 32 MB que puede tener un archivo .luma.',
+    'Picture "{path}" is larger than {max} pixels a side. Replace it with a smaller one.':
+        'La imagen "{path}" mide más de {max} píxeles por lado. Cámbiala por una más pequeña.',
+    'Picture "{path}" has a name LUMA cannot keep. Remove it and add it again with another name.':
+        'La imagen "{path}" tiene un nombre que LUMA no puede guardar. Quítala y vuelve a añadirla con otro nombre.',
     'The picture cannot be read.': 'No se puede leer la imagen.',
     'Name the picture with letters and numbers.': 'Ponle a la imagen un nombre con letras y números.',
     'The pack already has a picture of this name.': 'El pack ya tiene una imagen con este nombre.',

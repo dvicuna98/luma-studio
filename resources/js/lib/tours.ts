@@ -135,6 +135,14 @@ export const TOURS: readonly Tour[] = [
                 ),
                 side: 'bottom',
             },
+            {
+                target: 'pack-luma-file',
+                title: msg('Or pass it along as a file'),
+                text: msg(
+                    'Download .luma gives you the whole pack as one file. Send it to anyone: they open it with LUMA, or bring it in from Settings, Content packs. No app, no store and no review. LUMA only reads text and pictures from it, never code.',
+                ),
+                side: 'bottom',
+            },
         ],
     },
     {

@@ -5,6 +5,7 @@ pub mod home;
 pub mod messages;
 pub mod pack_colours;
 pub mod pack_exports;
+pub mod pack_files;
 pub mod pack_items;
 pub mod pack_landscape_art;
 pub mod pack_landscape_hours;

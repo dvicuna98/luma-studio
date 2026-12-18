@@ -61,7 +61,7 @@ address. It only works while `APP_ENV=local`.
 | --- | --- | --- |
 | Owner | Your email is in `STUDIO_ADMIN_EMAILS` | Invite creators, review packs, export anything |
 | Creator | The owner invited your email | Draw, export, send packs for review |
-| Guest | You signed in without an invitation | Draw in a single pack |
+| Guest | You signed in without an invitation | Draw in a single pack, and take it as a `.luma` file |
 
 Set `STUDIO_OPEN_SIGNUP=true` to treat everyone who signs in as a creator.
 
@@ -112,6 +112,13 @@ A pack leaves the studio as a LUMA content pack: one `<name>.lumapack.json` hold
 Colours the launcher has keep its palette places; a pack may bring 48 of its own. The catalog carries the
 launcher release's version, packs remember the one they were drawn for, and an export brings a pack up
 to date once nothing in it is out of date.
+
+A pack also leaves as one `.luma` file ("Download .luma", `GET /packs/{pack}/luma`), which the launcher brings
+in by itself, with no app and no store. Whoever made the pack may take it, invited or not: nothing is published,
+and the launcher checks every such file whoever it comes from. The file is a ZIP laid out as the launcher's
+`docs/content-packs.md` asks under "A pack as a file" (`src/support/luma_file.rs`): `pack.json` first, then the
+theme, then only the pictures they name, each stored as it is. A pack the launcher would refuse, such as one
+with a picture over 4096 pixels a side, is not handed out, and says why.
 
 Sending a pack for review asks for the contributor terms (`/terms`) first. The owner publishes approved
 packs with notes on what they bring; the credits a creator writes are shown with the pack in the launcher.

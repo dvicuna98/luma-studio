@@ -195,6 +195,8 @@ export interface PackAbilities {
     update: boolean;
     delete: boolean;
     export: boolean;
+    /** Take the pack as one `.luma` file, to bring into LUMA without an app. */
+    luma_file: boolean;
     submit: boolean;
     withdraw: boolean;
     publish: boolean;

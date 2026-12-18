@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use laravel::model::update;
 use laravel::time::Timestamp;
@@ -10,6 +10,7 @@ use crate::models::{
 use crate::support::artwork;
 use crate::support::catalog::Catalog;
 use crate::support::content_pack::{self, ColourBook, MAX_OWN};
+use crate::support::{luma_file, picture};
 
 /// Everything a pack holds, loaded together to check, export or review it.
 pub struct PackParts {
@@ -81,6 +82,7 @@ pub fn problems(pack: &Pack, parts: &PackParts) -> Vec<String> {
     problems.extend(scene_problems(parts));
     problems.extend(look_problems(parts));
     problems.extend(landscape_problems(parts));
+    problems.extend(picture_problems(parts));
     if let Some(problem) = colour_problem(pack, parts) {
         problems.push(problem);
     }
@@ -195,6 +197,31 @@ fn look_problems(parts: &PackParts) -> Vec<String> {
         .iter()
         .filter(|look| look.wallpaper.as_deref().is_some_and(|path| !parts.has_picture(path)))
         .map(|look| format!("Look \"{}\" names a wallpaper the pack no longer has.", look.key))
+        .collect()
+}
+
+/// Pictures LUMA would turn away: it shows none wider or taller than [`luma_file::MAX_SIDE`], and
+/// keeps a pack brought as a file only if every picture in it has a plain name.
+fn picture_problems(parts: &PackParts) -> Vec<String> {
+    parts
+        .pictures
+        .iter()
+        .filter_map(|picture| {
+            if picture.width > luma_file::MAX_SIDE || picture.height > luma_file::MAX_SIDE {
+                Some(format!(
+                    "Picture \"{}\" is larger than {} pixels a side. Replace it with a smaller one.",
+                    picture.path,
+                    luma_file::MAX_SIDE
+                ))
+            } else if !luma_file::is_plain_path(&picture.path) {
+                Some(format!(
+                    "Picture \"{}\" has a name LUMA cannot keep. Remove it and add it again with another name.",
+                    picture.path
+                ))
+            } else {
+                None
+            }
+        })
         .collect()
 }
 
@@ -459,6 +486,65 @@ pub fn export(pack: &Pack, author: &User, parts: &PackParts) -> Value {
         },
         "files": files,
     })
+}
+
+/// The pack as one `.luma` file, for LUMA to bring in without an app: what [`export`] holds, laid
+/// out as LUMA's `docs/content-packs.md` asks of such a file. `Err` says, in words for whoever made
+/// the pack, why it cannot leave as a file: LUMA would refuse it, so it is not handed out.
+pub fn luma_file(pack: &Pack, author: &User, parts: &PackParts) -> Result<Vec<u8>, String> {
+    let exported = export(pack, author, parts);
+    let pack_json = exported["pack"].to_string();
+
+    let mut theme = None;
+    let mut pictures = BTreeMap::new();
+    for (path, data) in exported["files"].as_object().into_iter().flatten() {
+        let bytes = data
+            .as_str()
+            .and_then(picture::base64_decode)
+            .ok_or_else(|| format!("{path} cannot be read."))?;
+        if path == luma_file::THEME {
+            theme = Some(bytes);
+        } else {
+            pictures.insert(path.clone(), bytes);
+        }
+    }
+    // LUMA refuses a file that lacks a picture its pack names, so that is said here, by name.
+    if let Some(missing) = named_pictures(&exported["pack"])
+        .into_iter()
+        .find(|path| !pictures.contains_key(path))
+    {
+        return Err(format!("The pack names the picture {missing}, which it no longer has."));
+    }
+
+    luma_file::archive(pack_json.as_bytes(), theme.as_deref(), &pictures)
+}
+
+/// Every picture an exported `pack.json` names: the wallpapers of its looks, the backdrops of its
+/// scenes, and the picture and map of each hour of its landscapes.
+fn named_pictures(pack: &Value) -> BTreeSet<String> {
+    let list = |key: &str| pack[key].as_array().into_iter().flatten();
+    let mut named = BTreeSet::new();
+    named.extend(
+        list("looks")
+            .filter_map(|look| look["wallpaper"].as_str())
+            .map(str::to_string),
+    );
+    named.extend(
+        list("scenes")
+            .filter_map(|scene| scene["backdrop"].as_str())
+            .map(str::to_string),
+    );
+    for landscape in list("landscapes") {
+        for hour in [landscape, &landscape["otherHour"]] {
+            named.extend(
+                ["picture", "map"]
+                    .iter()
+                    .filter_map(|key| hour[*key].as_str())
+                    .map(str::to_string),
+            );
+        }
+    }
+    named
 }
 
 fn landscape_entry(landscape: &PackLandscape) -> Value {

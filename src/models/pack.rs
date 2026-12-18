@@ -92,6 +92,12 @@ impl PackPolicy {
         user.is_admin() || (user.id == pack.user_id && user.can_publish())
     }
 
+    /// Whoever made a pack takes it as a `.luma` file, to pass along themselves: no invitation is
+    /// needed, since nothing is published and LUMA checks the file whoever it comes from.
+    pub fn luma_file(user: &User, pack: &Pack) -> bool {
+        user.id == pack.user_id || user.is_admin()
+    }
+
     pub fn submit(user: &User, pack: &Pack) -> bool {
         user.id == pack.user_id && user.can_publish() && pack.is_open()
     }

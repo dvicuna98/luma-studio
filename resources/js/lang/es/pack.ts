@@ -85,6 +85,9 @@ export default {
     'Remove "{name}" from this pack?': '¿Quitar "{name}" de este pack?',
     Details: 'Detalles',
     Export: 'Exportar',
+    'Download .luma': 'Descargar .luma',
+    'One file to bring into LUMA from its settings, with no app and no store.':
+        'Un solo archivo para importar en LUMA desde sus ajustes, sin app y sin tienda.',
     'Take back': 'Retirar',
     'Send for review': 'Enviar a revisión',
     'Delete pack': 'Eliminar pack',

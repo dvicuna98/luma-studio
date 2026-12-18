@@ -188,6 +188,7 @@ pub async fn show(Authenticated(user): Authenticated<User>, pack: Pack) -> larav
         "update": user.can(PackPolicy::update, &pack).await?,
         "delete": user.can(PackPolicy::delete, &pack).await?,
         "export": user.can(PackPolicy::export, &pack).await?,
+        "luma_file": user.can(PackPolicy::luma_file, &pack).await?,
         "submit": user.can(PackPolicy::submit, &pack).await?,
         "withdraw": user.can(PackPolicy::withdraw, &pack).await?,
         "publish": user.can(PackPolicy::publish, &pack).await?,
